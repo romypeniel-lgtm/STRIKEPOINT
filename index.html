@@ -306,7 +306,7 @@ body.layoutEditing .layoutSelected{outline:2px dashed #ffb320;outline-offset:3px
   #btnJump{right:120px;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
   #btnReload{right:40px;bottom:calc(186px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px;font-size:11px}
   #banner{top:20%}
-  #menu .card{width:100%;height:100%;padding:calc(14px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-right,0px)) calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(22px + env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,540px) minmax(0,430px);justify-content:center;column-gap:28px;grid-template-areas:"kick deploy" "title gyro" "mission layout" "ctrl sens" "ctrl status";align-content:center}
+  #menu .card{width:100%;height:100%;padding:calc(14px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-right,0px)) calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(22px + env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,540px) minmax(0,430px);justify-content:center;column-gap:28px;grid-template-areas:"kick deploy" "title gyro" "mission layout" "ctrl loadout" "ctrl sens" "ctrl status";align-content:center}
   #menu .card>*{width:auto;margin-left:0;margin-right:0}
   #menu .kicker{grid-area:kick;align-self:end}
   #menu h1{grid-area:title;font-size:52px;margin:2px 0}
@@ -315,6 +315,7 @@ body.layoutEditing .layoutSelected{outline:2px dashed #ffb320;outline-offset:3px
   .deployRow{grid-area:deploy;align-self:end}.deployRow #deployBtn{min-height:54px}.deployRow #mpBtn{min-height:54px;font-size:19px}
   #gyroBtn{grid-area:gyro}
   .menuBtnRow{grid-area:layout}
+  .menuBtnRow2{grid-area:loadout}
   .menuBtnRow .ghostBtn{font-size:13.5px;letter-spacing:.05em}
   #menu .sensRow{grid-area:sens}
   #gyroStatus{grid-area:status}
@@ -366,7 +367,7 @@ body.virtualLandscape #btnFire{right:calc(22px + max(env(safe-area-inset-bottom,
 body.virtualLandscape #btnAds{right:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(76px + env(safe-area-inset-left,0px));width:60px;height:60px}
 body.virtualLandscape #btnJump{right:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(150px + env(safe-area-inset-left,0px));width:54px;height:54px}
 body.virtualLandscape #btnReload{right:calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(186px + env(safe-area-inset-left,0px));width:54px;height:54px;font-size:11px}
-body.virtualLandscape #menu .card{display:grid;grid-template-columns:minmax(0,540px) minmax(0,430px);justify-content:center;column-gap:28px;grid-template-areas:"kick deploy" "title gyro" "mission layout" "ctrl sens" "ctrl status";align-content:center}
+body.virtualLandscape #menu .card{display:grid;grid-template-columns:minmax(0,540px) minmax(0,430px);justify-content:center;column-gap:28px;grid-template-areas:"kick deploy" "title gyro" "mission layout" "ctrl loadout" "ctrl sens" "ctrl status";align-content:center}
 body.virtualLandscape #menu .card>*{width:auto;margin-left:0;margin-right:0}
 body.virtualLandscape #menu .kicker{grid-area:kick;align-self:end}
 body.virtualLandscape #menu h1{grid-area:title;font-size:52px;margin:2px 0}
@@ -377,6 +378,7 @@ body.virtualLandscape #menu .ghostBtn{min-height:44px;align-self:start}
 body.virtualLandscape #menu .sensRow{align-self:start;margin-top:2px}
 body.virtualLandscape #gyroBtn{grid-area:gyro}
 body.virtualLandscape .menuBtnRow{grid-area:layout}
+body.virtualLandscape .menuBtnRow2{grid-area:loadout}
 body.virtualLandscape .menuBtnRow .ghostBtn{font-size:13.5px;letter-spacing:.05em}
 body.virtualLandscape #menu .ghostBtn{min-height:44px}
 body.virtualLandscape #menu .sensRow{grid-area:sens}
@@ -389,6 +391,110 @@ body.virtualLandscape #layoutBtnHud{top:calc(88px + env(safe-area-inset-right,0p
 body.virtualLandscape #fsBtnHud{top:calc(88px + env(safe-area-inset-right,0px));right:calc(136px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:40px;height:40px;font-size:18px}
 body.virtualLandscape .layoutPanel{width:min(660px,calc(100% - 24px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));left:calc(50% - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))/2);top:calc(10px + env(safe-area-inset-right,0px));padding:8px 12px 10px}
 body.virtualLandscape .layoutHint{font-size:12px}
+/* magnified scope (2x-8x): circular lens, black surround, fine
+   reticle. Red dot / holo / iron keep the 3D sight, no overlay. */
+#scopeOverlay{inset:0;z-index:6;display:none;opacity:0}
+.scopeLens{position:absolute;left:50%;top:50%;width:var(--lens,70vh);height:var(--lens,70vh);
+  transform:translate(-50%,-50%);border-radius:50%;
+  box-shadow:0 0 0 200vmax rgba(0,0,0,.97),inset 0 0 60px rgba(0,0,0,.55);
+  border:3px solid #101214;outline:1px solid rgba(255,255,255,.14)}
+.scopeLens svg{position:absolute;inset:0;width:100%;height:100%}
+#scopeMag{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);
+  font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:22px;font-weight:800;
+  letter-spacing:.14em;color:#fff;text-shadow:0 1px 4px #000}
+/* zoom-adjust slider: appears in ADS with a magnified scope */
+#zoomCtl{position:fixed;z-index:8;left:clamp(96px,17%,170px);top:50%;transform:translateY(-50%);
+  width:54px;height:min(46vh,300px);display:none;touch-action:none;
+  font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;color:#fff;
+  text-shadow:0 1px 4px #000;user-select:none;-webkit-user-select:none}
+body.virtualLandscape #zoomCtl{height:min(46vw,300px);left:calc(clamp(96px,17%,170px) + env(safe-area-inset-top,0px))}
+#zoomTrack{position:absolute;left:50%;top:34px;bottom:58px;width:6px;transform:translateX(-50%);
+  background:rgba(255,255,255,.35);border-radius:3px;box-shadow:0 0 6px rgba(0,0,0,.6)}
+#zoomThumb{position:absolute;left:50%;width:34px;height:26px;transform:translateX(-50%);
+  background:rgba(255,179,32,.92);border:2px solid #fff;border-radius:13px;
+  box-shadow:0 2px 10px rgba(0,0,0,.55)}
+.zoomPlus,.zoomMinus{position:absolute;left:0;right:0;text-align:center;font-size:24px;font-weight:800;line-height:1}
+.zoomPlus{top:2px}.zoomMinus{bottom:30px}
+#zoomVal{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:19px;font-weight:800;color:#ffd98a}
+/* loadout + sensitivity screens */
+#loadoutMenu,#sensMenu{display:none;z-index:46}
+#loadoutMenu h1,#sensMenu h1{font-size:36px;margin:0}
+.loLayout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;margin-top:10px;align-items:start}
+#loWeapons{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.loWeapon{min-height:76px;padding:8px 4px;background:rgba(255,255,255,.06);
+  border:1.5px solid rgba(255,255,255,.4);color:#fff;
+  font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;text-align:center}
+.loWeapon.on{border-color:#ffb320;background:rgba(255,179,32,.22)}
+.loWeapon span{display:block}
+.loWName{font-size:21px;font-weight:800;letter-spacing:.06em}
+.loWCls{font-size:12px;font-weight:700;letter-spacing:.14em;color:#ffd98a;margin-top:2px}
+.loWScope{font-size:11px;font-weight:700;letter-spacing:.08em;color:#c9c5b6;margin-top:3px}
+.loGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:12px}
+.loChips{display:flex;flex-wrap:wrap;gap:6px}
+.loChip{min-height:38px;padding:4px 10px;background:transparent;
+  border:1.5px solid rgba(255,255,255,.5);color:#fff;
+  font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;
+  font-size:14.5px;font-weight:800;letter-spacing:.08em}
+.loChip.on{border-color:#ffb320;background:rgba(255,179,32,.25);color:#ffd98a}
+.loChip.dis{opacity:.32}
+.loStat{display:grid;grid-template-columns:82px 1fr 92px;gap:10px;align-items:center;margin-bottom:9px;
+  font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif}
+.loStatName{font-size:13px;font-weight:800;letter-spacing:.1em;color:#ffd98a;white-space:nowrap}
+.loBar{height:9px;background:rgba(255,255,255,.16);transform:skewX(-14deg)}
+.loBar span{display:block;height:100%;background:#ffb320}
+.loStatVal{font-size:14px;font-weight:700;letter-spacing:.06em;text-align:right}
+#loNote{margin:10px 0 12px}
+#sensRows{margin-top:8px}
+.sensLevel{display:grid;grid-template-columns:196px 1fr 1fr;gap:8px 18px;align-items:center;
+  padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.sensLevelName{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;
+  font-size:16px;font-weight:800;letter-spacing:.12em;color:#ffd98a}
+.sensCell{display:flex;align-items:center;gap:9px;
+  font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;
+  font-size:12.5px;font-weight:800;letter-spacing:.14em}
+.sensCell input{flex:1;min-width:0;accent-color:#ffb320;height:30px}
+.sensVal{min-width:46px;text-align:right;color:#ffd98a;font-size:15px}
+#sensMenu .menuBtnRow{margin-top:12px;align-items:stretch}
+#sensMenu .menuBtnRow .bigBtn{flex:1;width:auto}
+#sensMenu .menuBtnRow .ghostBtn{margin-top:0}
+#mpLoadoutBtn{flex:none;width:150px;margin-top:0}
+@media (orientation:landscape) and (max-height:540px){
+  #loadoutMenu h1,#sensMenu h1{font-size:26px}
+  #loadoutMenu .kicker,#sensMenu .kicker{font-size:10.5px}
+  .loLayout{gap:14px;margin-top:5px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+  .loWeapon{min-height:54px;padding:4px 2px}
+  .loWName{font-size:16px}.loWCls{font-size:10px}.loWScope{font-size:9.5px}
+  .loGrid{gap:6px 12px;margin-top:7px}
+  .loGrid .mpLbl{font-size:11px;margin-bottom:3px}
+  .loChip{min-height:29px;font-size:12.5px;padding:2px 8px}
+  .loStat{margin-bottom:5px;grid-template-columns:62px 1fr 76px}
+  .loStatName{font-size:11.5px}.loStatVal{font-size:12.5px}
+  #loNote{display:none}
+  #loadoutMenu .bigBtn{min-height:42px;font-size:20px}
+  .sensLevel{grid-template-columns:158px 1fr 1fr;padding:1px 0;gap:6px 12px}
+  .sensLevelName{font-size:13.5px}
+  .sensCell input{height:20px}
+  #sensRows{margin-top:2px}
+  #sensMenu .menuBtnRow{margin-top:6px}
+  #sensMenu .bigBtn{min-height:38px;font-size:19px}
+  #sensMenu .ghostBtn{min-height:38px}
+  #mpLoadoutBtn{width:112px;font-size:14px;min-height:40px}
+}
+body.virtualLandscape #loadoutMenu h1,body.virtualLandscape #sensMenu h1{font-size:26px}
+body.virtualLandscape #loadoutMenu .kicker,body.virtualLandscape #sensMenu .kicker{font-size:10.5px}
+body.virtualLandscape .loLayout{gap:14px;margin-top:5px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+body.virtualLandscape .loWeapon{min-height:54px;padding:4px 2px}
+body.virtualLandscape .loWName{font-size:16px}
+body.virtualLandscape .loGrid{gap:6px 12px;margin-top:7px}
+body.virtualLandscape .loGrid .mpLbl{font-size:11px;margin-bottom:3px}
+body.virtualLandscape .loChip{min-height:29px;font-size:12.5px;padding:2px 8px}
+body.virtualLandscape .loStat{margin-bottom:5px;grid-template-columns:62px 1fr 76px}
+body.virtualLandscape #loNote{display:none}
+body.virtualLandscape #loadoutMenu .bigBtn{min-height:42px;font-size:20px}
+body.virtualLandscape .sensLevel{grid-template-columns:158px 1fr 1fr;padding:1px 0}
+body.virtualLandscape .sensCell input{height:20px}
+body.virtualLandscape #sensMenu .bigBtn,body.virtualLandscape #sensMenu .ghostBtn{min-height:38px}
+body.virtualLandscape #mpLoadoutBtn{width:112px;font-size:14px;min-height:40px}
 </style>
 </head>
 <body>
@@ -431,9 +537,26 @@ window.__virtualLandscape=true;
 <div class="hud" id="scoreBox"><div class="score" id="scoreTxt">0</div><div class="lbl">SCORE</div></div>
 <div class="hud" id="killFeed"></div>
 <div class="hud" id="healthBox"><div class="row"><span>HEALTH</span><span id="hpTxt">100</span></div><div id="healthBar"><div id="healthFill"></div></div></div>
-<div class="hud" id="ammoBox"><div class="gun">M4A1 · AUTO</div><div class="ammo"><span id="ammoTxt">30</span><small> / <span id="reserveTxt">180</span></small></div><div id="reloadHint"></div></div>
+<div class="hud" id="ammoBox"><div class="gun" id="gunName">M4A1 · AUTO · RED DOT</div><div class="ammo"><span id="ammoTxt">30</span><small> / <span id="reserveTxt">180</span></small></div><div id="reloadHint"></div></div>
 <div class="hud" id="crosshair"><span class="t"></span><span class="b"></span><span class="l"></span><span class="r"></span><span class="dot"></span></div>
 <div class="hud" id="hitmarker"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
+<div class="hud" id="scopeOverlay"><div class="scopeLens">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<line x1="0" y1="50" x2="100" y2="50" stroke="rgba(10,10,10,.85)" stroke-width="0.35"/>
+<line x1="50" y1="0" x2="50" y2="100" stroke="rgba(10,10,10,.85)" stroke-width="0.35"/>
+<line x1="0" y1="50" x2="30" y2="50" stroke="#0a0a0a" stroke-width="1.1"/>
+<line x1="70" y1="50" x2="100" y2="50" stroke="#0a0a0a" stroke-width="1.1"/>
+<line x1="50" y1="0" x2="50" y2="30" stroke="#0a0a0a" stroke-width="1.1"/>
+<line x1="50" y1="70" x2="50" y2="100" stroke="#0a0a0a" stroke-width="1.1"/>
+<g fill="#0a0a0a">
+<circle cx="40" cy="50" r="0.55"/><circle cx="60" cy="50" r="0.55"/>
+<circle cx="50" cy="40" r="0.55"/><circle cx="50" cy="60" r="0.55"/>
+<circle cx="50" cy="70" r="0.55"/><circle cx="50" cy="80" r="0.55"/>
+</g>
+<circle cx="50" cy="50" r="0.7" fill="#ff2012"/>
+</svg>
+<div id="scopeMag">4.0×</div>
+</div></div>
 <div class="hud" id="banner"><div class="big" id="bannerBig">WAVE 1</div><div class="sub" id="bannerSub">HOSTILES INBOUND</div></div>
 <button id="pauseBtn" aria-label="Pause">❚❚</button>
 <button id="layoutBtnHud" aria-label="Customize layout">LAYOUT</button>
@@ -444,25 +567,29 @@ window.__virtualLandscape=true;
 <button class="touch tbtn" id="btnAds">ADS</button>
 <button class="touch tbtn" id="btnReload">RELOAD</button>
 <button class="touch tbtn" id="btnJump">JUMP</button>
+<div id="zoomCtl" aria-label="Scope zoom adjust"><div class="zoomPlus">+</div><div id="zoomTrack"><div id="zoomThumb"></div></div><div class="zoomMinus">−</div><div id="zoomVal">4.0×</div></div>
 
 <div class="overlay" id="menu">
   <div class="card">
     <div class="kicker">TACTICAL OPS · DESERT COMPOUND · LANDSCAPE ONLY</div>
     <h1>STRIKE<em>POINT</em></h1>
-    <p class="mission">Hold the compound against waves — or tap MULTIPLAYER, create a room and give friends your 5-digit code to join, Mini Militia style. ADS raises the rifle into a PUBG Mobile red-dot sight — full clear view around it; yellow ammo boxes around the compound refill your reserve. Landscape only, sound on.</p>
+    <p class="mission">Hold the compound against waves — or tap MULTIPLAYER and give friends your 5-digit code, Mini Militia style. Five guns with PUBG scope rules: AR/SMG max 4×, shotgun iron sight, Kar98K 8×. Pick your LOADOUT, tune SENSITIVITY per scope, and grab guns, scopes and attachments around the compound. Landscape only, sound on.</p>
     <div class="ctrlGrid">
       <div><b>MOVE</b> — WASD / left stick</div>
       <div><b>AIM</b> — mouse / drag / gyro</div>
       <div><b>FIRE</b> — hold click / FIRE</div>
-      <div><b>ADS</b> — right-click / ADS · red dot</div>
+      <div><b>ADS</b> — right-click / ADS</div>
+      <div><b>ZOOM</b> — slider / wheel / Z in scope</div>
+      <div><b>WEAPONS</b> — walk over guns + attachments</div>
       <div><b>RELOAD/FULLSCREEN</b> — R/F</div>
       <div><b>SPRINT · JUMP</b> — Shift · Space</div>
     </div>
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <button class="ghostBtn" id="gyroBtn">ENABLE GYRO AIM</button>
     <div class="menuBtnRow"><button class="ghostBtn" id="layoutBtn">CUSTOMIZE LAYOUT</button><button class="ghostBtn" id="fsBtn">⛶ FULLSCREEN</button></div>
+    <div class="menuBtnRow menuBtnRow2"><button class="ghostBtn" id="loadoutBtn">LOADOUT · GUNS</button><button class="ghostBtn" id="sensBtn">SENSITIVITY</button></div>
     <div class="sensRow"><span>GYRO SENS</span><input type="range" id="gyroSens" min="40" max="200" value="100"><span id="gyroSensVal">1.0×</span></div>
-    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 21 · RED-DOT ADS · AMMO BOXES · 5-DIGIT CODE MULTIPLAYER</div>
+    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 22 · 5 GUNS · SCOPES TO 4×/8× · ZOOM ADJUST · LOADOUT + SENSITIVITY</div>
   </div>
 </div>
 
@@ -539,6 +666,7 @@ window.__virtualLandscape=true;
     </div>
     <div id="mpFoot">
       <div id="mpStatus">Create a room to get a 5-digit code, or join a friend's room with their code — Mini Militia style.</div>
+      <button class="ghostBtn" id="mpLoadoutBtn">LOADOUT</button>
       <button class="ghostBtn" id="mpLeave">BACK</button>
     </div>
     <div class="mpNote">First to 20 kills, or most in 5 minutes, wins. Internet is needed to connect, then phones talk directly to each other — same WiFi or anywhere. No account, no sign-up.</div>
@@ -554,6 +682,39 @@ window.__virtualLandscape=true;
     <button class="ghostBtn" id="mpInviteMid" style="display:none">INVITE A FRIEND</button>
     <button class="ghostBtn" id="mpResume">BACK TO GAME</button>
     <button class="ghostBtn" id="mpLeaveMatch">LEAVE MATCH</button>
+  </div>
+</div>
+
+<div class="overlay" id="loadoutMenu">
+  <div class="card mpCard">
+    <div class="kicker">LOADOUT · GUN + ATTACHMENTS · SCOPE CAPS PER CLASS</div>
+    <h1>LOAD<em>OUT</em></h1>
+    <div class="loLayout">
+      <div class="loMain">
+        <div id="loWeapons"></div>
+        <div class="loGrid">
+          <div><div class="mpLbl">SCOPE</div><div class="loChips" id="loScope"></div></div>
+          <div><div class="mpLbl">MUZZLE</div><div class="loChips" id="loMuzzle"></div></div>
+          <div><div class="mpLbl">GRIP</div><div class="loChips" id="loGrip"></div></div>
+          <div><div class="mpLbl">MAGAZINE + STOCK</div><div class="loChips" id="loMagStock"></div></div>
+        </div>
+      </div>
+      <div class="loSide">
+        <div id="loStats"></div>
+        <div class="mpNote" id="loNote"></div>
+        <button class="bigBtn" id="loDone">DONE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="sensMenu">
+  <div class="card mpCard">
+    <div class="kicker">SENSITIVITY · CAMERA + GYRO FOR EVERY SCOPE</div>
+    <h1>SENSI<em>TIVITY</em></h1>
+    <div class="mpNote">100% is the tuned default for that scope — higher magnification aims slower, PUBG Mobile style, and kicks harder when you fire. Raise a scope's gyro if tracking feels heavy, lower its camera if the reticle jumps past targets.</div>
+    <div id="sensRows"></div>
+    <div class="menuBtnRow"><button class="ghostBtn" id="sensReset">RESET 100%</button><button class="bigBtn" id="sensDone">DONE</button></div>
   </div>
 </div>
 
@@ -580,6 +741,7 @@ window.__virtualLandscape=true;
       <button class="layoutChip" data-preset="three">3-FINGER</button>
       <button class="layoutChip" data-preset="claw">4-FINGER CLAW</button>
       <button class="layoutChip" id="layoutReset">RESET ALL</button>
+      <button class="layoutChip" id="layoutSensBtn">SENSITIVITY</button>
     </div>
   </div>
 </div>
@@ -611,15 +773,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=21'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=22'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=21',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=21',size:96822,name:'game files'}
+    {src:'assets/three.min.js?v=22',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=22',size:128073,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
