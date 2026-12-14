@@ -1,0 +1,13 @@
+{
+  "name": "STRIKEPOINT",
+  "short_name": "STRIKEPOINT",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b0e0c",
+  "theme_color": "#0b0e0c",
+  "icons": [
+    { "src": "icon.webp", "sizes": "256x256", "type": "image/webp", "purpose": "any" }
+  ]
+}
