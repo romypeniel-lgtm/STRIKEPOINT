@@ -128,6 +128,15 @@ h1 em{font-style:normal;color:#ffb320}
 #layoutBtnHud{position:fixed;z-index:9;top:calc(52px + env(safe-area-inset-top,0px));right:66px;width:76px;height:44px;padding:0;border:1px solid rgba(255,179,32,.65);background:rgba(10,12,10,.45);color:#ffd98a;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:13px;font-weight:800;letter-spacing:.14em;display:none}
 #fsBtnHud{position:fixed;z-index:9;top:calc(52px + env(safe-area-inset-top,0px));right:148px;width:44px;height:44px;padding:0;border:1px solid rgba(255,179,32,.65);background:rgba(10,12,10,.45);color:#ffd98a;font-size:20px;font-weight:800;line-height:1;display:none}
 #fsBtnHud:active{background:rgba(255,179,32,.55);color:#fff}
+/* ← BACK exits the game to the main menu; sits under the minimap/wave
+   column so it never collides with the compass or thumb controls */
+#backBtn{position:fixed;z-index:9;top:calc(150px + env(safe-area-inset-top,0px));left:12px;width:88px;height:44px;padding:0;border:1px solid rgba(255,179,32,.75);background:rgba(10,12,10,.5);color:#ffd98a;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:16px;font-weight:800;letter-spacing:.14em;display:none}
+#backBtn:active{background:rgba(255,179,32,.55);color:#fff}
+#fpsTxt{font-size:12px;letter-spacing:.2em;color:#bfffc9;font-weight:700;margin-top:1px}
+#exitConfirm{display:none;z-index:48;align-items:center;justify-content:center;background:rgba(5,8,6,.72)}
+#exitConfirm .card{width:min(460px,94%);height:auto;padding:22px;border:1px solid rgba(255,179,32,.55);border-top:4px solid #ffb320}
+#exitConfirm h1{font-size:38px;margin:2px 0 6px}
+#exitSub{margin:4px 0 14px;font-size:15.5px;line-height:1.45;color:#e6e2d4}
 .menuBtnRow{display:flex;gap:10px}
 .menuBtnRow .ghostBtn{flex:1;min-width:0;padding:0 4px;font-size:16px;letter-spacing:.1em;white-space:nowrap}
 #fsBtn.unsupported{opacity:.55}
@@ -293,6 +302,7 @@ body.layoutEditing .layoutSelected{outline:2px dashed #ffb320;outline-offset:3px
   #pauseBtn{top:calc(88px + env(safe-area-inset-top,0px));right:12px;width:40px;height:40px}
   #layoutBtnHud{top:calc(88px + env(safe-area-inset-top,0px));right:58px;width:72px;height:40px}
   #fsBtnHud{top:calc(88px + env(safe-area-inset-top,0px));right:136px;width:40px;height:40px;font-size:18px}
+  #backBtn{top:calc(140px + env(safe-area-inset-top,0px));left:10px;width:80px;height:40px;font-size:14.5px}
   .layoutPanel{padding:8px 12px 10px}
   .layoutHint{font-size:12px}
   #menu .ghostBtn{min-height:44px;align-self:start}
@@ -392,6 +402,7 @@ body.virtualLandscape .stats{margin:10px 0}
 body.virtualLandscape .stats .n{font-size:30px}
 body.virtualLandscape #layoutBtnHud{top:calc(88px + env(safe-area-inset-right,0px));right:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:72px;height:40px}
 body.virtualLandscape #fsBtnHud{top:calc(88px + env(safe-area-inset-right,0px));right:calc(136px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:40px;height:40px;font-size:18px}
+body.virtualLandscape #backBtn{top:calc(140px + env(safe-area-inset-right,0px));left:calc(10px + env(safe-area-inset-top,0px));width:80px;height:40px;font-size:14.5px}
 body.virtualLandscape .layoutPanel{width:min(660px,calc(100% - 24px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));left:calc(50% - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))/2);top:calc(10px + env(safe-area-inset-right,0px));padding:8px 12px 10px}
 body.virtualLandscape .layoutHint{font-size:12px}
 /* magnified scope (2x-8x): circular lens, black surround, fine
@@ -540,7 +551,7 @@ window.__virtualLandscape=true;
 <div class="hud" id="gyroBadge">GYRO AIM ON</div>
 <div class="hud" id="minimapWrap"><canvas id="minimap" width="236" height="236"></canvas></div>
 <div class="hud" id="waveBox"><div class="w" id="waveTxt">WAVE 1</div><div class="s" id="hostilesTxt">HOSTILES: 0</div></div>
-<div class="hud" id="scoreBox"><div class="score" id="scoreTxt">0</div><div class="lbl">SCORE</div></div>
+<div class="hud" id="scoreBox"><div class="score" id="scoreTxt">0</div><div class="lbl">SCORE</div><div id="fpsTxt">— FPS</div></div>
 <div class="hud" id="killFeed"></div>
 <div class="hud" id="healthBox"><div class="row"><span>HEALTH</span><span id="hpTxt">100</span></div><div id="healthBar"><div id="healthFill"></div></div></div>
 <div class="hud" id="ammoBox"><div class="gun" id="gunName">M4A1 · AUTO · RED DOT</div><div class="ammo"><span id="ammoTxt">30</span><small> / <span id="reserveTxt">180</span></small></div><div id="reloadHint"></div></div>
@@ -567,6 +578,7 @@ window.__virtualLandscape=true;
 <button id="pauseBtn" aria-label="Pause">❚❚</button>
 <button id="layoutBtnHud" aria-label="Customize layout">LAYOUT</button>
 <button id="fsBtnHud" aria-label="Enter fullscreen" title="Fullscreen (F)">⛶</button>
+<button id="backBtn" aria-label="Exit game to main menu" title="Exit to main menu (Esc)">← BACK</button>
 
 <div class="touch" id="joyBase"><div id="joyKnob"></div></div>
 <button class="touch tbtn" id="btnFire">FIRE</button>
@@ -580,7 +592,7 @@ window.__virtualLandscape=true;
   <div class="card">
     <div class="kicker">TACTICAL OPS · DESERT COMPOUND · LANDSCAPE ONLY</div>
     <h1>STRIKE<em>POINT</em></h1>
-    <p class="mission">Hold the compound against waves — or tap MULTIPLAYER for a 5-digit code room. Buildings are open: fight inside, stairs to the rooftops, crouch behind cover. Loot spawns randomly every match; set your default gun in LOADOUT. Landscape only, sound on.</p>
+    <p class="mission">Hold the compound against waves — or tap MULTIPLAYER for a 5-digit code room. Buildings are open: fight inside, stairs to the rooftops, crouch behind cover. Loot spawns randomly every match; set your default gun in LOADOUT. Stairs climb smoothly; ← BACK exits anytime. Landscape only, sound on.</p>
     <div class="ctrlGrid">
       <div><b>MOVE</b> — WASD / left stick</div>
       <div><b>AIM</b> — mouse / drag / gyro</div>
@@ -588,7 +600,7 @@ window.__virtualLandscape=true;
       <div><b>ADS</b> — right-click / ADS</div>
       <div><b>ZOOM</b> — slider / wheel / Z in scope</div>
       <div><b>CROUCH</b> — C / CROUCH button, steadier aim</div>
-      <div><b>RELOAD/FULLSCREEN</b> — R/F</div>
+      <div><b>EXIT</b> — ← BACK / Esc · <b>RELOAD</b> R</div>
       <div><b>SPRINT · JUMP</b> — Shift · Space</div>
     </div>
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
@@ -596,7 +608,7 @@ window.__virtualLandscape=true;
     <div class="menuBtnRow"><button class="ghostBtn" id="layoutBtn">CUSTOMIZE LAYOUT</button><button class="ghostBtn" id="fsBtn">⛶ FULLSCREEN</button></div>
     <div class="menuBtnRow menuBtnRow2"><button class="ghostBtn" id="loadoutBtn">LOADOUT · GUNS</button><button class="ghostBtn" id="sensBtn">SENSITIVITY</button></div>
     <div class="sensRow"><span>GYRO SENS</span><input type="range" id="gyroSens" min="40" max="200" value="100"><span id="gyroSensVal">1.0×</span></div>
-    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 24 · CROUCH + ROOFTOPS · ROTATING LOOT · DEFAULT LOADOUT · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 25 · ← BACK TO EXIT · SMOOTH STAIRS · FPS BOOST · CROUCH + ROOFTOPS · 5 GUNS · SCOPES TO 4×/8×</div>
   </div>
 </div>
 
@@ -610,6 +622,7 @@ window.__virtualLandscape=true;
       <div><div class="n" id="finalWave">1</div><div class="l">WAVE</div></div>
     </div>
     <button class="bigBtn" id="againBtn">REDEPLOY</button>
+    <button class="ghostBtn" id="menuBtn">← BACK TO MENU</button>
     <button class="ghostBtn" id="gyroBtn2">ENABLE GYRO AIM</button>
     <div id="gyroStatus2" style="font-size:13.5px;color:#c9c5b6;margin-top:8px;text-align:center"></div>
   </div>
@@ -689,6 +702,16 @@ window.__virtualLandscape=true;
     <button class="ghostBtn" id="mpInviteMid" style="display:none">INVITE A FRIEND</button>
     <button class="ghostBtn" id="mpResume">BACK TO GAME</button>
     <button class="ghostBtn" id="mpLeaveMatch">LEAVE MATCH</button>
+  </div>
+</div>
+
+<div class="overlay" id="exitConfirm">
+  <div class="card">
+    <div class="kicker">EXIT GAME</div>
+    <h1>LEAVE <em>MATCH?</em></h1>
+    <p id="exitSub">Leave this run and return to the main menu?</p>
+    <button class="bigBtn" id="exitGoBtn">EXIT TO MENU</button>
+    <button class="ghostBtn" id="exitStayBtn">KEEP PLAYING</button>
   </div>
 </div>
 
@@ -781,15 +804,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=24'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=25'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=24',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=24',size:142773,name:'game files'}
+    {src:'assets/three.min.js?v=25',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=25',size:147893,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
