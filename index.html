@@ -131,7 +131,6 @@ button{font-family:inherit;cursor:pointer}
 #banner .sub{font-size:clamp(15px,3.4vw,21px);font-weight:700;letter-spacing:.34em;color:#ffb320}
 #damageVin{inset:0;visibility:hidden;background:radial-gradient(ellipse at center,transparent 42%,rgba(190,10,0,.75) 100%);opacity:0;z-index:4}
 #lowVin{inset:0;visibility:hidden;background:radial-gradient(ellipse at center,transparent 48%,rgba(160,0,0,.55) 100%);opacity:0;z-index:4}
-#gyroBadge{top:calc(48px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:14px;font-weight:700;letter-spacing:.22em;color:#bfffc9;text-shadow:0 1px 4px #000;display:none}
 /* touch controls (scoped to #stage: a bare .touch rule also matches
    <body class="touch"> and display:none on body blanks the whole game
    on every touch device — that was the black screen) */
@@ -153,7 +152,7 @@ body.touch #stage .tbtn{display:flex}
 #btnPeekL,#btnPeekR{top:calc(72px + env(safe-area-inset-top,0px));width:58px;height:58px;font-size:10.5px;flex-direction:column;line-height:1.1}
 #btnPeekL{left:calc(50% - 162px)}
 #btnPeekR{left:calc(50% + 104px)}
-#btnPeekL span,#btnPeekR span{font-size:17px;line-height:1}
+#btnPeekL svg,#btnPeekR svg{width:18px;height:14px;display:block}
 body.touch #healthBox{bottom:calc(236px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:140px}
 body.touch #ammoBox{bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 /* overlays */
@@ -192,15 +191,13 @@ h1 em{font-style:normal;color:#ffb320}
 .stats div{background:rgba(255,255,255,.06);padding:12px 4px}
 .stats .n{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:36px;font-weight:800;line-height:1}
 .stats .l{font-size:11px;letter-spacing:.26em;color:#ffd98a;font-weight:700;margin-top:3px}
-#pauseBtn{position:fixed;z-index:9;top:calc(52px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);background:rgba(10,12,10,.45);color:#fff;font-size:16px;font-weight:800;display:none}
-#layoutBtnHud{position:fixed;z-index:9;top:calc(52px + env(safe-area-inset-top,0px));right:66px;width:76px;height:44px;padding:0;border:1px solid rgba(255,179,32,.65);background:rgba(10,12,10,.45);color:#ffd98a;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:13px;font-weight:800;letter-spacing:.14em;display:none}
-#fsBtnHud{position:fixed;z-index:9;top:calc(52px + env(safe-area-inset-top,0px));right:148px;width:44px;height:44px;padding:0;border:1px solid rgba(255,179,32,.65);background:rgba(10,12,10,.45);color:#ffd98a;font-size:20px;font-weight:800;line-height:1;display:none}
-#fsBtnHud:active{background:rgba(255,179,32,.55);color:#fff}
-/* ← BACK exits the game to the main menu; sits under the minimap/wave
-   column so it never collides with the compass or thumb controls */
-#backBtn{position:fixed;z-index:9;top:calc(150px + env(safe-area-inset-top,0px));left:12px;width:88px;height:44px;padding:0;border:1px solid rgba(255,179,32,.75);background:rgba(10,12,10,.5);color:#ffd98a;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:16px;font-weight:800;letter-spacing:.14em;display:none}
-#backBtn:active{background:rgba(255,179,32,.55);color:#fff}
+#pauseBtn{position:fixed;z-index:9;top:calc(80px + env(safe-area-inset-top,0px));right:14px;width:38px;height:38px;border:1px solid rgba(255,255,255,.5);background:rgba(10,12,10,.45);color:#fff;font-size:16px;font-weight:800;display:none}
 #fpsTxt{font-size:12px;letter-spacing:.2em;color:#bfffc9;font-weight:700;margin-top:1px}
+/* build 46: BACK / LAYOUT / FULLSCREEN live in the pause menu only */
+#pauseActions{display:none;gap:10px;margin:0 0 14px}
+#pauseActions.show{display:flex}
+#pauseActions .ghostBtn{flex:1;margin-top:0;min-height:48px;font-size:16px;letter-spacing:.1em;white-space:nowrap;padding:0 6px}
+#pauseExitBtn{border-color:rgba(255,120,90,.8);color:#ffb09a}
 #exitConfirm{display:none;z-index:48;align-items:center;justify-content:center;background:rgba(5,8,6,.72)}
 #exitConfirm .card{width:min(460px,94%);height:auto;padding:22px;border:1px solid rgba(255,179,32,.55);border-top:4px solid #ffb320}
 #exitConfirm h1{font-size:38px;margin:2px 0 6px}
@@ -380,10 +377,7 @@ body.layoutEditing .layoutSelected{outline:2px dashed #ffb320;outline-offset:3px
   #scoreBox{top:calc(8px + env(safe-area-inset-top,0px));right:12px}
   #scoreBox .score{font-size:26px}#scoreBox .lbl{font-size:11px}
   #killFeed{top:calc(56px + env(safe-area-inset-top,0px));right:12px;font-size:14px}
-  #pauseBtn{top:calc(88px + env(safe-area-inset-top,0px));right:12px;width:40px;height:40px}
-  #layoutBtnHud{top:calc(88px + env(safe-area-inset-top,0px));right:58px;width:72px;height:40px}
-  #fsBtnHud{top:calc(88px + env(safe-area-inset-top,0px));right:136px;width:40px;height:40px;font-size:18px}
-  #backBtn{top:calc(140px + env(safe-area-inset-top,0px));left:10px;width:80px;height:40px;font-size:14.5px}
+  #pauseBtn{top:calc(88px + env(safe-area-inset-top,0px));right:12px;width:36px;height:36px}
   .layoutPanel{padding:8px 12px 10px}
   .layoutHint{font-size:12px}
   #menu .ghostBtn{min-height:44px}
@@ -439,12 +433,11 @@ body.virtualLandscape #waveBox .w{font-size:19px}
 body.virtualLandscape #waveBox .s{font-size:12.5px}
 body.virtualLandscape #compassWrap{width:min(360px,38vh);height:22px;top:calc(10px + env(safe-area-inset-right,0px))}
 body.virtualLandscape #compass{font-size:13px;line-height:22px}
-body.virtualLandscape #gyroBadge{top:calc(40px + env(safe-area-inset-right,0px))}
 body.virtualLandscape #scoreBox{top:calc(8px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.virtualLandscape #scoreBox .score{font-size:26px}
 body.virtualLandscape #scoreBox .lbl{font-size:11px}
 body.virtualLandscape #killFeed{top:calc(56px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:14px}
-body.virtualLandscape #pauseBtn{top:calc(88px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:40px;height:40px}
+body.virtualLandscape #pauseBtn{top:calc(88px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:36px;height:36px}
 body.virtualLandscape #ammoBox{right:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(10px + env(safe-area-inset-left,0px))}
 body.virtualLandscape #ammoBox .ammo{font-size:40px}
 body.virtualLandscape #ammoBox .ammo small{font-size:20px}
@@ -472,9 +465,6 @@ body.virtualLandscape #gameOver .card{padding-top:calc(14px + env(safe-area-inse
 body.virtualLandscape #gameOver h1{font-size:46px}
 body.virtualLandscape .stats{margin:10px 0}
 body.virtualLandscape .stats .n{font-size:30px}
-body.virtualLandscape #layoutBtnHud{top:calc(88px + env(safe-area-inset-right,0px));right:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:72px;height:40px}
-body.virtualLandscape #fsBtnHud{top:calc(88px + env(safe-area-inset-right,0px));right:calc(136px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:40px;height:40px;font-size:18px}
-body.virtualLandscape #backBtn{top:calc(140px + env(safe-area-inset-right,0px));left:calc(10px + env(safe-area-inset-top,0px));width:80px;height:40px;font-size:14.5px}
 body.virtualLandscape .layoutPanel{width:min(540px,calc(100% - 20px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));left:calc(50% - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))/2);top:calc(8px + env(safe-area-inset-right,0px));padding:7px 10px 8px}
 body.virtualLandscape #layoutTab{top:calc(8px + env(safe-area-inset-right,0px));left:calc(50% - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))/2)}
 body.virtualLandscape .layoutHint{font-size:12px}
@@ -739,19 +729,56 @@ window.__virtualLandscape=true;
    its own separate save. Some embedded previews block localStorage;
    every access is guarded so the game still runs session-only there. */
 window.__spSave=(function(){
-  var KEY='strikepoint.save.v1',data={},ok=true;
+  /* build 46: versioned save with migration. The storage KEY never
+     changes and unknown/newer fields are kept, so a game update can
+     never wipe settings, customization, stats or challenges. A
+     backup copy heals a corrupted primary, and every registered
+     flusher runs on visibilitychange/pagehide so nothing is lost
+     when the phone locks or the tab closes. */
+  var KEY='strikepoint.save.v1',VER=2,data={},ok=true,dead=false;
+  var flushers=[],lastBackup=0;
+  function parse(raw){
+    if(!raw)return null;
+    try{var p=JSON.parse(raw);
+      return (p&&typeof p==='object'&&!Array.isArray(p))?p:null;
+    }catch(e){return null;}
+  }
+  function migrate(p){
+    /* v1 -> v2: same slices; just stamp the new version. Any slice
+       this build does not know about is preserved untouched. */
+    p.v=VER;
+    return p;
+  }
   try{
-    var raw=window.localStorage.getItem(KEY);
-    if(raw){var p=JSON.parse(raw);
-      if(p&&typeof p==='object'&&p.v===1)data=p;}
+    data=parse(window.localStorage.getItem(KEY))||
+         parse(window.localStorage.getItem(KEY+'.bak'))||{};
+    data=migrate(data);
     window.localStorage.setItem(KEY+'.probe','1');
     window.localStorage.removeItem(KEY+'.probe');
-  }catch(e){ok=false;data={};}
-  function write(){
-    try{window.localStorage.setItem(KEY,JSON.stringify(data));ok=true;}
-    catch(e){ok=false;}
+  }catch(e){ok=false;data=migrate(data);}
+  function write(forceBackup){
+    if(dead)return false;
+    try{
+      var json=JSON.stringify(data);
+      window.localStorage.setItem(KEY,json);ok=true;
+      var now=Date.now();
+      if(forceBackup||now-lastBackup>15000){
+        lastBackup=now;
+        try{window.localStorage.setItem(KEY+'.bak',json);}catch(e2){}
+      }
+    }catch(e){ok=false;}
     return ok;
   }
+  function flush(){
+    if(dead)return;
+    flushers.forEach(function(fn){try{fn();}catch(e){}});
+    data.v=VER;data.savedAt=Date.now();
+    write(true);
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)flush();
+  });
+  window.addEventListener('pagehide',flush);
   return {
     get ok(){return ok;},
     slice:function(name){
@@ -759,13 +786,20 @@ window.__spSave=(function(){
       return (s&&typeof s==='object')?s:null;
     },
     save:function(name,value){
-      data.v=1;data[name]=value;data.savedAt=Date.now();
-      return write();
+      if(dead)return false;
+      data.v=VER;data[name]=value;data.savedAt=Date.now();
+      return write(false);
     },
+    register:function(fn){if(typeof fn==='function')flushers.push(fn);},
+    flush:flush,
     reset:function(){
+      dead=true; /* pagehide flush must not resurrect an erased save */
       Object.keys(data).forEach(function(k){delete data[k];});
-      try{window.localStorage.removeItem(KEY);ok=true;}
-      catch(e){ok=false;}
+      try{
+        window.localStorage.removeItem(KEY);
+        window.localStorage.removeItem(KEY+'.bak');
+        ok=true;
+      }catch(e){ok=false;}
       return ok;
     }
   };
@@ -781,7 +815,6 @@ window.__spSave=(function(){
 <div class="hud" id="damageVin"></div>
 <div class="hud" id="lowVin"></div>
 <div class="hud" id="compassWrap"><div id="compass"></div><div id="compassPings"></div><div id="compassTick"></div></div>
-<div class="hud" id="gyroBadge">GYRO AIM ON</div>
 <div class="hud" id="minimapWrap"><canvas id="minimap" width="236" height="236"></canvas></div>
 <div class="hud" id="waveBox"><div class="w" id="waveTxt">WAVE 1</div><div class="s" id="hostilesTxt">HOSTILES: 0</div></div>
 <div class="hud" id="scoreBox"><div class="score" id="scoreTxt">0</div><div class="lbl">SCORE</div><div id="fpsTxt">— FPS</div></div>
@@ -805,9 +838,6 @@ window.__spSave=(function(){
 </div></div>
 <div class="hud" id="banner"><div class="big" id="bannerBig">WAVE 1</div><div class="sub" id="bannerSub">HOSTILES INBOUND</div></div>
 <button id="pauseBtn" aria-label="Pause">❚❚</button>
-<button id="layoutBtnHud" aria-label="Customize layout">LAYOUT</button>
-<button id="fsBtnHud" aria-label="Enter fullscreen" title="Fullscreen (F)">⛶</button>
-<button id="backBtn" aria-label="Exit game to main menu" title="Exit to main menu (Esc)">← BACK</button>
 
 <div class="touch" id="joyBase"><div id="joyKnob"></div></div>
 <button class="touch tbtn" id="btnFire">FIRE</button>
@@ -815,8 +845,8 @@ window.__spSave=(function(){
 <button class="touch tbtn" id="btnReload">RELOAD</button>
 <button class="touch tbtn" id="btnJump">JUMP</button>
 <button class="touch tbtn" id="btnCrouch">CROUCH</button>
-<button class="touch tbtn" id="btnPeekL" aria-label="Peek left — hold to lean"><span>◀</span>PEEK</button>
-<button class="touch tbtn" id="btnPeekR" aria-label="Peek right — hold to lean"><span>▶</span>PEEK</button>
+<button class="touch tbtn" id="btnPeekL" aria-label="Peek left — hold to lean"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M12 1 L4 7 L12 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PEEK</button>
+<button class="touch tbtn" id="btnPeekR" aria-label="Peek right — hold to lean"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M6 1 L14 7 L6 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PEEK</button>
 <button class="touch tbtn" id="btnGrenade" aria-label="Throw grenade — long press to switch frag or smoke">FRAG<small>×2</small></button>
 <button class="touch tbtn" id="btnHeal" aria-label="Use medkit or revive teammate">MEDKIT<small>×2</small></button>
 <div id="zoomCtl" aria-label="Scope zoom adjust"><div class="zoomPlus">+</div><div id="zoomTrack"><div id="zoomThumb"></div></div><div class="zoomMinus">−</div><div id="zoomVal">4.0×</div></div>
@@ -839,7 +869,7 @@ window.__spSave=(function(){
       <div><b>ZIPLINE</b> — JUMP / F at a cable anchor, JUMP again to drop</div>
       <div><b>GRENADE</b> — G frag · V smoke (long-press button to switch)</div>
       <div><b>HEAL / REVIVE</b> — H medkit · tap near a downed teammate to revive</div>
-      <div><b>EXIT</b> — ← BACK / Esc · <b>RELOAD</b> R · <b>INSPECT</b> I / long-press RELOAD</div>
+      <div><b>EXIT</b> — pause ❚❚ → EXIT TO MENU / Esc · <b>RELOAD</b> R · <b>INSPECT</b> I / long-press RELOAD</div>
       <div><b>VAULT</b> — JUMP at low cover · scoped aim is steady, no sway</div>
       <div><b>SETTINGS</b> — gyro, graphics, sensitivity, layout</div>
     </div>
@@ -848,7 +878,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 45 · ROOFTOP BRIDGES CLEAR END-TO-END (NO BLOCKING SANDBAGS / CAP BARS, WIDER DECKS + PARAPET GAPS) · GLITCH FIXES: NO TUNNELLING, VAULT/ZIPLINE LANDINGS, BALCONY + TRENCH FLOW · FASTER FPS, SAME QUALITY (SPATIAL GRID + RAYCAST FILTER) · REALISTIC RETICLE PER GUN + SCOPE: CHEVRON/HORSESHOE/BDC/MIL-DOT/TMR, EOTECH HOLO, 2 MOA RED DOT, FIBRE BEAD · 2 ZIPLINES · NO WEAPON SWAY · BIGGER MAP 136×136 · TRENCH LINES · RECOIL PATTERNS · GOLDEN HOUR · WEAPON SKINS · SETTINGS AUTO-SAVE · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">build 46 · ROOFTOP BRIDGES FLUSH-CONNECTED TO BOTH ROOFS, NO GAPS · CLEAN HUD — NO BACK / LAYOUT / FULLSCREEN BUTTONS OR GYRO TEXT OVER THE GAME (ALL IN THE PAUSE MENU ❚❚), CLEAN PEEK ICONS · EVERYTHING AUTO-SAVES ON THIS DEVICE AND SURVIVES UPDATES: SETTINGS, QUALITY, FPS LOCK, ANTI-ALIASING, SENSITIVITY PER SCOPE, GYRO, ADS HOLD/TAP, FOV, LAYOUT, LOADOUT + SKINS, CHARACTER, MULTIPLAYER NAME/MODE/MATCH, STATS, DAILY CHALLENGES, BOT DIFFICULTY · REALISTIC RETICLES · 2 ZIPLINES · NO WEAPON SWAY · BIGGER MAP 136×136 · GOLDEN HOUR · 5 GUNS · SCOPES TO 4×/8×</div>
     </div>
   </div>
 </div>
@@ -1006,6 +1036,11 @@ window.__spSave=(function(){
       </div>
       <button class="bigBtn" id="settingsDone">DONE</button>
     </div>
+    <div id="pauseActions">
+      <button class="ghostBtn" id="pauseLayoutBtn">CUSTOMIZE LAYOUT</button>
+      <button class="ghostBtn" id="pauseFsBtn">FULLSCREEN</button>
+      <button class="ghostBtn" id="pauseExitBtn">EXIT TO MENU</button>
+    </div>
     <div class="setGrid">
       <div>
         <div class="setSec">
@@ -1052,7 +1087,7 @@ window.__spSave=(function(){
           <div class="setNote" id="adsModeNote">TAP: tap ADS to scope in, tap again to scope out. Fire and ADS only work from a touch that starts on the button itself — sliding off FIRE stops it.</div>
           <button class="ghostBtn" id="layoutBtn">CUSTOMIZE LAYOUT</button>
           <button class="ghostBtn" id="fsBtn">⛶ FULLSCREEN</button>
-          <div class="setNote">Hold ◀ PEEK / PEEK ▶ (or Q / E) to lean around cover PUBG Mobile style — body tilts from the waist, gun cants with it, deep offset, and your eye stops at walls instead of clipping through them. Every button, peek included, drags to where your thumbs want it in CUSTOMIZE LAYOUT.</div>
+          <div class="setNote">Hold the PEEK buttons (or Q / E) to lean around cover PUBG Mobile style — body tilts from the waist, gun cants with it, deep offset, and your eye stops at walls instead of clipping through them. Every button, peek included, drags to where your thumbs want it in CUSTOMIZE LAYOUT.</div>
         </div>
       </div>
       <div>
@@ -1173,15 +1208,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=44'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=46'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=45',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=45',size:289817,name:'game files'}
+    {src:'assets/three.min.js?v=46',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=46',size:297434,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1406,10 +1441,14 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      isFinite(savedLayout.panel.y)){
     panelPos={x:clamp(savedLayout.panel.x,0,1),y:clamp(savedLayout.panel.y,0,1)};
   }
+  if(savedLayout&&savedLayout.tab&&isFinite(savedLayout.tab.x)&&
+     isFinite(savedLayout.tab.y)){
+    tabPos={x:clamp(savedLayout.tab.x,0,1),y:clamp(savedLayout.tab.y,0,1)};
+  }
   function saveLayout(){
     if(window.__spSave)window.__spSave.save('layout',
       {targets:state,fov:+document.getElementById('fovSlider').value,
-       panel:panelPos});
+       panel:panelPos,tab:tabPos});
   }
   var returnToMenu=false,returnToGameOver=false,returnToSettings=false;
   function el(id){return document.getElementById(id);}
@@ -1615,7 +1654,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     if(!chromeDrag)return;
     if(chromeDrag.moved){
       if(chromeDrag.kind==='panel')saveLayout();
-      else{ /* a dragged tab must not also expand on release */
+      else{ saveLayout(); /* a dragged tab must not also expand on release */
         suppressTabClick=true;
         setTimeout(function(){suppressTabClick=false;},400);
       }
@@ -1682,7 +1721,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     'claw':function(){
       setPos('joyBase',0.13,0.72,1);
       setPos('btnFire',0.085,0.40,1.1); /* below the minimap, left-index claw */
-      setPos('btnAds',0.915,0.38,1); /* below pause/layout, right-index claw */
+      setPos('btnAds',0.915,0.38,1); /* below pause, right-index claw */
       setPos('btnJump',0.905,0.66,1.1);
       setPos('btnCrouch',0.20,0.40,1);
       setPos('btnReload',0.76,0.83,1);
@@ -1762,12 +1801,13 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     if(window.__openSettings)
       window.__openSettings(wasPlaying?'pause':'menu');
   });
-  el('layoutBtnHud').addEventListener('click',window.__openLayoutEditor);
   el('layoutDone').addEventListener('click',closeEditor);
   el('layoutTabDone').addEventListener('click',closeEditor);
   document.addEventListener('keydown',function(e){
     if(e.code==='Escape')closeEditor();
   });
+  if(window.__spSave&&window.__spSave.register)
+    window.__spSave.register(saveLayout); /* flush on hide/close */
   function onResize(){applyAll();applyPanelPos();applyTabPos();}
   window.addEventListener('resize',onResize);
   window.addEventListener('orientationchange',function(){setTimeout(onResize,80);});
@@ -1775,8 +1815,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
 </script>
 <script>
 /* Fullscreen: DEPLOY / match start enter it automatically where the
-   browser allows (Android, desktop, iPad), the menu FULLSCREEN button and
-   the in-game ⛶ button toggle it any time, and F toggles it on a keyboard.
+   browser allows (Android, desktop, iPad), the menu / pause-menu FULLSCREEN buttons toggle it any time, and F toggles it on a keyboard.
    Entering also locks landscape where the OS allows (Android Chrome).
    iPhone browsers and some in-app webviews have no element fullscreen at
    all — there the rotated stage already fills the screen, and tapping
@@ -1786,7 +1825,6 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
 (function(){
   var fsBtn=document.getElementById('fsBtn');
   var fsHome=document.getElementById('fsBtnHome');
-  var fsHud=document.getElementById('fsBtnHud');
   var status=document.getElementById('gyroStatus');
   function setStatus(msg){
     status.textContent=msg;
@@ -1822,9 +1860,6 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       fsHome.textContent=on?'⛶ EXIT FULLSCREEN':'⛶ FULLSCREEN';
       fsHome.classList.toggle('on',on);
     }
-    fsHud.textContent=on?'⤢':'⛶';
-    fsHud.setAttribute('aria-label',on?'Exit fullscreen':'Enter fullscreen');
-    fsHud.title=on?'Exit fullscreen (F)':'Fullscreen (F)';
   }
   function lockLandscape(){
     try{
@@ -1877,7 +1912,6 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   window.__toggleFullscreen=toggle;
   fsBtn.addEventListener('click',toggle);
   if(fsHome)fsHome.addEventListener('click',toggle);
-  fsHud.addEventListener('click',toggle);
   function onFsChange(){
     sync();
     /* let the viewport settle, then make the game + virtual-landscape
@@ -1924,6 +1958,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     ctx=from||'menu';
     settings.style.display='flex';
     doneBtn.textContent=ctx==='pause'?'RESUME':'DONE';
+    var pa=document.getElementById('pauseActions');
+    if(pa)pa.classList.toggle('show',ctx==='pause');
     if(window.__settingsOpened)window.__settingsOpened(ctx);
     requestAnimationFrame(syncHint);
   };
@@ -1935,6 +1971,21 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     ctx='menu';
   };
   doneBtn.addEventListener('click',window.__closeSettings);
+  /* pause-menu actions (build 46): layout, fullscreen and exit live
+     here instead of cluttering the gameplay HUD */
+  var pLayout=document.getElementById('pauseLayoutBtn');
+  if(pLayout)pLayout.addEventListener('click',function(){
+    if(window.__openLayoutEditor)window.__openLayoutEditor();
+  });
+  var pFs=document.getElementById('pauseFsBtn');
+  if(pFs)pFs.addEventListener('click',function(){
+    if(window.__toggleFullscreen)window.__toggleFullscreen();
+  });
+  var pExit=document.getElementById('pauseExitBtn');
+  if(pExit)pExit.addEventListener('click',function(){
+    window.__closeSettings();
+    if(window.__openExitConfirm)window.__openExitConfirm();
+  });
   [['settingsBtn','menu'],['settingsBtnOver','over'],
    ['mpSettingsBtn','mp'],['mpBoardSettingsBtn','mp']].forEach(function(pair){
     var b=document.getElementById(pair[0]);
