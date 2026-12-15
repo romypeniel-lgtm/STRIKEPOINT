@@ -144,6 +144,39 @@ button{font-family:inherit;cursor:pointer}
 .chalRow{display:flex;justify-content:space-between;gap:10px;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:15px;font-weight:700;letter-spacing:.05em;padding:2px 0}
 .chalRow .done{color:#7ee787}
 #deathRecap{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:18px;font-weight:700;letter-spacing:.1em;color:#ffb09a;text-align:center;margin:6px 0 2px;min-height:22px}
+/* build 56: tap the minimap (or the MAP button / M key) for the
+   full-screen tactical map. The overlay covers every touch control
+   so taps on it can only close it — never fire or move — while the
+   match keeps running underneath. */
+#minimapWrap{pointer-events:auto;cursor:pointer}
+#minimapHint{position:absolute;right:3px;bottom:2px;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#ffd98a;text-shadow:0 1px 3px #000;pointer-events:none}
+#btnMap{left:140px;top:calc(12px + env(safe-area-inset-top,0px));width:54px;height:54px;font-size:11px;flex-direction:column;line-height:1.1}
+#btnMap svg{width:20px;height:16px;display:block}
+#fullMapOverlay{position:fixed;inset:0;z-index:18;display:none;background:rgba(5,8,6,.78);touch-action:none}
+body.mapOpen #fullMapOverlay{display:flex}
+#fullMapPanel{flex:1;display:flex;align-items:center;justify-content:center;gap:16px;padding:calc(10px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(14px + env(safe-area-inset-left,0px));min-width:0}
+#fullMapCanvas{display:block;border:2px solid rgba(255,255,255,.55);background:#26301f;box-shadow:0 18px 50px rgba(0,0,0,.6);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+#fullMapSide{width:196px;flex:none;background:rgba(8,11,8,.72);padding:14px 14px 12px;border:1px solid rgba(255,255,255,.22);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;text-shadow:0 2px 5px #000}
+#fullMapSide .fmTitle{font-size:30px;font-weight:800;letter-spacing:.14em;line-height:1;color:#fff}
+#fullMapSide .fmTitle em{font-style:normal;color:#ffb320}
+#fullMapSide .fmSub{font-size:13.5px;font-weight:700;letter-spacing:.1em;color:#ffd98a;margin:4px 0 10px}
+#fullMapSide .fmLegend{font-size:14.5px;font-weight:700;letter-spacing:.05em;line-height:1.65;color:#e8e4d8}
+#fullMapSide .fmLegend i{display:inline-block;width:11px;height:11px;margin-right:8px;vertical-align:-1px}
+#fullMapSide .fmHint{margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.08em;color:#b9bda9;line-height:1.5}
+#fullMapClose{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:52px;height:52px;border:1.5px solid rgba(255,255,255,.6);background:rgba(10,12,10,.72);color:#fff;font-size:24px;font-weight:800;z-index:2}
+#fullMapClose:active{background:rgba(255,179,32,.55);border-color:#ffb320}
+@media (orientation:landscape) and (max-height:540px){
+  #btnMap{left:104px;top:calc(8px + env(safe-area-inset-top,0px));width:48px;height:48px}
+  #fullMapSide{width:168px}
+  #fullMapSide .fmTitle{font-size:24px}
+  #fullMapSide .fmLegend{font-size:13px;line-height:1.55}
+}
+body.virtualLandscape #btnMap{left:calc(104px + env(safe-area-inset-top,0px));top:calc(8px + env(safe-area-inset-right,0px));width:48px;height:48px}
+body.virtualLandscape #fullMapPanel{padding:calc(10px + env(safe-area-inset-right,0px)) calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(10px + env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-top,0px))}
+body.virtualLandscape #fullMapClose{top:calc(12px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.virtualLandscape #fullMapSide{width:168px}
+body.virtualLandscape #fullMapSide .fmTitle{font-size:24px}
+body.virtualLandscape #fullMapSide .fmLegend{font-size:13px;line-height:1.55}
 /* build 53 UI pass: readable HUD panels, dead-state declutter.
    Panels are flat translucent plates with a cut corner — same
    tactical language as the buttons, no blur (FPS-safe). */
@@ -869,7 +902,7 @@ window.__spSave=(function(){
 <div class="hud" id="damageVin"></div>
 <div class="hud" id="lowVin"></div>
 <div class="hud" id="compassWrap"><div id="compass"></div><div id="compassPings"></div><div id="compassTick"></div></div>
-<div class="hud" id="minimapWrap"><canvas id="minimap" width="236" height="236"></canvas></div>
+<div class="hud" id="minimapWrap" role="button" aria-label="Open full map" title="Tap for full map"><canvas id="minimap" width="236" height="236"></canvas><span id="minimapHint">TAP ⛶</span></div>
 <div class="hud" id="waveBox"><div class="w" id="waveTxt">WAVE 1</div><div class="s" id="hostilesTxt">HOSTILES: 0</div></div>
 <div class="hud" id="scoreBox"><div class="score" id="scoreTxt">0</div><div class="lbl">SCORE</div><div id="fpsTxt">— FPS</div></div>
 <div class="hud" id="killFeed"></div>
@@ -894,6 +927,24 @@ window.__spSave=(function(){
 </div></div>
 <div class="hud" id="banner"><div class="big" id="bannerBig">WAVE 1</div><div class="sub" id="bannerSub">HOSTILES INBOUND</div></div>
 <button id="pauseBtn" aria-label="Pause">❚❚</button>
+<div id="fullMapOverlay" role="dialog" aria-label="Full map — tap anywhere to close">
+  <div id="fullMapPanel">
+    <canvas id="fullMapCanvas" width="880" height="880"></canvas>
+    <div id="fullMapSide">
+      <div class="fmTitle">TACTICAL <em>MAP</em></div>
+      <div class="fmSub">A WEST · MID CENTRE · B EAST</div>
+      <div class="fmLegend">
+        <div><i style="background:#ffb320"></i>YOU / A SITE</div>
+        <div><i style="background:#4da3ff"></i>TEAMMATE / B SITE</div>
+        <div><i style="background:#ff4030"></i>HOSTILE (UAV / FIRING / LAST)</div>
+        <div><i style="background:#39d0d8"></i>LOOT</div>
+        <div><i style="background:rgba(90,190,255,.9)"></i>ZONE</div>
+      </div>
+      <div class="fmHint">The match keeps running while the map is open — you stand still and cannot fire.<br><br>TAP ANYWHERE or ✕ to close.</div>
+    </div>
+  </div>
+  <button id="fullMapClose" aria-label="Close full map">✕</button>
+</div>
 
 <div class="touch" id="joyBase"><div id="joyKnob"></div></div>
 <button class="touch tbtn" id="btnFire">FIRE</button>
@@ -906,14 +957,15 @@ window.__spSave=(function(){
 <button class="touch tbtn" id="btnPeekR" aria-label="Peek right — hold to lean"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M6 1 L14 7 L6 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PEEK</button>
 <button class="touch tbtn" id="btnGrenade" aria-label="Throw grenade — long press to switch frag or smoke">FRAG<small>×2</small></button>
 <button class="touch tbtn" id="btnHeal" aria-label="Use medkit or revive teammate">MEDKIT<small>×2</small></button>
+<button class="touch tbtn" id="btnMap" aria-label="MAP button — open full map"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3 L7 1 L13 3 L19 1 L19 13 L13 15 L7 13 L1 15 Z M7 1 L7 13 M13 3 L13 15" fill="none" stroke="#ffd98a" stroke-width="1.8" stroke-linejoin="round"/></svg>MAP</button>
 <div id="zoomCtl" aria-label="Scope zoom adjust"><div class="zoomPlus">+</div><div id="zoomTrack"><div id="zoomThumb"></div></div><div class="zoomMinus">−</div><div id="zoomVal">4.0×</div></div>
 
 <div class="overlay" id="menu">
   <div class="card">
     <div class="menuLeft">
-    <div class="kicker">TACTICAL OPS · DESERT COMPOUND · LANDSCAPE ONLY</div>
+    <div class="kicker">TACTICAL OPS · DESERT TOWN · LANDSCAPE ONLY</div>
     <h1>STRIKE<em>POINT</em></h1>
-    <p class="mission">One map, three lanes: A SITE west, MID tower centre, B SITE east. Push from attack spawn against waves, or tap MULTIPLAYER and share a 5-digit room code. Links, chokes, heaven high ground, rooftop bridges, trenches, two ziplines, random loot every match. Landscape only, sound on.</p>
+    <p class="mission">Mirage-inspired desert town, one map, three lanes: A PALACE west via A RAMP, MID WINDOW + CONNECTOR centre, B APARTMENTS east via MARKET and B SHORT. Catwalk, underpass, arches, market stalls, rooftop bridges, two ziplines, random loot every match. Tap the minimap for the full map. Landscape only, sound on.</p>
     <div class="ctrlGrid">
       <div><b>MOVE</b> — left stick / WASD</div>
       <div><b>AIM</b> — drag / gyro / mouse</div>
@@ -922,7 +974,7 @@ window.__spSave=(function(){
       <div><b>PEEK</b> — hold PEEK to lean (Q / E)</div>
       <div><b>GRENADE · HEAL</b> — FRAG / MEDKIT, long-press to switch</div>
       <div><b>ZIPLINE · VAULT</b> — JUMP at a cable or low cover</div>
-      <div><b>MAP</b> — A west · MID centre · B east, callouts on minimap</div>
+      <div><b>MAP</b> — tap the minimap, MAP button or M for the full map</div>
       <div><b>PAUSE ❚❚</b> — settings, layout, exit</div>
     </div>
     </div>
@@ -931,7 +983,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 55 · A/MID/B map — sites, lanes, links &amp; chokes · Rounded soldiers, detail pass · Last hostile marked ◆, bots hunt you down · Everything auto-saves</div>
+    <div id="gyroStatus">build 56 · Mirage-inspired town: Palace, Apartments, Market, Catwalk · Tap minimap / MAP for full map · Decluttered, smooth traversal · Everything auto-saves</div>
     </div>
   </div>
 </div>
@@ -1270,15 +1322,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=55'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=56'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=55',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=55',size:379857,name:'game files'}
+    {src:'assets/three.min.js?v=56',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=56',size:389580,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1478,6 +1530,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {id:'btnPeekR',label:'PEEK RIGHT BUTTON'},
     {id:'btnGrenade',label:'GRENADE BUTTON'},
     {id:'btnHeal',label:'MEDKIT / REVIVE BUTTON'},
+    {id:'btnMap',label:'MAP BUTTON'},
     {id:'minimapWrap',label:'MINIMAP'},
     {id:'healthBox',label:'HEALTH BAR'},
     {id:'ammoBox',label:'AMMO COUNTER'},
@@ -1795,7 +1848,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       apply(id);
     });
   }
-  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnSprint','btnPeekL','btnPeekR','btnGrenade','btnHeal'];
+  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnSprint','btnPeekL','btnPeekR','btnGrenade','btnHeal','btnMap'];
   var presets={
     'default':function(){resetIds(touchIds);},
     'three':function(){
@@ -1810,6 +1863,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setPos('btnPeekR',0.58,0.17,1);
       setPos('btnGrenade',0.64,0.36,1);
       setPos('btnHeal',0.64,0.20,1);
+      setPos('btnMap',0.185,0.14,1);
     },
     'claw':function(){
       setPos('joyBase',0.13,0.72,1);
@@ -1823,6 +1877,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setPos('btnPeekR',0.65,0.19,1);
       setPos('btnGrenade',0.76,0.62,1);
       setPos('btnHeal',0.76,0.44,1);
+      setPos('btnMap',0.185,0.14,1);
     }
   };
   Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'),function(btn){
