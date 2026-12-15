@@ -595,6 +595,47 @@ window.__virtualLandscape=true;
   window.addEventListener('resize',applyVirtual);
   window.addEventListener('orientationchange',function(){setTimeout(applyVirtual,60);});
 })();
+/* Saved settings (build 30): everything the player customises — graphics
+   toggles, character look, sensitivity, gyro, loadout + per-gun
+   attachments, control layout, camera FOV, scope zoom, multiplayer name
+   — auto-saves on every change into this browser's localStorage on this
+   device (one versioned key, no account, no server). It loads again on
+   startup, so settings survive reloads and closing the game. Clearing
+   the browser's site data erases it, and a different browser/device has
+   its own separate save. Some embedded previews block localStorage;
+   every access is guarded so the game still runs session-only there. */
+window.__spSave=(function(){
+  var KEY='strikepoint.save.v1',data={},ok=true;
+  try{
+    var raw=window.localStorage.getItem(KEY);
+    if(raw){var p=JSON.parse(raw);
+      if(p&&typeof p==='object'&&p.v===1)data=p;}
+    window.localStorage.setItem(KEY+'.probe','1');
+    window.localStorage.removeItem(KEY+'.probe');
+  }catch(e){ok=false;data={};}
+  function write(){
+    try{window.localStorage.setItem(KEY,JSON.stringify(data));ok=true;}
+    catch(e){ok=false;}
+    return ok;
+  }
+  return {
+    get ok(){return ok;},
+    slice:function(name){
+      var s=data[name];
+      return (s&&typeof s==='object')?s:null;
+    },
+    save:function(name,value){
+      data.v=1;data[name]=value;data.savedAt=Date.now();
+      return write();
+    },
+    reset:function(){
+      Object.keys(data).forEach(function(k){delete data[k];});
+      try{window.localStorage.removeItem(KEY);ok=true;}
+      catch(e){ok=false;}
+      return ok;
+    }
+  };
+})();
 </script>
 <div id="stage">
 <div id="loadBar"><div id="loadFill"></div></div>
@@ -669,7 +710,7 @@ window.__virtualLandscape=true;
     <div class="menuBtnRow menuBtnRow2"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button><button class="ghostBtn" id="sensBtn">SENSITIVITY</button></div>
     <div class="menuBtnRow menuBtnRow3"><button class="ghostBtn on" id="adaptiveBtn" aria-pressed="true">ADAPTIVE QUALITY: ON</button><button class="ghostBtn" id="aaBtn" aria-pressed="false">ANTI-ALIASING: OFF</button></div>
     <div class="sensRow"><span>GYRO SENS</span><input type="range" id="gyroSens" min="40" max="200" value="100"><span id="gyroSensVal">1.0×</span></div>
-    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 29 · CRASH TEST DUMMY + CHARACTER CUSTOMIZATION · NO SHADOWS · REALISTIC 3D GRASS · ADAPTIVE QUALITY + ANTI-ALIASING TOGGLES · DETAILED 3D + PBR TEXTURES · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · SMOOTH STAIRS · FPS BOOST · CROUCH + ROOFTOPS · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 30 · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER CUSTOMIZATION · NO SHADOWS · REALISTIC 3D GRASS · ADAPTIVE QUALITY + ANTI-ALIASING TOGGLES · DETAILED 3D + PBR TEXTURES · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · SMOOTH STAIRS · FPS BOOST · CROUCH + ROOFTOPS · 5 GUNS · SCOPES TO 4×/8×</div>
   </div>
 </div>
 
@@ -807,7 +848,8 @@ window.__virtualLandscape=true;
     <h1>SENSI<em>TIVITY</em></h1>
     <div class="mpNote">100% is the tuned default for that scope — higher magnification aims slower, PUBG Mobile style, and kicks harder when you fire. Raise a scope's gyro if tracking feels heavy, lower its camera if the reticle jumps past targets.</div>
     <div id="sensRows"></div>
-    <div class="menuBtnRow"><button class="ghostBtn" id="sensReset">RESET 100%</button><button class="bigBtn" id="sensDone">DONE</button></div>
+    <div class="menuBtnRow"><button class="ghostBtn" id="sensReset">RESET 100%</button><button class="ghostBtn" id="resetSavedBtn">RESET SAVED DATA</button><button class="bigBtn" id="sensDone">DONE</button></div>
+    <div class="mpNote" id="saveNote">Everything auto-saves on this device — graphics, character, sensitivity, gyro, loadout, layout and camera view are stored in this browser and load again next time you open the game. No account or server: clearing this browser's site data erases the save, and another browser or phone has its own.</div>
   </div>
 </div>
 
@@ -841,7 +883,7 @@ window.__virtualLandscape=true;
     <div class="layoutHead">
       <div>
         <div class="kicker">CUSTOMIZE LAYOUT</div>
-        <div class="layoutHint">Drag any control or HUD box to move it · tap one to resize it · applies for this session</div>
+        <div class="layoutHint">Drag any control or HUD box to move it · tap one to resize it · auto-saves on this device</div>
       </div>
       <button class="layoutDone" id="layoutDone">DONE</button>
     </div>
@@ -893,15 +935,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=29'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=30'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=29',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=29',size:196603,name:'game files'}
+    {src:'assets/three.min.js?v=30',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=30',size:198746,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1103,6 +1145,22 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {id:'scoreBox',label:'SCORE'}
   ];
   var state={},selectedId='btnFire',drag=null;
+  /* restore the saved layout + camera view (build 30) */
+  var savedLayout=(window.__spSave&&window.__spSave.slice('layout'))||null;
+  if(savedLayout&&savedLayout.targets){
+    targets.forEach(function(t){
+      var s=savedLayout.targets[t.id];
+      if(s&&isFinite(s.x)&&isFinite(s.y)){
+        state[t.id]={x:clamp(s.x,0,1),y:clamp(s.y,0,1),
+          scale:clamp(+s.scale||1,0.6,1.6),
+          opacity:clamp(+s.opacity||1,0.25,1),custom:!!s.custom};
+      }
+    });
+  }
+  function saveLayout(){
+    if(window.__spSave)window.__spSave.save('layout',
+      {targets:state,fov:+document.getElementById('fovSlider').value});
+  }
   var returnToMenu=false,returnToGameOver=false;
   function el(id){return document.getElementById(id);}
   function virtual(){return document.body.classList.contains('virtualLandscape');}
@@ -1162,6 +1220,20 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   }
   targets.forEach(function(t){el(t.id).classList.add('layoutTarget');});
   select(selectedId);
+  applyAll(); /* saved positions from the first frame */
+  /* graphics toggle labels reflect the saved choice before game.js loads */
+  var savedGfx=(window.__spSave&&window.__spSave.slice('gfx'))||null;
+  if(savedGfx){
+    [['adaptiveBtn','adaptive','ADAPTIVE QUALITY'],
+     ['adaptiveBtn2','adaptive','ADAPTIVE QUALITY'],
+     ['aaBtn','aa','ANTI-ALIASING'],
+     ['aaBtn2','aa','ANTI-ALIASING']].forEach(function(t){
+      var b=el(t[0]);if(!b||typeof savedGfx[t[1]]!=='boolean')return;
+      b.textContent=t[2]+': '+(savedGfx[t[1]]?'ON':'OFF');
+      b.classList.toggle('on',savedGfx[t[1]]);
+      b.setAttribute('aria-pressed',savedGfx[t[1]]?'true':'false');
+    });
+  }
 
   editor.addEventListener('pointerdown',function(e){
     if(e.target.closest&&e.target.closest('.layoutPanel'))return;
@@ -1189,7 +1261,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     apply(drag.id);
     e.preventDefault();
   });
-  function endDrag(){drag=null;}
+  function endDrag(){if(drag)saveLayout();drag=null;}
   editor.addEventListener('pointerup',endDrag);
   editor.addEventListener('pointercancel',endDrag);
 
@@ -1197,22 +1269,27 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     var st=materialize(selectedId);
     st.scale=this.value/100;
     el('layoutSizeVal').textContent=this.value+'%';
-    apply(selectedId);
+    apply(selectedId);saveLayout();
   });
   opacityInput.addEventListener('input',function(){
     var st=materialize(selectedId);
     st.opacity=this.value/100;
     el('layoutOpacityVal').textContent=this.value+'%';
-    apply(selectedId);
+    apply(selectedId);saveLayout();
   });
 
   var fovSlider=el('fovSlider');
-  window.__fppCameraView=80; /* PUBG Mobile FPP default */
+  window.__fppCameraView=(savedLayout&&isFinite(savedLayout.fov))?
+    clamp(Math.round(savedLayout.fov),80,103):80; /* PUBG Mobile FPP default */
+  fovSlider.value=window.__fppCameraView;
+  el('fovVal').textContent=window.__fppCameraView+
+    (window.__fppCameraView===80?' · PUBG DEFAULT':'');
   fovSlider.addEventListener('input',function(){
     var v=+this.value;
     window.__fppCameraView=v;
     el('fovVal').textContent=v+(v===80?' · PUBG DEFAULT':'');
     if(window.__setFppCameraView)window.__setFppCameraView(v);
+    saveLayout();
   });
 
   function setPos(id,x,y,scale){
@@ -1250,15 +1327,34 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'),function(btn){
     btn.addEventListener('click',function(){
       presets[btn.getAttribute('data-preset')]();
-      select('btnFire');
+      select('btnFire');saveLayout();
     });
   });
   el('layoutReset').addEventListener('click',function(){
     resetIds(targets.map(function(t){return t.id;}));
     fovSlider.value=80;
     fovSlider.dispatchEvent(new Event('input'));
-    select('btnFire');
+    select('btnFire');saveLayout();
   });
+  /* RESET SAVED DATA (sensitivity screen): two taps, then back to
+     factory defaults — clears the on-device save and reloads. */
+  var resetSavedBtn=el('resetSavedBtn'),resetArmed=0;
+  if(resetSavedBtn)resetSavedBtn.addEventListener('click',function(){
+    if(Date.now()-resetArmed<4000){
+      if(window.__spSave)window.__spSave.reset();
+      location.reload();
+      return;
+    }
+    resetArmed=Date.now();
+    resetSavedBtn.textContent='TAP AGAIN TO ERASE ALL SAVED SETTINGS';
+    setTimeout(function(){
+      resetSavedBtn.textContent='RESET SAVED DATA';resetArmed=0;
+    },4000);
+  });
+  if(window.__spSave&&!window.__spSave.ok){
+    var sn=el('saveNote');
+    if(sn)sn.textContent='Saving is unavailable in this browser/preview, so settings apply for this session only. Open the game in your normal browser (same link) and everything will auto-save on this device.';
+  }
 
   window.__openLayoutEditor=function(){
     if(document.body.classList.contains('layoutEditing'))return;
