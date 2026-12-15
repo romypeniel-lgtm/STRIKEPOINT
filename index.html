@@ -68,6 +68,19 @@ button{font-family:inherit;cursor:pointer}
 #crosshair .l{left:0;top:50%;width:11px;height:2px;transform:translateY(-50%)}
 #crosshair .r{right:0;top:50%;width:11px;height:2px;transform:translateY(-50%)}
 #crosshair .dot{left:50%;top:50%;width:3px;height:3px;border-radius:50%;transform:translate(-50%,-50%)}
+/* build 45: hip crosshair per gun — shotgun spread ring, fine
+   sniper cross, wide SMG gap, amber AKM */
+#crosshair .ring{display:none;left:50%;top:50%;width:52px;height:52px;background:transparent;border:2px solid rgba(255,255,255,.9);border-radius:50%;transform:translate(-50%,-50%)}
+#crosshair.wpn-s1897 .ring{display:block}
+#crosshair.wpn-s1897 .t,#crosshair.wpn-s1897 .b,#crosshair.wpn-s1897 .l,#crosshair.wpn-s1897 .r{display:none}
+#crosshair.wpn-s1897 .dot{width:4px;height:4px;background:#ffb320}
+#crosshair.wpn-kar98 .t,#crosshair.wpn-kar98 .b{height:7px}
+#crosshair.wpn-kar98 .l,#crosshair.wpn-kar98 .r{width:7px}
+#crosshair.wpn-kar98 .dot{width:2px;height:2px}
+#crosshair.wpn-ump .t{top:-5px}#crosshair.wpn-ump .b{bottom:-5px}
+#crosshair.wpn-ump .l{left:-5px}#crosshair.wpn-ump .r{right:-5px}
+#crosshair.wpn-akm .t,#crosshair.wpn-akm .b,#crosshair.wpn-akm .l,#crosshair.wpn-akm .r,#crosshair.wpn-akm .dot{background:#ffd9a0}
+#reticleG text{user-select:none;-webkit-user-select:none}
 #hitmarker{left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%) rotate(45deg);opacity:0}
 #hitmarker span{position:absolute;background:#fff;box-shadow:0 0 4px #000}
 #hitmarker .a{left:50%;top:0;width:2px;height:9px;transform:translateX(-50%)}
@@ -775,7 +788,7 @@ window.__spSave=(function(){
 <div class="hud" id="killFeed"></div>
 <div class="hud" id="healthBox"><div class="row"><span>HEALTH</span><span id="hpTxt">100</span></div><div id="healthBar"><div id="healthFill"></div></div></div>
 <div class="hud" id="ammoBox"><div class="gun" id="gunName">M4A1 · AUTO · RED DOT</div><div class="ammo"><span id="ammoTxt">30</span><small> / <span id="reserveTxt">180</span></small></div><div id="reloadHint"></div></div>
-<div class="hud" id="crosshair"><span class="t"></span><span class="b"></span><span class="l"></span><span class="r"></span><span class="dot"></span></div>
+<div class="hud" id="crosshair"><span class="ring"></span><span class="t"></span><span class="b"></span><span class="l"></span><span class="r"></span><span class="dot"></span></div>
 <div class="hud" id="hitmarker"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
 <div class="hud" id="dmgDir"><div class="arc"></div></div>
 <div class="hud" id="hitDmg"></div>
@@ -787,22 +800,7 @@ window.__spSave=(function(){
 <div class="hud" id="respawnPanel"><div class="rpLbl">RESPAWN AT</div><div id="spawnBtns"></div><div style="margin-top:7px"><button id="spectateBtn">SPECTATE TEAMMATE ▸</button></div></div>
 <div class="hud" id="channelBar"><span id="channelLbl">HEALING</span><div id="channelTrack"><div id="channelFill"></div></div></div>
 <div class="hud" id="scopeOverlay"><div id="scopeBlur"></div><div class="scopeLens">
-<svg viewBox="0 0 100 100" aria-hidden="true">
-<line x1="2" y1="50" x2="98" y2="50" stroke="rgba(8,10,10,.78)" stroke-width="0.28"/>
-<line x1="50" y1="2" x2="50" y2="98" stroke="rgba(8,10,10,.78)" stroke-width="0.28"/>
-<line x1="2" y1="50" x2="34" y2="50" stroke="#080a0a" stroke-width="0.95"/>
-<line x1="66" y1="50" x2="98" y2="50" stroke="#080a0a" stroke-width="0.95"/>
-<line x1="50" y1="2" x2="50" y2="34" stroke="#080a0a" stroke-width="0.95"/>
-<line x1="50" y1="66" x2="50" y2="98" stroke="#080a0a" stroke-width="0.95"/>
-<g stroke="#080a0a" stroke-width="0.4">
-<line x1="40" y1="48.6" x2="40" y2="51.4"/><line x1="60" y1="48.6" x2="60" y2="51.4"/>
-<line x1="48.6" y1="40" x2="51.4" y2="40"/><line x1="48.6" y1="60" x2="51.4" y2="60"/>
-<line x1="48.6" y1="70" x2="51.4" y2="70"/><line x1="48.6" y1="80" x2="51.4" y2="80"/>
-<line x1="45" y1="49" x2="45" y2="51"/><line x1="55" y1="49" x2="55" y2="51"/>
-<line x1="49" y1="45" x2="51" y2="45"/><line x1="49" y1="55" x2="51" y2="55"/>
-</g>
-<circle cx="50" cy="50" r="0.62" fill="#ff2012"/>
-</svg>
+<svg id="scopeReticle" viewBox="0 0 100 100" aria-hidden="true"><g id="reticleG"></g></svg>
 <div id="scopeMag">4.0×</div>
 </div></div>
 <div class="hud" id="banner"><div class="big" id="bannerBig">WAVE 1</div><div class="sub" id="bannerSub">HOSTILES INBOUND</div></div>
@@ -850,7 +848,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 44 · 2 ZIPLINES ONLY (TOWER + SE ROOF) · WEAPON SWAY REMOVED — STEADY SCOPED AIM, NO HOLD-BREATH · BIGGER MAP 136×136 · ROOFTOP BRIDGES + BALCONIES · TRENCH LINES · RECOIL PATTERNS KEPT · FULL-STICK SPRINT · FPS PROTECTION: MERGED + DISTANCE-CULLED, ADAPTIVE + PRESETS GATE EFFECTS · GOLDEN HOUR · WEAPON SKINS · SETTINGS AUTO-SAVE · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">build 45 · ROOFTOP BRIDGES CLEAR END-TO-END (NO BLOCKING SANDBAGS / CAP BARS, WIDER DECKS + PARAPET GAPS) · GLITCH FIXES: NO TUNNELLING, VAULT/ZIPLINE LANDINGS, BALCONY + TRENCH FLOW · FASTER FPS, SAME QUALITY (SPATIAL GRID + RAYCAST FILTER) · REALISTIC RETICLE PER GUN + SCOPE: CHEVRON/HORSESHOE/BDC/MIL-DOT/TMR, EOTECH HOLO, 2 MOA RED DOT, FIBRE BEAD · 2 ZIPLINES · NO WEAPON SWAY · BIGGER MAP 136×136 · TRENCH LINES · RECOIL PATTERNS · GOLDEN HOUR · WEAPON SKINS · SETTINGS AUTO-SAVE · 5 GUNS · SCOPES TO 4×/8×</div>
     </div>
   </div>
 </div>
@@ -1182,8 +1180,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=44',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=44',size:289817,name:'game files'}
+    {src:'assets/three.min.js?v=45',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=45',size:289817,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
