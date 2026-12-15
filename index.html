@@ -200,7 +200,7 @@ body.virtualLandscape #fullMapSide .fmLegend{font-size:13px;line-height:1.55}
 #btnMic.live{border-color:#7ee787;background:rgba(20,90,40,.6)}
 #btnMic small,#btnPing small{font-size:9px;letter-spacing:.06em}
 #btnUse{right:292px;bottom:calc(236px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:64px;height:64px;font-size:12px;flex-direction:column;line-height:1.12;display:none;border-color:#ffb320}
-#btnSwap{right:170px;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;font-size:10px;flex-direction:column;line-height:1.1}
+#btnSwap{right:228px;bottom:calc(176px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;font-size:10px;flex-direction:column;line-height:1.1}
 #voiceTag{left:12px;top:calc(150px + env(safe-area-inset-top,0px));display:none;font-family:"Arial Narrow",sans-serif;font-weight:800;font-size:13px;letter-spacing:.1em;color:#7ee787;text-shadow:0 1px 4px #000}
 #buyMenu{position:absolute;inset:0;z-index:20;display:none;background:rgba(5,8,6,.82);align-items:center;justify-content:center}
 #buyMenu.open{display:flex}
@@ -1004,6 +1004,7 @@ window.__spSave=(function(){
         <div><i style="background:#4da3ff"></i>TEAMMATE / B SITE</div>
         <div><i style="background:#ff4030"></i>HOSTILE (UAV / FIRING / LAST)</div>
         <div><i style="background:#39d0d8"></i>LOOT</div>
+        <div><i style="background:#ffb320"></i>PING ◆ · 💣 PLANTED BOMB</div>
         <div><i style="background:rgba(90,190,255,.9)"></i>ZONE</div>
       </div>
       <div class="fmHint">The match keeps running while the map is open — you stand still and cannot fire.<br><br>TAP ANYWHERE or ✕ to close.</div>
@@ -1066,7 +1067,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 58 · Search &amp; Destroy + buy menu + economy · full arsenal · flash/smoke/molotov/HE · ping + open-mic voice · achievements · Tap minimap for full map</div>
+    <div id="gyroStatus">build 59 · bug &amp; glitch fix pass — S&amp;D economy/buy/plant, ping + voice, gamepad, minimap, HUD · Search &amp; Destroy · full arsenal · open-mic voice · Tap minimap for full map</div>
     </div>
   </div>
 </div>
@@ -1435,15 +1436,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=58'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=59'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=58',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=58',size:447762,name:'game files'}
+    {src:'assets/three.min.js?v=59',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=59',size:452788,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1981,6 +1982,10 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setPos('btnGrenade',0.64,0.36,1);
       setPos('btnHeal',0.64,0.20,1);
       setPos('btnMap',0.185,0.14,1);
+      setPos('btnPing',0.30,0.12,1);
+      setPos('btnMic',0.375,0.12,1);
+      setPos('btnSwap',0.755,0.38,1);
+      setPos('btnUse',0.64,0.52,1);
     },
     'claw':function(){
       setPos('joyBase',0.13,0.72,1);
@@ -1995,6 +2000,10 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setPos('btnGrenade',0.76,0.62,1);
       setPos('btnHeal',0.76,0.44,1);
       setPos('btnMap',0.185,0.14,1);
+      setPos('btnPing',0.30,0.12,1);
+      setPos('btnMic',0.375,0.12,1);
+      setPos('btnSwap',0.76,0.26,1);
+      setPos('btnUse',0.64,0.44,1);
     }
   };
   Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'),function(btn){
