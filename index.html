@@ -1274,6 +1274,9 @@ window.__spSave=(function(){
         <div><i style="background:#39d0d8"></i>LOOT</div>
         <div><i style="background:#ffb320"></i>PING ◆ · 💣 PLANTED BOMB</div>
         <div><i style="background:rgba(90,190,255,.9)"></i>ZONE</div>
+        <div><i style="background:#ff8a3c"></i>WALLBANG PANEL</div>
+        <div><i style="background:transparent;border:2px solid #ffd98a;border-radius:50%"></i>UTILITY LINEUP RING</div>
+        <div><i style="background:transparent;border:2px solid #ffb320"></i>PLANT ZONE · ● DEFAULT</div>
       </div>
       <div class="fmHint">The match keeps running — you stand still and cannot fire.<br><br>TAP ANYWHERE or ✕ to close.</div>
     </div>
@@ -1325,6 +1328,7 @@ window.__spSave=(function(){
       <div class="hideCompact"><b>ZIPLINE · VAULT</b> — JUMP at a cable or low cover</div>
       <div><b>MAP</b> — tap the minimap (or press M) to open the full map</div>
       <div class="hideCompact"><b>SEARCH &amp; DESTROY</b> — buy menu, plant/defuse, economy, half-time switch</div>
+      <div class="hideCompact"><b>MAP</b> — wallbang panels at chokes, lineup rings for utility, DEFAULT plant spots</div>
       <div><b>PING · VOICE</b> — PING marks for your team; tap MIC to mute/unmute, long-press MIC for quick chat</div>
       <div><b>PAUSE ❚❚</b> — settings, layout, exit</div>
     </div>
@@ -1335,7 +1339,7 @@ window.__spSave=(function(){
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
     <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
-    <div id="gyroStatus">build 60 · mobile HUD pass · working MIC · tap the minimap for the full map</div>
+    <div id="gyroStatus">build 61 · perfect-map pass · wallbang panels · plant zones · lineup rings · tap the minimap for the full map</div>
     </div>
   </div>
 </div>
@@ -1724,8 +1728,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=60',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=60',size:459935,name:'game files'}
+    {src:'assets/three.min.js?v=61',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=61',size:467865,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
