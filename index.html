@@ -139,7 +139,32 @@ button{font-family:inherit;cursor:pointer}
 .chalRow{display:flex;justify-content:space-between;gap:10px;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:15px;font-weight:700;letter-spacing:.05em;padding:2px 0}
 .chalRow .done{color:#7ee787}
 #deathRecap{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:18px;font-weight:700;letter-spacing:.1em;color:#ffb09a;text-align:center;margin:6px 0 2px;min-height:22px}
-#killcamTag{left:50%;top:calc(84px + env(safe-area-inset-top,0px));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:17px;font-weight:800;letter-spacing:.18em;color:#ffb09a;text-shadow:0 2px 6px #000;display:none;text-align:center}
+/* build 53 UI pass: readable HUD panels, dead-state declutter.
+   Panels are flat translucent plates with a cut corner — same
+   tactical language as the buttons, no blur (FPS-safe). */
+#ammoBox,#healthBox,#waveBox,#scoreBox{background:rgba(8,11,8,.44);padding:7px 11px 8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+#healthBox{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+#waveBox{padding:5px 10px 6px}
+#scoreBox{padding:5px 10px 6px;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}
+#compassWrap{background:rgba(8,11,8,.52);border:1px solid rgba(255,255,255,.28);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}
+#minimapWrap{border:1.5px solid rgba(255,255,255,.5);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+body.dead #stage .touch{opacity:.22;pointer-events:none}
+body.dead #crosshair,body.dead #hitmarker{opacity:0!important}
+body.dead #ammoBox,body.dead #healthBox{opacity:.35}
+#respawnPanel{background:rgba(8,11,8,.62);padding:10px 14px 12px;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%,0 12px)}
+#respawnPanel button{min-height:44px}
+#banner .sub{letter-spacing:.22em}
+.tbtn{background:rgba(10,12,10,.44)}
+#btnReload{font-size:10px;letter-spacing:.05em}
+#btnCrouch{font-size:10px;letter-spacing:.05em}
+#btnSprint small{display:block;font-size:8px;letter-spacing:.22em;margin-top:1px}
+#soloModeRow .mpChip{font-size:14px;letter-spacing:.06em;min-width:0;padding:0 4px}
+#mpFoot{flex-wrap:wrap}
+#mpFoot{gap:10px}
+#mpFoot .ghostBtn{flex:1 1 96px;min-width:0;padding:0 4px;min-height:42px;margin-top:0;font-size:14px}
+#mpStatus{flex:2 1 240px}
+#mpLeave{flex:0 1 150px;width:auto}
+.menuLeft,.menuRight{min-width:0}
 /* ADS is PUBG Mobile red-dot style: the rifle's own sight housing in
    the 3D view, full-screen clear around it. No scope overlay element. */
 #banner{left:50%;top:24%;transform:translate(-50%,-50%);text-align:center;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;opacity:0;transition:opacity .3s;text-shadow:0 3px 12px #000;width:94vw}
@@ -285,13 +310,13 @@ body.virtualLandscape .mpCard{padding-left:max(calc(20px + env(safe-area-inset-t
 @media (orientation:landscape) and (max-height:540px){
   .mpCard{padding-top:10px;padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #mpMenu .kicker{font-size:11px}
-  #mpMenu h1,#mpBoard h1{font-size:29px}
+  #mpMenu h1,#mpBoard h1{font-size:26px}
   .mpInput{min-height:38px;font-size:17px}
   #mpModeRow{margin-top:8px}
-  .mpChip{min-height:34px;font-size:13.5px}
-  #mpChoose{margin-top:10px;gap:10px}
-  .mpChoice{min-height:92px;font-size:25px;padding:10px 14px}
-  .mpChoice small{font-size:13.5px;margin-top:5px}
+  .mpChip{min-height:31px;font-size:13px}
+  #mpChoose{margin-top:8px;gap:10px}
+  .mpChoice{min-height:74px;font-size:23px;padding:8px 14px}
+  .mpChoice small{font-size:12.5px;margin-top:4px}
   #mpJoinPanel{margin-top:10px}
   .mpAction{min-height:46px;font-size:17px}
   .mpAction.ghost{min-height:40px;font-size:15px}
@@ -313,13 +338,13 @@ body.virtualLandscape .mpCard{padding-left:max(calc(20px + env(safe-area-inset-t
 }
 body.virtualLandscape .mpCard{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-left,0px))}
 body.virtualLandscape #mpMenu .kicker{font-size:11px}
-body.virtualLandscape #mpMenu h1{font-size:29px}
+body.virtualLandscape #mpMenu h1{font-size:26px}
 body.virtualLandscape .mpInput{min-height:38px;font-size:17px}
 body.virtualLandscape #mpModeRow{margin-top:8px}
-body.virtualLandscape .mpChip{min-height:34px;font-size:13.5px}
-body.virtualLandscape #mpChoose{margin-top:10px;gap:10px}
-body.virtualLandscape .mpChoice{min-height:92px;font-size:25px;padding:10px 14px}
-body.virtualLandscape .mpChoice small{font-size:13.5px;margin-top:5px}
+body.virtualLandscape .mpChip{min-height:31px;font-size:13px}
+body.virtualLandscape #mpChoose{margin-top:8px;gap:10px}
+body.virtualLandscape .mpChoice{min-height:74px;font-size:23px;padding:8px 14px}
+body.virtualLandscape .mpChoice small{font-size:12.5px;margin-top:4px}
 body.virtualLandscape #mpJoinPanel{margin-top:10px}
 body.virtualLandscape .mpAction{min-height:46px;font-size:17px}
 body.virtualLandscape .mpAction.ghost{min-height:40px;font-size:15px}
@@ -392,8 +417,8 @@ body.layoutEditing .layoutSelected{outline:2px dashed #ffb320;outline-offset:3px
   #compass{font-size:13px;line-height:22px}
   #scoreBox{top:calc(8px + env(safe-area-inset-top,0px));right:12px}
   #scoreBox .score{font-size:26px}#scoreBox .lbl{font-size:11px}
-  #killFeed{top:calc(56px + env(safe-area-inset-top,0px));right:12px;font-size:14px}
-  #pauseBtn{top:calc(88px + env(safe-area-inset-top,0px));right:12px;width:36px;height:36px}
+  #killFeed{top:calc(112px + env(safe-area-inset-top,0px));right:12px;font-size:14px}
+  #pauseBtn{top:calc(68px + env(safe-area-inset-top,0px));right:12px;width:36px;height:36px}
   .layoutPanel{padding:8px 12px 10px}
   .layoutHint{font-size:12px}
   #menu .ghostBtn{min-height:44px}
@@ -402,19 +427,21 @@ body.layoutEditing .layoutSelected{outline:2px dashed #ffb320;outline-offset:3px
   #ammoBox .gun{font-size:12px}#reloadHint{font-size:13px;min-height:16px}
   body.touch #healthBox,#healthBox{left:16px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:150px}
   #joyBase{left:20px;bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:112px;height:112px}
-  #btnFire{right:22px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:88px;height:88px}
-  #btnAds{right:124px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:60px;height:60px}
-  #btnJump{right:120px;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
-  #btnCrouch{right:196px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px;font-size:10.5px}
-  #btnSprint{left:142px;bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px;font-size:9.5px}
+  #btnFire{right:20px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:88px;height:88px}
+  #btnAds{right:120px;bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:60px;height:60px}
+  #btnJump{right:116px;bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
+  #btnCrouch{right:192px;bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
+  #btnGrenade{right:258px;bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
+  #btnHeal{right:258px;bottom:calc(138px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
+  #btnSprint{left:148px;bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px;font-size:9.5px}
   #tutorialBox{top:calc(150px + env(safe-area-inset-top,0px));font-size:12.5px;max-width:215px;padding:6px 9px}
-  #btnReload{right:40px;bottom:calc(186px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px;font-size:11px}
+  #btnReload{right:36px;bottom:calc(182px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
   #btnPeekL,#btnPeekR{top:calc(56px + env(safe-area-inset-top,0px));width:52px;height:52px}
   #btnPeekL{left:calc(50% - 148px)}
   #btnPeekR{left:calc(50% + 96px)}
   #banner{top:20%}
-  #menu .card{width:100%;height:100%;padding:calc(14px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-right,0px)) calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(22px + env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,540px) minmax(0,430px);justify-content:center;column-gap:28px;align-content:center}
-  #menu .card>*{width:auto;margin-left:0;margin-right:0}
+  #menu .card{width:100%;height:100%;padding:calc(14px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-right,0px)) calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(22px + env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);justify-content:center;column-gap:26px;align-content:center}
+  #menu .card>*{width:auto;margin-left:0;margin-right:0;min-width:0}
   #menu h1{font-size:52px;margin:2px 0}
   #menu .mission{font-size:14.5px;margin:4px 0 8px}
   #menu .ctrlGrid{margin:4px 0 0;font-size:13px;gap:4px 14px}
@@ -454,8 +481,8 @@ body.virtualLandscape #compass{font-size:13px;line-height:22px}
 body.virtualLandscape #scoreBox{top:calc(8px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.virtualLandscape #scoreBox .score{font-size:26px}
 body.virtualLandscape #scoreBox .lbl{font-size:11px}
-body.virtualLandscape #killFeed{top:calc(56px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:14px}
-body.virtualLandscape #pauseBtn{top:calc(88px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:36px;height:36px}
+body.virtualLandscape #killFeed{top:calc(112px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:14px}
+body.virtualLandscape #pauseBtn{top:calc(68px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:36px;height:36px}
 body.virtualLandscape #ammoBox{right:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(10px + env(safe-area-inset-left,0px))}
 body.virtualLandscape #ammoBox .ammo{font-size:40px}
 body.virtualLandscape #ammoBox .ammo small{font-size:20px}
@@ -463,18 +490,20 @@ body.virtualLandscape #ammoBox .gun{font-size:12px}
 body.virtualLandscape #reloadHint{font-size:13px;min-height:16px}
 body.virtualLandscape #healthBox,body.virtualLandscape.touch #healthBox{left:calc(16px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-left,0px));width:150px}
 body.virtualLandscape #joyBase{left:calc(20px + env(safe-area-inset-top,0px));bottom:calc(58px + env(safe-area-inset-left,0px));width:112px;height:112px}
-body.virtualLandscape #btnFire{right:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(84px + env(safe-area-inset-left,0px));width:88px;height:88px}
-body.virtualLandscape #btnAds{right:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(76px + env(safe-area-inset-left,0px));width:60px;height:60px}
-body.virtualLandscape #btnJump{right:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(150px + env(safe-area-inset-left,0px));width:54px;height:54px}
-body.virtualLandscape #btnCrouch{right:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(76px + env(safe-area-inset-left,0px));width:54px;height:54px;font-size:10.5px}
-body.virtualLandscape #btnSprint{left:calc(142px + env(safe-area-inset-top,0px));bottom:calc(58px + env(safe-area-inset-left,0px));width:54px;height:54px;font-size:9.5px}
+body.virtualLandscape #btnFire{right:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(80px + env(safe-area-inset-left,0px));width:88px;height:88px}
+body.virtualLandscape #btnAds{right:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(72px + env(safe-area-inset-left,0px));width:60px;height:60px}
+body.virtualLandscape #btnJump{right:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(146px + env(safe-area-inset-left,0px));width:54px;height:54px}
+body.virtualLandscape #btnCrouch{right:calc(192px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(72px + env(safe-area-inset-left,0px));width:54px;height:54px}
+body.virtualLandscape #btnGrenade{right:calc(258px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(72px + env(safe-area-inset-left,0px));width:54px;height:54px}
+body.virtualLandscape #btnHeal{right:calc(258px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(138px + env(safe-area-inset-left,0px));width:54px;height:54px}
+body.virtualLandscape #btnSprint{left:calc(148px + env(safe-area-inset-top,0px));bottom:calc(62px + env(safe-area-inset-left,0px));width:54px;height:54px;font-size:9.5px}
 body.virtualLandscape #tutorialBox{top:calc(150px + env(safe-area-inset-right,0px));left:calc(12px + env(safe-area-inset-top,0px));font-size:12.5px;max-width:215px;padding:6px 9px}
-body.virtualLandscape #btnReload{right:calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(186px + env(safe-area-inset-left,0px));width:54px;height:54px;font-size:11px}
+body.virtualLandscape #btnReload{right:calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(182px + env(safe-area-inset-left,0px));width:54px;height:54px}
 body.virtualLandscape #btnPeekL,body.virtualLandscape #btnPeekR{top:calc(56px + env(safe-area-inset-right,0px));width:52px;height:52px}
 body.virtualLandscape #btnPeekL{left:calc(50% - 148px)}
 body.virtualLandscape #btnPeekR{left:calc(50% + 96px)}
-body.virtualLandscape #menu .card{display:grid;grid-template-columns:minmax(0,540px) minmax(0,430px);justify-content:center;column-gap:28px;align-content:center}
-body.virtualLandscape #menu .card>*{width:auto;margin-left:0;margin-right:0}
+body.virtualLandscape #menu .card{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);justify-content:center;column-gap:26px;align-content:center}
+body.virtualLandscape #menu .card>*{width:auto;margin-left:0;margin-right:0;min-width:0}
 body.virtualLandscape #menu h1{font-size:52px;margin:2px 0}
 body.virtualLandscape #menu .mission{font-size:14.5px;margin:4px 0 8px}
 body.virtualLandscape #menu .ctrlGrid{margin:4px 0 0;font-size:13px;gap:4px 14px}
@@ -846,7 +875,6 @@ window.__spSave=(function(){
 <div class="hud" id="dmgDir"><div class="arc"></div></div>
 <div class="hud" id="hitDmg"></div>
 <div class="hud" id="teamMarkers"></div>
-<div class="hud" id="killcamTag"></div>
 <div class="hud" id="spectateTag"></div>
 <div class="hud" id="tutorialBox"></div>
 <div class="hud" id="streakBox"></div>
@@ -879,22 +907,16 @@ window.__spSave=(function(){
     <div class="menuLeft">
     <div class="kicker">TACTICAL OPS · DESERT COMPOUND · LANDSCAPE ONLY</div>
     <h1>STRIKE<em>POINT</em></h1>
-    <p class="mission">Hold the expanded compound against waves — or tap MULTIPLAYER for a 5-digit code room. The map is bigger now: outer zones with six more buildings, trench lines for crouch cover, balconies and rooftop bridges up high, and two ziplines — tower and south-east roof — down to the lanes. Buildings are open: fight inside, stairs to the rooftops, hold PEEK to lean around corners. Loot spawns randomly every match; set your default gun in LOADOUT. Landscape only, sound on.</p>
+    <p class="mission">Hold the desert compound against waves, or tap MULTIPLAYER and share a 5-digit room code. Rooftop bridges, trenches, two ziplines, random loot every match — set your default gun in LOADOUT. Landscape only, sound on.</p>
     <div class="ctrlGrid">
-      <div><b>MOVE</b> — WASD / left stick</div>
-      <div><b>AIM</b> — mouse / drag / gyro</div>
-      <div><b>FIRE</b> — hold click / FIRE</div>
-      <div><b>ADS</b> — right-click / ADS button (HOLD or TAP in SETTINGS)</div>
-      <div><b>PEEK</b> — hold Q / E or PEEK buttons</div>
-      <div><b>CROUCH</b> — C / CROUCH button, steadier aim</div>
-      <div><b>ZOOM</b> — slider / wheel / Z in scope</div>
-      <div><b>SPRINT · SLIDE</b> — tap SPRINT to lock sprint on/off (HOLD in SETTINGS) / Shift / full stick · CROUCH while sprinting slides, JUMP mid-slide launches out (stamina bar)</div>
-      <div><b>ZIPLINE</b> — JUMP / F at a cable anchor, JUMP again to drop</div>
-      <div><b>GRENADE</b> — G frag · V smoke (long-press button to switch)</div>
-      <div><b>HEAL / REVIVE</b> — H medkit · tap near a downed teammate to revive</div>
-      <div><b>EXIT</b> — pause ❚❚ → EXIT TO MENU / Esc · <b>RELOAD</b> R · <b>INSPECT</b> I / long-press RELOAD</div>
-      <div><b>VAULT</b> — JUMP at low cover · scoped aim is steady, no sway</div>
-      <div><b>SETTINGS</b> — gyro, graphics, sensitivity, layout</div>
+      <div><b>MOVE</b> — left stick / WASD</div>
+      <div><b>AIM</b> — drag / gyro / mouse</div>
+      <div><b>FIRE · ADS</b> — FIRE and ADS buttons</div>
+      <div><b>SPRINT · SLIDE</b> — tap SPRINT, CROUCH while sprinting</div>
+      <div><b>PEEK</b> — hold PEEK to lean (Q / E)</div>
+      <div><b>GRENADE · HEAL</b> — FRAG / MEDKIT, long-press to switch</div>
+      <div><b>ZIPLINE · VAULT</b> — JUMP at a cable or low cover</div>
+      <div><b>PAUSE ❚❚</b> — settings, layout, exit</div>
     </div>
     </div>
     <div class="menuRight">
@@ -902,7 +924,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 52 · MULTIPLAYER CONNECTION STABILITY — RELAY HEARTBEAT + AUTO-RECONNECT WITH BROKER SWITCHING, YOU STAY IN THE ROOM/MATCH THROUGH DROPS, LIGHTER SNAPSHOTS · CONNECTS ACROSS DIFFERENT NETWORKS (AUTO FALLBACK, SHOWS CONNECTED VIA RELAY) · SPRINT TOGGLE — TAP SPRINT TO LOCK SPRINT ON/OFF, AUTO-CANCELS ON ADS/FIRE/CROUCH/STOP/STAMINA (HOLD OR TOGGLE IN SETTINGS) · MOMENTUM SLIDE WITH STEERING + SLIDE-JUMP · SPRINT + SLIDE (SHIFT / FULL STICK, STAMINA) · SMARTER BOTS — COVER, FLANKING, TRENCHES, BRIDGES, ZIPLINES, RELOADS · CO-OP WAVES WITH FRIENDS (MULTIPLAYER → CO-OP) · KILLCAM + SPECTATE POLISH · RUN / RELOAD / RAGDOLL ANIMATION · AMBIENT SOUND — WIND, BIRDS, DISTANT FIRE, SURFACE FOOTSTEPS · PRACTICE RANGE WITH TUTORIAL (SOLO MODE ABOVE) · EVERYTHING AUTO-SAVES · NO WEAPON SWAY · BIGGER MAP 136×136 · GOLDEN HOUR · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">build 53 · Sky fixed — no orange disc · No death cam, straight to respawn · Cleaner HUD &amp; menus · Everything auto-saves</div>
     </div>
   </div>
 </div>
@@ -1000,7 +1022,7 @@ window.__spSave=(function(){
       <button class="ghostBtn" id="mpSettingsBtn">⚙ SETTINGS</button>
       <button class="ghostBtn" id="mpLeave">BACK</button>
     </div>
-    <div class="mpNote">Host picks the mode above. FREE FOR ALL / TEAM DEATHMATCH: match length, kill target and a shrinking zone circle. CO-OP WAVES: defend together against smarter bots — shared waves and score, revive downed friends, survive as long as you can. Internet is needed to connect; phones talk directly when they can and fall back to a relay server automatically when they cannot — same WiFi, different networks, or anywhere. The lobby shows CONNECTED VIA RELAY when the relay is in use. No account, no sign-up.</div>
+    <div class="mpNote">Host picks the mode. FFA / TDM: timed match, kill target, shrinking zone. CO-OP: defend together, revive friends. Phones connect directly when they can and fall back to a relay automatically — the lobby shows CONNECTED VIA RELAY. No account, no sign-up.</div>
   </div>
 </div>
 
@@ -1241,15 +1263,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=51'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=53'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=52',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=52',size:355966,name:'game files'}
+    {src:'assets/three.min.js?v=53',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=53',size:355344,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1544,6 +1566,24 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   targets.forEach(function(t){el(t.id).classList.add('layoutTarget');});
   select(selectedId);
   applyAll(); /* saved positions from the first frame */
+  (function deOverlap(){
+    function rectsOverlap(a,b){
+      var r1=el(a).getBoundingClientRect(),r2=el(b).getBoundingClientRect();
+      if(!r1.width||!r2.width)return false;
+      return r1.left<r2.right-6&&r1.right>r2.left+6&&
+             r1.top<r2.bottom-6&&r1.bottom>r2.top+6;
+    }
+    var changed=false;
+    if(state.btnReload&&state.btnReload.custom&&rectsOverlap('btnReload','ammoBox')){
+      state.btnReload.y=clamp(state.btnReload.y-0.17,0.08,0.92);
+      apply('btnReload');changed=true;
+    }
+    if(state.btnSprint&&state.btnSprint.custom&&rectsOverlap('btnSprint','joyBase')){
+      state.btnSprint.x=clamp(state.btnSprint.x+0.075,0.05,0.95);
+      apply('btnSprint');changed=true;
+    }
+    if(changed)saveLayout();
+  })();
   /* graphics choices reflect the saved choice before game.js loads */
   var savedGfx=(window.__spSave&&window.__spSave.slice('gfx'))||null;
   if(savedGfx){
