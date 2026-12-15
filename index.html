@@ -93,9 +93,6 @@ button{font-family:inherit;cursor:pointer}
 #btnGrenade small,#btnHeal small{font-size:13px}
 #btnHeal.revive{border-color:#ffb320;background:rgba(120,80,10,.55)}
 /* build 42 gameplay HUD */
-#btnBreath{right:292px;bottom:calc(236px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:58px;height:58px;font-size:9.5px;flex-direction:column;line-height:1.15;opacity:.45}
-#btnBreath.ready{opacity:1}
-#btnBreath.on{border-color:#7ee787;background:rgba(30,90,40,.55)}
 #compassPings{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .cping{position:absolute;top:1px;width:0;height:0;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid #ff4030;filter:drop-shadow(0 1px 2px #000)}
 #streakBox{left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.18em;font-size:15px;color:#ffd98a;text-shadow:0 2px 5px #000;text-align:center;display:none}
@@ -824,7 +821,6 @@ window.__spSave=(function(){
 <button class="touch tbtn" id="btnPeekR" aria-label="Peek right — hold to lean"><span>▶</span>PEEK</button>
 <button class="touch tbtn" id="btnGrenade" aria-label="Throw grenade — long press to switch frag or smoke">FRAG<small>×2</small></button>
 <button class="touch tbtn" id="btnHeal" aria-label="Use medkit or revive teammate">MEDKIT<small>×2</small></button>
-<button class="touch tbtn" id="btnBreath" aria-label="Hold breath while scoped">HOLD<small>BREATH</small></button>
 <div id="zoomCtl" aria-label="Scope zoom adjust"><div class="zoomPlus">+</div><div id="zoomTrack"><div id="zoomThumb"></div></div><div class="zoomMinus">−</div><div id="zoomVal">4.0×</div></div>
 
 <div class="overlay" id="menu">
@@ -832,7 +828,7 @@ window.__spSave=(function(){
     <div class="menuLeft">
     <div class="kicker">TACTICAL OPS · DESERT COMPOUND · LANDSCAPE ONLY</div>
     <h1>STRIKE<em>POINT</em></h1>
-    <p class="mission">Hold the expanded compound against waves — or tap MULTIPLAYER for a 5-digit code room. The map is bigger now: outer zones with six more buildings, trench lines for crouch cover, balconies and rooftop bridges up high, and ziplines from the roofs down to the lanes. Buildings are open: fight inside, stairs to the rooftops, hold PEEK to lean around corners. Loot spawns randomly every match; set your default gun in LOADOUT. Landscape only, sound on.</p>
+    <p class="mission">Hold the expanded compound against waves — or tap MULTIPLAYER for a 5-digit code room. The map is bigger now: outer zones with six more buildings, trench lines for crouch cover, balconies and rooftop bridges up high, and two ziplines — tower and south-east roof — down to the lanes. Buildings are open: fight inside, stairs to the rooftops, hold PEEK to lean around corners. Loot spawns randomly every match; set your default gun in LOADOUT. Landscape only, sound on.</p>
     <div class="ctrlGrid">
       <div><b>MOVE</b> — WASD / left stick</div>
       <div><b>AIM</b> — mouse / drag / gyro</div>
@@ -846,7 +842,7 @@ window.__spSave=(function(){
       <div><b>GRENADE</b> — G frag · V smoke (long-press button to switch)</div>
       <div><b>HEAL / REVIVE</b> — H medkit · tap near a downed teammate to revive</div>
       <div><b>EXIT</b> — ← BACK / Esc · <b>RELOAD</b> R · <b>INSPECT</b> I / long-press RELOAD</div>
-      <div><b>HOLD BREATH</b> — Shift while scoped / BREATH button · <b>VAULT</b> — JUMP at low cover</div>
+      <div><b>VAULT</b> — JUMP at low cover · scoped aim is steady, no sway</div>
       <div><b>SETTINGS</b> — gyro, graphics, sensitivity, layout</div>
     </div>
     </div>
@@ -854,7 +850,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 43 · BIGGER MAP 136×136 (2.4× AREA) · NEW OUTER ZONES + 6 BUILDINGS · ROOFTOP BRIDGES + BALCONIES + BROKEN VAULT WALLS · TRENCH LINES WITH CROUCH COVER · 5 ZIPLINES (JUMP/F AT AN ANCHOR, FRIENDS SEE YOU RIDE) · MINIMAP, ZONE, SPAWNS + LOOT EXPANDED · FULL-STICK SPRINT · FPS PROTECTION: MERGED + DISTANCE-CULLED, ADAPTIVE + PRESETS GATE EFFECTS · GOLDEN HOUR · WEAPON SKINS · SETTINGS AUTO-SAVE · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">build 44 · 2 ZIPLINES ONLY (TOWER + SE ROOF) · WEAPON SWAY REMOVED — STEADY SCOPED AIM, NO HOLD-BREATH · BIGGER MAP 136×136 · ROOFTOP BRIDGES + BALCONIES · TRENCH LINES · RECOIL PATTERNS KEPT · FULL-STICK SPRINT · FPS PROTECTION: MERGED + DISTANCE-CULLED, ADAPTIVE + PRESETS GATE EFFECTS · GOLDEN HOUR · WEAPON SKINS · SETTINGS AUTO-SAVE · 5 GUNS · SCOPES TO 4×/8×</div>
     </div>
   </div>
 </div>
@@ -1179,15 +1175,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=43'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=44'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=43',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=43',size:291469,name:'game files'}
+    {src:'assets/three.min.js?v=44',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=44',size:289817,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1386,7 +1382,6 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {id:'btnPeekR',label:'PEEK RIGHT BUTTON'},
     {id:'btnGrenade',label:'GRENADE BUTTON'},
     {id:'btnHeal',label:'MEDKIT / REVIVE BUTTON'},
-    {id:'btnBreath',label:'HOLD BREATH BUTTON'},
     {id:'minimapWrap',label:'MINIMAP'},
     {id:'healthBox',label:'HEALTH BAR'},
     {id:'ammoBox',label:'AMMO COUNTER'},
@@ -1671,7 +1666,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       apply(id);
     });
   }
-  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnPeekL','btnPeekR','btnGrenade','btnHeal','btnBreath'];
+  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnPeekL','btnPeekR','btnGrenade','btnHeal'];
   var presets={
     'default':function(){resetIds(touchIds);},
     'three':function(){
