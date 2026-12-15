@@ -257,25 +257,37 @@ body.virtualLandscape #mpStatus{font-size:13px}
 body.virtualLandscape .mpNote{display:none}
 body.virtualLandscape .deployRow #deployBtn{min-height:54px}
 /* layout editor: drag touch controls + HUD boxes to where your thumbs want them */
-#layoutEditor{position:fixed;inset:0;z-index:40;display:none;background:rgba(5,8,6,.30);touch-action:none}
+#layoutEditor{position:fixed;inset:0;z-index:40;display:none;background:rgba(5,8,6,.16);touch-action:none}
+#layoutEditor.collapsed{background:transparent}
 body.layoutEditing #layoutEditor{display:block}
 body.layoutEditing #stage .touch{display:block}
 body.layoutEditing #stage .tbtn{display:flex}
 body.layoutEditing .layoutTarget{cursor:grab}
 body.layoutEditing .layoutSelected{outline:2px dashed #ffb320;outline-offset:3px}
-.layoutPanel{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(660px,calc(100% - 24px));background:rgba(12,15,12,.93);border:1px solid rgba(255,179,32,.55);border-top:4px solid #ffb320;padding:8px 12px 10px;box-shadow:0 18px 44px rgba(0,0,0,.5);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif}
-.layoutHead{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.layoutHint{font-size:12.5px;color:#d8d4c6;letter-spacing:.04em;margin-top:2px}
-.layoutDone{flex:none;min-height:40px;padding:0 22px;border:0;background:#ffb320;color:#161206;font-family:inherit;font-size:19px;font-weight:800;letter-spacing:.18em}
-.layoutRow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-weight:700;letter-spacing:.12em;font-size:13px}
+.layoutPanel{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 20px));max-height:calc(100% - 16px);overflow-y:auto;background:rgba(12,15,12,.84);border:1px solid rgba(255,179,32,.55);border-top:4px solid #ffb320;padding:7px 10px 8px;box-shadow:0 18px 44px rgba(0,0,0,.5);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif}
+#layoutEditor.collapsed .layoutPanel{display:none}
+.layoutHead{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:grab;touch-action:none}
+.layoutHead:active{cursor:grabbing}
+.layoutHint{font-size:12px;color:#d8d4c6;letter-spacing:.04em;margin-top:2px}
+.layoutHeadBtns{display:flex;gap:8px;flex:none}
+.layoutMin{flex:none;min-height:38px;padding:0 12px;background:transparent;border:1.5px solid rgba(255,179,32,.85);color:#ffd98a;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:.12em;cursor:pointer}
+.layoutMin:active{background:rgba(255,179,32,.35)}
+.layoutDone{flex:none;min-height:38px;padding:0 18px;border:0;background:#ffb320;color:#161206;font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.18em;cursor:pointer}
+/* minimized state: a small floating tab at the top edge, so the whole
+   screen is clear for placing buttons; DONE stays reachable */
+#layoutTab{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:none;background:rgba(12,15,12,.88);border:1px solid rgba(255,179,32,.7);box-shadow:0 10px 28px rgba(0,0,0,.5);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;touch-action:none;z-index:2}
+#layoutEditor.collapsed #layoutTab{display:flex}
+#layoutTabExpand{min-height:40px;padding:0 14px;background:transparent;border:0;color:#ffd98a;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.14em;cursor:grab}
+#layoutTabDone{min-height:40px;padding:0 16px;border:0;background:#ffb320;color:#161206;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.16em;cursor:pointer}
+.layoutRow{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin-top:4px;font-weight:700;letter-spacing:.12em;font-size:12.5px}
 .layoutRow label{display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0}
 .layoutSliders{flex-wrap:nowrap}
-.layoutRow input[type=range]{flex:1;accent-color:#ffb320;height:26px;min-width:40px}
-.layoutSelectedName{color:#ffb320;font-size:14px;letter-spacing:.14em;min-width:104px}
+.layoutRow input[type=range]{flex:1;accent-color:#ffb320;height:22px;min-width:40px}
+.layoutSelectedName{color:#ffb320;font-size:13.5px;letter-spacing:.14em;min-width:100px}
 .layoutRow .val{color:#ffd98a;min-width:34px}
 #fovVal{min-width:118px}
 .layoutChip.on{border-color:#7ee787;color:#bfffc9;background:rgba(46,160,67,.22)}
-.layoutChip{min-height:34px;padding:0 11px;background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.12em}
+.layoutChip{min-height:30px;padding:0 9px;background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.1em}
 .layoutChip:active{background:rgba(255,179,32,.45);border-color:#ffb320}
 #errBox{position:fixed;z-index:50;left:12px;right:12px;top:12px;background:#5a0f08;color:#ffe2dc;padding:12px 14px;font-size:14px;display:none;white-space:pre-wrap}
 /* loading progress: visible from first paint, along the landscape top edge */
@@ -408,7 +420,8 @@ body.virtualLandscape .stats .n{font-size:30px}
 body.virtualLandscape #layoutBtnHud{top:calc(88px + env(safe-area-inset-right,0px));right:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:72px;height:40px}
 body.virtualLandscape #fsBtnHud{top:calc(88px + env(safe-area-inset-right,0px));right:calc(136px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:40px;height:40px;font-size:18px}
 body.virtualLandscape #backBtn{top:calc(140px + env(safe-area-inset-right,0px));left:calc(10px + env(safe-area-inset-top,0px));width:80px;height:40px;font-size:14.5px}
-body.virtualLandscape .layoutPanel{width:min(660px,calc(100% - 24px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));left:calc(50% - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))/2);top:calc(10px + env(safe-area-inset-right,0px));padding:8px 12px 10px}
+body.virtualLandscape .layoutPanel{width:min(540px,calc(100% - 20px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));left:calc(50% - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))/2);top:calc(8px + env(safe-area-inset-right,0px));padding:7px 10px 8px}
+body.virtualLandscape #layoutTab{top:calc(8px + env(safe-area-inset-right,0px));left:calc(50% - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))/2)}
 body.virtualLandscape .layoutHint{font-size:12px}
 /* build 29: menu gained the graphics toggle row — compact the rows so
    the whole menu fits short landscape stages without clipping DEPLOY */
@@ -710,7 +723,7 @@ window.__spSave=(function(){
     <div class="menuBtnRow menuBtnRow2"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button><button class="ghostBtn" id="sensBtn">SENSITIVITY</button></div>
     <div class="menuBtnRow menuBtnRow3"><button class="ghostBtn on" id="adaptiveBtn" aria-pressed="true">ADAPTIVE QUALITY: ON</button><button class="ghostBtn" id="aaBtn" aria-pressed="false">ANTI-ALIASING: OFF</button></div>
     <div class="sensRow"><span>GYRO SENS</span><input type="range" id="gyroSens" min="40" max="200" value="100"><span id="gyroSensVal">1.0×</span></div>
-    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 30 · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER CUSTOMIZATION · NO SHADOWS · REALISTIC 3D GRASS · ADAPTIVE QUALITY + ANTI-ALIASING TOGGLES · DETAILED 3D + PBR TEXTURES · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · SMOOTH STAIRS · FPS BOOST · CROUCH + ROOFTOPS · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 31 · MINIMIZABLE LAYOUT PANEL · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER CUSTOMIZATION · NO SHADOWS · REALISTIC 3D GRASS · ADAPTIVE QUALITY + ANTI-ALIASING TOGGLES · DETAILED 3D + PBR TEXTURES · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · SMOOTH STAIRS · FPS BOOST · CROUCH + ROOFTOPS · 5 GUNS · SCOPES TO 4×/8×</div>
   </div>
 </div>
 
@@ -880,12 +893,15 @@ window.__spSave=(function(){
 
 <div id="layoutEditor" aria-label="Customize layout">
   <div class="layoutPanel" id="layoutPanel">
-    <div class="layoutHead">
+    <div class="layoutHead" title="Drag to move this panel">
       <div>
-        <div class="kicker">CUSTOMIZE LAYOUT</div>
-        <div class="layoutHint">Drag any control or HUD box to move it · tap one to resize it · auto-saves on this device</div>
+        <div class="kicker">⠿ CUSTOMIZE LAYOUT</div>
+        <div class="layoutHint">Drag controls to place them · tap one to resize · drag this header to move the panel · auto-saves</div>
       </div>
-      <button class="layoutDone" id="layoutDone">DONE</button>
+      <div class="layoutHeadBtns">
+        <button class="layoutMin" id="layoutMin" aria-label="Minimize customization panel">− MINIMIZE</button>
+        <button class="layoutDone" id="layoutDone">DONE</button>
+      </div>
     </div>
     <div class="layoutRow layoutSliders">
       <span class="layoutSelectedName" id="layoutSelectedName">FIRE BUTTON</span>
@@ -905,6 +921,10 @@ window.__spSave=(function(){
       <button class="layoutChip on" id="adaptiveBtn2" aria-pressed="true">ADAPTIVE QUALITY: ON</button>
       <button class="layoutChip" id="aaBtn2" aria-pressed="false">ANTI-ALIASING: OFF</button>
     </div>
+  </div>
+  <div id="layoutTab">
+    <button id="layoutTabExpand" aria-label="Expand customization panel">⚙ CUSTOMIZE</button>
+    <button id="layoutTabDone">DONE</button>
   </div>
 </div>
 </div>
@@ -935,15 +955,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=30'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=31'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=30',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=30',size:198746,name:'game files'}
+    {src:'assets/three.min.js?v=31',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=31',size:198746,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1157,9 +1177,17 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       }
     });
   }
+  /* panel position (fractions of the stage) survives reloads too;
+     the minimized state does not — the editor always opens expanded */
+  var panelPos=null,tabPos=null;
+  if(savedLayout&&savedLayout.panel&&isFinite(savedLayout.panel.x)&&
+     isFinite(savedLayout.panel.y)){
+    panelPos={x:clamp(savedLayout.panel.x,0,1),y:clamp(savedLayout.panel.y,0,1)};
+  }
   function saveLayout(){
     if(window.__spSave)window.__spSave.save('layout',
-      {targets:state,fov:+document.getElementById('fovSlider').value});
+      {targets:state,fov:+document.getElementById('fovSlider').value,
+       panel:panelPos});
   }
   var returnToMenu=false,returnToGameOver=false;
   function el(id){return document.getElementById(id);}
@@ -1236,7 +1264,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   }
 
   editor.addEventListener('pointerdown',function(e){
-    if(e.target.closest&&e.target.closest('.layoutPanel'))return;
+    if(e.target.closest&&(e.target.closest('.layoutPanel')||
+       e.target.closest('#layoutTab')))return;
     /* topmost control under the finger wins (buttons sit above HUD boxes) */
     for(var i=targets.length-1;i>=0;i--){
       var r=el(targets[i].id).getBoundingClientRect();
@@ -1264,6 +1293,90 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   function endDrag(){if(drag)saveLayout();drag=null;}
   editor.addEventListener('pointerup',endDrag);
   editor.addEventListener('pointercancel',endDrag);
+
+  /* Minimize / move the panel itself (build 31): the panel used to sit
+     centered over half the screen while placing buttons. Now it is
+     smaller and translucent, drags by its header to either side, and
+     − MINIMIZE collapses it to a small ⚙ CUSTOMIZE + DONE tab at the
+     edge so the full screen is clear; tap the tab to expand again.
+     The tab drags too, and DONE works in both states. */
+  var panel=el('layoutPanel'),tab=el('layoutTab');
+  function visualStagePos(elm){
+    var r=elm.getBoundingClientRect();
+    /* offsetLeft ignores the centering transform, so read the visual
+       corner and map screen -> stage (see centerFraction) */
+    return virtual()?{left:r.top,top:innerWidth-r.right}
+                    :{left:r.left,top:r.top};
+  }
+  function placeAt(elm,pos){
+    if(!pos)return;
+    var W=stageW(),H=stageH();
+    elm.style.left=clamp(pos.x*W,4,Math.max(4,W-elm.offsetWidth-4))+'px';
+    elm.style.top=clamp(pos.y*H,4,Math.max(4,H-elm.offsetHeight-4))+'px';
+    elm.style.transform='none';
+  }
+  function applyPanelPos(){placeAt(panel,panelPos);}
+  function applyTabPos(){placeAt(tab,tabPos);}
+  function minimizePanel(){
+    editor.classList.add('collapsed');
+    applyTabPos();
+  }
+  function expandPanel(){
+    editor.classList.remove('collapsed');
+    applyPanelPos();
+  }
+  el('layoutMin').addEventListener('click',minimizePanel);
+  var suppressTabClick=false;
+  el('layoutTabExpand').addEventListener('click',function(){
+    if(suppressTabClick){suppressTabClick=false;return;}
+    expandPanel();
+  });
+  /* one drag engine for panel header + minimized tab; document-level
+     move/up so no pointer capture steals the tab's expand click */
+  var chromeDrag=null;
+  function chromeDown(elm,kind,e){
+    var p=visualStagePos(elm);
+    chromeDrag={kind:kind,elm:elm,sx:e.clientX,sy:e.clientY,
+                left:p.left,top:p.top,moved:false};
+  }
+  panel.querySelector('.layoutHead').addEventListener('pointerdown',
+    function(e){
+      if(e.target.closest&&e.target.closest('button,input'))return;
+      chromeDown(panel,'panel',e);
+      e.preventDefault();
+    });
+  tab.addEventListener('pointerdown',function(e){
+    if(e.target.closest&&e.target.closest('#layoutTabDone'))return;
+    chromeDown(tab,'tab',e);
+  });
+  document.addEventListener('pointermove',function(e){
+    if(!chromeDrag)return;
+    var dx=e.clientX-chromeDrag.sx,dy=e.clientY-chromeDrag.sy;
+    if(Math.abs(dx)+Math.abs(dy)>7)chromeDrag.moved=true;
+    if(!chromeDrag.moved)return;
+    if(virtual()){var t=dx;dx=dy;dy=-t;}
+    var W=stageW(),H=stageH(),elm=chromeDrag.elm;
+    var left=clamp(chromeDrag.left+dx,4,Math.max(4,W-elm.offsetWidth-4));
+    var top=clamp(chromeDrag.top+dy,4,Math.max(4,H-elm.offsetHeight-4));
+    elm.style.left=left+'px';elm.style.top=top+'px';
+    elm.style.transform='none';
+    if(chromeDrag.kind==='panel')panelPos={x:left/W,y:top/H};
+    else tabPos={x:left/W,y:top/H};
+    e.preventDefault();
+  });
+  function endChromeDrag(){
+    if(!chromeDrag)return;
+    if(chromeDrag.moved){
+      if(chromeDrag.kind==='panel')saveLayout();
+      else{ /* a dragged tab must not also expand on release */
+        suppressTabClick=true;
+        setTimeout(function(){suppressTabClick=false;},400);
+      }
+    }
+    chromeDrag=null;
+  }
+  document.addEventListener('pointerup',endChromeDrag);
+  document.addEventListener('pointercancel',endChromeDrag);
 
   sizeInput.addEventListener('input',function(){
     var st=materialize(selectedId);
@@ -1363,14 +1476,17 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     if(returnToMenu)menu.style.display='none';
     if(returnToGameOver)gameOver.style.display='none';
     document.body.classList.add('layoutEditing');
+    editor.classList.remove('collapsed'); /* always open expanded */
     applyAll();
+    applyPanelPos();
     select(selectedId);
     if(window.__layoutPause)window.__layoutPause(true);
   };
   function closeEditor(){
     if(!document.body.classList.contains('layoutEditing'))return;
     document.body.classList.remove('layoutEditing');
-    drag=null;
+    editor.classList.remove('collapsed');
+    drag=null;chromeDrag=null;
     if(returnToMenu)menu.style.display='flex';
     if(returnToGameOver)gameOver.style.display='flex';
     returnToMenu=false;returnToGameOver=false;
@@ -1379,11 +1495,13 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   el('layoutBtn').addEventListener('click',window.__openLayoutEditor);
   el('layoutBtnHud').addEventListener('click',window.__openLayoutEditor);
   el('layoutDone').addEventListener('click',closeEditor);
+  el('layoutTabDone').addEventListener('click',closeEditor);
   document.addEventListener('keydown',function(e){
     if(e.code==='Escape')closeEditor();
   });
-  window.addEventListener('resize',applyAll);
-  window.addEventListener('orientationchange',function(){setTimeout(applyAll,80);});
+  function onResize(){applyAll();applyPanelPos();applyTabPos();}
+  window.addEventListener('resize',onResize);
+  window.addEventListener('orientationchange',function(){setTimeout(onResize,80);});
 })();
 </script>
 <script>
