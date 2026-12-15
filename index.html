@@ -150,8 +150,6 @@ button{font-family:inherit;cursor:pointer}
    match keeps running underneath. */
 #minimapWrap{pointer-events:auto;cursor:pointer}
 #minimapHint{position:absolute;right:3px;bottom:2px;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#ffd98a;text-shadow:0 1px 3px #000;pointer-events:none}
-#btnMap{left:140px;top:calc(12px + env(safe-area-inset-top,0px));width:54px;height:54px;font-size:11px;flex-direction:column;line-height:1.1}
-#btnMap svg{width:20px;height:16px;display:block}
 #fullMapOverlay{position:fixed;inset:0;z-index:18;display:none;background:rgba(5,8,6,.78);touch-action:none}
 body.mapOpen #fullMapOverlay{display:flex}
 #fullMapPanel{flex:1;display:flex;align-items:center;justify-content:center;gap:16px;padding:calc(10px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(14px + env(safe-area-inset-left,0px));min-width:0}
@@ -166,12 +164,10 @@ body.mapOpen #fullMapOverlay{display:flex}
 #fullMapClose{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:52px;height:52px;border:1.5px solid rgba(255,255,255,.6);background:rgba(10,12,10,.72);color:#fff;font-size:24px;font-weight:800;z-index:2}
 #fullMapClose:active{background:rgba(255,179,32,.55);border-color:#ffb320}
 @media (orientation:landscape) and (max-height:540px){
-  #btnMap{left:104px;top:calc(8px + env(safe-area-inset-top,0px));width:48px;height:48px}
   #fullMapSide{width:168px}
   #fullMapSide .fmTitle{font-size:24px}
   #fullMapSide .fmLegend{font-size:13px;line-height:1.55}
 }
-body.virtualLandscape #btnMap{left:calc(104px + env(safe-area-inset-top,0px));top:calc(8px + env(safe-area-inset-right,0px));width:48px;height:48px}
 body.virtualLandscape #fullMapPanel{padding:calc(10px + env(safe-area-inset-right,0px)) calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(10px + env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-top,0px))}
 body.virtualLandscape #fullMapClose{top:calc(12px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.virtualLandscape #fullMapSide{width:168px}
@@ -841,6 +837,278 @@ body.virtualLandscape #loadoutMenu .bigBtn{min-height:42px;font-size:20px}
 body.virtualLandscape .sensLevel{grid-template-columns:158px 1fr 1fr;padding:1px 0}
 body.virtualLandscape .sensCell input{height:20px}
 body.virtualLandscape #mpLoadoutBtn{width:112px;font-size:14px;min-height:40px}
+
+/* ===== build 60: mobile flawless HUD pass =====
+   One safe-area variable set drives every edge-anchored element.
+   In virtual landscape the stage is rotated 90deg, so the stage's
+   top edge is the physical right edge, its right edge is the
+   physical bottom (home indicator + host tab bar), its bottom is
+   the physical left and its left is the physical top (notch).
+   Remapping the variables once means every rule below is correct
+   in real landscape, virtual landscape and desktop alike. */
+:root{
+  --sat:env(safe-area-inset-top,0px);
+  --sar:env(safe-area-inset-right,0px);
+  --sab:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  --sal:env(safe-area-inset-left,0px);
+  --hudscale:1;--hudbtn:1;
+  --panel:rgba(8,11,8,.52);--panel2:rgba(8,11,8,.68);
+  --line:rgba(255,255,255,.42);--amber:#ffb320;--amberSoft:#ffd98a;
+}
+body.virtualLandscape{
+  --sat:env(safe-area-inset-right,0px);
+  --sar:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  --sab:env(safe-area-inset-left,0px);
+  --sal:env(safe-area-inset-top,0px);
+}
+body[data-hud-text="large"]{--hudscale:1.14;--hudbtn:1.1}
+body[data-hud-text="small"]{--hudscale:.92;--hudbtn:.94}
+html,body{overscroll-behavior:none;-webkit-touch-callout:none}
+button{touch-action:manipulation}
+#stage .touch,#stage .tbtn,#minimapWrap,#pauseBtn{touch-action:none}
+.hud{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+/* press feedback: every touch button visibly answers the thumb */
+#stage .tbtn{
+  transform:scale(var(--hudbtn));
+  transition:transform .06s ease,background-color .06s ease,border-color .06s ease,box-shadow .06s ease;
+  box-shadow:0 2px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);
+  padding:2px;text-align:center;line-height:1.08;letter-spacing:.04em;
+  overflow:hidden;white-space:nowrap;
+}
+#stage .tbtn:active,#stage .tbtn.on{
+  background:rgba(255,179,32,.62);border-color:#ffd98a;color:#fff;
+  transform:scale(calc(var(--hudbtn)*.93));
+  box-shadow:0 0 0 3px rgba(255,179,32,.35),0 2px 12px rgba(0,0,0,.4);
+}
+#stage .tbtn:focus-visible,#pauseBtn:focus-visible,#minimapWrap:focus-visible{
+  outline:3px solid #ffd98a;outline-offset:2px}
+#stage .tbtn small{display:block;font-size:8.5px;font-weight:800;letter-spacing:.1em;opacity:.92;margin-top:1px}
+#btnFire{font-size:19px}
+#btnFire:active,#btnFire.on{background:rgba(255,64,40,.66);border-color:#ffb09a;
+  box-shadow:0 0 0 4px rgba(255,64,40,.32),0 2px 14px rgba(0,0,0,.45)}
+#btnAds{font-size:16px}
+#btnAds.on{background:rgba(70,150,220,.62);border-color:#a8d8ff;
+  box-shadow:0 0 0 3px rgba(110,190,255,.4)}
+#btnCrouch.on,#btnPeekL.on,#btnPeekR.on{background:rgba(70,150,220,.58);border-color:#a8d8ff}
+#btnMic.live{border-color:#7ee787;background:rgba(24,110,46,.62);
+  box-shadow:0 0 0 3px rgba(126,231,135,.35)}
+#btnMic.muted{border-color:rgba(255,120,90,.85);background:rgba(110,34,20,.55);color:#ffd9cf}
+#btnMic.speaking{box-shadow:0 0 0 5px rgba(126,231,135,.55),0 0 18px rgba(126,231,135,.65)}
+#btnMic svg{width:19px;height:19px;display:block;margin:0 auto}
+#btnUse{border-color:var(--amber);background:rgba(120,80,10,.58);font-size:14px}
+#stage #btnUse{display:none}
+#btnGrenade,#btnHeal{font-size:10.5px;letter-spacing:0}
+#btnReload,#btnCrouch,#btnSprint,#btnJump{font-size:10.5px;letter-spacing:0}
+#btnPing,#btnMic,#btnSwap{font-size:12px}
+#btnPeekL,#btnPeekR{font-size:10.5px}
+/* joystick: floating origin, deadzone ring, active state */
+#joyBase{transform:scale(var(--hudbtn));transition:background-color .1s,border-color .1s}
+#joyBase::after{content:"";position:absolute;left:50%;top:50%;width:30%;height:30%;
+  border:1.5px dashed rgba(255,255,255,.4);border-radius:50%;transform:translate(-50%,-50%)}
+#joyBase.active{background:rgba(255,179,32,.16);border-color:rgba(255,217,138,.9)}
+#joyKnob{box-shadow:0 2px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+#joyBase.active #joyKnob{background:rgba(255,217,138,.55);border-color:#ffd98a}
+/* HUD panels: flat plates, readable over sand and sky */
+#ammoBox,#healthBox,#waveBox,#scoreBox{background:var(--panel)}
+#compassWrap{background:var(--panel2)}
+#killFeed div{background:rgba(8,11,8,.55);padding:2px 8px;margin-top:3px;
+  display:inline-block;clear:both;float:right;border-radius:3px}
+#killFeed div:nth-last-child(n+4){display:none}
+#voiceTag{background:rgba(8,20,10,.66);border:1px solid rgba(126,231,135,.6);
+  padding:4px 10px;border-radius:999px;color:#c9ffd2;white-space:nowrap}
+#voiceTag .vDot{display:inline-block;width:9px;height:9px;border-radius:50%;
+  background:#5a6a5a;margin-right:7px;vertical-align:0}
+#voiceTag.speaking .vDot{background:#7ee787;box-shadow:0 0 10px #7ee787}
+#chatLog div{border-radius:3px}
+#tutorialBox{background:var(--panel2)}
+#sdBar{background:var(--panel2)}
+#zoneWarn,#spectateTag{background:rgba(8,11,8,.55);padding:4px 12px;border-radius:999px}
+#streakBox{background:rgba(8,11,8,.5);padding:3px 12px;border-radius:999px}
+#channelBar{background:rgba(8,11,8,.55);padding:6px 12px 9px;border-radius:6px}
+#minimapHint{font-size:9px;background:rgba(8,11,8,.62);padding:2px 5px;border-radius:3px}
+#rotateHint{display:none;font-size:13px;font-weight:700;letter-spacing:.06em;
+  color:var(--amberSoft);text-align:center;margin-top:6px;line-height:1.4}
+body.virtualLandscape #rotateHint{display:block}
+/* ---- default (tablet / desktop) HUD positions, safe-area aware ---- */
+#stage #minimapWrap{left:calc(12px + var(--sal));top:calc(12px + var(--sat));
+  transform:scale(var(--hudscale));transform-origin:top left}
+#stage #waveBox{left:calc(12px + var(--sal));top:calc(138px + var(--sat));
+  transform:scale(var(--hudscale));transform-origin:top left}
+#stage #btnPing{left:calc(142px + var(--sal));top:calc(12px + var(--sat));width:54px;height:54px}
+#stage #btnMic{left:calc(142px + var(--sal));top:calc(74px + var(--sat));width:54px;height:54px}
+#stage #voiceTag{left:calc(142px + var(--sal));top:calc(136px + var(--sat))}
+#stage #tutorialBox{left:calc(212px + var(--sal));top:calc(138px + var(--sat))}
+#stage #chatBox{left:calc(142px + var(--sal));top:calc(176px + var(--sat));bottom:auto;
+  width:min(300px,30%)}
+#stage #compassWrap{top:calc(10px + var(--sat));width:min(420px,44%);
+  transform:translateX(-50%) scale(var(--hudscale));transform-origin:top center}
+#stage #sdBar{top:calc(46px + var(--sat));transform:translateX(-50%) scale(var(--hudscale));
+  transform-origin:top center}
+#stage #zoneWarn{top:calc(48px + var(--sat));transform:translateX(-50%) scale(var(--hudscale));
+  transform-origin:top center}
+#stage #btnPeekL{left:calc(50% - 176px);top:calc(78px + var(--sat));width:58px;height:58px}
+#stage #btnPeekR{left:calc(50% + 118px);top:calc(78px + var(--sat));width:58px;height:58px}
+#stage #scoreBox{right:calc(14px + var(--sar));top:calc(12px + var(--sat));
+  transform:scale(var(--hudscale));transform-origin:top right}
+#stage #pauseBtn{right:calc(118px + var(--sar));top:calc(12px + var(--sat));
+  width:46px;height:46px;border-radius:8px;background:var(--panel2);font-size:15px}
+#stage #killFeed{right:calc(14px + var(--sar));top:calc(76px + var(--sat));
+  max-width:min(300px,34%);font-size:15px;line-height:1.3}
+#stage #healthBox{left:calc(16px + var(--sal));bottom:calc(16px + var(--sab));width:168px;
+  transform:scale(var(--hudscale));transform-origin:bottom left}
+body.touch #stage #healthBox{bottom:calc(16px + var(--sab))}
+#stage #joyBase{left:calc(22px + var(--sal));bottom:calc(104px + var(--sab));width:124px;height:124px}
+#stage #btnSprint{left:calc(162px + var(--sal));bottom:calc(112px + var(--sab));width:58px;height:58px}
+#stage #ammoBox{right:calc(16px + var(--sar));bottom:calc(14px + var(--sab));
+  transform:scale(var(--hudscale));transform-origin:bottom right}
+#stage #btnFire{right:calc(24px + var(--sar));bottom:calc(116px + var(--sab));width:96px;height:96px}
+#stage #btnAds{right:calc(136px + var(--sar));bottom:calc(108px + var(--sab));width:66px;height:66px}
+#stage #btnJump{right:calc(140px + var(--sar));bottom:calc(190px + var(--sab));width:58px;height:58px}
+#stage #btnCrouch{right:calc(218px + var(--sar));bottom:calc(108px + var(--sab));width:58px;height:58px}
+#stage #btnGrenade{right:calc(292px + var(--sar));bottom:calc(108px + var(--sab));width:58px;height:58px}
+#stage #btnHeal{right:calc(292px + var(--sar));bottom:calc(180px + var(--sab));width:58px;height:58px}
+#stage #btnSwap{right:calc(220px + var(--sar));bottom:calc(180px + var(--sab));width:54px;height:54px}
+#stage #btnReload{right:calc(38px + var(--sar));bottom:calc(228px + var(--sab));width:58px;height:58px}
+#stage #btnUse{right:calc(292px + var(--sar));bottom:calc(252px + var(--sab));width:66px;height:66px}
+#stage #banner{top:29%;width:min(92%,760px)}
+#stage #killBanner{top:calc(50% + 72px)}
+#stage #channelBar{bottom:calc(64px + var(--sab));width:min(320px,42%)}
+#stage #streakBox{bottom:calc(112px + var(--sab))}
+#stage #zipPrompt{bottom:calc(150px + var(--sab))}
+#stage #spectateTag{top:auto;bottom:calc(208px + var(--sab))}
+#stage #respawnPanel{bottom:calc(104px + var(--sab))}
+#stage #zoomCtl{left:calc(50% - 216px);height:min(42%,300px)}
+body.virtualLandscape #stage #zoomCtl{left:calc(50% - 216px);height:min(42%,300px)}
+/* ---- compact landscape phones (real + virtual share stage size) ---- */
+@media (orientation:landscape) and (max-height:540px),
+       (orientation:portrait) and (max-width:540px){
+  #stage #minimapWrap{width:88px;height:88px;left:calc(10px + var(--sal));top:calc(8px + var(--sat))}
+  #stage #waveBox{left:calc(10px + var(--sal));top:calc(104px + var(--sat));width:92px}
+  #stage #waveBox{padding:5px 7px 6px}
+  #waveBox .w{font-size:15px;letter-spacing:.04em;white-space:nowrap}
+  #waveBox .s{font-size:10px;letter-spacing:0;line-height:1.25;white-space:nowrap}
+  #stage #btnPing{left:calc(104px + var(--sal));top:calc(8px + var(--sat));width:48px;height:48px}
+  #stage #btnMic{left:calc(104px + var(--sal));top:calc(62px + var(--sat));width:48px;height:48px}
+  #stage #voiceTag{left:calc(104px + var(--sal));top:calc(116px + var(--sat));font-size:12px}
+  #stage #chatBox{left:calc(104px + var(--sal));top:calc(146px + var(--sat));
+    width:min(260px,30%);font-size:13px}
+  #chatLog div:nth-last-child(n+4){display:none}
+  #stage #tutorialBox{left:calc(158px + var(--sal));top:calc(116px + var(--sat));
+    max-width:216px;font-size:12.5px;line-height:1.45;padding:6px 9px}
+  #stage #compassWrap{width:min(320px,38%);height:24px;top:calc(8px + var(--sat))}
+  #compass{font-size:13px;line-height:24px}
+  #stage #sdBar{top:calc(40px + var(--sat));min-width:216px;padding:4px 12px 5px}
+  #sdBar .sdScore{font-size:19px}#sdBar .sdSub{font-size:12px}
+  #stage #zoneWarn{top:calc(42px + var(--sat));font-size:14px;max-width:92%}
+  #stage #btnPeekL,#stage #btnPeekR{top:calc(64px + var(--sat));width:52px;height:52px}
+  #stage #btnPeekL{left:calc(50% - 168px)}
+  #stage #btnPeekR{left:calc(50% + 116px)}
+  #stage #scoreBox{right:calc(12px + var(--sar));top:calc(8px + var(--sat))}
+  #scoreBox .score{font-size:26px}#scoreBox .lbl{font-size:11px}
+  #fpsTxt{font-size:11px}
+  #stage #pauseBtn{right:calc(102px + var(--sar));top:calc(8px + var(--sat));width:44px;height:44px}
+  #stage #killFeed{right:calc(12px + var(--sar));top:calc(64px + var(--sat));
+    max-width:min(240px,36%);font-size:13.5px}
+  #stage #healthBox,body.touch #stage #healthBox{left:calc(14px + var(--sal));
+    bottom:calc(10px + var(--sab));width:128px}
+  #healthBox .row{font-size:14px}
+  #stage #joyBase{left:calc(18px + var(--sal));bottom:calc(68px + var(--sab));width:118px;height:118px}
+  #stage #btnSprint{left:calc(146px + var(--sal));bottom:calc(64px + var(--sab));width:54px;height:54px}
+  #stage #ammoBox{right:calc(14px + var(--sar));bottom:calc(8px + var(--sab))}
+  #ammoBox .ammo{font-size:38px}#ammoBox .ammo small{font-size:19px}
+  #ammoBox .gun{font-size:11.5px;letter-spacing:.14em}
+  #reloadHint{font-size:12.5px;min-height:15px}
+  #stage #btnFire{right:calc(18px + var(--sar));bottom:calc(92px + var(--sab));width:92px;height:92px}
+  #stage #btnAds{right:calc(122px + var(--sar));bottom:calc(84px + var(--sab));width:64px;height:64px}
+  #stage #btnJump{right:calc(126px + var(--sar));bottom:calc(160px + var(--sab));width:56px;height:56px}
+  #stage #btnCrouch{right:calc(198px + var(--sar));bottom:calc(84px + var(--sab));width:56px;height:56px}
+  #stage #btnGrenade{right:calc(266px + var(--sar));bottom:calc(84px + var(--sab));width:56px;height:56px}
+  #stage #btnHeal{right:calc(266px + var(--sar));bottom:calc(146px + var(--sab));width:56px;height:56px}
+  #stage #btnSwap{right:calc(200px + var(--sar));bottom:calc(146px + var(--sab));width:52px;height:52px}
+  #stage #btnReload{right:calc(30px + var(--sar));bottom:calc(186px + var(--sab));width:56px;height:56px}
+  #stage #btnUse{right:calc(266px + var(--sar));bottom:calc(208px + var(--sab));width:64px;height:64px}
+  #stage #banner{top:30%}
+  #banner .big{font-size:44px}
+  #banner .sub{font-size:14px;letter-spacing:.22em}
+  #stage #killBanner{top:calc(50% + 56px)}
+  #killBanner .kbBig{font-size:34px}#killBanner .kbSub{font-size:14px}
+  #stage #channelBar{bottom:calc(56px + var(--sab));width:min(300px,40%);font-size:13.5px}
+  #stage #streakBox{bottom:calc(98px + var(--sab));font-size:13.5px}
+  #stage #zipPrompt{bottom:calc(134px + var(--sab));font-size:14px;padding:9px 14px}
+  #stage #spectateTag{bottom:calc(188px + var(--sab));font-size:14px}
+  #stage #respawnPanel{bottom:calc(88px + var(--sab))}
+  #stage #zoomCtl{left:calc(50% - 206px);height:min(40%,280px)}
+  /* menus / lobby / buy / settings fit short landscape stages */
+  .card{padding:calc(12px + var(--sat)) calc(20px + var(--sar))
+    calc(12px + var(--sab)) calc(20px + var(--sal))}
+  body.virtualLandscape .card{padding:calc(12px + var(--sat)) calc(20px + var(--sar))
+    calc(12px + var(--sab)) calc(20px + var(--sal))}
+  #menu .card{align-content:start;overflow-y:auto}
+  .mpChip{min-height:40px}
+  .setChip{min-height:38px}
+  .loChip{min-height:36px}
+  .ghostBtn{min-height:44px}
+  .sensRow input{height:36px}
+  #buyMenu{padding:calc(6px + var(--sat)) calc(8px + var(--sar))
+    calc(6px + var(--sab)) calc(8px + var(--sal))}
+  .buyCard{width:min(880px,100%);max-height:100%;padding:8px 12px}
+  .buyHead h2{font-size:24px}#buyMoney{font-size:22px}#buyTimer{font-size:15px}
+  .buyGrid{grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:5px}
+  .buyItem{padding:6px 8px;min-height:52px}
+  .buyItem b{font-size:16px}.buyItem .rl{font-size:12px}
+  #buyClose{min-height:48px;font-size:20px;margin-top:8px}
+  #pingWheel{width:min(360px,86%)}
+  #pingWheel button{min-height:58px;font-size:18px}
+  .layoutChip{min-height:40px;padding:0 12px}
+  .layoutRow input[type=range]{height:36px}
+  .layoutMin,.layoutDone{min-height:44px}
+  #layoutTabExpand,#layoutTabDone{min-height:44px}
+  .layoutPanel{top:calc(6px + var(--sat));width:min(560px,calc(100% - 16px))}
+}
+/* full map: as large as the stage allows, legend beside it */
+#fullMapOverlay{background:rgba(4,7,5,.86)}
+#fullMapPanel{gap:12px;padding:calc(6px + var(--sat)) calc(10px + var(--sar))
+  calc(6px + var(--sab)) calc(10px + var(--sal))}
+body.virtualLandscape #fullMapPanel{padding:calc(6px + var(--sat)) calc(10px + var(--sar))
+  calc(6px + var(--sab)) calc(10px + var(--sal))}
+#fullMapSide{width:172px;padding:12px}
+#fullMapClose{top:calc(10px + var(--sat));right:calc(10px + var(--sar));
+  width:52px;height:52px;border-radius:8px}
+body.virtualLandscape #fullMapClose{top:calc(10px + var(--sat));right:calc(10px + var(--sar))}
+@media (orientation:landscape) and (max-height:540px),
+       (orientation:portrait) and (max-width:540px){
+  #fullMapSide{width:158px;padding:48px 10px 10px}
+  #fullMapSide .fmSub{display:none}
+  #fullMapSide .fmTitle{font-size:23px}
+  #fullMapSide .fmSub{font-size:12px}
+  #fullMapSide .fmLegend{font-size:13px;line-height:1.6}
+  #fullMapSide .fmHint{font-size:12px;margin-top:8px}
+}
+/* layout editor: USE is placeable too; snap guides; overlap warning */
+body.layoutEditing #stage #btnUse{display:flex!important}
+body.layoutEditing .layoutOverlap{outline:2px solid #ff4030!important;outline-offset:3px}
+#layoutGuideV,#layoutGuideH{position:absolute;background:rgba(255,179,32,.75);
+  display:none;pointer-events:none;z-index:1}
+#layoutGuideV{top:0;bottom:0;width:1.5px;left:50%}
+#layoutGuideH{left:0;right:0;height:1.5px;top:50%}
+#loadBar{height:6px}
+@media (prefers-reduced-motion:reduce){
+  #killFeed div{animation:none}
+  .hostileMark,.pingMark,#ammoBox.low .ammo,#healthBox.low .row{animation:none}
+  #stage .tbtn{transition:none}
+}
+
+@media (orientation:landscape) and (max-height:540px),
+       (orientation:portrait) and (max-width:540px){
+  .hideCompact{display:none}
+  #menu .kicker{font-size:10.5px;letter-spacing:.2em}
+  #menu h1{font-size:38px}
+  #menu .mission{font-size:12.5px;line-height:1.35;margin:3px 0 6px}
+  #menu .ctrlGrid{font-size:11.5px;gap:3px 12px;margin:2px 0 0;line-height:1.35}
+  #menu .ctrlGrid b{font-size:12px}
+  #rotateHint{font-size:12px;margin-top:4px}
+  #gyroStatus{font-size:11.5px;margin-top:4px}
+}
 </style>
 </head>
 <body>
@@ -962,7 +1230,7 @@ window.__spSave=(function(){
 <div class="hud" id="damageVin"></div>
 <div class="hud" id="lowVin"></div>
 <div class="hud" id="compassWrap"><div id="compass"></div><div id="compassPings"></div><div id="compassTick"></div></div>
-<div class="hud" id="minimapWrap" role="button" aria-label="Open full map" title="Tap for full map"><canvas id="minimap" width="236" height="236"></canvas><span id="minimapHint">TAP ⛶</span></div>
+<div class="hud" id="minimapWrap" role="button" aria-label="Minimap — tap to open the full map" title="Tap the minimap to open the full map"><canvas id="minimap" width="236" height="236"></canvas><span id="minimapHint">⛶ OPEN MAP</span></div>
 <div class="hud" id="waveBox"><div class="w" id="waveTxt">WAVE 1</div><div class="s" id="hostilesTxt">HOSTILES: 0</div></div>
 <div class="hud" id="scoreBox"><div class="score" id="scoreTxt">0</div><div class="lbl">SCORE</div><div id="fpsTxt">— FPS</div></div>
 <div class="hud" id="killFeed"></div>
@@ -976,7 +1244,7 @@ window.__spSave=(function(){
 <div class="hud" id="sdBar"><div class="sdScore" id="sdScore">0 — 0</div><div class="sdSub" id="sdSub">SEARCH &amp; DESTROY</div></div>
 <div class="hud" id="killBanner"><div class="kbBig" id="kbBig"></div><div class="kbSub" id="kbSub"></div></div>
 <div class="hud" id="pingMarkers"></div>
-<div class="hud" id="voiceTag"></div>
+<div class="hud" id="voiceTag"><span class="vDot"></span><span id="voiceTagTxt"></span></div>
 <div class="hud" id="chatBox"><div id="chatLog"></div><div id="chatRow"><input id="chatIn" maxlength="90" placeholder="Message everyone…" autocomplete="off" aria-label="Chat message"><button id="chatSend">SEND</button></div></div>
 <div class="hud" id="teamMarkers"></div>
 <div class="hud" id="hostileMarkers"></div>
@@ -992,7 +1260,7 @@ window.__spSave=(function(){
 <div id="scopeMag">4.0×</div>
 </div></div>
 <div class="hud" id="banner"><div class="big" id="bannerBig">WAVE 1</div><div class="sub" id="bannerSub">HOSTILES INBOUND</div></div>
-<button id="pauseBtn" aria-label="Pause">❚❚</button>
+<button id="pauseBtn" aria-label="Pause menu, or scoreboard in multiplayer">❚❚</button>
 <div id="fullMapOverlay" role="dialog" aria-label="Full map — tap anywhere to close">
   <div id="fullMapPanel">
     <canvas id="fullMapCanvas" width="880" height="880"></canvas>
@@ -1007,7 +1275,7 @@ window.__spSave=(function(){
         <div><i style="background:#ffb320"></i>PING ◆ · 💣 PLANTED BOMB</div>
         <div><i style="background:rgba(90,190,255,.9)"></i>ZONE</div>
       </div>
-      <div class="fmHint">The match keeps running while the map is open — you stand still and cannot fire.<br><br>TAP ANYWHERE or ✕ to close.</div>
+      <div class="fmHint">The match keeps running — you stand still and cannot fire.<br><br>TAP ANYWHERE or ✕ to close.</div>
     </div>
   </div>
   <button id="fullMapClose" aria-label="Close full map">✕</button>
@@ -1015,26 +1283,25 @@ window.__spSave=(function(){
 
 <div class="touch" id="joyBase"><div id="joyKnob"></div></div>
 <button class="touch tbtn" id="btnFire">FIRE</button>
-<button class="touch tbtn" id="btnAds">ADS</button>
+<button class="touch tbtn" id="btnAds" aria-label="Aim down sights">AIM</button>
 <button class="touch tbtn" id="btnReload">RELOAD</button>
 <button class="touch tbtn" id="btnJump">JUMP</button>
 <button class="touch tbtn" id="btnCrouch">CROUCH</button>
 <button class="touch tbtn" id="btnSprint" aria-label="Tap to toggle sprint on or off — crouch while sprinting to slide, jump mid-slide to launch out" aria-pressed="false">SPRINT<small>TAP</small></button>
 <button class="touch tbtn" id="btnPeekL" aria-label="Peek left — hold to lean"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M12 1 L4 7 L12 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PEEK</button>
 <button class="touch tbtn" id="btnPeekR" aria-label="Peek right — hold to lean"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M6 1 L14 7 L6 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PEEK</button>
-<button class="touch tbtn" id="btnGrenade" aria-label="Throw grenade — long press to switch frag or smoke">FRAG<small>×2</small></button>
+<button class="touch tbtn" id="btnGrenade" aria-label="Throw grenade — long press to switch grenade type">FRAG<small>×2</small></button>
 <button class="touch tbtn" id="btnHeal" aria-label="Use medkit or revive teammate">MEDKIT<small>×2</small></button>
-<button class="touch tbtn" id="btnPing" aria-label="Ping — mark enemy, danger, loot or rotate">PING<small>MARK</small></button>
-<button class="touch tbtn" id="btnMic" aria-label="Voice chat — hold to talk, tap for quick chat">MIC<small id="micModeLbl">TEAM</small></button>
-<button class="touch tbtn" id="btnUse" aria-label="Plant or defuse the bomb, or open buy menu">USE</button>
-<button class="touch tbtn" id="btnSwap" aria-label="Swap weapon — primary or pistol">SWAP<small>1/2</small></button>
-<button class="touch tbtn" id="btnMap" aria-label="MAP button — open full map"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3 L7 1 L13 3 L19 1 L19 13 L13 15 L7 13 L1 15 Z M7 1 L7 13 M13 3 L13 15" fill="none" stroke="#ffd98a" stroke-width="1.8" stroke-linejoin="round"/></svg>MAP</button>
+<button class="touch tbtn" id="btnPing" aria-label="Ping — mark an enemy, danger, loot or a rotation for your team">PING<small>MARK</small></button>
+<button class="touch tbtn" id="btnMic" aria-label="Microphone — tap to mute or unmute, long press for quick chat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>MIC<small id="micModeLbl">TEAM</small></button>
+<button class="touch tbtn" id="btnUse" aria-label="Plant or defuse the bomb, or open the buy menu">USE</button>
+<button class="touch tbtn" id="btnSwap" aria-label="Swap weapon — primary gun or pistol">SWAP<small>WEAPON</small></button>
 <div id="zoomCtl" aria-label="Scope zoom adjust"><div class="zoomPlus">+</div><div id="zoomTrack"><div id="zoomThumb"></div></div><div class="zoomMinus">−</div><div id="zoomVal">4.0×</div></div>
 
 <div id="buyMenu" role="dialog" aria-label="Buy menu"><div class="buyCard">
   <div class="buyHead"><h2>BUY <em>MENU</em></h2><span id="buyTimer"></span><span id="buyMoney">$800</span></div>
   <div class="buyGrid" id="buyGrid"></div>
-  <button class="bigBtn" id="buyClose">DONE — B / TAP TO CLOSE</button>
+  <button class="bigBtn" id="buyClose">DONE — CLOSE BUY MENU</button>
 </div></div>
 <div id="pingWheel" role="dialog" aria-label="Ping type">
   <button data-ping="enemy" style="border-color:#ff4030;color:#ff8a75">◆ ENEMY</button>
@@ -1045,20 +1312,20 @@ window.__spSave=(function(){
 <div class="overlay" id="menu">
   <div class="card">
     <div class="menuLeft">
-    <div class="kicker">TACTICAL OPS · DESERT TOWN · LANDSCAPE ONLY</div>
+    <div class="kicker">TACTICAL OPS · DESERT TOWN</div>
     <h1>STRIKE<em>POINT</em></h1>
-    <p class="mission">Mirage-inspired desert town, one map, three lanes: A PALACE west via A RAMP, MID WINDOW + CONNECTOR centre, B APARTMENTS east via MARKET and B SHORT. Catwalk, underpass, arches, market stalls, rooftop bridges, two ziplines, random loot every match. Tap the minimap for the full map. Landscape only, sound on.</p>
+    <p class="mission">Mirage-inspired desert town: A PALACE west, MID WINDOW centre, B APARTMENTS east. Tap the minimap to open the full map. Landscape only, sound on.</p>
     <div class="ctrlGrid">
       <div><b>MOVE</b> — left stick / WASD</div>
       <div><b>AIM</b> — drag / gyro / mouse</div>
-      <div><b>FIRE · ADS</b> — FIRE and ADS buttons</div>
+      <div><b>FIRE · AIM</b> — FIRE button, AIM to aim down sights</div>
       <div><b>SPRINT · SLIDE</b> — tap SPRINT, CROUCH while sprinting</div>
       <div><b>PEEK</b> — hold PEEK to lean (Q / E)</div>
       <div><b>GRENADE · HEAL</b> — FRAG / MEDKIT, long-press to switch</div>
-      <div><b>ZIPLINE · VAULT</b> — JUMP at a cable or low cover</div>
-      <div><b>MAP</b> — tap the minimap, MAP button or M for the full map</div>
-      <div><b>SEARCH &amp; DESTROY</b> — buy menu (B), plant/defuse (hold E / USE), economy, half-time switch</div>
-      <div><b>PING · VOICE</b> — PING marks for your team; MIC: open mic / team / push-to-talk in Settings</div>
+      <div class="hideCompact"><b>ZIPLINE · VAULT</b> — JUMP at a cable or low cover</div>
+      <div><b>MAP</b> — tap the minimap (or press M) to open the full map</div>
+      <div class="hideCompact"><b>SEARCH &amp; DESTROY</b> — buy menu, plant/defuse, economy, half-time switch</div>
+      <div><b>PING · VOICE</b> — PING marks for your team; tap MIC to mute/unmute, long-press MIC for quick chat</div>
       <div><b>PAUSE ❚❚</b> — settings, layout, exit</div>
     </div>
     </div>
@@ -1067,7 +1334,8 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 59 · bug &amp; glitch fix pass — S&amp;D economy/buy/plant, ping + voice, gamepad, minimap, HUD · Search &amp; Destroy · full arsenal · open-mic voice · Tap minimap for full map</div>
+    <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
+    <div id="gyroStatus">build 60 · mobile HUD pass · working MIC · tap the minimap for the full map</div>
     </div>
   </div>
 </div>
@@ -1111,7 +1379,7 @@ window.__spSave=(function(){
         <button class="mpChip" data-voice="open">OPEN MIC · ANYONE</button>
         <button class="mpChip on" data-voice="team">TEAM ONLY</button>
         <button class="mpChip" data-voice="ptt">PUSH-TO-TALK</button>
-        <button class="mpChip" data-voice="off">OFF / MUTE</button>
+        <button class="mpChip" data-voice="off">OFF (MUTED)</button>
       </div>
     </div>
     <div id="mpMatchRow" style="display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap">
@@ -1246,7 +1514,7 @@ window.__spSave=(function(){
           <div class="mpLbl">GYRO AIM</div>
           <button class="ghostBtn" id="gyroBtn" aria-pressed="false">GYRO AIM: OFF</button>
           <button class="ghostBtn" id="gyroRecalBtn">RECALIBRATE GYRO</button>
-          <div class="sensRow"><span>GYRO SENS</span><input type="range" id="gyroSens" min="40" max="200" value="100" aria-label="Gyro sensitivity"><span id="gyroSensVal">1.0×</span></div>
+          <div class="sensRow"><span>GYRO SENSITIVITY</span><input type="range" id="gyroSens" min="40" max="200" value="100" aria-label="Gyro sensitivity"><span id="gyroSensVal">1.0×</span></div>
           <div class="setNote" id="settingsGyroStatus">Turn gyro on once and the game remembers it every time you open it. Tilt and turn your phone to aim; it calibrates when you deploy.</div>
         </div>
         <div class="setSec">
@@ -1256,7 +1524,7 @@ window.__spSave=(function(){
             <button class="setChip" data-quality="low">LOW</button>
             <button class="setChip" data-quality="medium">MEDIUM</button>
             <button class="setChip" data-quality="high">HIGH</button>
-            <button class="setChip" data-quality="ultra">ULTRA (MAX)</button>
+            <button class="setChip" data-quality="ultra">ULTRA</button>
           </div>
           <div class="setNote" id="qualityNote">ADAPTIVE raises and lowers quality by itself to hold a smooth frame rate. LOW–ULTRA lock a fixed quality; ULTRA is maximum resolution and detail.</div>
           <div class="mpLbl sub">FPS LOCK</div>
@@ -1268,22 +1536,22 @@ window.__spSave=(function(){
           </div>
           <div class="setNote">Your screen caps the real frame rate — 120 needs a 120Hz display (e.g. iPhone ProMotion); most phones top out at 60. A lock above your screen rate behaves like UNLIMITED.</div>
           <button class="ghostBtn" id="aaBtn" aria-pressed="false">ANTI-ALIASING: OFF</button>
-          <div class="mpLbl sub">SCOPE VIEW (2×–8×)</div>
+          <div class="mpLbl sub">SCOPE VIEW (2× TO 8× SCOPES)</div>
           <div class="setChips" id="scopeViewChips" role="group" aria-label="Scope view mode">
-            <button class="setChip on" data-scope-view="full">FULL · PUBG</button>
-            <button class="setChip" data-scope-view="fast">FAST · FPS</button>
+            <button class="setChip on" data-scope-view="full">FULL (PUBG STYLE)</button>
+            <button class="setChip" data-scope-view="fast">FAST (SMOOTHER)</button>
           </div>
           <div class="setNote" id="scopeViewNote">FULL renders the blurred surroundings around the lens like PUBG Mobile (two passes). FAST renders the scope in one pass with a dark surround — much steadier FPS while scoped. LOW / MEDIUM quality and deep ADAPTIVE steps use FAST automatically.</div>
-          <div class="sensRow"><span>FPP CAMERA VIEW</span><input type="range" id="fovSlider" min="80" max="103" value="80" aria-label="FPP camera view"><span class="val" id="fovVal">80 · PUBG DEFAULT</span></div>
+          <div class="sensRow"><span>CAMERA VIEW (FPP)</span><input type="range" id="fovSlider" min="80" max="103" value="80" aria-label="Camera view, first-person"><span class="val" id="fovVal">80 · PUBG DEFAULT</span></div>
         </div>
         <div class="setSec">
           <div class="mpLbl">CONTROLS + DISPLAY</div>
-          <div class="mpLbl">ADS BUTTON</div>
-          <div class="setChips" id="adsModeChips" role="group" aria-label="ADS button mode">
+          <div class="mpLbl">AIM BUTTON</div>
+          <div class="setChips" id="adsModeChips" role="group" aria-label="Aim button mode">
             <button class="setChip" data-ads-mode="hold">HOLD</button>
             <button class="setChip on" data-ads-mode="tap">TAP</button>
           </div>
-          <div class="setNote" id="adsModeNote">TAP: tap ADS to scope in, tap again to scope out. Fire and ADS only work from a touch that starts on the button itself — sliding off FIRE stops it.</div>
+          <div class="setNote" id="adsModeNote">TAP: tap AIM to aim down sights, tap again to lower the gun. FIRE and AIM only work from a touch that starts on the button itself — sliding off FIRE stops it.</div>
           <div class="mpLbl">SPRINT BUTTON</div>
           <div class="setChips" id="sprintModeChips" role="group" aria-label="Sprint button mode">
             <button class="setChip" data-sprint-mode="hold">HOLD</button>
@@ -1292,6 +1560,18 @@ window.__spSave=(function(){
           <div class="setNote" id="sprintModeNote">TOGGLE: tap SPRINT once to lock sprint on — it stays on while you move forward. Tap again, aim, fire, crouch or stop to cancel. CROUCH while sprinting slides; JUMP mid-slide launches out with the momentum. Saved on this device.</div>
           <button class="ghostBtn on" id="ambienceBtn" aria-pressed="true">AMBIENT SOUND: ON</button>
           <div class="setNote">Wind, birds, distant firefights and surface footsteps (sand, gravel, wood, concrete). Gunfire and enemy footsteps always stay on.</div>
+          <div class="mpLbl sub">VIBRATION (HAPTICS)</div>
+          <div class="setChips" id="hapticsChips" role="group" aria-label="Vibration feedback">
+            <button class="setChip on" data-haptics="on">ON</button>
+            <button class="setChip" data-haptics="off">OFF</button>
+          </div>
+          <div class="mpLbl sub">HUD TEXT SIZE</div>
+          <div class="setChips" id="hudTextChips" role="group" aria-label="HUD text size">
+            <button class="setChip" data-hud-text="small">SMALL</button>
+            <button class="setChip on" data-hud-text="standard">STANDARD</button>
+            <button class="setChip" data-hud-text="large">LARGE</button>
+          </div>
+          <div class="setNote">Larger HUD text also makes the touch buttons bigger. Fine-tune every button in CUSTOMIZE LAYOUT.</div>
           <button class="ghostBtn" id="layoutBtn">CUSTOMIZE LAYOUT</button>
           <button class="ghostBtn" id="fsBtn">⛶ FULLSCREEN</button>
           <div class="setNote">Hold the PEEK buttons (or Q / E) to lean around cover PUBG Mobile style — body tilts from the waist, gun cants with it, deep offset, and your eye stops at walls instead of clipping through them. Every button, peek included, drags to where your thumbs want it in CUSTOMIZE LAYOUT.</div>
@@ -1302,7 +1582,7 @@ window.__spSave=(function(){
           <div class="mpLbl">SENSITIVITY · CAMERA + GYRO FOR EVERY SCOPE</div>
           <div class="setNote">100% is the tuned default for that scope — higher magnification aims slower, PUBG Mobile style, and kicks harder when you fire.</div>
           <div id="sensRows"></div>
-          <div class="menuBtnRow"><button class="ghostBtn" id="sensReset">RESET 100%</button></div>
+          <div class="menuBtnRow"><button class="ghostBtn" id="sensReset">RESET SENSITIVITY</button></div>
         </div>
         <div class="setSec">
           <div class="mpLbl">BOT DIFFICULTY · SOLO WAVES</div>
@@ -1326,9 +1606,9 @@ window.__spSave=(function(){
             <button class="setChip" data-voice="open">OPEN MIC · ANYONE</button>
             <button class="setChip on" data-voice="team">TEAM ONLY</button>
             <button class="setChip" data-voice="ptt">PUSH-TO-TALK</button>
-            <button class="setChip" data-voice="off">OFF / MUTE</button>
+            <button class="setChip" data-voice="off">OFF (MUTED)</button>
           </div>
-          <div class="setNote" id="voiceNote">OPEN MIC: everyone in the room hears you, enemies too. TEAM ONLY: just your team. PUSH-TO-TALK: hold the MIC button (or V) to talk to everyone. Voice uses a direct phone-to-phone audio link when possible; if that is blocked, quick-chat and text chat still work. Saved on this device, applies live.</div>
+          <div class="setNote" id="voiceNote">OPEN MIC: everyone in the room hears you, enemies too. TEAM ONLY: just your team. In both, tap the MIC button to mute or unmute yourself — the button shows LIVE or MUTED and glows while you speak. PUSH-TO-TALK: hold the MIC button (or V) to talk. Long-press MIC for quick chat. Voice uses a direct phone-to-phone audio link when possible; if that is blocked, quick chat and text chat still work. Saved on this device, applies live.</div>
         </div>
         <div class="setSec">
           <div class="mpLbl">ACHIEVEMENTS · PROFILE</div>
@@ -1378,11 +1658,12 @@ window.__spSave=(function(){
 </div>
 
 <div id="layoutEditor" aria-label="Customize layout">
+  <div id="layoutGuideV"></div><div id="layoutGuideH"></div>
   <div class="layoutPanel" id="layoutPanel">
     <div class="layoutHead" title="Drag to move this panel">
       <div>
         <div class="kicker">⠿ CUSTOMIZE LAYOUT</div>
-        <div class="layoutHint">Drag controls to place them · tap one to resize · drag this header to move the panel · auto-saves</div>
+        <div class="layoutHint">Drag a control to place it (it snaps to the centre lines) · tap one, then use SIZE and OPACITY · red outline means it overlaps another control · auto-saves</div>
       </div>
       <div class="layoutHeadBtns">
         <button class="layoutMin" id="layoutMin" aria-label="Minimize customization panel">− MINIMIZE</button>
@@ -1399,7 +1680,7 @@ window.__spSave=(function(){
       <button class="layoutChip" data-preset="default">DEFAULT</button>
       <button class="layoutChip" data-preset="three">3-FINGER</button>
       <button class="layoutChip" data-preset="claw">4-FINGER CLAW</button>
-      <button class="layoutChip" id="layoutReset">RESET ALL</button>
+      <button class="layoutChip" id="layoutReset">RESET LAYOUT</button>
       <button class="layoutChip" id="layoutSettingsBtn">⚙ SETTINGS</button>
     </div>
   </div>
@@ -1436,15 +1717,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=59'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=60'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=59',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=59',size:452788,name:'game files'}
+    {src:'assets/three.min.js?v=60',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=60',size:459935,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1635,7 +1916,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var targets=[
     {id:'joyBase',label:'MOVE JOYSTICK'},
     {id:'btnFire',label:'FIRE BUTTON'},
-    {id:'btnAds',label:'ADS BUTTON'},
+    {id:'btnAds',label:'AIM BUTTON'},
     {id:'btnReload',label:'RELOAD BUTTON'},
     {id:'btnJump',label:'JUMP BUTTON'},
     {id:'btnCrouch',label:'CROUCH BUTTON'},
@@ -1644,7 +1925,6 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {id:'btnPeekR',label:'PEEK RIGHT BUTTON'},
     {id:'btnGrenade',label:'GRENADE BUTTON'},
     {id:'btnHeal',label:'MEDKIT / REVIVE BUTTON'},
-    {id:'btnMap',label:'MAP BUTTON'},
     {id:'btnPing',label:'PING BUTTON'},
     {id:'btnMic',label:'MIC BUTTON'},
     {id:'btnUse',label:'USE / PLANT BUTTON'},
@@ -1656,6 +1936,12 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {id:'scoreBox',label:'SCORE'}
   ];
   var state={},selectedId='btnFire',drag=null;
+  /* build 60: the MAP button is gone (tap the minimap instead) —
+     migrate saved layouts by dropping its entry for good */
+  var layoutMigrated=false;
+  if(savedLayout&&savedLayout.targets&&savedLayout.targets.btnMap){
+    delete savedLayout.targets.btnMap;layoutMigrated=true;
+  }
   /* restore the saved layout + camera view (build 30) */
   var savedLayout=(window.__spSave&&window.__spSave.slice('layout'))||null;
   if(savedLayout&&savedLayout.targets){
@@ -1744,6 +2030,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   targets.forEach(function(t){el(t.id).classList.add('layoutTarget');});
   select(selectedId);
   applyAll(); /* saved positions from the first frame */
+  if(layoutMigrated)saveLayout();
   (function deOverlap(){
     function rectsOverlap(a,b){
       var r1=el(a).getBoundingClientRect(),r2=el(b).getBoundingClientRect();
@@ -1798,8 +2085,53 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         b.classList.toggle('on',b.getAttribute('data-ads-mode')==='hold');
       });
     var amn=el('adsModeNote');
-    if(amn)amn.textContent='HOLD: hold ADS to stay scoped, release (or slide off the button) to scope out. Fire and ADS only work from a touch that starts on the button itself.';
+    if(amn)amn.textContent='HOLD: hold AIM to stay aimed down sights, release (or slide off the button) to lower the gun. FIRE and AIM only work from a touch that starts on the button itself.';
   }
+  /* build 60: vibration + HUD text size reflect before game.js loads */
+  window.__spHaptics=!(savedControls&&savedControls.haptics===false);
+  window.__spHudText=(savedControls&&
+    ['small','standard','large'].indexOf(savedControls.hudText)>=0)?
+    savedControls.hudText:'standard';
+  document.body.setAttribute('data-hud-text',window.__spHudText);
+  function syncTouchChips(){
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-haptics]'),function(b){
+        b.classList.toggle('on',
+          (b.getAttribute('data-haptics')==='on')===window.__spHaptics);
+      });
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-hud-text]'),function(b){
+        b.classList.toggle('on',
+          b.getAttribute('data-hud-text')===window.__spHudText);
+      });
+  }
+  function saveTouchPrefs(){
+    if(!window.__spSave)return;
+    var c=window.__spSave.slice('controls')||{};
+    c.haptics=window.__spHaptics;c.hudText=window.__spHudText;
+    window.__spSave.save('controls',c);
+  }
+  Array.prototype.forEach.call(
+    document.querySelectorAll('[data-haptics]'),function(b){
+      b.addEventListener('click',function(){
+        window.__spHaptics=b.getAttribute('data-haptics')==='on';
+        syncTouchChips();saveTouchPrefs();
+        if(window.__setHaptics)window.__setHaptics(window.__spHaptics);
+        if(window.__spHaptics&&navigator.vibrate)
+          try{navigator.vibrate(15);}catch(e){}
+      });
+    });
+  Array.prototype.forEach.call(
+    document.querySelectorAll('[data-hud-text]'),function(b){
+      b.addEventListener('click',function(){
+        window.__spHudText=b.getAttribute('data-hud-text');
+        document.body.setAttribute('data-hud-text',window.__spHudText);
+        syncTouchChips();saveTouchPrefs();
+        if(window.__setHudText)window.__setHudText(window.__spHudText);
+        applyAll();
+      });
+    });
+  syncTouchChips();
   /* saved SPRINT button mode (build 49) reflects before game.js loads */
   if(savedControls&&savedControls.sprintMode==='hold'){
     Array.prototype.forEach.call(
@@ -1828,18 +2160,45 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       }
     }
   });
+  var guideV=el('layoutGuideV'),guideH=el('layoutGuideH');
+  function markOverlap(id){
+    var r1=el(id).getBoundingClientRect(),hit=false;
+    targets.forEach(function(t){
+      if(t.id===id)return;
+      var r2=el(t.id).getBoundingClientRect();
+      if(r2.width&&r1.left<r2.right-4&&r1.right>r2.left+4&&
+         r1.top<r2.bottom-4&&r1.bottom>r2.top+4)hit=true;
+    });
+    el(id).classList.toggle('layoutOverlap',hit);
+  }
   editor.addEventListener('pointermove',function(e){
     if(!drag)return;
     var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+    /* a tap selects without nudging: movement starts after 6px */
+    if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<6)return;
+    drag.moved=true;
     /* screen delta -> stage delta under the 90deg rotation: (dx,dy)->(dy,-dx) */
     if(virtual()){var t=dx;dx=dy;dy=-t;}
     var st=ensure(drag.id),W=stageW(),H=stageH();
     st.x=clamp(drag.x+dx/W,26/W,1-26/W);
     st.y=clamp(drag.y+dy/H,26/H,1-26/H);
+    /* snap to the stage centre lines, with guides */
+    var snapX=Math.abs(st.x-0.5)<0.014,snapY=Math.abs(st.y-0.5)<0.02;
+    if(snapX)st.x=0.5;
+    if(snapY)st.y=0.5;
+    if(guideV)guideV.style.display=snapX?'block':'none';
+    if(guideH)guideH.style.display=snapY?'block':'none';
     apply(drag.id);
+    markOverlap(drag.id);
     e.preventDefault();
   });
-  function endDrag(){if(drag)saveLayout();drag=null;}
+  function endDrag(){
+    if(drag&&drag.moved)saveLayout();
+    if(drag)el(drag.id).classList.remove('layoutOverlap');
+    if(guideV)guideV.style.display='none';
+    if(guideH)guideH.style.display='none';
+    drag=null;
+  }
   editor.addEventListener('pointerup',endDrag);
   editor.addEventListener('pointercancel',endDrag);
 
@@ -1966,7 +2325,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       apply(id);
     });
   }
-  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnSprint','btnPeekL','btnPeekR','btnGrenade','btnHeal','btnMap','btnPing','btnMic','btnUse','btnSwap'];
+  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnSprint','btnPeekL','btnPeekR','btnGrenade','btnHeal','btnPing','btnMic','btnUse','btnSwap'];
   var presets={
     'default':function(){resetIds(touchIds);},
     'three':function(){
@@ -1981,9 +2340,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setPos('btnPeekR',0.58,0.17,1);
       setPos('btnGrenade',0.64,0.36,1);
       setPos('btnHeal',0.64,0.20,1);
-      setPos('btnMap',0.185,0.14,1);
-      setPos('btnPing',0.30,0.12,1);
-      setPos('btnMic',0.375,0.12,1);
+      setPos('btnPing',0.155,0.10,1);
+      setPos('btnMic',0.155,0.24,1);
       setPos('btnSwap',0.755,0.38,1);
       setPos('btnUse',0.64,0.52,1);
     },
@@ -1999,9 +2357,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setPos('btnPeekR',0.65,0.19,1);
       setPos('btnGrenade',0.76,0.62,1);
       setPos('btnHeal',0.76,0.44,1);
-      setPos('btnMap',0.185,0.14,1);
-      setPos('btnPing',0.30,0.12,1);
-      setPos('btnMic',0.375,0.12,1);
+      setPos('btnPing',0.155,0.10,1);
+      setPos('btnMic',0.155,0.24,1);
       setPos('btnSwap',0.76,0.26,1);
       setPos('btnUse',0.64,0.44,1);
     }
