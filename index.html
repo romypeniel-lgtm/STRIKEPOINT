@@ -783,7 +783,7 @@ window.__spSave=(function(){
       <div><b>MOVE</b> — WASD / left stick</div>
       <div><b>AIM</b> — mouse / drag / gyro</div>
       <div><b>FIRE</b> — hold click / FIRE</div>
-      <div><b>ADS</b> — right-click / ADS</div>
+      <div><b>ADS</b> — right-click / ADS button (HOLD or TAP in SETTINGS)</div>
       <div><b>PEEK</b> — hold Q / E or PEEK buttons</div>
       <div><b>CROUCH</b> — C / CROUCH button, steadier aim</div>
       <div><b>ZOOM</b> — slider / wheel / Z in scope</div>
@@ -796,7 +796,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 37 · BIGGER LEAN / PEEK (DEEPER OFFSET + ROLL, EYE STOPS AT WALLS) · NO GRASS INSIDE BUILDINGS · PEEK + SCOPE ACCURATE (SIGHT STAYS DEAD CENTRE WHILE LEANING) · DOORS CLEAR IN EVERY BUILDING · ROOFTOP FLICKER FIXED · ⛶ FULLSCREEN ON THE HOME WINDOW · PEEK / LEAN LEFT + RIGHT (HOLD) · ALL SETTINGS IN THE ⚙ SETTINGS WINDOW · GYRO ON/OFF REMEMBERED EVERY OPEN · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER · NO SHADOWS · REALISTIC 3D GRASS · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">build 38 · PUBG-STYLE PEEK TILT (WAIST-PIVOT ARC + GUN CANT) · ADS BUTTON HOLD OR TAP IN ⚙ SETTINGS · FIRE + ADS ONLY WORK ON THE BUTTON ITSELF (SLIDING OFF STOPS THEM) · BIGGER LEAN / PEEK (EYE STOPS AT WALLS) · NO GRASS INSIDE BUILDINGS · PEEK + SCOPE ACCURATE (SIGHT STAYS DEAD CENTRE WHILE LEANING) · DOORS CLEAR IN EVERY BUILDING · ROOFTOP FLICKER FIXED · ⛶ FULLSCREEN ON THE HOME WINDOW · PEEK / LEAN LEFT + RIGHT (HOLD) · ALL SETTINGS IN THE ⚙ SETTINGS WINDOW · GYRO ON/OFF REMEMBERED EVERY OPEN · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER · NO SHADOWS · REALISTIC 3D GRASS · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · 5 GUNS · SCOPES TO 4×/8×</div>
     </div>
   </div>
 </div>
@@ -971,9 +971,15 @@ window.__spSave=(function(){
         </div>
         <div class="setSec">
           <div class="mpLbl">CONTROLS + DISPLAY</div>
+          <div class="mpLbl">ADS BUTTON</div>
+          <div class="setChips" id="adsModeChips" role="group" aria-label="ADS button mode">
+            <button class="setChip" data-ads-mode="hold">HOLD</button>
+            <button class="setChip on" data-ads-mode="tap">TAP</button>
+          </div>
+          <div class="setNote" id="adsModeNote">TAP: tap ADS to scope in, tap again to scope out. Fire and ADS only work from a touch that starts on the button itself — sliding off FIRE stops it.</div>
           <button class="ghostBtn" id="layoutBtn">CUSTOMIZE LAYOUT</button>
           <button class="ghostBtn" id="fsBtn">⛶ FULLSCREEN</button>
-          <div class="setNote">Hold ◀ PEEK / PEEK ▶ (or Q / E) to lean further around cover — deep offset and roll, and your eye stops at walls instead of clipping through them. Every button, peek included, drags to where your thumbs want it in CUSTOMIZE LAYOUT.</div>
+          <div class="setNote">Hold ◀ PEEK / PEEK ▶ (or Q / E) to lean around cover PUBG Mobile style — body tilts from the waist, gun cants with it, deep offset, and your eye stops at walls instead of clipping through them. Every button, peek included, drags to where your thumbs want it in CUSTOMIZE LAYOUT.</div>
         </div>
       </div>
       <div>
@@ -1078,15 +1084,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=34'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=38'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=37',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=37',size:207891,name:'game files'}
+    {src:'assets/three.min.js?v=38',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=38',size:210766,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1394,6 +1400,16 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       document.querySelectorAll('[data-fps]'),function(b){
         b.classList.toggle('on',+b.getAttribute('data-fps')===fps);
       });
+  }
+  /* saved ADS button mode (build 38) reflects before game.js loads */
+  var savedControls=(window.__spSave&&window.__spSave.slice('controls'))||null;
+  if(savedControls&&savedControls.adsMode==='hold'){
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-ads-mode]'),function(b){
+        b.classList.toggle('on',b.getAttribute('data-ads-mode')==='hold');
+      });
+    var amn=el('adsModeNote');
+    if(amn)amn.textContent='HOLD: hold ADS to stay scoped, release (or slide off the button) to scope out. Fire and ADS only work from a touch that starts on the button itself.';
   }
 
   editor.addEventListener('pointerdown',function(e){
