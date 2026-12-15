@@ -723,7 +723,7 @@ window.__spSave=(function(){
     <div class="menuBtnRow menuBtnRow2"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button><button class="ghostBtn" id="sensBtn">SENSITIVITY</button></div>
     <div class="menuBtnRow menuBtnRow3"><button class="ghostBtn on" id="adaptiveBtn" aria-pressed="true">ADAPTIVE QUALITY: ON</button><button class="ghostBtn" id="aaBtn" aria-pressed="false">ANTI-ALIASING: OFF</button></div>
     <div class="sensRow"><span>GYRO SENS</span><input type="range" id="gyroSens" min="40" max="200" value="100"><span id="gyroSensVal">1.0×</span></div>
-    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 31 · MINIMIZABLE LAYOUT PANEL · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER CUSTOMIZATION · NO SHADOWS · REALISTIC 3D GRASS · ADAPTIVE QUALITY + ANTI-ALIASING TOGGLES · DETAILED 3D + PBR TEXTURES · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · SMOOTH STAIRS · FPS BOOST · CROUCH + ROOFTOPS · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 32 · WINDOW + DOOR GLASS/FRAME GLITCH FIXED (INSIDE + OUTSIDE) · MINIMIZABLE LAYOUT PANEL · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER CUSTOMIZATION · NO SHADOWS · REALISTIC 3D GRASS · ADAPTIVE QUALITY + ANTI-ALIASING TOGGLES · DETAILED 3D + PBR TEXTURES · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · SMOOTH STAIRS · FPS BOOST · CROUCH + ROOFTOPS · 5 GUNS · SCOPES TO 4×/8×</div>
   </div>
 </div>
 
@@ -962,8 +962,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=31',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=31',size:198746,name:'game files'}
+    {src:'assets/three.min.js?v=32',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=32',size:200281,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
