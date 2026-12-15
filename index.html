@@ -92,6 +92,25 @@ button{font-family:inherit;cursor:pointer}
 #btnHeal{right:292px;bottom:calc(166px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:58px;height:58px;font-size:10px;flex-direction:column;line-height:1.15}
 #btnGrenade small,#btnHeal small{font-size:13px}
 #btnHeal.revive{border-color:#ffb320;background:rgba(120,80,10,.55)}
+/* build 42 gameplay HUD */
+#btnBreath{right:292px;bottom:calc(236px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:58px;height:58px;font-size:9.5px;flex-direction:column;line-height:1.15;opacity:.45}
+#btnBreath.ready{opacity:1}
+#btnBreath.on{border-color:#7ee787;background:rgba(30,90,40,.55)}
+#compassPings{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cping{position:absolute;top:1px;width:0;height:0;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid #ff4030;filter:drop-shadow(0 1px 2px #000)}
+#streakBox{left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.18em;font-size:15px;color:#ffd98a;text-shadow:0 2px 5px #000;text-align:center;display:none}
+#zoneWarn{left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.2em;font-size:16px;color:#ff8a75;text-shadow:0 2px 5px #000;text-align:center;display:none}
+#respawnPanel{left:50%;bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);text-align:center;display:none;z-index:9;pointer-events:auto;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif}
+#respawnPanel .rpLbl{font-weight:800;letter-spacing:.22em;color:#ffd98a;text-shadow:0 2px 5px #000;margin-bottom:6px;font-size:14px}
+#respawnPanel button{pointer-events:auto;background:rgba(10,14,10,.72);color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:9px 13px;margin:0 4px;font-family:inherit;font-weight:800;letter-spacing:.12em;font-size:14px;cursor:pointer}
+#respawnPanel button.on{border-color:#ffb320;color:#ffb320;background:rgba(120,80,10,.55)}
+#ammoBox.low .ammo{animation:lowPulse .55s infinite alternate}
+@keyframes lowPulse{from{opacity:.55}to{opacity:1}}
+#healthBox.low .row{color:#ff5a45;animation:lowPulse .55s infinite alternate}
+.statsGrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em}
+.statsGrid b{color:#ffb320;float:right}
+.chalRow{display:flex;justify-content:space-between;gap:10px;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:15px;font-weight:700;letter-spacing:.05em;padding:2px 0}
+.chalRow .done{color:#7ee787}
 #deathRecap{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:18px;font-weight:700;letter-spacing:.1em;color:#ffb09a;text-align:center;margin:6px 0 2px;min-height:22px}
 #killcamTag{left:50%;top:calc(84px + env(safe-area-inset-top,0px));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:17px;font-weight:800;letter-spacing:.18em;color:#ffb09a;text-shadow:0 2px 6px #000;display:none;text-align:center}
 /* ADS is PUBG Mobile red-dot style: the rifle's own sight housing in
@@ -750,7 +769,7 @@ window.__spSave=(function(){
 
 <div class="hud" id="damageVin"></div>
 <div class="hud" id="lowVin"></div>
-<div class="hud" id="compassWrap"><div id="compass"></div><div id="compassTick"></div></div>
+<div class="hud" id="compassWrap"><div id="compass"></div><div id="compassPings"></div><div id="compassTick"></div></div>
 <div class="hud" id="gyroBadge">GYRO AIM ON</div>
 <div class="hud" id="minimapWrap"><canvas id="minimap" width="236" height="236"></canvas></div>
 <div class="hud" id="waveBox"><div class="w" id="waveTxt">WAVE 1</div><div class="s" id="hostilesTxt">HOSTILES: 0</div></div>
@@ -764,6 +783,9 @@ window.__spSave=(function(){
 <div class="hud" id="hitDmg"></div>
 <div class="hud" id="teamMarkers"></div>
 <div class="hud" id="killcamTag"></div>
+<div class="hud" id="streakBox"></div>
+<div class="hud" id="zoneWarn"></div>
+<div class="hud" id="respawnPanel"><div class="rpLbl">RESPAWN AT</div><div id="spawnBtns"></div><div style="margin-top:7px"><button id="spectateBtn">SPECTATE TEAMMATE ▸</button></div></div>
 <div class="hud" id="channelBar"><span id="channelLbl">HEALING</span><div id="channelTrack"><div id="channelFill"></div></div></div>
 <div class="hud" id="scopeOverlay"><div id="scopeBlur"></div><div class="scopeLens">
 <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -800,6 +822,7 @@ window.__spSave=(function(){
 <button class="touch tbtn" id="btnPeekR" aria-label="Peek right — hold to lean"><span>▶</span>PEEK</button>
 <button class="touch tbtn" id="btnGrenade" aria-label="Throw grenade — long press to switch frag or smoke">FRAG<small>×2</small></button>
 <button class="touch tbtn" id="btnHeal" aria-label="Use medkit or revive teammate">MEDKIT<small>×2</small></button>
+<button class="touch tbtn" id="btnBreath" aria-label="Hold breath while scoped">HOLD<small>BREATH</small></button>
 <div id="zoomCtl" aria-label="Scope zoom adjust"><div class="zoomPlus">+</div><div id="zoomTrack"><div id="zoomThumb"></div></div><div class="zoomMinus">−</div><div id="zoomVal">4.0×</div></div>
 
 <div class="overlay" id="menu">
@@ -819,7 +842,8 @@ window.__spSave=(function(){
       <div><b>SPRINT · JUMP</b> — Shift · Space</div>
       <div><b>GRENADE</b> — G frag · V smoke (long-press button to switch)</div>
       <div><b>HEAL / REVIVE</b> — H medkit · tap near a downed teammate to revive</div>
-      <div><b>EXIT</b> — ← BACK / Esc · <b>RELOAD</b> R</div>
+      <div><b>EXIT</b> — ← BACK / Esc · <b>RELOAD</b> R · <b>INSPECT</b> I / long-press RELOAD</div>
+      <div><b>HOLD BREATH</b> — Shift while scoped / BREATH button · <b>VAULT</b> — JUMP at low cover</div>
       <div><b>SETTINGS</b> — gyro, graphics, sensitivity, layout</div>
     </div>
     </div>
@@ -827,7 +851,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 41 · AUDIO GLITCH FIX (PRE-RENDERED SOUNDS, VOICE LIMITS, NO NODE OVERLOAD / CLIPPING) · FRAME PACING + JITTER FIX · DISTANCE CULLING + EFFECTS BUDGET BY QUALITY · FAST SCOPE MODE IN ⚙ SETTINGS (ONE RENDER PASS) · PRELOAD / WARM-UP AT DEPLOY · HITMARKER + DAMAGE NUMBERS + DAMAGE-DIRECTION ARC · DIRECTIONAL FOOTSTEPS + GUNSHOTS · KILLCAM + DEATH RECAP · MEDKITS + HEALTH REGEN · FRAG + SMOKE GRENADES (LONG-PRESS TO SWITCH) · TEAM MARKERS THROUGH WALLS + DOWNED / REVIVE IN TEAM DEATHMATCH · PUBG-STYLE PEEK TILT · ADS HOLD OR TAP · FIRE + ADS ONLY ON THE BUTTON · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY · NO SHADOWS · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">build 42 · GOLDEN HOUR + FURNISHED INTERIORS · WEAPON SKINS IN LOADOUT (CAMO / GOLD / BLACK+GOLD / PRISM ANIMATED, FRIENDS SEE THEM) · RELOAD + INSPECT ANIMATIONS (I / LONG-PRESS RELOAD) · MATERIAL HIT EFFECTS + BULLET HOLES BY QUALITY · SWAY + HOLD BREATH · RECOIL PATTERNS · VAULTING · BOT DIFFICULTY · STATS + DAILY CHALLENGES IN ⚙ SETTINGS · KILLSTREAK UAV + CARE PACKAGE · MP ZONE CIRCLE, SPAWN CHOICE + PROTECTION, SPECTATE, MATCH LENGTH/KILL OPTIONS · FPS PROTECTION: ADAPTIVE + PRESETS GATE EFFECTS, MERGED + CULLED INTERIORS · AUDIO + FRAME PACING FIXES KEPT · SETTINGS AUTO-SAVE · 5 GUNS · SCOPES TO 4×/8×</div>
     </div>
   </div>
 </div>
@@ -862,6 +886,19 @@ window.__spSave=(function(){
       <div class="chipRow">
         <button class="mpChip on" id="mpModeFfa">FREE FOR ALL</button>
         <button class="mpChip" id="mpModeTdm">TEAM DEATHMATCH</button>
+      </div>
+    </div>
+    <div id="mpMatchRow" style="display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap">
+      <span class="mpLbl" style="margin:0">MATCH</span>
+      <div class="chipRow" id="mpDurChips" role="group" aria-label="Match length">
+        <button class="mpChip" data-dur="180">3 MIN</button>
+        <button class="mpChip on" data-dur="300">5 MIN</button>
+        <button class="mpChip" data-dur="480">8 MIN</button>
+      </div>
+      <div class="chipRow" id="mpKillChips" role="group" aria-label="Kill target">
+        <button class="mpChip" data-kills="10">FIRST TO 10</button>
+        <button class="mpChip on" data-kills="20">FIRST TO 20</button>
+        <button class="mpChip" data-kills="30">FIRST TO 30</button>
       </div>
     </div>
     <div id="mpChoose">
@@ -911,7 +948,7 @@ window.__spSave=(function(){
       <button class="ghostBtn" id="mpSettingsBtn">⚙ SETTINGS</button>
       <button class="ghostBtn" id="mpLeave">BACK</button>
     </div>
-    <div class="mpNote">First to 20 kills, or most in 5 minutes, wins. Internet is needed to connect, then phones talk directly to each other — same WiFi or anywhere. No account, no sign-up.</div>
+    <div class="mpNote">Host picks match length and kill target above. The zone circle shrinks as the match goes on — stay inside it. First to the kill target, or most kills when time runs out, wins. Internet is needed to connect, then phones talk directly to each other — same WiFi or anywhere. No account, no sign-up.</div>
   </div>
 </div>
 
@@ -950,6 +987,7 @@ window.__spSave=(function(){
           <div><div class="mpLbl">MUZZLE</div><div class="loChips" id="loMuzzle"></div></div>
           <div><div class="mpLbl">GRIP</div><div class="loChips" id="loGrip"></div></div>
           <div><div class="mpLbl">MAGAZINE + STOCK</div><div class="loChips" id="loMagStock"></div></div>
+          <div style="grid-column:1/-1"><div class="mpLbl">WEAPON SKIN · SAVED PER GUN · FRIENDS SEE IT IN MULTIPLAYER</div><div class="loChips" id="loSkin"></div></div>
         </div>
       </div>
       <div class="loSide">
@@ -1026,6 +1064,22 @@ window.__spSave=(function(){
           <div class="setNote">100% is the tuned default for that scope — higher magnification aims slower, PUBG Mobile style, and kicks harder when you fire.</div>
           <div id="sensRows"></div>
           <div class="menuBtnRow"><button class="ghostBtn" id="sensReset">RESET 100%</button></div>
+        </div>
+        <div class="setSec">
+          <div class="mpLbl">BOT DIFFICULTY · SOLO WAVES</div>
+          <div class="setChips" id="diffChips" role="group" aria-label="Bot difficulty">
+            <button class="setChip" data-diff="easy">EASY</button>
+            <button class="setChip on" data-diff="normal">NORMAL</button>
+            <button class="setChip" data-diff="hard">HARD</button>
+            <button class="setChip" data-diff="veteran">VETERAN</button>
+          </div>
+          <div class="setNote" id="diffNote">NORMAL is the tuned default. Harder bots are tougher, faster and shoot straighter — and pay more score.</div>
+        </div>
+        <div class="setSec">
+          <div class="mpLbl">YOUR STATS · SAVED ON THIS DEVICE</div>
+          <div class="statsGrid" id="statsGrid"></div>
+          <div class="mpLbl sub">DAILY CHALLENGES</div>
+          <div id="chalList"></div>
         </div>
         <div class="setSec">
           <div class="mpLbl">SAVED DATA</div>
@@ -1122,15 +1176,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=41'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=42'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=41',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=41',size:238214,name:'game files'}
+    {src:'assets/three.min.js?v=42',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=42',size:277697,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1329,6 +1383,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {id:'btnPeekR',label:'PEEK RIGHT BUTTON'},
     {id:'btnGrenade',label:'GRENADE BUTTON'},
     {id:'btnHeal',label:'MEDKIT / REVIVE BUTTON'},
+    {id:'btnBreath',label:'HOLD BREATH BUTTON'},
     {id:'minimapWrap',label:'MINIMAP'},
     {id:'healthBox',label:'HEALTH BAR'},
     {id:'ammoBox',label:'AMMO COUNTER'},
@@ -1613,7 +1668,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       apply(id);
     });
   }
-  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnPeekL','btnPeekR','btnGrenade','btnHeal'];
+  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnPeekL','btnPeekR','btnGrenade','btnHeal','btnBreath'];
   var presets={
     'default':function(){resetIds(touchIds);},
     'three':function(){
