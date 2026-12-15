@@ -827,7 +827,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 40 · FRAME PACING + JITTER FIX (SMOOTHED FRAME TIMES, POOLED EFFECTS, NO PER-FRAME ALLOCATIONS) · DISTANCE CULLING + EFFECTS BUDGET BY QUALITY · FAST SCOPE MODE IN ⚙ SETTINGS (ONE RENDER PASS) · PRELOAD / WARM-UP AT DEPLOY · HITMARKER + DAMAGE NUMBERS + DAMAGE-DIRECTION ARC · DIRECTIONAL FOOTSTEPS + GUNSHOTS · KILLCAM + DEATH RECAP · MEDKITS + HEALTH REGEN · FRAG + SMOKE GRENADES (LONG-PRESS TO SWITCH) · TEAM MARKERS THROUGH WALLS + DOWNED / REVIVE IN TEAM DEATHMATCH · PUBG-STYLE PEEK TILT · ADS HOLD OR TAP · FIRE + ADS ONLY ON THE BUTTON · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY · NO SHADOWS · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">build 41 · AUDIO GLITCH FIX (PRE-RENDERED SOUNDS, VOICE LIMITS, NO NODE OVERLOAD / CLIPPING) · FRAME PACING + JITTER FIX · DISTANCE CULLING + EFFECTS BUDGET BY QUALITY · FAST SCOPE MODE IN ⚙ SETTINGS (ONE RENDER PASS) · PRELOAD / WARM-UP AT DEPLOY · HITMARKER + DAMAGE NUMBERS + DAMAGE-DIRECTION ARC · DIRECTIONAL FOOTSTEPS + GUNSHOTS · KILLCAM + DEATH RECAP · MEDKITS + HEALTH REGEN · FRAG + SMOKE GRENADES (LONG-PRESS TO SWITCH) · TEAM MARKERS THROUGH WALLS + DOWNED / REVIVE IN TEAM DEATHMATCH · PUBG-STYLE PEEK TILT · ADS HOLD OR TAP · FIRE + ADS ONLY ON THE BUTTON · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY · NO SHADOWS · 5 GUNS · SCOPES TO 4×/8×</div>
     </div>
   </div>
 </div>
@@ -1122,15 +1122,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=39'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=41'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=40',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=40',size:234661,name:'game files'}
+    {src:'assets/three.min.js?v=41',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=41',size:238214,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
