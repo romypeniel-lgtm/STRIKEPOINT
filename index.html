@@ -405,13 +405,26 @@ body.virtualLandscape #fsBtnHud{top:calc(88px + env(safe-area-inset-right,0px));
 body.virtualLandscape #backBtn{top:calc(140px + env(safe-area-inset-right,0px));left:calc(10px + env(safe-area-inset-top,0px));width:80px;height:40px;font-size:14.5px}
 body.virtualLandscape .layoutPanel{width:min(660px,calc(100% - 24px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));left:calc(50% - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))/2);top:calc(10px + env(safe-area-inset-right,0px));padding:8px 12px 10px}
 body.virtualLandscape .layoutHint{font-size:12px}
-/* magnified scope (2x-8x): circular lens, black surround, fine
-   reticle. Red dot / holo / iron keep the 3D sight, no overlay. */
+/* magnified scope (2x-8x), PUBG Mobile style (build 26): the game
+   dual-renders — unzoomed surroundings outside the lens, magnified
+   view stencil-clipped inside it — so the background stays VISIBLE
+   around the scope, blurred and dimmed, never solid black. The blur
+   layer below masks itself to outside the lens circle; the canvas
+   pass adds the dim + rim shadow. Red dot / holo / iron keep the
+   3D sight, no overlay. HUD sits above the blur so it stays sharp. */
+.hud{z-index:7}
+#damageVin,#lowVin{z-index:4}
 #scopeOverlay{inset:0;z-index:6;display:none;opacity:0}
+#scopeBlur{position:absolute;inset:0;pointer-events:none;
+  -webkit-backdrop-filter:blur(7px) brightness(.86) saturate(.85);
+  backdrop-filter:blur(7px) brightness(.86) saturate(.85);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--lens,70vh)/2 - 2px),#000 calc(var(--lens,70vh)/2 + 12px));
+  mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--lens,70vh)/2 - 2px),#000 calc(var(--lens,70vh)/2 + 12px))}
+body.scopeNoBlur #scopeBlur{display:none}
 .scopeLens{position:absolute;left:50%;top:50%;width:var(--lens,70vh);height:var(--lens,70vh);
   transform:translate(-50%,-50%);border-radius:50%;
-  box-shadow:0 0 0 200vmax rgba(0,0,0,.97),inset 0 0 60px rgba(0,0,0,.55);
-  border:3px solid #101214;outline:1px solid rgba(255,255,255,.14)}
+  box-shadow:0 0 0 3px rgba(12,14,16,.55),0 0 38px rgba(0,0,0,.38),inset 0 0 46px rgba(0,0,0,.34);
+  border:3px solid rgba(10,12,14,.92);outline:1px solid rgba(255,255,255,.10)}
 .scopeLens svg{position:absolute;inset:0;width:100%;height:100%}
 #scopeMag{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);
   font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:22px;font-weight:800;
@@ -557,20 +570,22 @@ window.__virtualLandscape=true;
 <div class="hud" id="ammoBox"><div class="gun" id="gunName">M4A1 · AUTO · RED DOT</div><div class="ammo"><span id="ammoTxt">30</span><small> / <span id="reserveTxt">180</span></small></div><div id="reloadHint"></div></div>
 <div class="hud" id="crosshair"><span class="t"></span><span class="b"></span><span class="l"></span><span class="r"></span><span class="dot"></span></div>
 <div class="hud" id="hitmarker"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
-<div class="hud" id="scopeOverlay"><div class="scopeLens">
+<div class="hud" id="scopeOverlay"><div id="scopeBlur"></div><div class="scopeLens">
 <svg viewBox="0 0 100 100" aria-hidden="true">
-<line x1="0" y1="50" x2="100" y2="50" stroke="rgba(10,10,10,.85)" stroke-width="0.35"/>
-<line x1="50" y1="0" x2="50" y2="100" stroke="rgba(10,10,10,.85)" stroke-width="0.35"/>
-<line x1="0" y1="50" x2="30" y2="50" stroke="#0a0a0a" stroke-width="1.1"/>
-<line x1="70" y1="50" x2="100" y2="50" stroke="#0a0a0a" stroke-width="1.1"/>
-<line x1="50" y1="0" x2="50" y2="30" stroke="#0a0a0a" stroke-width="1.1"/>
-<line x1="50" y1="70" x2="50" y2="100" stroke="#0a0a0a" stroke-width="1.1"/>
-<g fill="#0a0a0a">
-<circle cx="40" cy="50" r="0.55"/><circle cx="60" cy="50" r="0.55"/>
-<circle cx="50" cy="40" r="0.55"/><circle cx="50" cy="60" r="0.55"/>
-<circle cx="50" cy="70" r="0.55"/><circle cx="50" cy="80" r="0.55"/>
+<line x1="2" y1="50" x2="98" y2="50" stroke="rgba(8,10,10,.78)" stroke-width="0.28"/>
+<line x1="50" y1="2" x2="50" y2="98" stroke="rgba(8,10,10,.78)" stroke-width="0.28"/>
+<line x1="2" y1="50" x2="34" y2="50" stroke="#080a0a" stroke-width="0.95"/>
+<line x1="66" y1="50" x2="98" y2="50" stroke="#080a0a" stroke-width="0.95"/>
+<line x1="50" y1="2" x2="50" y2="34" stroke="#080a0a" stroke-width="0.95"/>
+<line x1="50" y1="66" x2="50" y2="98" stroke="#080a0a" stroke-width="0.95"/>
+<g stroke="#080a0a" stroke-width="0.4">
+<line x1="40" y1="48.6" x2="40" y2="51.4"/><line x1="60" y1="48.6" x2="60" y2="51.4"/>
+<line x1="48.6" y1="40" x2="51.4" y2="40"/><line x1="48.6" y1="60" x2="51.4" y2="60"/>
+<line x1="48.6" y1="70" x2="51.4" y2="70"/><line x1="48.6" y1="80" x2="51.4" y2="80"/>
+<line x1="45" y1="49" x2="45" y2="51"/><line x1="55" y1="49" x2="55" y2="51"/>
+<line x1="49" y1="45" x2="51" y2="45"/><line x1="49" y1="55" x2="51" y2="55"/>
 </g>
-<circle cx="50" cy="50" r="0.7" fill="#ff2012"/>
+<circle cx="50" cy="50" r="0.62" fill="#ff2012"/>
 </svg>
 <div id="scopeMag">4.0×</div>
 </div></div>
@@ -592,7 +607,7 @@ window.__virtualLandscape=true;
   <div class="card">
     <div class="kicker">TACTICAL OPS · DESERT COMPOUND · LANDSCAPE ONLY</div>
     <h1>STRIKE<em>POINT</em></h1>
-    <p class="mission">Hold the compound against waves — or tap MULTIPLAYER for a 5-digit code room. Buildings are open: fight inside, stairs to the rooftops, crouch behind cover. Loot spawns randomly every match; set your default gun in LOADOUT. Stairs climb smoothly; ← BACK exits anytime. Landscape only, sound on.</p>
+    <p class="mission">Hold the compound against waves — or tap MULTIPLAYER for a 5-digit code room. Buildings are open: fight inside, stairs to the rooftops, crouch behind cover. Loot spawns randomly every match; set your default gun in LOADOUT. Magnified scopes keep the background visible around the lens, PUBG Mobile style. Stairs climb smoothly; ← BACK exits anytime. Landscape only, sound on.</p>
     <div class="ctrlGrid">
       <div><b>MOVE</b> — WASD / left stick</div>
       <div><b>AIM</b> — mouse / drag / gyro</div>
@@ -608,7 +623,7 @@ window.__virtualLandscape=true;
     <div class="menuBtnRow"><button class="ghostBtn" id="layoutBtn">CUSTOMIZE LAYOUT</button><button class="ghostBtn" id="fsBtn">⛶ FULLSCREEN</button></div>
     <div class="menuBtnRow menuBtnRow2"><button class="ghostBtn" id="loadoutBtn">LOADOUT · GUNS</button><button class="ghostBtn" id="sensBtn">SENSITIVITY</button></div>
     <div class="sensRow"><span>GYRO SENS</span><input type="range" id="gyroSens" min="40" max="200" value="100"><span id="gyroSensVal">1.0×</span></div>
-    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 25 · ← BACK TO EXIT · SMOOTH STAIRS · FPS BOOST · CROUCH + ROOFTOPS · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 26 · REALISTIC GRAPHICS · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · SMOOTH STAIRS · FPS BOOST · CROUCH + ROOFTOPS · 5 GUNS · SCOPES TO 4×/8×</div>
   </div>
 </div>
 
@@ -804,15 +819,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=25'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=26'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=25',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=25',size:147893,name:'game files'}
+    {src:'assets/three.min.js?v=26',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=26',size:147893,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
