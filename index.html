@@ -100,6 +100,7 @@ button{font-family:inherit;cursor:pointer}
 .cping{position:absolute;top:1px;width:0;height:0;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid #ff4030;filter:drop-shadow(0 1px 2px #000)}
 #streakBox{left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.18em;font-size:15px;color:#ffd98a;text-shadow:0 2px 5px #000;text-align:center;display:none}
 #zoneWarn{left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.2em;font-size:16px;color:#ff8a75;text-shadow:0 2px 5px #000;text-align:center;display:none}
+#zipPrompt{left:50%;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.18em;font-size:16px;color:#8fd0ff;background:rgba(8,18,26,.62);border:1.5px solid rgba(143,208,255,.75);padding:10px 18px;text-align:center;display:none;pointer-events:auto;cursor:pointer;white-space:nowrap}
 #respawnPanel{left:50%;bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);text-align:center;display:none;z-index:9;pointer-events:auto;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif}
 #respawnPanel .rpLbl{font-weight:800;letter-spacing:.22em;color:#ffd98a;text-shadow:0 2px 5px #000;margin-bottom:6px;font-size:14px}
 #respawnPanel button{pointer-events:auto;background:rgba(10,14,10,.72);color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:9px 13px;margin:0 4px;font-family:inherit;font-weight:800;letter-spacing:.12em;font-size:14px;cursor:pointer}
@@ -785,6 +786,7 @@ window.__spSave=(function(){
 <div class="hud" id="killcamTag"></div>
 <div class="hud" id="streakBox"></div>
 <div class="hud" id="zoneWarn"></div>
+<div class="hud" id="zipPrompt"></div>
 <div class="hud" id="respawnPanel"><div class="rpLbl">RESPAWN AT</div><div id="spawnBtns"></div><div style="margin-top:7px"><button id="spectateBtn">SPECTATE TEAMMATE ▸</button></div></div>
 <div class="hud" id="channelBar"><span id="channelLbl">HEALING</span><div id="channelTrack"><div id="channelFill"></div></div></div>
 <div class="hud" id="scopeOverlay"><div id="scopeBlur"></div><div class="scopeLens">
@@ -830,7 +832,7 @@ window.__spSave=(function(){
     <div class="menuLeft">
     <div class="kicker">TACTICAL OPS · DESERT COMPOUND · LANDSCAPE ONLY</div>
     <h1>STRIKE<em>POINT</em></h1>
-    <p class="mission">Hold the compound against waves — or tap MULTIPLAYER for a 5-digit code room. Buildings are open: fight inside, stairs to the rooftops, crouch behind cover, hold PEEK to lean around corners. Loot spawns randomly every match; set your default gun in LOADOUT. Landscape only, sound on.</p>
+    <p class="mission">Hold the expanded compound against waves — or tap MULTIPLAYER for a 5-digit code room. The map is bigger now: outer zones with six more buildings, trench lines for crouch cover, balconies and rooftop bridges up high, and ziplines from the roofs down to the lanes. Buildings are open: fight inside, stairs to the rooftops, hold PEEK to lean around corners. Loot spawns randomly every match; set your default gun in LOADOUT. Landscape only, sound on.</p>
     <div class="ctrlGrid">
       <div><b>MOVE</b> — WASD / left stick</div>
       <div><b>AIM</b> — mouse / drag / gyro</div>
@@ -839,7 +841,8 @@ window.__spSave=(function(){
       <div><b>PEEK</b> — hold Q / E or PEEK buttons</div>
       <div><b>CROUCH</b> — C / CROUCH button, steadier aim</div>
       <div><b>ZOOM</b> — slider / wheel / Z in scope</div>
-      <div><b>SPRINT · JUMP</b> — Shift · Space</div>
+      <div><b>SPRINT · JUMP</b> — Shift / full stick tilt · Space</div>
+      <div><b>ZIPLINE</b> — JUMP / F at a cable anchor, JUMP again to drop</div>
       <div><b>GRENADE</b> — G frag · V smoke (long-press button to switch)</div>
       <div><b>HEAL / REVIVE</b> — H medkit · tap near a downed teammate to revive</div>
       <div><b>EXIT</b> — ← BACK / Esc · <b>RELOAD</b> R · <b>INSPECT</b> I / long-press RELOAD</div>
@@ -851,7 +854,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 42 · GOLDEN HOUR + FURNISHED INTERIORS · WEAPON SKINS IN LOADOUT (CAMO / GOLD / BLACK+GOLD / PRISM ANIMATED, FRIENDS SEE THEM) · RELOAD + INSPECT ANIMATIONS (I / LONG-PRESS RELOAD) · MATERIAL HIT EFFECTS + BULLET HOLES BY QUALITY · SWAY + HOLD BREATH · RECOIL PATTERNS · VAULTING · BOT DIFFICULTY · STATS + DAILY CHALLENGES IN ⚙ SETTINGS · KILLSTREAK UAV + CARE PACKAGE · MP ZONE CIRCLE, SPAWN CHOICE + PROTECTION, SPECTATE, MATCH LENGTH/KILL OPTIONS · FPS PROTECTION: ADAPTIVE + PRESETS GATE EFFECTS, MERGED + CULLED INTERIORS · AUDIO + FRAME PACING FIXES KEPT · SETTINGS AUTO-SAVE · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">build 43 · BIGGER MAP 136×136 (2.4× AREA) · NEW OUTER ZONES + 6 BUILDINGS · ROOFTOP BRIDGES + BALCONIES + BROKEN VAULT WALLS · TRENCH LINES WITH CROUCH COVER · 5 ZIPLINES (JUMP/F AT AN ANCHOR, FRIENDS SEE YOU RIDE) · MINIMAP, ZONE, SPAWNS + LOOT EXPANDED · FULL-STICK SPRINT · FPS PROTECTION: MERGED + DISTANCE-CULLED, ADAPTIVE + PRESETS GATE EFFECTS · GOLDEN HOUR · WEAPON SKINS · SETTINGS AUTO-SAVE · 5 GUNS · SCOPES TO 4×/8×</div>
     </div>
   </div>
 </div>
@@ -1176,15 +1179,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=42'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=43'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=42',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=42',size:277697,name:'game files'}
+    {src:'assets/three.min.js?v=43',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=43',size:291469,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
