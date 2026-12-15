@@ -796,7 +796,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 36 · NO GRASS INSIDE BUILDINGS · PEEK + SCOPE ACCURATE (SIGHT STAYS DEAD CENTRE WHILE LEANING) · DOORS CLEAR IN EVERY BUILDING · ROOFTOP FLICKER FIXED · ⛶ FULLSCREEN ON THE HOME WINDOW · PEEK / LEAN LEFT + RIGHT (HOLD) · ALL SETTINGS IN THE ⚙ SETTINGS WINDOW · GYRO ON/OFF REMEMBERED EVERY OPEN · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER · NO SHADOWS · REALISTIC 3D GRASS · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">build 37 · BIGGER LEAN / PEEK (DEEPER OFFSET + ROLL, EYE STOPS AT WALLS) · NO GRASS INSIDE BUILDINGS · PEEK + SCOPE ACCURATE (SIGHT STAYS DEAD CENTRE WHILE LEANING) · DOORS CLEAR IN EVERY BUILDING · ROOFTOP FLICKER FIXED · ⛶ FULLSCREEN ON THE HOME WINDOW · PEEK / LEAN LEFT + RIGHT (HOLD) · ALL SETTINGS IN THE ⚙ SETTINGS WINDOW · GYRO ON/OFF REMEMBERED EVERY OPEN · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER · NO SHADOWS · REALISTIC 3D GRASS · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · 5 GUNS · SCOPES TO 4×/8×</div>
     </div>
   </div>
 </div>
@@ -973,7 +973,7 @@ window.__spSave=(function(){
           <div class="mpLbl">CONTROLS + DISPLAY</div>
           <button class="ghostBtn" id="layoutBtn">CUSTOMIZE LAYOUT</button>
           <button class="ghostBtn" id="fsBtn">⛶ FULLSCREEN</button>
-          <div class="setNote">Hold ◀ PEEK / PEEK ▶ (or Q / E) to lean around cover. Every button, peek included, drags to where your thumbs want it in CUSTOMIZE LAYOUT.</div>
+          <div class="setNote">Hold ◀ PEEK / PEEK ▶ (or Q / E) to lean further around cover — deep offset and roll, and your eye stops at walls instead of clipping through them. Every button, peek included, drags to where your thumbs want it in CUSTOMIZE LAYOUT.</div>
         </div>
       </div>
       <div>
@@ -1085,8 +1085,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=36',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=36',size:206669,name:'game files'}
+    {src:'assets/three.min.js?v=37',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=37',size:207891,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
