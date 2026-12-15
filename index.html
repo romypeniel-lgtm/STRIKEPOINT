@@ -902,7 +902,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 49 · SPRINT TOGGLE — TAP SPRINT TO LOCK SPRINT ON/OFF, AUTO-CANCELS ON ADS/FIRE/CROUCH/STOP/STAMINA (HOLD OR TOGGLE IN SETTINGS) · MOMENTUM SLIDE WITH STEERING + SLIDE-JUMP · SPRINT + SLIDE (SHIFT / FULL STICK, STAMINA) · SMARTER BOTS — COVER, FLANKING, TRENCHES, BRIDGES, ZIPLINES, RELOADS · CO-OP WAVES WITH FRIENDS (MULTIPLAYER → CO-OP) · KILLCAM + SPECTATE POLISH · RUN / RELOAD / RAGDOLL ANIMATION · AMBIENT SOUND — WIND, BIRDS, DISTANT FIRE, SURFACE FOOTSTEPS · PRACTICE RANGE WITH TUTORIAL (SOLO MODE ABOVE) · EVERYTHING AUTO-SAVES · NO WEAPON SWAY · BIGGER MAP 136×136 · GOLDEN HOUR · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">build 50 · MULTIPLAYER FIX — WORKS ACROSS NETWORKS, AUTO-RETRY JOIN · SPRINT TOGGLE — TAP SPRINT TO LOCK SPRINT ON/OFF, AUTO-CANCELS ON ADS/FIRE/CROUCH/STOP/STAMINA (HOLD OR TOGGLE IN SETTINGS) · MOMENTUM SLIDE WITH STEERING + SLIDE-JUMP · SPRINT + SLIDE (SHIFT / FULL STICK, STAMINA) · SMARTER BOTS — COVER, FLANKING, TRENCHES, BRIDGES, ZIPLINES, RELOADS · CO-OP WAVES WITH FRIENDS (MULTIPLAYER → CO-OP) · KILLCAM + SPECTATE POLISH · RUN / RELOAD / RAGDOLL ANIMATION · AMBIENT SOUND — WIND, BIRDS, DISTANT FIRE, SURFACE FOOTSTEPS · PRACTICE RANGE WITH TUTORIAL (SOLO MODE ABOVE) · EVERYTHING AUTO-SAVES · NO WEAPON SWAY · BIGGER MAP 136×136 · GOLDEN HOUR · 5 GUNS · SCOPES TO 4×/8×</div>
     </div>
   </div>
 </div>
@@ -1241,15 +1241,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=48'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=50'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=49',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=49',size:339632,name:'game files'}
+    {src:'assets/three.min.js?v=50',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=50',size:342112,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
