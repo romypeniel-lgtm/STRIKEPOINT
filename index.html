@@ -75,6 +75,25 @@ button{font-family:inherit;cursor:pointer}
 #hitmarker .c{left:0;top:50%;width:9px;height:2px;transform:translateY(-50%)}
 #hitmarker .d{right:0;top:50%;width:9px;height:2px;transform:translateY(-50%)}
 #hitmarker.kill span{background:#ff4030}
+#hitmarker.head span{background:#ffb320}
+/* build 39: damage-direction arc + hit damage number + heal/revive channel */
+#dmgDir{left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);opacity:0}
+#dmgDir .arc{position:absolute;inset:0;border-radius:50%;border:7px solid transparent;border-top-color:rgba(255,64,48,.95);filter:drop-shadow(0 0 6px rgba(255,40,20,.8))}
+#hitDmg{left:calc(50% + 34px);top:calc(50% - 34px);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:22px;font-weight:800;color:#ffd98a;text-shadow:0 2px 5px #000;opacity:0}
+#channelBar{left:50%;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);width:min(300px,44vw);text-align:center;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.16em;font-size:15px;text-shadow:0 2px 5px #000;display:none}
+#channelTrack{height:8px;background:rgba(255,255,255,.22);margin-top:4px;transform:skewX(-14deg)}
+#channelFill{height:100%;width:0;background:#7ee787}
+#teamMarkers{inset:0;overflow:hidden}
+.teamMark{position:absolute;transform:translate(-50%,-100%);text-align:center;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;color:#8fd0ff;text-shadow:0 1px 4px #000;white-space:nowrap}
+.teamMark .dia{display:block;font-size:17px;line-height:1}
+.teamMark.downed{color:#ffb320;animation:downPulse .7s infinite alternate}
+@keyframes downPulse{from{opacity:.55}to{opacity:1}}
+#btnGrenade{right:292px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:58px;height:58px;font-size:10px;flex-direction:column;line-height:1.15}
+#btnHeal{right:292px;bottom:calc(166px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:58px;height:58px;font-size:10px;flex-direction:column;line-height:1.15}
+#btnGrenade small,#btnHeal small{font-size:13px}
+#btnHeal.revive{border-color:#ffb320;background:rgba(120,80,10,.55)}
+#deathRecap{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:18px;font-weight:700;letter-spacing:.1em;color:#ffb09a;text-align:center;margin:6px 0 2px;min-height:22px}
+#killcamTag{left:50%;top:calc(84px + env(safe-area-inset-top,0px));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:17px;font-weight:800;letter-spacing:.18em;color:#ffb09a;text-shadow:0 2px 6px #000;display:none;text-align:center}
 /* ADS is PUBG Mobile red-dot style: the rifle's own sight housing in
    the 3D view, full-screen clear around it. No scope overlay element. */
 #banner{left:50%;top:24%;transform:translate(-50%,-50%);text-align:center;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;opacity:0;transition:opacity .3s;text-shadow:0 3px 12px #000;width:94vw}
@@ -466,6 +485,9 @@ body.virtualLandscape #menu .menuBtnRow .ghostBtn{font-size:12px;letter-spacing:
   -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--lens,70vh)/2 - 2px),#000 calc(var(--lens,70vh)/2 + 12px));
   mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--lens,70vh)/2 - 2px),#000 calc(var(--lens,70vh)/2 + 12px))}
 body.scopeNoBlur #scopeBlur{display:none}
+/* build 39 FAST scope: one render pass, solid dim surround, no blur */
+body.scopeFast #scopeBlur{display:none}
+body.scopeFast .scopeLens{box-shadow:0 0 0 9999px rgba(6,7,6,.88),inset 0 0 46px rgba(0,0,0,.34)}
 .scopeLens{position:absolute;left:50%;top:50%;width:var(--lens,70vh);height:var(--lens,70vh);
   transform:translate(-50%,-50%);border-radius:50%;
   box-shadow:0 0 0 3px rgba(12,14,16,.55),0 0 38px rgba(0,0,0,.38),inset 0 0 46px rgba(0,0,0,.34);
@@ -738,6 +760,11 @@ window.__spSave=(function(){
 <div class="hud" id="ammoBox"><div class="gun" id="gunName">M4A1 · AUTO · RED DOT</div><div class="ammo"><span id="ammoTxt">30</span><small> / <span id="reserveTxt">180</span></small></div><div id="reloadHint"></div></div>
 <div class="hud" id="crosshair"><span class="t"></span><span class="b"></span><span class="l"></span><span class="r"></span><span class="dot"></span></div>
 <div class="hud" id="hitmarker"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
+<div class="hud" id="dmgDir"><div class="arc"></div></div>
+<div class="hud" id="hitDmg"></div>
+<div class="hud" id="teamMarkers"></div>
+<div class="hud" id="killcamTag"></div>
+<div class="hud" id="channelBar"><span id="channelLbl">HEALING</span><div id="channelTrack"><div id="channelFill"></div></div></div>
 <div class="hud" id="scopeOverlay"><div id="scopeBlur"></div><div class="scopeLens">
 <svg viewBox="0 0 100 100" aria-hidden="true">
 <line x1="2" y1="50" x2="98" y2="50" stroke="rgba(8,10,10,.78)" stroke-width="0.28"/>
@@ -771,6 +798,8 @@ window.__spSave=(function(){
 <button class="touch tbtn" id="btnCrouch">CROUCH</button>
 <button class="touch tbtn" id="btnPeekL" aria-label="Peek left — hold to lean"><span>◀</span>PEEK</button>
 <button class="touch tbtn" id="btnPeekR" aria-label="Peek right — hold to lean"><span>▶</span>PEEK</button>
+<button class="touch tbtn" id="btnGrenade" aria-label="Throw grenade — long press to switch frag or smoke">FRAG<small>×2</small></button>
+<button class="touch tbtn" id="btnHeal" aria-label="Use medkit or revive teammate">MEDKIT<small>×2</small></button>
 <div id="zoomCtl" aria-label="Scope zoom adjust"><div class="zoomPlus">+</div><div id="zoomTrack"><div id="zoomThumb"></div></div><div class="zoomMinus">−</div><div id="zoomVal">4.0×</div></div>
 
 <div class="overlay" id="menu">
@@ -788,6 +817,8 @@ window.__spSave=(function(){
       <div><b>CROUCH</b> — C / CROUCH button, steadier aim</div>
       <div><b>ZOOM</b> — slider / wheel / Z in scope</div>
       <div><b>SPRINT · JUMP</b> — Shift · Space</div>
+      <div><b>GRENADE</b> — G frag · V smoke (long-press button to switch)</div>
+      <div><b>HEAL / REVIVE</b> — H medkit · tap near a downed teammate to revive</div>
       <div><b>EXIT</b> — ← BACK / Esc · <b>RELOAD</b> R</div>
       <div><b>SETTINGS</b> — gyro, graphics, sensitivity, layout</div>
     </div>
@@ -796,7 +827,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 38 · PUBG-STYLE PEEK TILT (WAIST-PIVOT ARC + GUN CANT) · ADS BUTTON HOLD OR TAP IN ⚙ SETTINGS · FIRE + ADS ONLY WORK ON THE BUTTON ITSELF (SLIDING OFF STOPS THEM) · BIGGER LEAN / PEEK (EYE STOPS AT WALLS) · NO GRASS INSIDE BUILDINGS · PEEK + SCOPE ACCURATE (SIGHT STAYS DEAD CENTRE WHILE LEANING) · DOORS CLEAR IN EVERY BUILDING · ROOFTOP FLICKER FIXED · ⛶ FULLSCREEN ON THE HOME WINDOW · PEEK / LEAN LEFT + RIGHT (HOLD) · ALL SETTINGS IN THE ⚙ SETTINGS WINDOW · GYRO ON/OFF REMEMBERED EVERY OPEN · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER · NO SHADOWS · REALISTIC 3D GRASS · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div id="gyroStatus">build 39 · DISTANCE CULLING + EFFECTS BUDGET BY QUALITY · FAST SCOPE MODE IN ⚙ SETTINGS (ONE RENDER PASS) · PRELOAD / WARM-UP AT DEPLOY · HITMARKER + DAMAGE NUMBERS + DAMAGE-DIRECTION ARC · DIRECTIONAL FOOTSTEPS + GUNSHOTS · KILLCAM + DEATH RECAP · MEDKITS + HEALTH REGEN · FRAG + SMOKE GRENADES (LONG-PRESS TO SWITCH) · TEAM MARKERS THROUGH WALLS + DOWNED / REVIVE IN TEAM DEATHMATCH · PUBG-STYLE PEEK TILT · ADS HOLD OR TAP · FIRE + ADS ONLY ON THE BUTTON · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY · NO SHADOWS · 5 GUNS · SCOPES TO 4×/8×</div>
     </div>
   </div>
 </div>
@@ -805,6 +836,7 @@ window.__spSave=(function(){
   <div class="card">
     <div class="kicker">MISSION FAILED</div>
     <h1>K.I.A.</h1>
+    <div id="deathRecap"></div>
     <div class="stats">
       <div><div class="n" id="finalScore">0</div><div class="l">SCORE</div></div>
       <div><div class="n" id="finalKills">0</div><div class="l">KILLS</div></div>
@@ -967,6 +999,12 @@ window.__spSave=(function(){
           </div>
           <div class="setNote">Your screen caps the real frame rate — 120 needs a 120Hz display (e.g. iPhone ProMotion); most phones top out at 60. A lock above your screen rate behaves like UNLIMITED.</div>
           <button class="ghostBtn" id="aaBtn" aria-pressed="false">ANTI-ALIASING: OFF</button>
+          <div class="mpLbl sub">SCOPE VIEW (2×–8×)</div>
+          <div class="setChips" id="scopeViewChips" role="group" aria-label="Scope view mode">
+            <button class="setChip on" data-scope-view="full">FULL · PUBG</button>
+            <button class="setChip" data-scope-view="fast">FAST · FPS</button>
+          </div>
+          <div class="setNote" id="scopeViewNote">FULL renders the blurred surroundings around the lens like PUBG Mobile (two passes). FAST renders the scope in one pass with a dark surround — much steadier FPS while scoped. LOW / MEDIUM quality and deep ADAPTIVE steps use FAST automatically.</div>
           <div class="sensRow"><span>FPP CAMERA VIEW</span><input type="range" id="fovSlider" min="80" max="103" value="80" aria-label="FPP camera view"><span class="val" id="fovVal">80 · PUBG DEFAULT</span></div>
         </div>
         <div class="setSec">
@@ -1084,15 +1122,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=38'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=39'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=38',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=38',size:210766,name:'game files'}
+    {src:'assets/three.min.js?v=39',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=39',size:234661,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1289,6 +1327,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {id:'btnCrouch',label:'CROUCH BUTTON'},
     {id:'btnPeekL',label:'PEEK LEFT BUTTON'},
     {id:'btnPeekR',label:'PEEK RIGHT BUTTON'},
+    {id:'btnGrenade',label:'GRENADE BUTTON'},
+    {id:'btnHeal',label:'MEDKIT / REVIVE BUTTON'},
     {id:'minimapWrap',label:'MINIMAP'},
     {id:'healthBox',label:'HEALTH BAR'},
     {id:'ammoBox',label:'AMMO COUNTER'},
@@ -1395,6 +1435,13 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       document.querySelectorAll('[data-quality]'),function(b){
         b.classList.toggle('on',b.getAttribute('data-quality')===q);
       });
+    if(savedGfx.scopeFast){
+      document.body.classList.add('scopeFast');
+      Array.prototype.forEach.call(
+        document.querySelectorAll('[data-scope-view]'),function(b){
+          b.classList.toggle('on',b.getAttribute('data-scope-view')==='fast');
+        });
+    }
     var fps=(typeof savedGfx.fps==='number')?savedGfx.fps:0;
     Array.prototype.forEach.call(
       document.querySelectorAll('[data-fps]'),function(b){
@@ -1566,7 +1613,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       apply(id);
     });
   }
-  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnPeekL','btnPeekR'];
+  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnPeekL','btnPeekR','btnGrenade','btnHeal'];
   var presets={
     'default':function(){resetIds(touchIds);},
     'three':function(){
@@ -1578,6 +1625,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setPos('btnReload',0.64,0.83,1);
       setPos('btnPeekL',0.42,0.17,1);
       setPos('btnPeekR',0.58,0.17,1);
+      setPos('btnGrenade',0.64,0.36,1);
+      setPos('btnHeal',0.64,0.20,1);
     },
     'claw':function(){
       setPos('joyBase',0.13,0.72,1);
@@ -1588,6 +1637,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setPos('btnReload',0.76,0.83,1);
       setPos('btnPeekL',0.35,0.19,1);
       setPos('btnPeekR',0.65,0.19,1);
+      setPos('btnGrenade',0.76,0.62,1);
+      setPos('btnHeal',0.76,0.44,1);
     }
   };
   Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'),function(btn){
