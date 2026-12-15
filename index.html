@@ -117,6 +117,11 @@ button{font-family:inherit;cursor:pointer}
 .teamMark .dia{display:block;font-size:17px;line-height:1}
 .teamMark.downed{color:#ffb320;animation:downPulse .7s infinite alternate}
 @keyframes downPulse{from{opacity:.55}to{opacity:1}}
+/* build 54: last-hostile finder marker (<=2 bots left in a wave) */
+#hostileMarkers{inset:0;overflow:hidden}
+.hostileMark{position:absolute;transform:translate(-50%,-100%);text-align:center;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;font-size:14px;letter-spacing:.1em;color:#ff6a55;text-shadow:0 1px 5px #000,0 0 12px rgba(255,64,48,.55);white-space:nowrap;animation:hostilePulse .8s infinite alternate}
+.hostileMark .dia{display:block;font-size:20px;line-height:1}
+@keyframes hostilePulse{from{opacity:.6}to{opacity:1}}
 #btnGrenade{right:292px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:58px;height:58px;font-size:10px;flex-direction:column;line-height:1.15}
 #btnHeal{right:292px;bottom:calc(166px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:58px;height:58px;font-size:10px;flex-direction:column;line-height:1.15}
 #btnGrenade small,#btnHeal small{font-size:13px}
@@ -875,6 +880,7 @@ window.__spSave=(function(){
 <div class="hud" id="dmgDir"><div class="arc"></div></div>
 <div class="hud" id="hitDmg"></div>
 <div class="hud" id="teamMarkers"></div>
+<div class="hud" id="hostileMarkers"></div>
 <div class="hud" id="spectateTag"></div>
 <div class="hud" id="tutorialBox"></div>
 <div class="hud" id="streakBox"></div>
@@ -907,7 +913,7 @@ window.__spSave=(function(){
     <div class="menuLeft">
     <div class="kicker">TACTICAL OPS · DESERT COMPOUND · LANDSCAPE ONLY</div>
     <h1>STRIKE<em>POINT</em></h1>
-    <p class="mission">Hold the desert compound against waves, or tap MULTIPLAYER and share a 5-digit room code. Rooftop bridges, trenches, two ziplines, random loot every match — set your default gun in LOADOUT. Landscape only, sound on.</p>
+    <p class="mission">One map, three lanes: A SITE west, MID tower centre, B SITE east. Push from attack spawn against waves, or tap MULTIPLAYER and share a 5-digit room code. Links, chokes, heaven high ground, rooftop bridges, trenches, two ziplines, random loot every match. Landscape only, sound on.</p>
     <div class="ctrlGrid">
       <div><b>MOVE</b> — left stick / WASD</div>
       <div><b>AIM</b> — drag / gyro / mouse</div>
@@ -916,6 +922,7 @@ window.__spSave=(function(){
       <div><b>PEEK</b> — hold PEEK to lean (Q / E)</div>
       <div><b>GRENADE · HEAL</b> — FRAG / MEDKIT, long-press to switch</div>
       <div><b>ZIPLINE · VAULT</b> — JUMP at a cable or low cover</div>
+      <div><b>MAP</b> — A west · MID centre · B east, callouts on minimap</div>
       <div><b>PAUSE ❚❚</b> — settings, layout, exit</div>
     </div>
     </div>
@@ -924,7 +931,7 @@ window.__spSave=(function(){
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 53 · Sky fixed — no orange disc · No death cam, straight to respawn · Cleaner HUD &amp; menus · Everything auto-saves</div>
+    <div id="gyroStatus">build 55 · A/MID/B map — sites, lanes, links &amp; chokes · Rounded soldiers, detail pass · Last hostile marked ◆, bots hunt you down · Everything auto-saves</div>
     </div>
   </div>
 </div>
@@ -1263,15 +1270,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=53'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=55'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=53',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=53',size:355344,name:'game files'}
+    {src:'assets/three.min.js?v=55',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=55',size:379857,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
