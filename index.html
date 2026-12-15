@@ -98,6 +98,13 @@ body.touch #stage .tbtn{display:flex}
 #btnReload{right:44px;bottom:calc(216px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:58px;height:58px;font-size:11px}
 #btnJump{right:124px;bottom:calc(182px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:58px;height:58px;font-size:13px}
 #btnCrouch{right:212px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:58px;height:58px;font-size:11px}
+/* peek / lean (build 33): hold to lean around cover, PUBG style.
+   Default pair flanks the compass; both drag anywhere in CUSTOMIZE
+   LAYOUT like every other control. */
+#btnPeekL,#btnPeekR{top:calc(72px + env(safe-area-inset-top,0px));width:58px;height:58px;font-size:10.5px;flex-direction:column;line-height:1.1}
+#btnPeekL{left:calc(50% - 162px)}
+#btnPeekR{left:calc(50% + 104px)}
+#btnPeekL span,#btnPeekR span{font-size:17px;line-height:1}
 body.touch #healthBox{bottom:calc(236px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:140px}
 body.touch #ammoBox{bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 /* overlays */
@@ -105,6 +112,9 @@ body.touch #ammoBox{bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(-
 .card{width:100%;height:100%;overflow:auto;touch-action:pan-y;background:rgba(12,15,12,.88);border:0;border-top:4px solid #ffb320;padding:calc(20px + env(safe-area-inset-top,0px)) calc(28px + env(safe-area-inset-right,0px)) calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(28px + env(safe-area-inset-left,0px))}
 #menu .card{display:flex;flex-direction:column;justify-content:center}
 #menu .card>*{width:min(620px,100%);margin-left:auto;margin-right:auto}
+.menuRight{display:flex;flex-direction:column;justify-content:center}
+#settingsBtn{border-color:rgba(255,179,32,.85);color:#ffd98a}
+#settingsBtn.on{border-color:#7ee787;color:#bfffc9;background:rgba(46,160,67,.18)}
 #gameOver .card{padding-left:max(calc(28px + env(safe-area-inset-left,0px)),calc((100% - 560px)/2));padding-right:max(calc(28px + env(safe-area-inset-right,0px)),calc((100% - 560px)/2))}
 .kicker{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;letter-spacing:.34em;font-size:13px;font-weight:700;color:#ffb320}
 h1{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:clamp(44px,10vw,68px);line-height:.92;margin:6px 0 4px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
@@ -318,8 +328,7 @@ body.layoutEditing .layoutSelected{outline:2px dashed #ffb320;outline-offset:3px
   #backBtn{top:calc(140px + env(safe-area-inset-top,0px));left:10px;width:80px;height:40px;font-size:14.5px}
   .layoutPanel{padding:8px 12px 10px}
   .layoutHint{font-size:12px}
-  #menu .ghostBtn{min-height:44px;align-self:start}
-  #menu .sensRow{align-self:start;margin-top:2px}
+  #menu .ghostBtn{min-height:44px}
   #ammoBox{right:16px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #ammoBox .ammo{font-size:40px}#ammoBox .ammo small{font-size:20px}
   #ammoBox .gun{font-size:12px}#reloadHint{font-size:13px;min-height:16px}
@@ -330,22 +339,17 @@ body.layoutEditing .layoutSelected{outline:2px dashed #ffb320;outline-offset:3px
   #btnJump{right:120px;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
   #btnCrouch{right:196px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px;font-size:10.5px}
   #btnReload{right:40px;bottom:calc(186px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px;font-size:11px}
+  #btnPeekL,#btnPeekR{top:calc(56px + env(safe-area-inset-top,0px));width:52px;height:52px}
+  #btnPeekL{left:calc(50% - 148px)}
+  #btnPeekR{left:calc(50% + 96px)}
   #banner{top:20%}
-  #menu .card{width:100%;height:100%;padding:calc(14px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-right,0px)) calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(22px + env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,540px) minmax(0,430px);justify-content:center;column-gap:28px;grid-template-areas:"kick deploy" "title gyro" "mission layout" "ctrl loadout" "ctrl sens" "ctrl gfx" "ctrl status";align-content:center}
+  #menu .card{width:100%;height:100%;padding:calc(14px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-right,0px)) calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(22px + env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,540px) minmax(0,430px);justify-content:center;column-gap:28px;align-content:center}
   #menu .card>*{width:auto;margin-left:0;margin-right:0}
-  #menu .kicker{grid-area:kick;align-self:end}
-  #menu h1{grid-area:title;font-size:52px;margin:2px 0}
-  #menu .mission{grid-area:mission;font-size:14.5px;margin:4px 0 8px}
-  #menu .ctrlGrid{grid-area:ctrl;margin:4px 0 0;font-size:13px;gap:4px 14px}
-  .deployRow{grid-area:deploy;align-self:end}.deployRow #deployBtn{min-height:54px}.deployRow #mpBtn{min-height:54px;font-size:19px}
-  #gyroBtn{grid-area:gyro}
-  .menuBtnRow{grid-area:layout}
-  .menuBtnRow2{grid-area:loadout}
-  .menuBtnRow3{grid-area:gfx}
-  .menuBtnRow3 .ghostBtn{min-height:40px}
+  #menu h1{font-size:52px;margin:2px 0}
+  #menu .mission{font-size:14.5px;margin:4px 0 8px}
+  #menu .ctrlGrid{margin:4px 0 0;font-size:13px;gap:4px 14px}
+  .deployRow #deployBtn{min-height:54px}.deployRow #mpBtn{min-height:54px;font-size:19px}
   .menuBtnRow .ghostBtn{font-size:13.5px;letter-spacing:.05em}
-  #menu .sensRow{grid-area:sens}
-  #gyroStatus{grid-area:status}
   #gameOver .card{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #gameOver h1{font-size:46px}
   .stats{margin:10px 0}.stats .n{font-size:30px}
@@ -395,24 +399,17 @@ body.virtualLandscape #btnAds{right:calc(124px + max(env(safe-area-inset-bottom,
 body.virtualLandscape #btnJump{right:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(150px + env(safe-area-inset-left,0px));width:54px;height:54px}
 body.virtualLandscape #btnCrouch{right:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(76px + env(safe-area-inset-left,0px));width:54px;height:54px;font-size:10.5px}
 body.virtualLandscape #btnReload{right:calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));bottom:calc(186px + env(safe-area-inset-left,0px));width:54px;height:54px;font-size:11px}
-body.virtualLandscape #menu .card{display:grid;grid-template-columns:minmax(0,540px) minmax(0,430px);justify-content:center;column-gap:28px;grid-template-areas:"kick deploy" "title gyro" "mission layout" "ctrl loadout" "ctrl sens" "ctrl gfx" "ctrl status";align-content:center}
+body.virtualLandscape #btnPeekL,body.virtualLandscape #btnPeekR{top:calc(56px + env(safe-area-inset-right,0px));width:52px;height:52px}
+body.virtualLandscape #btnPeekL{left:calc(50% - 148px)}
+body.virtualLandscape #btnPeekR{left:calc(50% + 96px)}
+body.virtualLandscape #menu .card{display:grid;grid-template-columns:minmax(0,540px) minmax(0,430px);justify-content:center;column-gap:28px;align-content:center}
 body.virtualLandscape #menu .card>*{width:auto;margin-left:0;margin-right:0}
-body.virtualLandscape #menu .kicker{grid-area:kick;align-self:end}
-body.virtualLandscape #menu h1{grid-area:title;font-size:52px;margin:2px 0}
-body.virtualLandscape #menu .mission{grid-area:mission;font-size:14.5px;margin:4px 0 8px}
-body.virtualLandscape #menu .ctrlGrid{grid-area:ctrl;margin:4px 0 0;font-size:13px;gap:4px 14px}
-body.virtualLandscape .deployRow{grid-area:deploy;align-self:end}body.virtualLandscape .deployRow #mpBtn{min-height:54px;font-size:19px}
-body.virtualLandscape #menu .ghostBtn{min-height:44px;align-self:start}
-body.virtualLandscape #menu .sensRow{align-self:start;margin-top:2px}
-body.virtualLandscape #gyroBtn{grid-area:gyro}
-body.virtualLandscape .menuBtnRow{grid-area:layout}
-body.virtualLandscape .menuBtnRow2{grid-area:loadout}
-body.virtualLandscape .menuBtnRow3{grid-area:gfx}
-body.virtualLandscape .menuBtnRow3 .ghostBtn{min-height:40px}
-body.virtualLandscape .menuBtnRow .ghostBtn{font-size:13.5px;letter-spacing:.05em}
+body.virtualLandscape #menu h1{font-size:52px;margin:2px 0}
+body.virtualLandscape #menu .mission{font-size:14.5px;margin:4px 0 8px}
+body.virtualLandscape #menu .ctrlGrid{margin:4px 0 0;font-size:13px;gap:4px 14px}
+body.virtualLandscape .deployRow #mpBtn{min-height:54px;font-size:19px}
 body.virtualLandscape #menu .ghostBtn{min-height:44px}
-body.virtualLandscape #menu .sensRow{grid-area:sens}
-body.virtualLandscape #gyroStatus{grid-area:status}
+body.virtualLandscape .menuBtnRow .ghostBtn{font-size:13.5px;letter-spacing:.05em}
 body.virtualLandscape #gameOver .card{padding-top:calc(14px + env(safe-area-inset-right,0px));padding-bottom:calc(14px + env(safe-area-inset-left,0px))}
 body.virtualLandscape #gameOver h1{font-size:46px}
 body.virtualLandscape .stats{margin:10px 0}
@@ -430,24 +427,20 @@ body.virtualLandscape .layoutHint{font-size:12px}
   #menu h1{font-size:44px}
   #menu .mission{font-size:13px;line-height:1.35}
   #menu .ctrlGrid{font-size:12.5px;gap:3px 14px}
-  #menu .ghostBtn{min-height:38px;margin-top:6px}
-  .deployRow #deployBtn,.deployRow #mpBtn{min-height:46px}
-  #menu .sensRow{margin-top:4px}
-  #menu .sensRow input{height:24px}
-  #gyroStatus{font-size:12px;margin-top:4px}
+  #menu .ghostBtn{min-height:42px;margin-top:8px}
+  .deployRow #deployBtn,.deployRow #mpBtn{min-height:50px}
+  #gyroStatus{font-size:12px;margin-top:6px}
 }
 body.virtualLandscape #menu .card{padding-top:calc(8px + env(safe-area-inset-right,0px));padding-bottom:calc(8px + env(safe-area-inset-left,0px))}
 body.virtualLandscape #menu h1{font-size:44px}
 body.virtualLandscape #menu .mission{font-size:13px;line-height:1.35}
 body.virtualLandscape #menu .ctrlGrid{font-size:12.5px;gap:3px 14px}
-body.virtualLandscape #menu .ghostBtn{min-height:38px;margin-top:6px}
-body.virtualLandscape .deployRow #deployBtn,body.virtualLandscape .deployRow #mpBtn{min-height:46px}
-body.virtualLandscape #menu .sensRow{margin-top:4px}
-body.virtualLandscape #menu .sensRow input{height:24px}
-body.virtualLandscape #gyroStatus{font-size:12px;margin-top:4px}
-.menuBtnRow2 .ghostBtn{font-size:13px;letter-spacing:.05em;padding:0 2px}
-@media (orientation:landscape) and (max-height:540px){.menuBtnRow2 .ghostBtn{font-size:11.5px;letter-spacing:.03em}}
-body.virtualLandscape .menuBtnRow2 .ghostBtn{font-size:11.5px;letter-spacing:.03em}
+body.virtualLandscape #menu .ghostBtn{min-height:42px;margin-top:8px}
+body.virtualLandscape .deployRow #deployBtn,body.virtualLandscape .deployRow #mpBtn{min-height:50px}
+body.virtualLandscape #gyroStatus{font-size:12px;margin-top:6px}
+.menuBtnRow .ghostBtn{overflow:hidden;text-overflow:ellipsis}
+@media (orientation:landscape) and (max-height:540px){#menu .menuBtnRow .ghostBtn{font-size:12px;letter-spacing:.03em}}
+body.virtualLandscape #menu .menuBtnRow .ghostBtn{font-size:12px;letter-spacing:.03em}
 /* magnified scope (2x-8x), PUBG Mobile style (build 26): the game
    dual-renders — unzoomed surroundings outside the lens, magnified
    view stencil-clipped inside it — so the background stays VISIBLE
@@ -486,8 +479,68 @@ body.virtualLandscape #zoomCtl{height:min(46vw,300px);left:calc(clamp(96px,17%,1
 .zoomPlus,.zoomMinus{position:absolute;left:0;right:0;text-align:center;font-size:24px;font-weight:800;line-height:1}
 .zoomPlus{top:2px}.zoomMinus{bottom:30px}
 #zoomVal{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:19px;font-weight:800;color:#ffd98a}
-/* loadout + sensitivity screens */
-#loadoutMenu,#sensMenu,#charMenu{display:none;z-index:46}
+/* loadout + character screens */
+#loadoutMenu,#charMenu{display:none;z-index:46}
+/* settings window (build 33): every setting lives here — gyro,
+   graphics, camera view, layout, fullscreen, per-scope sensitivity,
+   saved data — so the home window stays uncluttered. Opened from the
+   main menu, the pause button, game over, multiplayer and the layout
+   panel; DONE returns to wherever it was opened from. */
+#settingsMenu{display:none;z-index:47}
+#settingsMenu h1{font-size:36px;margin:0}
+.setHead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#settingsDone{flex:none;width:auto;min-width:190px;padding:0 26px}
+.setGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:6px 18px;margin-top:10px;align-items:start}
+.setSec{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);padding:10px 12px;margin-bottom:12px}
+.setSec .mpLbl{margin-bottom:4px}
+.setSec .ghostBtn{min-height:44px;margin-top:8px;font-size:16px;letter-spacing:.1em;padding:0 6px}
+.setSec .sensRow{margin-top:10px}
+.setNote{font-size:13px;color:#c9c5b6;line-height:1.45;margin-top:8px}
+.setChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.setChip{flex:1 1 auto;min-height:40px;padding:4px 8px;background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:14.5px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.setChip.on{border-color:#7ee787;color:#bfffc9;background:rgba(46,160,67,.22)}
+.setChip:active{background:rgba(255,179,32,.45);border-color:#ffb320}
+.setSec .mpLbl.sub{margin-top:12px}
+#settingsMenu .sensLevel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 14px;padding:5px 0}
+#settingsMenu .sensLevelName{grid-column:1/-1}
+#settingsMenu .sensCell{min-width:0}
+#settingsMenu .sensRow>span:first-child{white-space:nowrap;font-size:12.5px;letter-spacing:.08em}
+#settingsMenu .setHead{position:sticky;top:0;z-index:2;background:rgba(12,15,12,.97);padding:4px 0 6px}
+#settingsMenu .sensLevelName{font-size:13.5px}
+#settingsMenu .menuBtnRow{margin-top:10px}
+#settingsMenu .menuBtnRow .ghostBtn{margin-top:0}
+#mpSettingsBtn{flex:none;width:150px;margin-top:0}
+@media (max-width:700px){.setGrid{grid-template-columns:minmax(0,1fr)}}
+@media (orientation:landscape) and (max-height:540px){
+  #settingsMenu h1{font-size:26px}
+  #settingsMenu .kicker{font-size:10.5px}
+  #settingsDone{min-height:42px;font-size:20px;min-width:150px}
+  .setGrid{margin-top:6px;gap:4px 14px}
+  .setSec{padding:7px 10px;margin-bottom:8px}
+  .setSec .ghostBtn{min-height:36px;margin-top:6px;font-size:14px}
+  .setChip{min-height:34px;font-size:13px;padding:2px 6px}
+  .setSec .mpLbl.sub{margin-top:8px}
+  .setSec .sensRow{margin-top:6px}
+  .setSec .sensRow input{height:24px}
+  .setNote{font-size:12px;margin-top:5px}
+  #settingsMenu .sensLevel{padding:1px 0}
+  #settingsMenu .sensCell input{height:20px}
+  #mpSettingsBtn{width:112px;font-size:14px;min-height:40px}
+}
+body.virtualLandscape #settingsMenu h1{font-size:26px}
+body.virtualLandscape #settingsMenu .kicker{font-size:10.5px}
+body.virtualLandscape #settingsDone{min-height:42px;font-size:20px;min-width:150px}
+body.virtualLandscape .setGrid{margin-top:6px;gap:4px 14px}
+body.virtualLandscape .setSec{padding:7px 10px;margin-bottom:8px}
+body.virtualLandscape .setSec .ghostBtn{min-height:36px;margin-top:6px;font-size:14px}
+body.virtualLandscape .setChip{min-height:34px;font-size:13px;padding:2px 6px}
+body.virtualLandscape .setSec .mpLbl.sub{margin-top:8px}
+body.virtualLandscape .setSec .sensRow{margin-top:6px}
+body.virtualLandscape .setSec .sensRow input{height:24px}
+body.virtualLandscape .setNote{font-size:12px;margin-top:5px}
+body.virtualLandscape #settingsMenu .sensLevel{padding:1px 0}
+body.virtualLandscape #settingsMenu .sensCell input{height:20px}
+body.virtualLandscape #mpSettingsBtn{width:112px;font-size:14px;min-height:40px}
 #charMenu h1{font-size:36px;margin:0}
 .charLayout{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.35fr);gap:18px;margin-top:8px;align-items:stretch;height:calc(100% - 78px);min-height:0}
 .charPreviewWrap{position:relative;height:100%;min-height:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(255,183,92,.20),transparent 65%),linear-gradient(180deg,#33424f 0%,#4a4230 62%,#1c1a13 100%);border:1px solid rgba(255,179,32,.45)}
@@ -506,7 +559,7 @@ body.virtualLandscape #charMenu h1{font-size:28px}
 .loWDef{display:block;margin-top:3px;font-size:11px;font-weight:800;letter-spacing:.12em;color:#7ee787}
 #loSetDefault{margin-bottom:10px}
 #loSetDefault.on{border-color:#7ee787;color:#bfffc9;background:rgba(46,160,67,.18)}
-#loadoutMenu h1,#sensMenu h1{font-size:36px;margin:0}
+#loadoutMenu h1{font-size:36px;margin:0}
 .loLayout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;margin-top:10px;align-items:start}
 #loWeapons{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .loWeapon{min-height:76px;padding:8px 4px;background:rgba(255,255,255,.06);
@@ -542,13 +595,10 @@ body.virtualLandscape #charMenu h1{font-size:28px}
   font-size:12.5px;font-weight:800;letter-spacing:.14em}
 .sensCell input{flex:1;min-width:0;accent-color:#ffb320;height:30px}
 .sensVal{min-width:46px;text-align:right;color:#ffd98a;font-size:15px}
-#sensMenu .menuBtnRow{margin-top:12px;align-items:stretch}
-#sensMenu .menuBtnRow .bigBtn{flex:1;width:auto}
-#sensMenu .menuBtnRow .ghostBtn{margin-top:0}
 #mpLoadoutBtn{flex:none;width:150px;margin-top:0}
 @media (orientation:landscape) and (max-height:540px){
-  #loadoutMenu h1,#sensMenu h1{font-size:26px}
-  #loadoutMenu .kicker,#sensMenu .kicker{font-size:10.5px}
+  #loadoutMenu h1{font-size:26px}
+  #loadoutMenu .kicker{font-size:10.5px}
   .loLayout{gap:14px;margin-top:5px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
   .loWeapon{min-height:54px;padding:4px 2px}
   .loWName{font-size:16px}.loWCls{font-size:10px}.loWScope{font-size:9.5px}
@@ -563,13 +613,10 @@ body.virtualLandscape #charMenu h1{font-size:28px}
   .sensLevelName{font-size:13.5px}
   .sensCell input{height:20px}
   #sensRows{margin-top:2px}
-  #sensMenu .menuBtnRow{margin-top:6px}
-  #sensMenu .bigBtn{min-height:38px;font-size:19px}
-  #sensMenu .ghostBtn{min-height:38px}
   #mpLoadoutBtn{width:112px;font-size:14px;min-height:40px}
 }
-body.virtualLandscape #loadoutMenu h1,body.virtualLandscape #sensMenu h1{font-size:26px}
-body.virtualLandscape #loadoutMenu .kicker,body.virtualLandscape #sensMenu .kicker{font-size:10.5px}
+body.virtualLandscape #loadoutMenu h1{font-size:26px}
+body.virtualLandscape #loadoutMenu .kicker{font-size:10.5px}
 body.virtualLandscape .loLayout{gap:14px;margin-top:5px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
 body.virtualLandscape .loWeapon{min-height:54px;padding:4px 2px}
 body.virtualLandscape .loWName{font-size:16px}
@@ -581,7 +628,6 @@ body.virtualLandscape #loNote{display:none}
 body.virtualLandscape #loadoutMenu .bigBtn{min-height:42px;font-size:20px}
 body.virtualLandscape .sensLevel{grid-template-columns:158px 1fr 1fr;padding:1px 0}
 body.virtualLandscape .sensCell input{height:20px}
-body.virtualLandscape #sensMenu .bigBtn,body.virtualLandscape #sensMenu .ghostBtn{min-height:38px}
 body.virtualLandscape #mpLoadoutBtn{width:112px;font-size:14px;min-height:40px}
 </style>
 </head>
@@ -700,30 +746,35 @@ window.__spSave=(function(){
 <button class="touch tbtn" id="btnReload">RELOAD</button>
 <button class="touch tbtn" id="btnJump">JUMP</button>
 <button class="touch tbtn" id="btnCrouch">CROUCH</button>
+<button class="touch tbtn" id="btnPeekL" aria-label="Peek left — hold to lean"><span>◀</span>PEEK</button>
+<button class="touch tbtn" id="btnPeekR" aria-label="Peek right — hold to lean"><span>▶</span>PEEK</button>
 <div id="zoomCtl" aria-label="Scope zoom adjust"><div class="zoomPlus">+</div><div id="zoomTrack"><div id="zoomThumb"></div></div><div class="zoomMinus">−</div><div id="zoomVal">4.0×</div></div>
 
 <div class="overlay" id="menu">
   <div class="card">
+    <div class="menuLeft">
     <div class="kicker">TACTICAL OPS · DESERT COMPOUND · LANDSCAPE ONLY</div>
     <h1>STRIKE<em>POINT</em></h1>
-    <p class="mission">Hold the compound against waves — or tap MULTIPLAYER for a 5-digit code room. Buildings are open: fight inside, stairs to the rooftops, crouch behind cover. Loot spawns randomly every match; set your default gun in LOADOUT. Magnified scopes keep the background visible around the lens, PUBG Mobile style. Stairs climb smoothly; ← BACK exits anytime. Landscape only, sound on.</p>
+    <p class="mission">Hold the compound against waves — or tap MULTIPLAYER for a 5-digit code room. Buildings are open: fight inside, stairs to the rooftops, crouch behind cover, hold PEEK to lean around corners. Loot spawns randomly every match; set your default gun in LOADOUT. Landscape only, sound on.</p>
     <div class="ctrlGrid">
       <div><b>MOVE</b> — WASD / left stick</div>
       <div><b>AIM</b> — mouse / drag / gyro</div>
       <div><b>FIRE</b> — hold click / FIRE</div>
       <div><b>ADS</b> — right-click / ADS</div>
-      <div><b>ZOOM</b> — slider / wheel / Z in scope</div>
+      <div><b>PEEK</b> — hold Q / E or PEEK buttons</div>
       <div><b>CROUCH</b> — C / CROUCH button, steadier aim</div>
-      <div><b>EXIT</b> — ← BACK / Esc · <b>RELOAD</b> R</div>
+      <div><b>ZOOM</b> — slider / wheel / Z in scope</div>
       <div><b>SPRINT · JUMP</b> — Shift · Space</div>
+      <div><b>EXIT</b> — ← BACK / Esc · <b>RELOAD</b> R</div>
+      <div><b>SETTINGS</b> — gyro, graphics, sensitivity, layout</div>
     </div>
+    </div>
+    <div class="menuRight">
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
-    <button class="ghostBtn" id="gyroBtn">ENABLE GYRO AIM</button>
-    <div class="menuBtnRow"><button class="ghostBtn" id="layoutBtn">CUSTOMIZE LAYOUT</button><button class="ghostBtn" id="fsBtn">⛶ FULLSCREEN</button></div>
-    <div class="menuBtnRow menuBtnRow2"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button><button class="ghostBtn" id="sensBtn">SENSITIVITY</button></div>
-    <div class="menuBtnRow menuBtnRow3"><button class="ghostBtn on" id="adaptiveBtn" aria-pressed="true">ADAPTIVE QUALITY: ON</button><button class="ghostBtn" id="aaBtn" aria-pressed="false">ANTI-ALIASING: OFF</button></div>
-    <div class="sensRow"><span>GYRO SENS</span><input type="range" id="gyroSens" min="40" max="200" value="100"><span id="gyroSensVal">1.0×</span></div>
-    <div id="gyroStatus">Gyro: tilt and turn your phone to aim. Calibrates when you deploy. · build 32 · WINDOW + DOOR GLASS/FRAME GLITCH FIXED (INSIDE + OUTSIDE) · MINIMIZABLE LAYOUT PANEL · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER CUSTOMIZATION · NO SHADOWS · REALISTIC 3D GRASS · ADAPTIVE QUALITY + ANTI-ALIASING TOGGLES · DETAILED 3D + PBR TEXTURES · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · SMOOTH STAIRS · FPS BOOST · CROUCH + ROOFTOPS · 5 GUNS · SCOPES TO 4×/8×</div>
+    <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
+    <button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button>
+    <div id="gyroStatus">build 33 · PEEK / LEAN LEFT + RIGHT (HOLD) · ALL SETTINGS IN THE ⚙ SETTINGS WINDOW · GYRO ON/OFF REMEMBERED EVERY OPEN · WINDOW + DOOR GLASS FIXED · MINIMIZABLE LAYOUT PANEL · SETTINGS AUTO-SAVE ON THIS DEVICE · CRASH TEST DUMMY + CHARACTER · NO SHADOWS · REALISTIC 3D GRASS · PUBG SCOPE (BACKGROUND VISIBLE) · ← BACK TO EXIT · 5 GUNS · SCOPES TO 4×/8×</div>
+    </div>
   </div>
 </div>
 
@@ -738,8 +789,7 @@ window.__spSave=(function(){
     </div>
     <button class="bigBtn" id="againBtn">REDEPLOY</button>
     <button class="ghostBtn" id="menuBtn">← BACK TO MENU</button>
-    <button class="ghostBtn" id="gyroBtn2">ENABLE GYRO AIM</button>
-    <div id="gyroStatus2" style="font-size:13.5px;color:#c9c5b6;margin-top:8px;text-align:center"></div>
+    <button class="ghostBtn" id="settingsBtnOver">⚙ SETTINGS</button>
   </div>
 </div>
 
@@ -803,6 +853,7 @@ window.__spSave=(function(){
       <div id="mpStatus">Create a room to get a 5-digit code, or join a friend's room with their code — Mini Militia style.</div>
       <button class="ghostBtn" id="mpLoadoutBtn">LOADOUT</button>
       <button class="ghostBtn" id="mpCharBtn">CHARACTER · DUMMY</button>
+      <button class="ghostBtn" id="mpSettingsBtn">⚙ SETTINGS</button>
       <button class="ghostBtn" id="mpLeave">BACK</button>
     </div>
     <div class="mpNote">First to 20 kills, or most in 5 minutes, wins. Internet is needed to connect, then phones talk directly to each other — same WiFi or anywhere. No account, no sign-up.</div>
@@ -817,6 +868,7 @@ window.__spSave=(function(){
     <button class="bigBtn" id="mpAgain" style="display:none">PLAY AGAIN</button>
     <button class="ghostBtn" id="mpInviteMid" style="display:none">INVITE A FRIEND</button>
     <button class="ghostBtn" id="mpResume">BACK TO GAME</button>
+    <button class="ghostBtn" id="mpBoardSettingsBtn">⚙ SETTINGS</button>
     <button class="ghostBtn" id="mpLeaveMatch">LEAVE MATCH</button>
   </div>
 </div>
@@ -855,14 +907,66 @@ window.__spSave=(function(){
   </div>
 </div>
 
-<div class="overlay" id="sensMenu">
+<div class="overlay" id="settingsMenu" aria-label="Settings">
   <div class="card mpCard">
-    <div class="kicker">SENSITIVITY · CAMERA + GYRO FOR EVERY SCOPE</div>
-    <h1>SENSI<em>TIVITY</em></h1>
-    <div class="mpNote">100% is the tuned default for that scope — higher magnification aims slower, PUBG Mobile style, and kicks harder when you fire. Raise a scope's gyro if tracking feels heavy, lower its camera if the reticle jumps past targets.</div>
-    <div id="sensRows"></div>
-    <div class="menuBtnRow"><button class="ghostBtn" id="sensReset">RESET 100%</button><button class="ghostBtn" id="resetSavedBtn">RESET SAVED DATA</button><button class="bigBtn" id="sensDone">DONE</button></div>
-    <div class="mpNote" id="saveNote">Everything auto-saves on this device — graphics, character, sensitivity, gyro, loadout, layout and camera view are stored in this browser and load again next time you open the game. No account or server: clearing this browser's site data erases the save, and another browser or phone has its own.</div>
+    <div class="setHead">
+      <div>
+        <div class="kicker">SETTINGS · EVERYTHING AUTO-SAVES ON THIS DEVICE</div>
+        <h1>SETT<em>INGS</em></h1>
+      </div>
+      <button class="bigBtn" id="settingsDone">DONE</button>
+    </div>
+    <div class="setGrid">
+      <div>
+        <div class="setSec">
+          <div class="mpLbl">GYRO AIM</div>
+          <button class="ghostBtn" id="gyroBtn" aria-pressed="false">GYRO AIM: OFF</button>
+          <button class="ghostBtn" id="gyroRecalBtn">RECALIBRATE GYRO</button>
+          <div class="sensRow"><span>GYRO SENS</span><input type="range" id="gyroSens" min="40" max="200" value="100" aria-label="Gyro sensitivity"><span id="gyroSensVal">1.0×</span></div>
+          <div class="setNote" id="settingsGyroStatus">Turn gyro on once and the game remembers it every time you open it. Tilt and turn your phone to aim; it calibrates when you deploy.</div>
+        </div>
+        <div class="setSec">
+          <div class="mpLbl">GRAPHICS QUALITY</div>
+          <div class="setChips" id="qualityChips" role="group" aria-label="Graphics quality">
+            <button class="setChip on" data-quality="adaptive">ADAPTIVE</button>
+            <button class="setChip" data-quality="low">LOW</button>
+            <button class="setChip" data-quality="medium">MEDIUM</button>
+            <button class="setChip" data-quality="high">HIGH</button>
+            <button class="setChip" data-quality="ultra">ULTRA (MAX)</button>
+          </div>
+          <div class="setNote" id="qualityNote">ADAPTIVE raises and lowers quality by itself to hold a smooth frame rate. LOW–ULTRA lock a fixed quality; ULTRA is maximum resolution and detail.</div>
+          <div class="mpLbl sub">FPS LOCK</div>
+          <div class="setChips" id="fpsChips" role="group" aria-label="FPS lock">
+            <button class="setChip" data-fps="60">60</button>
+            <button class="setChip" data-fps="90">90</button>
+            <button class="setChip" data-fps="120">120</button>
+            <button class="setChip on" data-fps="0">UNLIMITED</button>
+          </div>
+          <div class="setNote">Your screen caps the real frame rate — 120 needs a 120Hz display (e.g. iPhone ProMotion); most phones top out at 60. A lock above your screen rate behaves like UNLIMITED.</div>
+          <button class="ghostBtn" id="aaBtn" aria-pressed="false">ANTI-ALIASING: OFF</button>
+          <div class="sensRow"><span>FPP CAMERA VIEW</span><input type="range" id="fovSlider" min="80" max="103" value="80" aria-label="FPP camera view"><span class="val" id="fovVal">80 · PUBG DEFAULT</span></div>
+        </div>
+        <div class="setSec">
+          <div class="mpLbl">CONTROLS + DISPLAY</div>
+          <button class="ghostBtn" id="layoutBtn">CUSTOMIZE LAYOUT</button>
+          <button class="ghostBtn" id="fsBtn">⛶ FULLSCREEN</button>
+          <div class="setNote">Hold ◀ PEEK / PEEK ▶ (or Q / E) to lean around cover. Every button, peek included, drags to where your thumbs want it in CUSTOMIZE LAYOUT.</div>
+        </div>
+      </div>
+      <div>
+        <div class="setSec">
+          <div class="mpLbl">SENSITIVITY · CAMERA + GYRO FOR EVERY SCOPE</div>
+          <div class="setNote">100% is the tuned default for that scope — higher magnification aims slower, PUBG Mobile style, and kicks harder when you fire.</div>
+          <div id="sensRows"></div>
+          <div class="menuBtnRow"><button class="ghostBtn" id="sensReset">RESET 100%</button></div>
+        </div>
+        <div class="setSec">
+          <div class="mpLbl">SAVED DATA</div>
+          <div class="setNote" id="saveNote">Everything auto-saves on this device — gyro on/off, graphics, character, sensitivity, loadout, layout and camera view are stored in this browser and load again next time you open the game. No account or server: clearing this browser's site data erases the save, and another browser or phone has its own.</div>
+          <button class="ghostBtn" id="resetSavedBtn">RESET SAVED DATA</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -909,17 +1013,12 @@ window.__spSave=(function(){
       <label>OPACITY <input type="range" id="layoutOpacity" min="25" max="100" value="100"><span class="val" id="layoutOpacityVal">100%</span></label>
     </div>
     <div class="layoutRow">
-      <label>FPP CAMERA VIEW <input type="range" id="fovSlider" min="80" max="103" value="80"><span class="val" id="fovVal">80 · PUBG DEFAULT</span></label>
-    </div>
-    <div class="layoutRow">
       <span>LAYOUT</span>
       <button class="layoutChip" data-preset="default">DEFAULT</button>
       <button class="layoutChip" data-preset="three">3-FINGER</button>
       <button class="layoutChip" data-preset="claw">4-FINGER CLAW</button>
       <button class="layoutChip" id="layoutReset">RESET ALL</button>
-      <button class="layoutChip" id="layoutSensBtn">SENSITIVITY</button>
-      <button class="layoutChip on" id="adaptiveBtn2" aria-pressed="true">ADAPTIVE QUALITY: ON</button>
-      <button class="layoutChip" id="aaBtn2" aria-pressed="false">ANTI-ALIASING: OFF</button>
+      <button class="layoutChip" id="layoutSettingsBtn">⚙ SETTINGS</button>
     </div>
   </div>
   <div id="layoutTab">
@@ -955,15 +1054,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=31'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=33'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=32',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=32',size:200281,name:'game files'}
+    {src:'assets/three.min.js?v=33',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=33',size:204869,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1158,6 +1257,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {id:'btnReload',label:'RELOAD BUTTON'},
     {id:'btnJump',label:'JUMP BUTTON'},
     {id:'btnCrouch',label:'CROUCH BUTTON'},
+    {id:'btnPeekL',label:'PEEK LEFT BUTTON'},
+    {id:'btnPeekR',label:'PEEK RIGHT BUTTON'},
     {id:'minimapWrap',label:'MINIMAP'},
     {id:'healthBox',label:'HEALTH BAR'},
     {id:'ammoBox',label:'AMMO COUNTER'},
@@ -1189,7 +1290,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       {targets:state,fov:+document.getElementById('fovSlider').value,
        panel:panelPos});
   }
-  var returnToMenu=false,returnToGameOver=false;
+  var returnToMenu=false,returnToGameOver=false,returnToSettings=false;
   function el(id){return document.getElementById(id);}
   function virtual(){return document.body.classList.contains('virtualLandscape');}
   function stageW(){return virtual()?innerHeight:innerWidth;}
@@ -1249,18 +1350,26 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   targets.forEach(function(t){el(t.id).classList.add('layoutTarget');});
   select(selectedId);
   applyAll(); /* saved positions from the first frame */
-  /* graphics toggle labels reflect the saved choice before game.js loads */
+  /* graphics choices reflect the saved choice before game.js loads */
   var savedGfx=(window.__spSave&&window.__spSave.slice('gfx'))||null;
   if(savedGfx){
-    [['adaptiveBtn','adaptive','ADAPTIVE QUALITY'],
-     ['adaptiveBtn2','adaptive','ADAPTIVE QUALITY'],
-     ['aaBtn','aa','ANTI-ALIASING'],
-     ['aaBtn2','aa','ANTI-ALIASING']].forEach(function(t){
-      var b=el(t[0]);if(!b||typeof savedGfx[t[1]]!=='boolean')return;
-      b.textContent=t[2]+': '+(savedGfx[t[1]]?'ON':'OFF');
-      b.classList.toggle('on',savedGfx[t[1]]);
-      b.setAttribute('aria-pressed',savedGfx[t[1]]?'true':'false');
-    });
+    var aaB=el('aaBtn');
+    if(aaB&&typeof savedGfx.aa==='boolean'){
+      aaB.textContent='ANTI-ALIASING: '+(savedGfx.aa?'ON':'OFF');
+      aaB.classList.toggle('on',savedGfx.aa);
+      aaB.setAttribute('aria-pressed',savedGfx.aa?'true':'false');
+    }
+    var q=savedGfx.quality||
+      (savedGfx.adaptive===false?'ultra':'adaptive');
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-quality]'),function(b){
+        b.classList.toggle('on',b.getAttribute('data-quality')===q);
+      });
+    var fps=(typeof savedGfx.fps==='number')?savedGfx.fps:0;
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-fps]'),function(b){
+        b.classList.toggle('on',+b.getAttribute('data-fps')===fps);
+      });
   }
 
   editor.addEventListener('pointerdown',function(e){
@@ -1417,7 +1526,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       apply(id);
     });
   }
-  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch'];
+  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnPeekL','btnPeekR'];
   var presets={
     'default':function(){resetIds(touchIds);},
     'three':function(){
@@ -1427,6 +1536,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setPos('btnJump',0.905,0.36,1);
       setPos('btnCrouch',0.64,0.58,1);
       setPos('btnReload',0.64,0.83,1);
+      setPos('btnPeekL',0.42,0.17,1);
+      setPos('btnPeekR',0.58,0.17,1);
     },
     'claw':function(){
       setPos('joyBase',0.13,0.72,1);
@@ -1435,6 +1546,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setPos('btnJump',0.905,0.66,1.1);
       setPos('btnCrouch',0.20,0.40,1);
       setPos('btnReload',0.76,0.83,1);
+      setPos('btnPeekL',0.35,0.19,1);
+      setPos('btnPeekR',0.65,0.19,1);
     }
   };
   Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'),function(btn){
@@ -1473,8 +1586,11 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     if(document.body.classList.contains('layoutEditing'))return;
     returnToMenu=getComputedStyle(menu).display!=='none';
     returnToGameOver=getComputedStyle(gameOver).display!=='none';
+    var settings=document.getElementById('settingsMenu');
+    returnToSettings=!!settings&&getComputedStyle(settings).display!=='none';
     if(returnToMenu)menu.style.display='none';
     if(returnToGameOver)gameOver.style.display='none';
+    if(returnToSettings)settings.style.display='none';
     document.body.classList.add('layoutEditing');
     editor.classList.remove('collapsed'); /* always open expanded */
     applyAll();
@@ -1489,10 +1605,21 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     drag=null;chromeDrag=null;
     if(returnToMenu)menu.style.display='flex';
     if(returnToGameOver)gameOver.style.display='flex';
-    returnToMenu=false;returnToGameOver=false;
+    if(returnToSettings){
+      var settings=document.getElementById('settingsMenu');
+      if(settings)settings.style.display='flex';
+    }
+    returnToMenu=false;returnToGameOver=false;returnToSettings=false;
     if(window.__layoutPause)window.__layoutPause(false);
   }
   el('layoutBtn').addEventListener('click',window.__openLayoutEditor);
+  var layoutSettingsBtn=el('layoutSettingsBtn');
+  if(layoutSettingsBtn)layoutSettingsBtn.addEventListener('click',function(){
+    var wasPlaying=!!(window.__isPlayingSolo&&window.__isPlayingSolo());
+    closeEditor();
+    if(window.__openSettings)
+      window.__openSettings(wasPlaying?'pause':'menu');
+  });
   el('layoutBtnHud').addEventListener('click',window.__openLayoutEditor);
   el('layoutDone').addEventListener('click',closeEditor);
   el('layoutTabDone').addEventListener('click',closeEditor);
@@ -1518,6 +1645,12 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var fsBtn=document.getElementById('fsBtn');
   var fsHud=document.getElementById('fsBtnHud');
   var status=document.getElementById('gyroStatus');
+  function setStatus(msg){
+    status.textContent=msg;
+    var gs=document.getElementById('settingsGyroStatus');
+    if(gs&&document.getElementById('settingsMenu').style.display==='flex')
+      gs.textContent=msg;
+  }
   function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
   function supported(){
     var el=document.documentElement;
@@ -1531,12 +1664,12 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   }
   function explain(){
-    status.textContent=isIOS()
+    setStatus(isIOS()
       ?'This app keeps its top and bottom bars on iPhone — no web page can hide them. The game now fills all the space it is given. For true fullscreen: Safari → Share → Add to Home Screen → launch from the icon.'
-      :'Fullscreen is not available in this browser/app — the game fills all the space it is given. Try Chrome or Edge for true fullscreen.';
+      :'Fullscreen is not available in this browser/app — the game fills all the space it is given. Try Chrome or Edge for true fullscreen.');
   }
   function explainBlocked(){
-    status.textContent='Fullscreen was blocked by the browser/app. Tap FULLSCREEN once more — if it still refuses, this app does not allow it; the game fills all the space it is given.';
+    setStatus('Fullscreen was blocked by the browser/app. Tap FULLSCREEN once more — if it still refuses, this app does not allow it; the game fills all the space it is given.');
   }
   function sync(){
     var on=!!fsEl();
@@ -1612,6 +1745,40 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   });
   if(!supported())fsBtn.classList.add('unsupported');
   sync();
+})();
+</script>
+<script>
+/* Settings window (build 33): one separate window for every setting,
+   so the home window stays uncluttered. Opened from the main menu,
+   game over, multiplayer lobby/scoreboard, the layout panel, and the
+   in-game pause button (game.js calls __openSettings('pause'), which
+   pauses solo play behind it; DONE resumes). This controller lives in
+   index.html so the window opens even while the game files download. */
+(function(){
+  var settings=document.getElementById('settingsMenu');
+  var doneBtn=document.getElementById('settingsDone');
+  var ctx='menu';
+  window.__settingsOpen=function(){
+    return settings&&settings.style.display==='flex';
+  };
+  window.__openSettings=function(from){
+    ctx=from||'menu';
+    settings.style.display='flex';
+    doneBtn.textContent=ctx==='pause'?'RESUME':'DONE';
+    if(window.__settingsOpened)window.__settingsOpened(ctx);
+  };
+  window.__closeSettings=function(){
+    if(!window.__settingsOpen())return;
+    settings.style.display='none';
+    if(window.__settingsClosed)window.__settingsClosed(ctx);
+    ctx='menu';
+  };
+  doneBtn.addEventListener('click',window.__closeSettings);
+  [['settingsBtn','menu'],['settingsBtnOver','over'],
+   ['mpSettingsBtn','mp'],['mpBoardSettingsBtn','mp']].forEach(function(pair){
+    var b=document.getElementById(pair[0]);
+    if(b)b.addEventListener('click',function(){window.__openSettings(pair[1]);});
+  });
 })();
 </script>
 </body>
