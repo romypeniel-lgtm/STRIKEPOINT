@@ -177,6 +177,66 @@ body.virtualLandscape #fullMapClose{top:calc(12px + env(safe-area-inset-right,0p
 body.virtualLandscape #fullMapSide{width:168px}
 body.virtualLandscape #fullMapSide .fmTitle{font-size:24px}
 body.virtualLandscape #fullMapSide .fmLegend{font-size:13px;line-height:1.55}
+
+/* ===== build 58: S&D / buy / ping / voice / flash / armour ===== */
+#flashVin{inset:0;background:#fff;opacity:0;visibility:hidden;z-index:14}
+#sdBar{left:50%;top:calc(52px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:none;text-align:center;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;text-shadow:0 2px 5px #000;background:rgba(8,11,8,.66);border:1px solid rgba(255,255,255,.28);padding:5px 16px 6px;min-width:250px}
+#sdBar .sdScore{font-size:24px;font-weight:800;letter-spacing:.14em;color:#fff;line-height:1.05}
+#sdBar .sdScore .a{color:#ffb320}#sdBar .sdScore .b{color:#8fd0ff}
+#sdBar .sdSub{font-size:13.5px;font-weight:800;letter-spacing:.16em;color:#ffd98a}
+#armorRow{display:none;align-items:center;gap:6px;margin-top:3px;font-family:"Arial Narrow",sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;color:#a8d8ff}
+#armorBar{flex:1;height:6px;background:rgba(255,255,255,.2);transform:skewX(-14deg)}
+#armorFill{height:100%;background:#6db9e8;width:0}
+#killBanner{left:50%;top:24%;transform:translate(-50%,-50%);text-align:center;display:none;font-family:"Arial Narrow",sans-serif;text-shadow:0 3px 8px #000;z-index:12}
+#killBanner .kbBig{font-size:44px;font-weight:800;letter-spacing:.12em;color:#ffb320;line-height:1}
+#killBanner .kbSub{font-size:17px;font-weight:800;letter-spacing:.2em;color:#fff}
+#pingMarkers{inset:0;overflow:hidden}
+.pingMark{position:absolute;transform:translate(-50%,-100%);text-align:center;font-family:"Arial Narrow",sans-serif;font-weight:800;font-size:13px;letter-spacing:.1em;text-shadow:0 1px 5px #000;white-space:nowrap;animation:hostilePulse .7s infinite alternate}
+.pingMark .dia{display:block;font-size:22px;line-height:1}
+#soloModeRow .chipRow{flex-wrap:wrap}
+#soloModeRow .mpChip{white-space:nowrap;flex:1 1 auto;padding-left:8px;padding-right:8px}
+#btnPing{left:204px;top:calc(12px + env(safe-area-inset-top,0px));width:54px;height:54px;font-size:11px;flex-direction:column;line-height:1.1}
+#btnMic{left:268px;top:calc(12px + env(safe-area-inset-top,0px));width:54px;height:54px;font-size:11px;flex-direction:column;line-height:1.1}
+#btnMic.live{border-color:#7ee787;background:rgba(20,90,40,.6)}
+#btnMic small,#btnPing small{font-size:9px;letter-spacing:.06em}
+#btnUse{right:292px;bottom:calc(236px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:64px;height:64px;font-size:12px;flex-direction:column;line-height:1.12;display:none;border-color:#ffb320}
+#btnSwap{right:170px;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;font-size:10px;flex-direction:column;line-height:1.1}
+#voiceTag{left:12px;top:calc(150px + env(safe-area-inset-top,0px));display:none;font-family:"Arial Narrow",sans-serif;font-weight:800;font-size:13px;letter-spacing:.1em;color:#7ee787;text-shadow:0 1px 4px #000}
+#buyMenu{position:absolute;inset:0;z-index:20;display:none;background:rgba(5,8,6,.82);align-items:center;justify-content:center}
+#buyMenu.open{display:flex}
+.buyCard{width:min(860px,96%);max-height:96%;overflow:auto;background:rgba(10,13,10,.94);border:1.5px solid rgba(255,179,32,.6);padding:10px 14px;font-family:"Arial Narrow",sans-serif;color:#f2eee2}
+.buyHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.buyHead h2{margin:0;font-size:28px;letter-spacing:.12em}
+.buyHead h2 em{font-style:normal;color:#ffb320}
+#buyMoney{font-size:26px;font-weight:800;color:#7ee787}
+#buyTimer{font-size:17px;font-weight:800;letter-spacing:.14em;color:#ffd98a}
+.buyGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:6px;margin-top:8px}
+.buyItem{text-align:left;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.28);color:#fff;padding:6px 9px;cursor:pointer;font-family:inherit}
+.buyItem b{font-size:18px;letter-spacing:.06em;display:block}
+.buyItem .pr{color:#7ee787;font-weight:800;font-size:16px}
+.buyItem .rl{color:#c9c5b6;font-size:13px;font-weight:700;display:block;margin-top:2px}
+.buyItem.owned{border-color:#7ee787;background:rgba(20,90,40,.35)}
+.buyItem.cant{opacity:.42}
+.buySec{grid-column:1/-1;font-weight:800;letter-spacing:.2em;color:#ffb320;margin-top:8px;font-size:15px}
+#buyClose{margin-top:14px;width:100%}
+#pingWheel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:19;display:none;grid-template-columns:1fr 1fr;gap:8px;width:min(340px,80vw)}
+#pingWheel.open{display:grid}
+#pingWheel button{padding:16px 8px;font-family:"Arial Narrow",sans-serif;font-size:19px;font-weight:800;letter-spacing:.12em;background:rgba(8,11,8,.88);color:#fff;border:1.5px solid rgba(255,255,255,.5);cursor:pointer}
+#chatBox{left:12px;bottom:calc(210px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(330px,44vw);display:none;font-family:"Arial Narrow",sans-serif;font-weight:700;font-size:14px;color:#fff;text-shadow:0 1px 4px #000}
+#chatLog div{background:rgba(8,11,8,.55);padding:2px 8px;margin-top:3px}
+#chatRow{display:flex;gap:6px;margin-top:6px;pointer-events:auto}
+#chatIn{flex:1;min-width:0;background:rgba(8,11,8,.8);border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:8px;font-family:inherit;font-size:15px}
+#chatSend{background:rgba(120,80,10,.7);border:1.5px solid #ffb320;color:#fff;font-weight:800;padding:8px 12px;font-family:inherit;cursor:pointer}
+.achRow{display:flex;justify-content:space-between;gap:10px;font-family:"Arial Narrow",sans-serif;font-size:15px;font-weight:700;padding:2px 0;color:#8f9484}
+.achRow.done{color:#f2eee2}.achRow .st{color:#ffb320}
+@media (orientation:landscape) and (max-height:540px){
+  #btnPing{left:160px;top:calc(8px + env(safe-area-inset-top,0px));width:48px;height:48px}
+  #btnMic{left:216px;top:calc(8px + env(safe-area-inset-top,0px));width:48px;height:48px}
+  #sdBar{top:calc(44px + env(safe-area-inset-top,0px));min-width:210px}
+  #sdBar .sdScore{font-size:19px}
+}
+body.virtualLandscape #btnPing{left:calc(160px + env(safe-area-inset-top,0px));top:calc(8px + env(safe-area-inset-right,0px));width:48px;height:48px}
+body.virtualLandscape #btnMic{left:calc(216px + env(safe-area-inset-top,0px));top:calc(8px + env(safe-area-inset-right,0px));width:48px;height:48px}
 /* build 53 UI pass: readable HUD panels, dead-state declutter.
    Panels are flat translucent plates with a cut corner — same
    tactical language as the buttons, no blur (FPS-safe). */
@@ -906,12 +966,18 @@ window.__spSave=(function(){
 <div class="hud" id="waveBox"><div class="w" id="waveTxt">WAVE 1</div><div class="s" id="hostilesTxt">HOSTILES: 0</div></div>
 <div class="hud" id="scoreBox"><div class="score" id="scoreTxt">0</div><div class="lbl">SCORE</div><div id="fpsTxt">— FPS</div></div>
 <div class="hud" id="killFeed"></div>
-<div class="hud" id="healthBox"><div class="row"><span>HEALTH</span><span id="hpTxt">100</span></div><div id="healthBar"><div id="healthFill"></div></div><div id="staminaBar"><div id="staminaFill"></div></div></div>
+<div class="hud" id="healthBox"><div class="row"><span>HEALTH</span><span id="hpTxt">100</span></div><div id="healthBar"><div id="healthFill"></div></div><div id="armorRow"><span id="armorLbl">ARMOUR</span><div id="armorBar"><div id="armorFill"></div></div><span id="armorTxt">0</span></div><div id="staminaBar"><div id="staminaFill"></div></div></div>
 <div class="hud" id="ammoBox"><div class="gun" id="gunName">M4A1 · AUTO · RED DOT</div><div class="ammo"><span id="ammoTxt">30</span><small> / <span id="reserveTxt">180</span></small></div><div id="reloadHint"></div></div>
 <div class="hud" id="crosshair"><span class="ring"></span><span class="t"></span><span class="b"></span><span class="l"></span><span class="r"></span><span class="dot"></span></div>
 <div class="hud" id="hitmarker"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
 <div class="hud" id="dmgDir"><div class="arc"></div></div>
 <div class="hud" id="hitDmg"></div>
+<div class="hud" id="flashVin"></div>
+<div class="hud" id="sdBar"><div class="sdScore" id="sdScore">0 — 0</div><div class="sdSub" id="sdSub">SEARCH &amp; DESTROY</div></div>
+<div class="hud" id="killBanner"><div class="kbBig" id="kbBig"></div><div class="kbSub" id="kbSub"></div></div>
+<div class="hud" id="pingMarkers"></div>
+<div class="hud" id="voiceTag"></div>
+<div class="hud" id="chatBox"><div id="chatLog"></div><div id="chatRow"><input id="chatIn" maxlength="90" placeholder="Message everyone…" autocomplete="off" aria-label="Chat message"><button id="chatSend">SEND</button></div></div>
 <div class="hud" id="teamMarkers"></div>
 <div class="hud" id="hostileMarkers"></div>
 <div class="hud" id="spectateTag"></div>
@@ -957,9 +1023,24 @@ window.__spSave=(function(){
 <button class="touch tbtn" id="btnPeekR" aria-label="Peek right — hold to lean"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M6 1 L14 7 L6 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PEEK</button>
 <button class="touch tbtn" id="btnGrenade" aria-label="Throw grenade — long press to switch frag or smoke">FRAG<small>×2</small></button>
 <button class="touch tbtn" id="btnHeal" aria-label="Use medkit or revive teammate">MEDKIT<small>×2</small></button>
+<button class="touch tbtn" id="btnPing" aria-label="Ping — mark enemy, danger, loot or rotate">PING<small>MARK</small></button>
+<button class="touch tbtn" id="btnMic" aria-label="Voice chat — hold to talk, tap for quick chat">MIC<small id="micModeLbl">TEAM</small></button>
+<button class="touch tbtn" id="btnUse" aria-label="Plant or defuse the bomb, or open buy menu">USE</button>
+<button class="touch tbtn" id="btnSwap" aria-label="Swap weapon — primary or pistol">SWAP<small>1/2</small></button>
 <button class="touch tbtn" id="btnMap" aria-label="MAP button — open full map"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3 L7 1 L13 3 L19 1 L19 13 L13 15 L7 13 L1 15 Z M7 1 L7 13 M13 3 L13 15" fill="none" stroke="#ffd98a" stroke-width="1.8" stroke-linejoin="round"/></svg>MAP</button>
 <div id="zoomCtl" aria-label="Scope zoom adjust"><div class="zoomPlus">+</div><div id="zoomTrack"><div id="zoomThumb"></div></div><div class="zoomMinus">−</div><div id="zoomVal">4.0×</div></div>
 
+<div id="buyMenu" role="dialog" aria-label="Buy menu"><div class="buyCard">
+  <div class="buyHead"><h2>BUY <em>MENU</em></h2><span id="buyTimer"></span><span id="buyMoney">$800</span></div>
+  <div class="buyGrid" id="buyGrid"></div>
+  <button class="bigBtn" id="buyClose">DONE — B / TAP TO CLOSE</button>
+</div></div>
+<div id="pingWheel" role="dialog" aria-label="Ping type">
+  <button data-ping="enemy" style="border-color:#ff4030;color:#ff8a75">◆ ENEMY</button>
+  <button data-ping="danger" style="border-color:#ffb320;color:#ffd98a">⚠ DANGER</button>
+  <button data-ping="loot" style="border-color:#7ee787;color:#a8e8b0">✚ LOOT</button>
+  <button data-ping="rotate" style="border-color:#8fd0ff;color:#a8d8ff">⟳ ROTATE</button>
+</div>
 <div class="overlay" id="menu">
   <div class="card">
     <div class="menuLeft">
@@ -975,15 +1056,17 @@ window.__spSave=(function(){
       <div><b>GRENADE · HEAL</b> — FRAG / MEDKIT, long-press to switch</div>
       <div><b>ZIPLINE · VAULT</b> — JUMP at a cable or low cover</div>
       <div><b>MAP</b> — tap the minimap, MAP button or M for the full map</div>
+      <div><b>SEARCH &amp; DESTROY</b> — buy menu (B), plant/defuse (hold E / USE), economy, half-time switch</div>
+      <div><b>PING · VOICE</b> — PING marks for your team; MIC: open mic / team / push-to-talk in Settings</div>
       <div><b>PAUSE ❚❚</b> — settings, layout, exit</div>
     </div>
     </div>
     <div class="menuRight">
-    <div id="soloModeRow"><span class="mpLbl">SOLO MODE</span><div class="chipRow"><button class="mpChip on" id="soloModeWaves">WAVES</button><button class="mpChip" id="soloModePractice">PRACTICE RANGE</button></div></div>
+    <div id="soloModeRow"><span class="mpLbl">SOLO MODE</span><div class="chipRow"><button class="mpChip on" id="soloModeWaves">WAVES</button><button class="mpChip" id="soloModePractice">PRACTICE RANGE</button><button class="mpChip" id="soloModeSd">SEARCH &amp; DESTROY</button></div></div>
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="gyroStatus">build 57 · Glitch-free map, concrete stairs, characters that stand out · Tap minimap / MAP for full map · Everything auto-saves</div>
+    <div id="gyroStatus">build 58 · Search &amp; Destroy + buy menu + economy · full arsenal · flash/smoke/molotov/HE · ping + open-mic voice · achievements · Tap minimap for full map</div>
     </div>
   </div>
 </div>
@@ -1018,7 +1101,16 @@ window.__spSave=(function(){
       <div class="chipRow">
         <button class="mpChip on" id="mpModeFfa">FREE FOR ALL</button>
         <button class="mpChip" id="mpModeTdm">TEAM DEATHMATCH</button>
-        <button class="mpChip" id="mpModeCoop">CO-OP WAVES</button>
+        <button class="mpChip" id="mpModeCoop">CO-OP WAVES</button><button class="mpChip" id="mpModeSd">SEARCH &amp; DESTROY</button>
+      </div>
+    </div>
+    <div id="mpVoiceRow" style="display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap">
+      <span class="mpLbl" style="margin:0">VOICE</span>
+      <div class="chipRow" role="group" aria-label="Voice chat scope">
+        <button class="mpChip" data-voice="open">OPEN MIC · ANYONE</button>
+        <button class="mpChip on" data-voice="team">TEAM ONLY</button>
+        <button class="mpChip" data-voice="ptt">PUSH-TO-TALK</button>
+        <button class="mpChip" data-voice="off">OFF / MUTE</button>
       </div>
     </div>
     <div id="mpMatchRow" style="display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap">
@@ -1228,6 +1320,27 @@ window.__spSave=(function(){
           <div id="chalList"></div>
         </div>
         <div class="setSec">
+          <div class="mpLbl">VOICE CHAT · MULTIPLAYER</div>
+          <div class="setChips" role="group" aria-label="Voice chat scope">
+            <button class="setChip" data-voice="open">OPEN MIC · ANYONE</button>
+            <button class="setChip on" data-voice="team">TEAM ONLY</button>
+            <button class="setChip" data-voice="ptt">PUSH-TO-TALK</button>
+            <button class="setChip" data-voice="off">OFF / MUTE</button>
+          </div>
+          <div class="setNote" id="voiceNote">OPEN MIC: everyone in the room hears you, enemies too. TEAM ONLY: just your team. PUSH-TO-TALK: hold the MIC button (or V) to talk to everyone. Voice uses a direct phone-to-phone audio link when possible; if that is blocked, quick-chat and text chat still work. Saved on this device, applies live.</div>
+        </div>
+        <div class="setSec">
+          <div class="mpLbl">ACHIEVEMENTS · PROFILE</div>
+          <div id="achList"></div>
+        </div>
+        <div class="setSec">
+          <div class="mpLbl">CLOUD SAVE CODE · MOVE YOUR SAVE TO ANOTHER DEVICE</div>
+          <div class="setNote">No account needed: export a save code here, paste it on your other phone/browser to carry settings, stats, achievements and loadout across. A backup copy is also kept automatically on this device.</div>
+          <div class="menuBtnRow"><button class="ghostBtn" id="saveExportBtn">EXPORT SAVE CODE</button><button class="ghostBtn" id="saveImportBtn">IMPORT SAVE CODE</button></div>
+          <textarea id="saveCodeBox" rows="3" placeholder="Your save code appears here — or paste a code and tap IMPORT" style="width:100%;margin-top:8px;background:rgba(8,11,8,.7);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-family:monospace;font-size:12px;padding:8px" aria-label="Save code"></textarea>
+          <div class="setNote" id="saveCodeNote"></div>
+        </div>
+        <div class="setSec">
           <div class="mpLbl">SAVED DATA</div>
           <div class="setNote" id="saveNote">Everything auto-saves on this device — gyro on/off, graphics, character, sensitivity, loadout, layout and camera view are stored in this browser and load again next time you open the game. No account or server: clearing this browser's site data erases the save, and another browser or phone has its own.</div>
           <button class="ghostBtn" id="resetSavedBtn">RESET SAVED DATA</button>
@@ -1322,15 +1435,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=56'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=58'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=57',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=57',size:392611,name:'game files'}
+    {src:'assets/three.min.js?v=58',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=58',size:447762,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1531,6 +1644,10 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {id:'btnGrenade',label:'GRENADE BUTTON'},
     {id:'btnHeal',label:'MEDKIT / REVIVE BUTTON'},
     {id:'btnMap',label:'MAP BUTTON'},
+    {id:'btnPing',label:'PING BUTTON'},
+    {id:'btnMic',label:'MIC BUTTON'},
+    {id:'btnUse',label:'USE / PLANT BUTTON'},
+    {id:'btnSwap',label:'SWAP WEAPON BUTTON'},
     {id:'minimapWrap',label:'MINIMAP'},
     {id:'healthBox',label:'HEALTH BAR'},
     {id:'ammoBox',label:'AMMO COUNTER'},
@@ -1848,7 +1965,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       apply(id);
     });
   }
-  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnSprint','btnPeekL','btnPeekR','btnGrenade','btnHeal','btnMap'];
+  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnSprint','btnPeekL','btnPeekR','btnGrenade','btnHeal','btnMap','btnPing','btnMic','btnUse','btnSwap'];
   var presets={
     'default':function(){resetIds(touchIds);},
     'three':function(){
