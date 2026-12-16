@@ -502,7 +502,7 @@ body.layoutEditing .layoutSelected{outline:2px dashed #ffb320;outline-offset:3px
 #deployBtn.loading{background:#8a6a24;color:#f5e9cf}
 /* cinematic grade: soft vignette + faint film grain over the 3D view, under the HUD */
 #grade{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(10,8,4,.38) 100%),linear-gradient(180deg,rgba(255,190,110,.05),transparent 30%,transparent 78%,rgba(20,14,6,.12))}
-#grain{position:fixed;inset:-60px;z-index:3;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(4) infinite}
+#grain{position:fixed;inset:-60px;z-index:3;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");/* build 72: static grain — the animated layer flickered standing still and cost a full-screen composite */}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-22px,14px)}50%{transform:translate(16px,-20px)}75%{transform:translate(-12px,-8px)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){#grain{animation:none}}
 /* the animated turbulence grain layer is expensive to composite over WebGL
@@ -1415,7 +1415,7 @@ window.__spSave=(function(){
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
     <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
-    <div id="gyroStatus">build 71 · texture fix: natural ground/walls, no confetti or white holes, vines out of the lanes, calmer bloom</div>
+    <div id="gyroStatus">build 72 · frame-drop fix: cached shadows standing still, faster adaptive shed, stable 90/120 on high-refresh screens</div>
     </div>
   </div>
 </div>
@@ -1641,14 +1641,14 @@ window.__spSave=(function(){
             <button class="setChip" data-grade="competitive">COMPETITIVE</button>
           </div>
           <div class="setNote">Grade shapes the bloom/colour pass on HIGH, ULTRA and top ADAPTIVE. COMPETITIVE strips vignette and grain for maximum clarity.</div>
-          <div class="mpLbl sub">FPS LOCK</div>
+          <div class="mpLbl sub">FPS LOCK · <span id="refreshTxt">DISPLAY …Hz</span></div>
           <div class="setChips" id="fpsChips" role="group" aria-label="FPS lock">
             <button class="setChip" data-fps="60">60</button>
             <button class="setChip" data-fps="90">90</button>
             <button class="setChip" data-fps="120">120</button>
             <button class="setChip on" data-fps="0">UNLIMITED</button>
           </div>
-          <div class="setNote">Your screen caps the real frame rate — 120 needs a 120Hz display (e.g. iPhone ProMotion); most phones top out at 60. A lock above your screen rate behaves like UNLIMITED.</div>
+          <div class="setNote">Your screen caps the real frame rate — 120 needs a 120Hz display (e.g. iPhone ProMotion); most phones top out at 60. A lock above your screen rate behaves like UNLIMITED. ADAPTIVE now targets your panel rate (90/120 where supported) and sheds quality to hold it; the HUD shows actual FPS and panel Hz.</div>
           <button class="ghostBtn" id="aaBtn" aria-pressed="false">ANTI-ALIASING: OFF</button>
           <div class="mpLbl sub">SCOPE VIEW (2× TO 8× SCOPES)</div>
           <div class="setChips" id="scopeViewChips" role="group" aria-label="Scope view mode">
@@ -1831,15 +1831,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=71'; /* build 71 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=72'; /* build 72 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=71',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=71',size:545634,name:'game files'}
+    {src:'assets/three.min.js?v=72',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=72',size:547280,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
