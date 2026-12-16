@@ -1354,7 +1354,7 @@ window.__spSave=(function(){
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
     <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
-    <div id="gyroStatus">build 63 · all 13 guns rebuilt from real references · tap the minimap for the full map</div>
+    <div id="gyroStatus">build 64 · real iron sights on all 13 guns · rounded 3D weapons · tap the minimap for the full map</div>
     </div>
   </div>
 </div>
@@ -1736,15 +1736,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=60'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=64'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=63',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=63',size:494567,name:'game files'}
+    {src:'assets/three.min.js?v=64',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=64',size:498078,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
