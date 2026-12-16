@@ -358,6 +358,12 @@ body.virtualLandscape .mpCard{padding-left:max(calc(20px + env(safe-area-inset-t
 .mpInput{flex:1;min-width:0;max-width:280px;margin-left:auto;min-height:46px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:20px;font-weight:700;letter-spacing:.14em;padding:0 12px;text-transform:uppercase;touch-action:manipulation;user-select:text;-webkit-user-select:text}
 .mpInput:focus{outline:2px solid #ffb320;border-color:#ffb320}
 #mpModeRow{display:flex;align-items:center;gap:12px;margin-top:12px}
+#mpRulesRow,#mpFriendRow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+#friendList{display:flex;flex-direction:column;gap:6px;width:100%}
+.friendRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px 10px}
+.friendRow b{letter-spacing:.06em}
+.friendRow span{opacity:.75;font-size:12px;flex:1}
+#friendNameIn{width:150px}
 #mpModeRow .mpLbl{margin:0;flex:none}
 .chipRow{display:flex;gap:8px;flex:1}
 .mpChip{flex:1;min-height:42px;background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:16px;font-weight:800;letter-spacing:.1em}
@@ -1342,7 +1348,7 @@ window.__spSave=(function(){
       <div><b>GRENADE · HEAL</b> — FRAG / MEDKIT, long-press to switch</div>
       <div class="hideCompact"><b>ZIPLINE · VAULT</b> — JUMP at a cable or low cover</div>
       <div><b>MAP</b> — tap the minimap (or press M) to open the full map</div>
-      <div class="hideCompact"><b>SEARCH &amp; DESTROY</b> — buy menu, plant/defuse, economy, half-time switch</div>
+      <div class="hideCompact"><b>SEARCH &amp; DESTROY</b> — buy menu, plant/defuse, economy, custom rules (friendly fire / rounds / start money) in MULTIPLAYER</div>
       <div class="hideCompact"><b>MAP</b> — wallbang panels at chokes, lineup rings for utility, DEFAULT plant spots</div>
       <div><b>PING · VOICE</b> — PING marks for your team; tap MIC to mute/unmute, long-press MIC for quick chat</div>
       <div><b>PAUSE ❚❚</b> — settings, layout, exit</div>
@@ -1354,7 +1360,7 @@ window.__spSave=(function(){
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
     <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
-    <div id="gyroStatus">build 64 · real iron sights on all 13 guns · rounded 3D weapons · tap the minimap for the full map</div>
+    <div id="gyroStatus">build 65 · hands on the gun · recoil kick · per-gun reloads · bot teamwork · custom rules · friends + invite link</div>
     </div>
   </div>
 </div>
@@ -1418,6 +1424,32 @@ window.__spSave=(function(){
       <button class="mpChoice create" id="mpCreateRoom">CREATE ROOM<small>You host — you get a 5-digit code for friends</small></button>
       <button class="mpChoice join" id="mpJoinRoom">JOIN ROOM<small>Type the host's 5-digit code</small></button>
     </div>
+    <div id="mpRulesRow">
+      <span class="mpLbl" style="margin:0">CUSTOM RULES</span>
+      <div class="chipRow" role="group" aria-label="Friendly fire">
+        <button class="mpChip on" data-rule-ff="0">FF OFF</button>
+        <button class="mpChip" data-rule-ff="1">FF ON</button>
+      </div>
+      <div class="chipRow" role="group" aria-label="Search and Destroy rounds">
+        <button class="mpChip" data-rule-rounds="8">8 ROUNDS</button>
+        <button class="mpChip on" data-rule-rounds="12">12 ROUNDS</button>
+        <button class="mpChip" data-rule-rounds="16">16 ROUNDS</button>
+        <button class="mpChip" data-rule-rounds="24">24 ROUNDS</button>
+      </div>
+      <div class="chipRow" role="group" aria-label="Starting money">
+        <button class="mpChip on" data-rule-money="800">START $800</button>
+        <button class="mpChip" data-rule-money="1600">START $1600</button>
+        <button class="mpChip" data-rule-money="4000">START $4000</button>
+        <button class="mpChip" data-rule-money="16000">START $16000</button>
+      </div>
+      <div class="mpNote" id="rulesNote" style="width:100%"></div>
+    </div>
+    <div id="mpFriendRow">
+      <span class="mpLbl" style="margin:0">FRIENDS</span>
+      <input class="mpInput" id="friendNameIn" maxlength="12" placeholder="FRIEND'S NAME" autocomplete="off" aria-label="Friend's in-game name">
+      <button class="mpAction" id="friendAddBtn">ADD FRIEND</button>
+      <div id="friendList"></div>
+    </div>
     <div id="mpJoinPanel" style="display:none">
       <div class="mpLbl">HOST'S 5-DIGIT CODE</div>
       <div class="mpJoinRow">
@@ -1440,7 +1472,8 @@ window.__spSave=(function(){
         </div>
         <div class="mpSideBtns">
           <button class="mpAction" id="mpShareCode">SHARE CODE</button>
-          <div class="mpStep">Friends open the game, tap <b>MULTIPLAYER → JOIN ROOM</b> and type the code — they drop straight in. The same code keeps working for every friend, even mid-match.</div>
+          <button class="mpAction" id="mpInviteLink">INVITE LINK</button>
+          <div class="mpStep">Send the <b>INVITE LINK</b> and friends drop straight into your room — or they open the game, tap <b>MULTIPLAYER → JOIN ROOM</b> and type the code. The same code keeps working for every friend, even mid-match.</div>
         </div>
       </div>
       <div id="mpConnectPanel">
@@ -1635,8 +1668,8 @@ window.__spSave=(function(){
         </div>
         <div class="setSec">
           <div class="mpLbl">CLOUD SAVE CODE · MOVE YOUR SAVE TO ANOTHER DEVICE</div>
-          <div class="setNote">No account needed: export a save code here, paste it on your other phone/browser to carry settings, stats, achievements and loadout across. A backup copy is also kept automatically on this device.</div>
-          <div class="menuBtnRow"><button class="ghostBtn" id="saveExportBtn">EXPORT SAVE CODE</button><button class="ghostBtn" id="saveImportBtn">IMPORT SAVE CODE</button></div>
+          <div class="setNote">No account or server: COPY SYNC LINK gives you a link with your whole save inside it — open it on your other phone/browser and the save imports itself (keep the link private). Or export a save code and paste it there. A backup copy is also kept automatically on this device.</div>
+          <div class="menuBtnRow"><button class="ghostBtn" id="saveExportBtn">EXPORT SAVE CODE</button><button class="ghostBtn" id="saveImportBtn">IMPORT SAVE CODE</button><button class="ghostBtn" id="saveSyncBtn">COPY SYNC LINK</button></div>
           <textarea id="saveCodeBox" rows="3" placeholder="Your save code appears here — or paste a code and tap IMPORT" style="width:100%;margin-top:8px;background:rgba(8,11,8,.7);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-family:monospace;font-size:12px;padding:8px" aria-label="Save code"></textarea>
           <div class="setNote" id="saveCodeNote"></div>
         </div>
@@ -1743,8 +1776,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=64',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=64',size:498078,name:'game files'}
+    {src:'assets/three.min.js?v=65',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=65',size:520450,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
