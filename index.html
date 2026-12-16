@@ -1116,6 +1116,53 @@ body.layoutEditing .layoutOverlap{outline:2px solid #ff4030!important;outline-of
   #stage .tbtn{transition:none}
 }
 
+/* ===== build 66: HUD safe zones — no panel/button overlap =====
+   Every plate has a fixed width so text can never grow it into a
+   neighbour (RANGE SCORE used to slide under the pause button,
+   TARGETS HIT clipped inside the wave plate, long gun names pushed
+   the ammo plate into RELOAD). The tutorial is a narrow strip in
+   the gap between the PEEK buttons instead of a card over CROUCH. */
+#stage #scoreBox{width:104px}
+#stage #pauseBtn{right:calc(132px + var(--sar))}
+#stage #killFeed{top:calc(92px + var(--sat))}
+#killFeed div{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage #waveBox{width:138px}
+#waveBox .s{white-space:normal}
+#stage #tutorialBox{left:50%;top:calc(42px + var(--sat));transform:translateX(-50%);
+  width:min(232px,32%);max-width:232px;font-size:12.5px;line-height:1.4;
+  padding:6px 10px;background:rgba(8,11,8,.86)}
+#stage #ammoBox{max-width:216px}
+#ammoBox .gun{font-size:13px;letter-spacing:.16em}
+#ammoBox .gun{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#reloadHint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:216px}
+#stage #chatBox{top:calc(168px + var(--sat));width:min(280px,30%)}
+#stage #sdBar{min-width:204px}
+#stage #zoneWarn{top:calc(100px + var(--sat));max-width:72%}
+#stage #channelBar{width:min(300px,38%)}
+#voiceTag{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+@media (orientation:landscape) and (max-height:540px),
+       (orientation:portrait) and (max-width:540px){
+  #stage #scoreBox{width:94px}
+  #stage #pauseBtn{right:calc(114px + var(--sar))}
+  #stage #killFeed{top:calc(76px + var(--sat));max-width:min(230px,34%)}
+  #stage #waveBox{width:122px}
+  #waveBox .s{font-size:10.5px;letter-spacing:.02em;line-height:1.25}
+  #stage #tutorialBox{top:calc(36px + var(--sat));width:min(232px,34%);
+    font-size:11.5px;line-height:1.35;padding:5px 9px}
+  #tutorialBox .th{font-size:11px}
+  #stage #ammoBox{max-width:178px}
+  #ammoBox .gun{font-size:10.5px;letter-spacing:.05em}
+  #reloadHint{font-size:11.5px;max-width:178px}
+  #stage #chatBox{top:calc(140px + var(--sat));width:min(238px,30%)}
+  #stage #compassWrap{width:min(300px,36%)}
+  #stage #sdBar{min-width:196px;padding:4px 10px 5px}
+  #stage #zoneWarn{top:calc(100px + var(--sat));font-size:13px}
+  #stage #channelBar{width:min(260px,36%);bottom:calc(52px + var(--sab))}
+  #stage #streakBox{bottom:calc(146px + var(--sab))}
+  #stage #zipPrompt{bottom:calc(104px + var(--sab))}
+  #stage #banner{top:27%}
+  #voiceTag{max-width:150px}
+}
 @media (orientation:landscape) and (max-height:540px),
        (orientation:portrait) and (max-width:540px){
   .hideCompact{display:none}
@@ -1149,6 +1196,14 @@ window.__virtualLandscape=true;
     window.dispatchEvent(new Event('resize')); /* game re-sizes to the stage */
   };
   applyVirtual();
+  /* build 66: mark touch devices before first paint. The class used
+     to arrive with game.js, so the layout editor measured hidden
+     (zero-size) buttons and shifted every custom control by half
+     its size — FIRE into the wave plate, RELOAD onto the ammo
+     plate, JUMP/AIM off the edge under the host tab bar. */
+  if((window.matchMedia&&matchMedia('(pointer:coarse)').matches)||
+     ('ontouchstart' in window&&innerWidth<1024))
+    document.body.classList.add('touch');
   window.addEventListener('resize',applyVirtual);
   window.addEventListener('orientationchange',function(){setTimeout(applyVirtual,60);});
 })();
@@ -1360,7 +1415,7 @@ window.__spSave=(function(){
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
     <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
-    <div id="gyroStatus">build 65 · hands on the gun · recoil kick · per-gun reloads · bot teamwork · custom rules · friends + invite link</div>
+    <div id="gyroStatus">build 66 · glitch hunt: no HUD overlaps, no stretched textures, no pop-in, smaller gun</div>
     </div>
   </div>
 </div>
@@ -1769,15 +1824,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=64'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=66'; /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=65',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=65',size:520450,name:'game files'}
+    {src:'assets/three.min.js?v=66',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=66',size:521865,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1988,14 +2043,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {id:'scoreBox',label:'SCORE'}
   ];
   var state={},selectedId='btnFire',drag=null;
+  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnSprint','btnPeekL','btnPeekR','btnGrenade','btnHeal','btnPing','btnMic','btnUse','btnSwap'];
   /* build 60: the MAP button is gone (tap the minimap instead) —
      migrate saved layouts by dropping its entry for good */
+  /* restore the saved layout + camera view (build 30) */
+  var savedLayout=(window.__spSave&&window.__spSave.slice('layout'))||null;
   var layoutMigrated=false;
   if(savedLayout&&savedLayout.targets&&savedLayout.targets.btnMap){
     delete savedLayout.targets.btnMap;layoutMigrated=true;
   }
-  /* restore the saved layout + camera view (build 30) */
-  var savedLayout=(window.__spSave&&window.__spSave.slice('layout'))||null;
   if(savedLayout&&savedLayout.targets){
     targets.forEach(function(t){
       var s=savedLayout.targets[t.id];
@@ -2032,6 +2088,28 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     if(!state[id])state[id]={x:0.5,y:0.5,scale:1,opacity:1,custom:false};
     return state[id];
   }
+  /* build 66: resolved safe-area insets (notch / home indicator /
+     host tab bar) via a probe, so custom controls clamp inside the
+     same safe rect the default HUD uses — never under the tab bar */
+  var safeProbe=null;
+  function safeInsets(){
+    if(!safeProbe){
+      safeProbe=document.createElement('div');
+      safeProbe.style.cssText='position:fixed;visibility:hidden;pointer-events:none;'+
+        'padding:var(--sat) var(--sar) var(--sab) var(--sal)';
+      document.body.appendChild(safeProbe);
+    }
+    var cs=getComputedStyle(safeProbe);
+    return {t:parseFloat(cs.paddingTop)||0,r:parseFloat(cs.paddingRight)||0,
+      b:parseFloat(cs.paddingBottom)||0,l:parseFloat(cs.paddingLeft)||0};
+  }
+  function hudFactor(id){
+    var panel=(id==='minimapWrap'||id==='healthBox'||id==='ammoBox'||
+      id==='waveBox'||id==='scoreBox');
+    var v=parseFloat(getComputedStyle(document.body)
+      .getPropertyValue(panel?'--hudscale':'--hudbtn'));
+    return isFinite(v)&&v>0?v:1;
+  }
   function apply(id){
     var e=el(id),st=state[id];
     if(!e)return;
@@ -2040,10 +2118,16 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       e.style.transform='';e.style.opacity='';
       return;
     }
-    e.style.left=(st.x*stageW()-e.offsetWidth/2)+'px';
-    e.style.top=(st.y*stageH()-e.offsetHeight/2)+'px';
+    var W=stageW(),H=stageH(),ins=safeInsets();
+    var sc=st.scale*hudFactor(id);
+    var hw=e.offsetWidth*sc/2,hh=e.offsetHeight*sc/2;
+    var cx=st.x*W,cy=st.y*H;
+    if(hw>0)cx=clamp(cx,ins.l+4+hw,Math.max(ins.l+4+hw,W-ins.r-4-hw));
+    if(hh>0)cy=clamp(cy,ins.t+4+hh,Math.max(ins.t+4+hh,H-ins.b-4-hh));
+    e.style.left=(cx-e.offsetWidth/2)+'px';
+    e.style.top=(cy-e.offsetHeight/2)+'px';
     e.style.right='auto';e.style.bottom='auto';
-    e.style.transform='scale('+st.scale+')';
+    e.style.transform='scale('+sc+')';
     e.style.opacity=st.opacity;
   }
   function applyAll(){targets.forEach(function(t){apply(t.id);});}
@@ -2083,24 +2167,84 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   select(selectedId);
   applyAll(); /* saved positions from the first frame */
   if(layoutMigrated)saveLayout();
-  (function deOverlap(){
-    function rectsOverlap(a,b){
-      var r1=el(a).getBoundingClientRect(),r2=el(b).getBoundingClientRect();
-      if(!r1.width||!r2.width)return false;
-      return r1.left<r2.right-6&&r1.right>r2.left+6&&
-             r1.top<r2.bottom-6&&r1.bottom>r2.top+6;
+  /* build 66 de-overlap engine: a custom control may never sit on a
+     HUD plate or another control. The old version only checked two
+     pairs, once, while the buttons were still hidden — so FIRE over
+     PRACTICE, CROUCH under the tutorial and RELOAD over the ammo
+     plate all survived. Now every custom target is nudged the
+     shortest way clear (keeping the player's layout intent), inside
+     the safe rect, whenever the HUD shows, resizes, a preset is
+     picked or a drag ends. */
+  var panelIds=['compassWrap','tutorialBox','chatBox','killFeed',
+    'pauseBtn','sdBar','voiceTag','zoomCtl'];
+  function stageRect(e){
+    var r=e.getBoundingClientRect();
+    if(!r.width||!r.height)return null;
+    if(virtual())return {l:r.top,t:innerWidth-r.right,
+      r:r.top+r.height,b:innerWidth-r.left,w:r.height,h:r.width};
+    return {l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height};
+  }
+  function rectHit(a,b,gap){
+    return a.l<b.r-gap&&a.r>b.l+gap&&a.t<b.b-gap&&a.b>b.t+gap;
+  }
+  function obstacleRects(selfId){
+    var out=[];
+    targets.forEach(function(t){
+      if(t.id===selfId)return;
+      var r=stageRect(el(t.id));if(r)out.push(r);
+    });
+    panelIds.forEach(function(id){
+      var e=el(id);if(!e)return;
+      if(id==='killFeed'&&!e.children.length)return;
+      var r=stageRect(e);if(r)out.push(r);
+    });
+    return out;
+  }
+  function deOverlapOne(id){
+    var st=state[id];
+    if(!st||!st.custom)return false;
+    var e=el(id),W=stageW(),H=stageH(),ins=safeInsets(),changed=false;
+    for(var iter=0;iter<10;iter++){
+      var r=stageRect(e);if(!r)return changed;
+      var obs=obstacleRects(id),hit=null;
+      for(var i=0;i<obs.length;i++)
+        if(rectHit(r,obs[i],6)){hit=obs[i];break;}
+      if(!hit)break;
+      var gap=8;
+      var moves=[
+        {dx:hit.l-gap-r.r,dy:0},{dx:hit.r+gap-r.l,dy:0},
+        {dx:0,dy:hit.t-gap-r.b},{dx:0,dy:hit.b+gap-r.t}];
+      moves.sort(function(a,b){
+        return Math.abs(a.dx)+Math.abs(a.dy)-Math.abs(b.dx)-Math.abs(b.dy);});
+      var placed=false;
+      for(var m=0;m<moves.length;m++){
+        var nr={l:r.l+moves[m].dx,t:r.t+moves[m].dy,
+          r:r.r+moves[m].dx,b:r.b+moves[m].dy,w:r.w,h:r.h};
+        if(nr.l<ins.l+2||nr.t<ins.t+2||
+           nr.r>W-ins.r-2||nr.b>H-ins.b-2)continue;
+        var bad=false;
+        for(var j=0;j<obs.length;j++)
+          if(rectHit(nr,obs[j],4)){bad=true;break;}
+        if(bad)continue;
+        st.x=clamp((nr.l+nr.w/2)/W,0.02,0.98);
+        st.y=clamp((nr.t+nr.h/2)/H,0.02,0.98);
+        apply(id);changed=true;placed=true;break;
+      }
+      if(!placed)break; /* boxed in: leave it rather than fling it away */
     }
+    return changed;
+  }
+  function deOverlapAll(){
     var changed=false;
-    if(state.btnReload&&state.btnReload.custom&&rectsOverlap('btnReload','ammoBox')){
-      state.btnReload.y=clamp(state.btnReload.y-0.17,0.08,0.92);
-      apply('btnReload');changed=true;
-    }
-    if(state.btnSprint&&state.btnSprint.custom&&rectsOverlap('btnSprint','joyBase')){
-      state.btnSprint.x=clamp(state.btnSprint.x+0.075,0.05,0.95);
-      apply('btnSprint');changed=true;
-    }
+    /* buttons first (plates stay where the player put them), then plates */
+    touchIds.forEach(function(id){if(deOverlapOne(id))changed=true;});
+    targets.forEach(function(t){
+      if(touchIds.indexOf(t.id)<0&&deOverlapOne(t.id))changed=true;});
     if(changed)saveLayout();
-  })();
+    return changed;
+  }
+  window.__fixHudLayout=function(){applyAll();deOverlapAll();};
+  deOverlapAll();
   /* graphics choices reflect the saved choice before game.js loads */
   var savedGfx=(window.__spSave&&window.__spSave.slice('gfx'))||null;
   if(savedGfx){
@@ -2214,13 +2358,9 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   });
   var guideV=el('layoutGuideV'),guideH=el('layoutGuideH');
   function markOverlap(id){
-    var r1=el(id).getBoundingClientRect(),hit=false;
-    targets.forEach(function(t){
-      if(t.id===id)return;
-      var r2=el(t.id).getBoundingClientRect();
-      if(r2.width&&r1.left<r2.right-4&&r1.right>r2.left+4&&
-         r1.top<r2.bottom-4&&r1.bottom>r2.top+4)hit=true;
-    });
+    var r=stageRect(el(id)),hit=false;
+    if(r)obstacleRects(id).forEach(function(o){
+      if(rectHit(r,o,4))hit=true;});
     el(id).classList.toggle('layoutOverlap',hit);
   }
   editor.addEventListener('pointermove',function(e){
@@ -2245,7 +2385,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     e.preventDefault();
   });
   function endDrag(){
-    if(drag&&drag.moved)saveLayout();
+    if(drag&&drag.moved){deOverlapOne(drag.id);saveLayout();} /* build 66 snap clear */
     if(drag)el(drag.id).classList.remove('layoutOverlap');
     if(guideV)guideV.style.display='none';
     if(guideH)guideH.style.display='none';
@@ -2377,29 +2517,28 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       apply(id);
     });
   }
-  var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnSprint','btnPeekL','btnPeekR','btnGrenade','btnHeal','btnPing','btnMic','btnUse','btnSwap'];
   var presets={
     'default':function(){resetIds(touchIds);},
     'three':function(){
       setPos('joyBase',0.13,0.70,1);
-      setPos('btnFire',0.905,0.66,1.15);
+      setPos('btnFire',0.905,0.62,1.15);
       setPos('btnAds',0.755,0.58,1);
       setPos('btnJump',0.905,0.36,1);
       setPos('btnCrouch',0.64,0.58,1);
-      setPos('btnSprint',0.20,0.58,1);
+      setPos('btnSprint',0.225,0.52,1);
       setPos('btnReload',0.64,0.83,1);
       setPos('btnPeekL',0.42,0.17,1);
       setPos('btnPeekR',0.58,0.17,1);
       setPos('btnGrenade',0.64,0.36,1);
-      setPos('btnHeal',0.64,0.20,1);
-      setPos('btnPing',0.155,0.10,1);
-      setPos('btnMic',0.155,0.24,1);
-      setPos('btnSwap',0.755,0.38,1);
-      setPos('btnUse',0.64,0.52,1);
+      setPos('btnHeal',0.755,0.36,1);
+      setPos('btnPing',0.185,0.10,1);
+      setPos('btnMic',0.185,0.24,1);
+      setPos('btnSwap',0.755,0.20,1);
+      setPos('btnUse',0.755,0.83,1);
     },
     'claw':function(){
       setPos('joyBase',0.13,0.72,1);
-      setPos('btnFire',0.085,0.40,1.1); /* below the minimap, left-index claw */
+      setPos('btnFire',0.095,0.50,1.05); /* below the wave plate, left-index claw */
       setPos('btnAds',0.915,0.38,1); /* below pause, right-index claw */
       setPos('btnJump',0.905,0.66,1.1);
       setPos('btnCrouch',0.20,0.40,1);
@@ -2409,8 +2548,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setPos('btnPeekR',0.65,0.19,1);
       setPos('btnGrenade',0.76,0.62,1);
       setPos('btnHeal',0.76,0.44,1);
-      setPos('btnPing',0.155,0.10,1);
-      setPos('btnMic',0.155,0.24,1);
+      setPos('btnPing',0.185,0.10,1);
+      setPos('btnMic',0.185,0.24,1);
       setPos('btnSwap',0.76,0.26,1);
       setPos('btnUse',0.64,0.44,1);
     }
@@ -2418,6 +2557,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'),function(btn){
     btn.addEventListener('click',function(){
       presets[btn.getAttribute('data-preset')]();
+      deOverlapAll(); /* build 66: presets land overlap-free on any stage */
       select('btnFire');saveLayout();
     });
   });
@@ -2468,6 +2608,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     document.body.classList.remove('layoutEditing');
     editor.classList.remove('collapsed');
     drag=null;chromeDrag=null;
+    deOverlapAll(); /* build 66 */
     if(returnToMenu)menu.style.display='flex';
     if(returnToGameOver)gameOver.style.display='flex';
     if(returnToSettings){
@@ -2492,7 +2633,12 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   });
   if(window.__spSave&&window.__spSave.register)
     window.__spSave.register(saveLayout); /* flush on hide/close */
-  function onResize(){applyAll();applyPanelPos();applyTabPos();}
+  var resizeT=0;
+  function onResize(){
+    applyAll();applyPanelPos();applyTabPos();
+    clearTimeout(resizeT);
+    resizeT=setTimeout(deOverlapAll,140); /* build 66: rotation/resize re-check */
+  }
   window.addEventListener('resize',onResize);
   window.addEventListener('orientationchange',function(){setTimeout(onResize,80);});
 })();
