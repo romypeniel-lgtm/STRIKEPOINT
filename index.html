@@ -1071,7 +1071,19 @@ body.virtualLandscape #stage #zoomCtl{left:calc(50% - 216px);height:min(42%,300p
   calc(6px + var(--sab)) calc(10px + var(--sal))}
 body.virtualLandscape #fullMapPanel{padding:calc(6px + var(--sat)) calc(10px + var(--sar))
   calc(6px + var(--sab)) calc(10px + var(--sal))}
-#fullMapSide{width:172px;padding:12px}
+#fullMapSide{width:158px;padding:12px}
+/* build 62: compact legend — five rows, details behind a toggle */
+#fullMapSide .fmLegend i.fmDot{border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+#fullMapSide .fmLegend i.fmYou{width:0;height:0;background:none;
+  border-left:6px solid transparent;border-right:6px solid transparent;
+  border-bottom:11px solid #ffe14d;vertical-align:0}
+#fmDetails{margin-top:12px;width:100%;min-height:44px;padding:8px 6px;
+  background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.45);
+  color:#e8e4d8;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;
+  font-size:14px;font-weight:800;letter-spacing:.12em;cursor:pointer;
+  touch-action:none}
+#fmDetails.on{background:rgba(255,179,32,.28);border-color:#ffb320;color:#ffd98a}
+#fmDetails:active{background:rgba(255,179,32,.5)}
 #fullMapClose{top:calc(10px + var(--sat));right:calc(10px + var(--sar));
   width:52px;height:52px;border-radius:8px}
 body.virtualLandscape #fullMapClose{top:calc(10px + var(--sat));right:calc(10px + var(--sar))}
@@ -1230,7 +1242,7 @@ window.__spSave=(function(){
 <div class="hud" id="damageVin"></div>
 <div class="hud" id="lowVin"></div>
 <div class="hud" id="compassWrap"><div id="compass"></div><div id="compassPings"></div><div id="compassTick"></div></div>
-<div class="hud" id="minimapWrap" role="button" aria-label="Minimap — tap to open the full map" title="Tap the minimap to open the full map"><canvas id="minimap" width="236" height="236"></canvas><span id="minimapHint">⛶ OPEN MAP</span></div>
+<div class="hud" id="minimapWrap" role="button" aria-label="Minimap — tap to open the full map" title="Tap the minimap to open the full map"><canvas id="minimap" width="236" height="236"></canvas><span id="minimapHint">⛶</span></div>
 <div class="hud" id="waveBox"><div class="w" id="waveTxt">WAVE 1</div><div class="s" id="hostilesTxt">HOSTILES: 0</div></div>
 <div class="hud" id="scoreBox"><div class="score" id="scoreTxt">0</div><div class="lbl">SCORE</div><div id="fpsTxt">— FPS</div></div>
 <div class="hud" id="killFeed"></div>
@@ -1265,20 +1277,23 @@ window.__spSave=(function(){
   <div id="fullMapPanel">
     <canvas id="fullMapCanvas" width="880" height="880"></canvas>
     <div id="fullMapSide">
-      <div class="fmTitle">TACTICAL <em>MAP</em></div>
-      <div class="fmSub">A WEST · MID CENTRE · B EAST</div>
+      <div class="fmTitle"><em>MAP</em></div>
+      <div class="fmSub">A WEST · MID · B EAST</div>
       <div class="fmLegend">
-        <div><i style="background:#ffb320"></i>YOU / A SITE</div>
-        <div><i style="background:#4da3ff"></i>TEAMMATE / B SITE</div>
-        <div><i style="background:#ff4030"></i>HOSTILE (UAV / FIRING / LAST)</div>
-        <div><i style="background:#39d0d8"></i>LOOT</div>
-        <div><i style="background:#ffb320"></i>PING ◆ · 💣 PLANTED BOMB</div>
-        <div><i style="background:rgba(90,190,255,.9)"></i>ZONE</div>
-        <div><i style="background:#ff8a3c"></i>WALLBANG PANEL</div>
-        <div><i style="background:transparent;border:2px solid #ffd98a;border-radius:50%"></i>UTILITY LINEUP RING</div>
-        <div><i style="background:transparent;border:2px solid #ffb320"></i>PLANT ZONE · ● DEFAULT</div>
+        <div><i class="fmYou"></i>YOU</div>
+        <div><i class="fmDot" style="background:#3d9bff"></i>TEAMMATE</div>
+        <div><i class="fmDot" style="background:#ff3b30"></i>ENEMY (KNOWN)</div>
+        <div><i class="fmDot" style="background:#ff3b30;border:2px solid #1a0505"></i>💣 BOMB</div>
+        <div><i class="fmDot" style="background:transparent;border:2px solid rgba(90,190,255,.95)"></i>ZONE</div>
       </div>
-      <div class="fmHint">The match keeps running — you stand still and cannot fire.<br><br>TAP ANYWHERE or ✕ to close.</div>
+      <div class="fmLegend" id="fmLegendDetails" style="display:none">
+        <div><i style="background:#39d0d8"></i>LOOT</div>
+        <div><i style="background:#ff8a3c"></i>WALLBANG PANEL</div>
+        <div><i class="fmDot" style="background:transparent;border:2px solid #ffd98a"></i>LINEUP RING</div>
+        <div><i style="background:transparent;border-top:2px dashed #8fd0ff;height:0"></i>ZIPLINE</div>
+      </div>
+      <button id="fmDetails" aria-pressed="false">DETAILS OFF</button>
+      <div class="fmHint">Tap anywhere to close.</div>
     </div>
   </div>
   <button id="fullMapClose" aria-label="Close full map">✕</button>
@@ -1339,7 +1354,7 @@ window.__spSave=(function(){
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
     <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
-    <div id="gyroStatus">build 61 · perfect-map pass · wallbang panels · plant zones · lineup rings · tap the minimap for the full map</div>
+    <div id="gyroStatus">build 62 · clean minimap + full map · big YOU arrow · DETAILS toggle · tap the minimap for the full map</div>
     </div>
   </div>
 </div>
@@ -1728,8 +1743,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=61',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=61',size:467865,name:'game files'}
+    {src:'assets/three.min.js?v=62',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=62',size:470818,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
