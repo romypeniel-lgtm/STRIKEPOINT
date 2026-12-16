@@ -1415,7 +1415,7 @@ window.__spSave=(function(){
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
     <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
-    <div id="gyroStatus">build 69 · bug-fix sweep: watchdog sheds resolution, shadow acne, AA/post recovery, context-loss recovery</div>
+    <div id="gyroStatus">build 70 · fast load: world + gun first, shadows & bloom stage in after playable frames, async warm-up</div>
     </div>
   </div>
 </div>
@@ -1831,15 +1831,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=69'; /* build 69: was stuck at 66 — phones kept serving the cached old game */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=70'; /* build 70 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=69',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=69',size:542139,name:'game files'}
+    {src:'assets/three.min.js?v=70',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=70',size:544787,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -1993,20 +1993,24 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     requestAnimationFrame(function(){requestAnimationFrame(resolve);});
     setTimeout(resolve,1500);
   });
-  Promise.all([download(0,0),download(1,0),painted]).then(function(results){
-    phase='start';setPct(95);
-    if(!finished)status.textContent='Starting the game…';
-    return runFile(0,results[0]).then(function(okThree){
+  /* build 70: parse/execute the engine as soon as it lands, while the
+     game file is still downloading — the old chain waited for both
+     downloads, then paid both parse costs back to back */
+  var threeReady=Promise.all([download(0,0),painted]).then(function(r){
+    return runFile(0,r[0]).then(function(okThree){
       if(okThree&&!window.THREE)return executeTag(FILES[0].src,0);
       return okThree;
-    }).then(function(okThree){
-      if(!okThree||!window.THREE){
-        fail('The game engine could not be downloaded. Check your connection, then tap TAP TO RETRY.');
-        return null;
-      }
-      setPct(97);
-      return runFile(1,results[1]);
     });
+  });
+  Promise.all([threeReady,download(1,0)]).then(function(results){
+    phase='start';setPct(95);
+    if(!finished)status.textContent='Starting the game…';
+    if(!results[0]||!window.THREE){
+      fail('The game engine could not be downloaded. Check your connection, then tap TAP TO RETRY.');
+      return null;
+    }
+    setPct(97);
+    return runFile(1,results[1]);
   }).then(function(okGame){
     if(okGame===null||finished)return;
     if(okGame&&window.__gameReady)ready();
