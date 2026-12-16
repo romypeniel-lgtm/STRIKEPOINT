@@ -1415,7 +1415,7 @@ window.__spSave=(function(){
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
     <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
-    <div id="gyroStatus">build 67 · faster stairs, no cookie sandbags, props fixed, brighter gun</div>
+    <div id="gyroStatus">build 69 · bug-fix sweep: watchdog sheds resolution, shadow acne, AA/post recovery, context-loss recovery</div>
     </div>
   </div>
 </div>
@@ -1633,7 +1633,14 @@ window.__spSave=(function(){
             <button class="setChip" data-quality="high">HIGH</button>
             <button class="setChip" data-quality="ultra">ULTRA</button>
           </div>
-          <div class="setNote" id="qualityNote">ADAPTIVE raises and lowers quality by itself to hold a smooth frame rate. LOW–ULTRA lock a fixed quality; ULTRA is maximum resolution and detail.</div>
+          <div class="setNote" id="qualityNote">ADAPTIVE raises and lowers quality by itself to hold a smooth frame rate — sun shadows and bloom at the top, shed first when FPS sags. LOW–ULTRA lock a fixed quality.</div>
+          <div class="mpLbl sub">COLOUR GRADE</div>
+          <div class="setChips" id="gradeChips" role="group" aria-label="Colour grade">
+            <button class="setChip on" data-grade="cinematic">CINEMATIC</button>
+            <button class="setChip" data-grade="vivid">VIVID</button>
+            <button class="setChip" data-grade="competitive">COMPETITIVE</button>
+          </div>
+          <div class="setNote">Grade shapes the bloom/colour pass on HIGH, ULTRA and top ADAPTIVE. COMPETITIVE strips vignette and grain for maximum clarity.</div>
           <div class="mpLbl sub">FPS LOCK</div>
           <div class="setChips" id="fpsChips" role="group" aria-label="FPS lock">
             <button class="setChip" data-fps="60">60</button>
@@ -1824,15 +1831,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=66'; /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=69'; /* build 69: was stuck at 66 — phones kept serving the cached old game */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=67',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=67',size:524162,name:'game files'}
+    {src:'assets/three.min.js?v=69',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=69',size:542139,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -2265,6 +2272,12 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       Array.prototype.forEach.call(
         document.querySelectorAll('[data-scope-view]'),function(b){
           b.classList.toggle('on',b.getAttribute('data-scope-view')==='fast');
+        });
+    }
+    if(savedGfx.grade){
+      Array.prototype.forEach.call(
+        document.querySelectorAll('[data-grade]'),function(b){
+          b.classList.toggle('on',b.getAttribute('data-grade')===savedGfx.grade);
         });
     }
     var fps=(typeof savedGfx.fps==='number')?savedGfx.fps:0;
