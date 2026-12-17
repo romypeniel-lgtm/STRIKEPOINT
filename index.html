@@ -1352,6 +1352,331 @@ body.virtualLandscape .impClose{margin-top:8px;min-height:42px}
 body.virtualLandscape .impSub{margin:2px 0 6px;font-size:14px}
 body.virtualLandscape .impSet{padding:4px 6px;gap:5px}
 body.virtualLandscape #impActions{right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* ===== build 81: IMPOSTOR HUD like Among Us + compact task window =====
+   Top-left total-tasks bar + collapsible task list, map/chat/settings
+   icons top-right (mic beside them), big round contextual buttons
+   bottom-right, joystick pinned bottom-left, red sabotage arrows at
+   the screen edge. Shooter HUD untouched: every rule is body.impostor
+   or an imp-only id. */
+body.impostor #minimapWrap,body.impostor #compassWrap,body.impostor #pauseBtn{display:none!important}
+#stage #impHud{top:calc(10px + var(--sat));left:calc(10px + var(--sal));width:min(308px,40%);padding:0;background:none;border:none;clip-path:none;z-index:6}
+#impTotalRow{display:flex;align-items:center;gap:8px}
+#impTotalLbl{font-size:12px;font-weight:900;letter-spacing:.13em;color:#fff;white-space:nowrap;text-shadow:0 1px 4px #000}
+#stage #impTaskBarWrap{flex:1;height:15px;margin:0;transform:none;background:rgba(10,14,18,.72);border:2px solid rgba(255,255,255,.85);border-radius:4px;overflow:hidden}
+#impTaskBar{background:linear-gradient(180deg,#4be38a,#22b866)}
+#impTaskPanel{margin-top:7px;background:rgba(8,12,16,.58);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:7px 10px 8px}
+#impTaskHead{display:flex;align-items:center;gap:6px}
+#stage #impRole{flex:1;min-width:0;font-size:15px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#impTaskToggle{pointer-events:auto;flex:none;width:34px;height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:900;line-height:1}
+#impTaskToggle:active{background:rgba(255,179,32,.55)}
+#stage #impObjective{color:#ffd23e;font-size:13.5px;margin-top:2px}
+#stage #impTaskList{font-size:13.5px;line-height:1.4;margin-top:2px}
+body.impTasksCollapsed #impObjective,body.impTasksCollapsed #impTaskList{display:none}
+#impTopRight{position:fixed;z-index:9;top:calc(10px + var(--sat));right:calc(10px + var(--sar));display:none;gap:8px}
+body.impostor #impTopRight{display:flex}
+.impIconBtn{width:48px;height:48px;font-size:8.5px;letter-spacing:.04em;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);background:rgba(10,14,18,.55);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:"Arial Narrow",sans-serif;font-weight:900;padding:2px;text-shadow:0 1px 3px #000}
+.impIconBtn svg{width:21px;height:21px}
+.impIconBtn:active{background:rgba(255,179,32,.55);border-color:#ffd98a}
+.impIconBtn:disabled{opacity:.38;filter:grayscale(1)}
+body.impostor #stage #btnMic{left:auto!important;top:calc(10px + var(--sat))!important;right:calc(10px + var(--sar) + 168px)!important;bottom:auto!important;width:48px;height:48px;border-radius:12px;transform:scale(var(--hudbtn))!important;opacity:1!important}
+body.impostor #stage #voiceTag{left:auto;right:calc(10px + var(--sar));top:calc(66px + var(--sat));max-width:230px}
+body.impostor #stage #chatBox{left:auto;right:calc(10px + var(--sar));top:calc(104px + var(--sat));bottom:auto;width:min(280px,34%)}
+body.impostor #stage #joyBase{left:calc(18px + var(--sal))!important;bottom:calc(18px + var(--sab))!important;top:auto!important;right:auto!important;width:118px;height:118px;transform:scale(var(--hudbtn))!important;opacity:1!important}
+#stage #impAlert{top:calc(12px + var(--sat));max-width:44%;white-space:normal;text-align:center;border-radius:8px;font-size:14px;padding:6px 14px}
+#stage #impPrompt{bottom:calc(104px + var(--sab));max-width:36%;white-space:normal;text-align:center;border-radius:999px;font-size:13px;padding:7px 14px}
+#stage #impActions{right:calc(14px + var(--sar));bottom:calc(14px + var(--sab));grid-template-columns:78px 78px 94px;grid-template-rows:78px 94px;grid-template-areas:"sab vent meet" "report kill use";gap:9px;align-items:end;justify-items:center}
+#impSab{grid-area:sab}#impVent{grid-area:vent}#impReport{grid-area:report}#impKill{grid-area:kill}
+#impMeet{grid-area:meet;width:62px;height:62px;font-size:11px}
+#impUse{grid-area:use;width:94px;height:94px;font-size:17px}
+.impAct{width:78px;height:78px;min-height:0;border-radius:50%;border:2.5px solid rgba(255,255,255,.75);background:rgba(16,20,24,.62);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;font-size:13.5px;text-shadow:0 1px 3px #000;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25)}
+#impSab{font-size:12px}
+.impAct::before{content:"";width:26px;height:26px;margin-bottom:1px;background:center/contain no-repeat}
+#impUse::before{width:30px;height:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11.5V5a1.8 1.8 0 0 1 3.6 0v5l4.2 1.2c1 .3 1.6 1.3 1.4 2.3l-.7 3.5A5 5 0 0 1 12.6 21h-.4a5 5 0 0 1-4-2L5 14.6c-.5-.8-.3-1.9.5-2.4.7-.5 1.7-.3 2.2.4L9 14'/%3E%3C/svg%3E")}
+#impReport::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10v4h3l9 5V5L6 10H3z'/%3E%3Cpath d='M6 14v4a2 2 0 0 0 4 0v-2'/%3E%3Cpath d='M18.5 9a4.5 4.5 0 0 1 0 6'/%3E%3C/svg%3E")}
+#impKill::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 3l1 7L10 21l-4-4L17 6l3-3z' fill='%23fff'/%3E%3Cpath d='M6 17l-3 3' stroke-width='3'/%3E%3C/svg%3E")}
+#impVent::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='6' width='18' height='12' rx='2'/%3E%3Cpath d='M7 10h10M7 14h10'/%3E%3C/svg%3E")}
+#impSab::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 22 20H2z'/%3E%3Cpath d='M12 10v4.5'/%3E%3Ccircle cx='12' cy='17.4' r='0.6' fill='%23fff'/%3E%3C/svg%3E")}
+#impMeet::before{width:22px;height:22px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z'/%3E%3Cpath d='M10 21a2.2 2.2 0 0 0 4 0'/%3E%3C/svg%3E")}
+.impAct small{font-size:9.5px;opacity:.92;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.impAct:disabled{opacity:.42;filter:grayscale(.9);border-color:rgba(255,255,255,.4);background:rgba(24,28,32,.5)}
+.impAct.ready{opacity:1;filter:none}
+#impUse.ready{background:rgba(196,124,8,.88);border-color:#ffd98a}
+#impReport.ready{background:rgba(176,138,6,.9);border-color:#ffe14d}
+#impKill.ready{background:rgba(178,26,16,.9);border-color:#ff8a75}
+#impVent.ready{background:rgba(96,64,168,.9);border-color:#c9a8ff}
+#impSab.ready{background:rgba(188,84,10,.9);border-color:#ffb37a}
+#impMeet.ready{background:rgba(14,122,84,.9);border-color:#7ee7b8}
+.impAct:not(:disabled):active{transform:scale(.93)}
+.impAct:disabled.ready{opacity:.5;filter:grayscale(.65)}
+#impSabArrows{position:absolute;inset:0;z-index:7;pointer-events:none;display:none;overflow:hidden}
+body.impostor #impSabArrows{display:block}
+.impSabArrow{position:absolute;left:50%;top:50%;width:120px;margin:-34px 0 0 -60px;text-align:center;opacity:0;transition:opacity .2s}
+.impSabArrow.on{opacity:1}
+.impSabArrow .rot{display:block;width:40px;height:40px;margin:0 auto}
+.impSabArrow svg{display:block;width:40px;height:40px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.7));animation:impSabPulse .55s infinite alternate}
+.impSabArrow .lbl{display:inline-block;margin-top:1px;background:rgba(120,16,8,.85);border:1px solid #ff6a55;color:#fff;font-family:"Arial Narrow",sans-serif;font-size:10.5px;font-weight:900;letter-spacing:.08em;padding:1px 6px;border-radius:4px;white-space:nowrap}
+@keyframes impSabPulse{from{transform:scale(.92)}to{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.impSabArrow svg{animation:none}}
+/* compact task / fix mini-game window: centred card, ship stays visible
+   around it. Meeting, voting, sabotage, vent, cams and admin panels
+   keep the full-size card. */
+#impOverlay:has(.impTaskStage){background:rgba(3,6,8,.42)}
+.impCard:has(.impTaskStage){width:min(500px,88%);max-height:94%;padding:11px 15px 12px;border-radius:14px;border-top-width:4px}
+.impCard:has(.impTaskStage) h2{font-size:26px}
+.impCard:has(.impTaskStage) .impSub{font-size:12.5px;margin:0 0 4px}
+.impCard:has(.impTaskStage) .impTaskStage{min-height:148px;gap:9px;padding:10px;border-radius:10px}
+.impCard:has(.impTaskStage) .impBig{font-size:19px}
+.impCard:has(.impTaskStage) .impGrid{grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:7px}
+.impCard:has(.impTaskStage) .impBtn{min-height:44px;font-size:15px}
+.impCard:has(.impTaskStage) .impClose{margin-top:9px;min-height:44px}
+.impCard:has(.impTaskStage) .impHold{width:min(260px,84%);min-height:52px;font-size:18px}
+.impCard:has(.impTaskStage) .impWires{width:min(400px,97%);gap:7px 42px}
+.impCard:has(.impTaskStage) .impWire{min-height:42px}
+.impCard:has(.impTaskStage) .impTargets{width:min(420px,97%);height:148px}
+.impCard:has(.impTaskStage) .impKeys{grid-template-columns:repeat(3,56px);gap:6px}
+.impCard:has(.impTaskStage) .impKeys button{height:46px;font-size:19px}
+.impCard:has(.impTaskStage) .impCode{font-size:27px}
+.impCard:has(.impTaskStage) .impSwitch{width:54px;height:80px}
+.impCard:has(.impTaskStage) .impSwitch i{width:30px;height:42px}
+.impCard:has(.impTaskStage) .impSlider{width:min(400px,94%);height:38px}
+.impCard:has(.impTaskStage) .impProgress{width:min(400px,94%);height:15px}
+@media (orientation:landscape) and (max-height:540px),(orientation:portrait) and (max-width:540px){
+  #stage #impHud{width:min(262px,42%)}
+  #impTotalLbl{font-size:10.5px}
+  #stage #impTaskBarWrap{height:12px}
+  #impTaskPanel{padding:5px 8px 6px}
+  #stage #impRole{font-size:13.5px}
+  #stage #impObjective{font-size:12px}
+  #stage #impTaskList{font-size:12px;line-height:1.32}
+  .impIconBtn{width:44px;height:44px}
+  .impIconBtn svg{width:19px;height:19px}
+  body.impostor #stage #btnMic{right:calc(10px + var(--sar) + 156px)!important;width:44px;height:44px}
+  body.impostor #stage #voiceTag{top:calc(60px + var(--sat))}
+  body.impostor #stage #chatBox{top:calc(94px + var(--sat))}
+  body.impostor #stage #joyBase{left:calc(14px + var(--sal))!important;bottom:calc(14px + var(--sab))!important;width:108px;height:108px}
+  #stage #impActions{grid-template-columns:68px 68px 82px;grid-template-rows:68px 82px;gap:7px;right:calc(10px + var(--sar));bottom:calc(10px + var(--sab))}
+  .impAct{width:68px;height:68px;font-size:12px}
+  #impSab{font-size:10.5px}
+  .impAct::before{width:22px;height:22px}
+  #impUse{width:82px;height:82px;font-size:15px}
+  #impUse::before{width:26px;height:26px}
+  #impMeet{width:56px;height:56px;font-size:10px}
+  #impMeet::before{width:19px;height:19px}
+  #stage #impPrompt{bottom:calc(92px + var(--sab));font-size:12px}
+  #stage #impAlert{font-size:12.5px}
+  .impCard:has(.impTaskStage){width:min(460px,92%);padding:9px 12px 10px}
+  .impCard:has(.impTaskStage) h2{font-size:22px}
+  .impCard:has(.impTaskStage) .impTaskStage{min-height:116px;padding:8px;gap:7px}
+  .impCard:has(.impTaskStage) .impBig{font-size:17px}
+  .impCard:has(.impTaskStage) .impTargets{height:122px}
+  .impCard:has(.impTaskStage) .impKeys{grid-template-columns:repeat(3,50px)}
+  .impCard:has(.impTaskStage) .impKeys button{height:42px}
+  .impCard:has(.impTaskStage) .impSwitch{width:48px;height:70px}
+  .impCard:has(.impTaskStage) .impSwitch i{width:26px;height:36px}
+  .impCard:has(.impTaskStage) .impWire{min-height:38px}
+}
+
+
+/* ===== build 81: picked modes (Gun Game / BR / CTF / Snipers /
+   Hide & Seek / Prop Hunt / Aim Trainer) ===== */
+.gmChipRow{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.gmChipRow .mpChip{flex:1 1 30%;min-width:0;white-space:nowrap}
+#menu .gmChipRow .mpChip{min-height:38px;font-size:13px;padding:2px 4px}
+#soloModeNote{font-size:12.5px;line-height:1.4;color:#ffd98a;margin-top:7px}
+#gmHud{display:none;position:absolute;z-index:6;left:50%;transform:translateX(-50%);
+  top:calc(48px + var(--sat));max-width:min(620px,72%);text-align:center;
+  font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;
+  letter-spacing:.08em;font-size:15px;color:#fff;background:rgba(8,11,8,.62);
+  border:1px solid rgba(255,217,138,.45);border-radius:999px;padding:6px 16px;
+  text-shadow:0 2px 5px #000;pointer-events:none;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+body.gmMode #gmHud{display:block}
+body.gmMode #stage #waveBox{width:min(300px,46%)}
+body.gmMode #waveBox .w{font-size:17px;letter-spacing:.05em;white-space:normal}
+body.gmMode #waveBox .s{white-space:normal}
+#gmMarkers{display:none;position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+body.gmMode #gmMarkers{display:block}
+.gmMark{position:absolute;transform:translate(-50%,-50%);font-family:"Arial Narrow",sans-serif;
+  font-weight:800;font-size:14px;letter-spacing:.06em;text-shadow:0 2px 5px #000;
+  background:rgba(8,11,8,.45);padding:2px 8px;border-radius:999px;white-space:nowrap}
+#gmPropBtn{display:none;position:absolute;z-index:8;width:88px;height:88px;border-radius:50%;
+  right:calc(148px + var(--sar));bottom:calc(118px + var(--sab));
+  background:rgba(46,139,87,.88);border:3px solid rgba(255,255,255,.85);color:#fff;
+  font-family:"Arial Narrow",sans-serif;font-weight:800;font-size:15px;letter-spacing:.04em;
+  line-height:1.05;text-shadow:0 2px 4px #000;touch-action:none}
+#gmPropBtn small{display:block;font-size:12px;letter-spacing:.14em}
+body.gmProp #gmPropBtn{display:block}
+@media (orientation:landscape) and (max-height:540px){
+  #menu .gmChipRow .mpChip{min-height:32px;font-size:11.5px}
+  #soloModeNote{font-size:11px;margin-top:5px}
+  #gmHud{font-size:12.5px;padding:4px 12px}
+  #gmPropBtn{width:76px;height:76px;right:calc(128px + var(--sar));bottom:calc(102px + var(--sab))}
+}
+body.virtualLandscape #menu .gmChipRow .mpChip{min-height:32px;font-size:11.5px}
+body.virtualLandscape #soloModeNote{font-size:11px;margin-top:5px}
+body.virtualLandscape #gmHud{font-size:12.5px;padding:4px 12px}
+body.virtualLandscape #gmPropBtn{width:76px;height:76px;right:calc(128px + var(--sar));bottom:calc(102px + var(--sab))}
+
+/* build 81 phone fit: 7 extra mode chips must not push SOLO row or
+   DEPLOY off the short landscape screen */
+@media (orientation:landscape) and (max-height:540px){
+  #menu .card{padding:10px 14px}
+  #menu h1{font-size:34px}
+  #menu .kicker{font-size:10px}
+  #menu .mission{font-size:12px;margin:2px 0 6px}
+  #menu .homeGroup{padding:7px 9px;margin-bottom:7px}
+  #menu .homeLbl{margin-bottom:5px;font-size:11px}
+  #menu .mpChip{min-height:32px;font-size:12px}
+  #menu .gmChipRow .mpChip{min-height:29px;font-size:11px}
+  #menu .gmChipRow{margin-top:4px;gap:4px}
+  #soloTimerRow{margin-top:6px}
+  #menu .deployRow #deployBtn,#menu .deployRow #mpBtn{min-height:46px;font-size:19px}
+  #menu .menuBtnRow{margin-top:6px}
+  #menu .menuBtnRow .ghostBtn{min-height:36px;font-size:12.5px}
+  #rotateHint{display:none}
+  #gyroStatus{font-size:10.5px;margin-top:5px;min-height:0}
+}
+body.virtualLandscape #menu .card{padding:10px 14px}
+body.virtualLandscape #menu h1{font-size:34px}
+body.virtualLandscape #menu .kicker{font-size:10px}
+body.virtualLandscape #menu .mission{font-size:12px;margin:2px 0 6px}
+body.virtualLandscape #menu .homeGroup{padding:7px 9px;margin-bottom:7px}
+body.virtualLandscape #menu .homeLbl{margin-bottom:5px;font-size:11px}
+body.virtualLandscape #menu .mpChip{min-height:32px;font-size:12px}
+body.virtualLandscape #menu .gmChipRow .mpChip{min-height:29px;font-size:11px}
+body.virtualLandscape #menu .gmChipRow{margin-top:4px;gap:4px}
+body.virtualLandscape #soloTimerRow{margin-top:6px}
+body.virtualLandscape #menu .deployRow #deployBtn,body.virtualLandscape #menu .deployRow #mpBtn{min-height:46px;font-size:19px}
+body.virtualLandscape #menu .menuBtnRow{margin-top:6px}
+body.virtualLandscape #menu .menuBtnRow .ghostBtn{min-height:36px;font-size:12.5px}
+body.virtualLandscape #rotateHint{display:none}
+body.virtualLandscape #gyroStatus{font-size:10.5px;margin-top:5px;min-height:0}
+
+/* build 81 phone fit 2: mode chips shrink instead of pushing the
+   menu past the stage edge */
+#menu .menuRight,#menu .homeGroup{min-width:0}
+.gmChipRow .mpChip{overflow:hidden;text-overflow:ellipsis}
+@media (orientation:landscape) and (max-height:540px){
+  #soloModeRow .chipRow{flex-wrap:wrap}
+  #soloModeRow .mpChip{flex:1 1 22%;min-width:0;font-size:11px;letter-spacing:.02em;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+body.virtualLandscape #soloModeRow .chipRow{flex-wrap:wrap}
+body.virtualLandscape #soloModeRow .mpChip{flex:1 1 22%;min-width:0;font-size:11px;
+  letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* build 81 phone fit 3: SOLO label + build line fully on screen */
+body.virtualLandscape #menu .card{padding:7px 12px}
+body.virtualLandscape #menu .homeLbl{margin-bottom:3px}
+body.virtualLandscape #gyroStatus{font-size:10px;line-height:1.3}
+@media (orientation:landscape) and (max-height:540px){
+  #menu .card{padding:7px 12px}
+  #menu .homeLbl{margin-bottom:3px}
+  #gyroStatus{font-size:10px;line-height:1.3}
+}
+
+/* build 81 phone fit 4: mode note visible must not clip SOLO */
+body.virtualLandscape #menu .gmChipRow .mpChip{min-height:26px}
+body.virtualLandscape #menu .mpChip{min-height:29px}
+body.virtualLandscape #menu .deployRow #deployBtn,body.virtualLandscape #menu .deployRow #mpBtn{min-height:42px}
+body.virtualLandscape #menu .menuBtnRow .ghostBtn{min-height:32px}
+body.virtualLandscape #soloModeNote{font-size:10.5px;line-height:1.3;margin-top:4px}
+@media (orientation:landscape) and (max-height:540px){
+  #menu .gmChipRow .mpChip{min-height:26px}
+  #menu .mpChip{min-height:29px}
+  #menu .deployRow #deployBtn,#menu .deployRow #mpBtn{min-height:42px}
+  #menu .menuBtnRow .ghostBtn{min-height:32px}
+  #soloModeNote{font-size:10.5px;line-height:1.3;margin-top:4px}
+}
+
+/* build 81: MP mode row wraps — 11 modes must all be tappable */
+#mpModeRow .chipRow{flex-wrap:wrap}
+#mpModeRow .mpChip{flex:1 1 17%;min-width:0;white-space:normal;line-height:1.1}
+@media (orientation:landscape) and (max-height:540px){
+  #mpModeRow .mpChip{font-size:11px;padding:2px 3px;min-height:34px}
+}
+body.virtualLandscape #mpModeRow .mpChip{font-size:11px;padding:2px 3px;min-height:34px}
+
+/* build 81: keep menu clear of the phone bottom bar (rotated stage:
+   portrait bottom bar sits over the landscape bottom edge) */
+body.virtualLandscape #menu{padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.virtualLandscape #menu .gmChipRow .mpChip{min-height:24px;font-size:10.5px}
+body.virtualLandscape #menu .mpChip{min-height:27px}
+@media (orientation:landscape) and (max-height:540px){
+  #menu{padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #menu .gmChipRow .mpChip{min-height:24px;font-size:10.5px}
+  #menu .mpChip{min-height:27px}
+}
+
+/* build 81 test: preload loading screen */
+#loadScreen{position:fixed;inset:0;z-index:44;pointer-events:none;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:radial-gradient(ellipse at 50% 38%,#2a2114 0%,#14100a 55%,#090806 100%);
+  transition:opacity .45s;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif}
+#loadScreen.done{opacity:0}
+.lsTitle{font-size:min(64px,11vw);font-weight:800;letter-spacing:.06em;color:#fff;line-height:1}
+.lsTitle em{font-style:normal;color:#ffb320}
+.lsSub{letter-spacing:.34em;font-size:13px;color:#ffd98a;font-weight:700}
+.lsBar{width:min(520px,72vw);height:10px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,179,32,.5);margin-top:14px}
+#loadFill2{height:100%;width:6%;background:linear-gradient(90deg,#ffb320,#ffd98a);
+  transition:width .35s ease}
+#loadPct{font-size:22px;font-weight:800;color:#fff;letter-spacing:.1em}
+#loadTip{font-size:14px;color:#c9c5b6;letter-spacing:.04em;text-align:center;
+  max-width:80vw;min-height:20px}
+
+/* build 81 phone fit 5: whole home menu inside short phones,
+   clear of the bottom bar */
+body.virtualLandscape #menu{padding-bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.virtualLandscape #menu .card{padding:6px 10px}
+body.virtualLandscape #menu h1{font-size:26px}
+body.virtualLandscape #menu .kicker{font-size:9px}
+body.virtualLandscape #menu .mission{font-size:11px;margin:1px 0 4px}
+body.virtualLandscape #menu .homeGroup{padding:6px 8px;margin-bottom:5px}
+body.virtualLandscape #menu .homeLbl{font-size:10px;margin-bottom:2px}
+body.virtualLandscape #menu .mpChip{min-height:24px;font-size:11px}
+body.virtualLandscape #menu .gmChipRow .mpChip{min-height:22px;font-size:10px}
+body.virtualLandscape #menu .gmChipRow{margin-top:3px;gap:3px}
+body.virtualLandscape #soloTimerRow{margin-top:4px}
+body.virtualLandscape #menu .deployRow #deployBtn,body.virtualLandscape #menu .deployRow #mpBtn{min-height:38px;font-size:17px}
+body.virtualLandscape #menu .menuBtnRow{margin-top:4px}
+body.virtualLandscape #menu .menuBtnRow .ghostBtn{min-height:28px;font-size:11.5px}
+body.virtualLandscape #gyroStatus{font-size:9.5px;margin-top:3px}
+body.virtualLandscape #soloModeNote{font-size:10px;margin-top:3px}
+@media (orientation:landscape) and (max-height:540px){
+  #menu{padding-bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #menu .card{padding:6px 10px}
+  #menu h1{font-size:26px}
+  #menu .kicker{font-size:9px}
+  #menu .mission{font-size:11px;margin:1px 0 4px}
+  #menu .homeGroup{padding:6px 8px;margin-bottom:5px}
+  #menu .homeLbl{font-size:10px;margin-bottom:2px}
+  #menu .mpChip{min-height:24px;font-size:11px}
+  #menu .gmChipRow .mpChip{min-height:22px;font-size:10px}
+  #menu .gmChipRow{margin-top:3px;gap:3px}
+  #soloTimerRow{margin-top:4px}
+  #menu .deployRow #deployBtn,#menu .deployRow #mpBtn{min-height:38px;font-size:17px}
+  #menu .menuBtnRow{margin-top:4px}
+  #menu .menuBtnRow .ghostBtn{min-height:28px;font-size:11.5px}
+  #gyroStatus{font-size:9.5px;margin-top:3px}
+  #soloModeNote{font-size:10px;margin-top:3px}
+}
+
+/* build 81 phone fit 6: rotated stage — phone bottom bar overlays
+   the landscape TOP edge, so inset from the top */
+body.virtualLandscape #menu{padding-top:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding-bottom:6px}
+body.virtualLandscape #menu .mpChip{min-height:22px}
+body.virtualLandscape #menu .gmChipRow .mpChip{min-height:20px}
+body.virtualLandscape #menu .deployRow #deployBtn,body.virtualLandscape #menu .deployRow #mpBtn{min-height:36px}
+body.virtualLandscape #menu .menuBtnRow .ghostBtn{min-height:26px}
+
+/* build 81 phone fit 7: phone bottom bar overlays landscape RIGHT
+   edge in portrait coords — inset menu from the right */
+body.virtualLandscape #menu{padding-right:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.virtualLandscape #gyroStatus{white-space:normal;max-width:100%}
+
+/* build 81 phone fit 8: no top inset — compact menu fits as-is */
+body.virtualLandscape #menu{padding-top:4px}
 </style>
 </head>
 <body>
@@ -1472,7 +1797,14 @@ window.__spSave=(function(){
 })();
 </script>
 <div id="stage">
-<div id="loadBar"><div id="loadFill"></div></div>
+<div id="loadBar"><div id="loadFill"></div>
+<div id="loadScreen" aria-hidden="true">
+  <div class="lsTitle">STRIKE<em>POINT</em></div>
+  <div class="lsSub">DESERT TOWN · HD</div>
+  <div class="lsBar"><div id="loadFill2"></div></div>
+  <div id="loadPct">6%</div>
+  <div id="loadTip">Loading…</div>
+</div></div>
 <div id="game"></div>
 <div id="grade"></div>
 <div id="grain"></div>
@@ -1483,6 +1815,7 @@ window.__spSave=(function(){
 <div class="hud" id="compassWrap"><div id="compass"></div><div id="compassPings"></div><div id="compassTick"></div></div>
 <div class="hud" id="minimapWrap" role="button" aria-label="Minimap — tap to open the full map" title="Tap the minimap to open the full map"><canvas id="minimap" width="236" height="236"></canvas><span id="minimapHint">⛶</span></div>
 <div class="hud" id="waveBox"><div class="w" id="waveTxt">WAVE 1</div><div class="s" id="hostilesTxt">HOSTILES: 0</div></div>
+<div id="gmHud" aria-live="polite"></div><div id="gmMarkers"></div><button id="gmPropBtn" type="button">CHANGE<small>PROP</small></button>
 <div class="hud" id="scoreBox"><div class="score" id="scoreTxt">0</div><div class="lbl">SCORE</div><div id="fpsTxt">— FPS</div></div>
 <div class="hud" id="killFeed"></div>
 <div class="hud" id="healthBox"><div class="row"><span>HEALTH</span><span id="hpTxt">100</span></div><div id="healthBar"><div id="healthFill"></div></div><div id="armorRow"><span id="armorLbl">ARMOUR</span><div id="armorBar"><div id="armorFill"></div></div><span id="armorTxt">0</span></div><div id="staminaBar"><div id="staminaFill"></div></div></div>
@@ -1511,7 +1844,23 @@ window.__spSave=(function(){
 </div></div>
 <div class="hud" id="banner"><div class="big" id="bannerBig">WAVE 1</div><div class="sub" id="bannerSub">HOSTILES INBOUND</div></div>
 <div class="hud" id="impDark"></div>
-<div class="hud" id="impHud"><div id="impRole">CREWMATE</div><div id="impTaskBarWrap"><div id="impTaskBar"></div></div><div id="impObjective">TASKS</div><div id="impTaskList"></div></div>
+<div class="hud" id="impHud">
+  <div id="impTotalRow"><span id="impTotalLbl">TOTAL TASKS</span><div id="impTaskBarWrap"><div id="impTaskBar"></div></div></div>
+  <div id="impTaskPanel">
+    <div id="impTaskHead"><div id="impRole">CREWMATE</div><button id="impTaskToggle" aria-expanded="true" aria-label="Hide task list">&#9652;</button></div>
+    <div id="impObjective">TASKS</div>
+    <div id="impTaskList"></div>
+  </div>
+</div>
+<div id="impTopRight">
+  <button class="impIconBtn" id="impMapBtn" aria-label="Open the ship map"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>MAP</button>
+  <button class="impIconBtn" id="impChatBtn" aria-label="Chat (multiplayer)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H8l-5 4V5z"/><circle cx="8" cy="10.5" r="1" fill="#fff" stroke="none"/><circle cx="12" cy="10.5" r="1" fill="#fff" stroke="none"/><circle cx="16" cy="10.5" r="1" fill="#fff" stroke="none"/></svg>CHAT</button>
+  <button class="impIconBtn" id="impGearBtn" aria-label="Settings, or scoreboard in multiplayer"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>SETTINGS</button>
+</div>
+<div id="impSabArrows" aria-hidden="true">
+  <div class="impSabArrow" id="impSabArrow0"><span class="rot"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L34 31 L20 24 L6 31 Z" fill="#ff2d1e" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="lbl"></span></div>
+  <div class="impSabArrow" id="impSabArrow1"><span class="rot"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L34 31 L20 24 L6 31 Z" fill="#ff2d1e" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="lbl"></span></div>
+</div>
 <div class="hud" id="impAlert"></div>
 <div class="hud" id="impPrompt"></div>
 <button id="pauseBtn" aria-label="Pause menu, or scoreboard in multiplayer">❚❚</button>
@@ -1595,7 +1944,7 @@ window.__spSave=(function(){
     <div class="menuRight">
       <div class="homeGroup">
         <div class="homeLbl">SOLO</div>
-        <div id="soloModeRow"><div class="chipRow"><button class="mpChip on" id="soloModeWaves">WAVES</button><button class="mpChip" id="soloModePractice">PRACTICE</button><button class="mpChip" id="soloModeSd">S&amp;D</button><button class="mpChip" id="soloModeImp">IMPOSTOR</button></div></div>
+        <div id="soloModeRow"><div class="chipRow"><button class="mpChip on" id="soloModeWaves">WAVES</button><button class="mpChip" id="soloModePractice">PRACTICE</button><button class="mpChip" id="soloModeSd">S&amp;D</button><button class="mpChip" id="soloModeImp">IMPOSTOR</button></div></div><div class="gmChipRow" role="group" aria-label="More solo modes"><button class="mpChip" id="soloMode-gungame">GUN GAME</button><button class="mpChip" id="soloMode-br">BATTLE ROYALE</button><button class="mpChip" id="soloMode-ctf">CAPTURE FLAG</button><button class="mpChip" id="soloMode-snipers">SNIPERS+SHOTGUNS</button><button class="mpChip" id="soloMode-hideseek">HIDE &amp; SEEK</button><button class="mpChip" id="soloMode-prophunt">PROP HUNT</button><button class="mpChip" id="soloMode-aimtrainer">AIM TRAINER</button></div><div id="soloModeNote" style="display:none"></div>
         <button class="ghostBtn" id="impSettingsBtn">IMPOSTOR SETTINGS</button>
         <div id="soloTimerRow"><span class="homeSub">⏱ TIMER</span><div class="chipRow" role="group" aria-label="Solo match timer"><button class="mpChip on" data-solo-dur="0">OFF</button><button class="mpChip" data-solo-dur="180">3 MIN</button><button class="mpChip" data-solo-dur="300">5 MIN</button><button class="mpChip" data-solo-dur="480">8 MIN</button><button class="mpChip" data-solo-dur="600">10 MIN</button></div></div>
       </div>
@@ -1603,7 +1952,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 80 · IMPOSTOR ship map — Cafeteria, Reactor, Electrical, Navigation…</div>
+      <div id="gyroStatus">build 81 · IMPOSTOR Among Us HUD + smaller task window · NEW MODES + prop whistle hints · max HD visuals test (ULTRA/HIGH) · 5v5 team modes</div>
     </div>
   </div>
 </div>
@@ -1628,7 +1977,7 @@ window.__spSave=(function(){
 
 <div class="overlay" id="mpMenu">
   <div class="card mpCard">
-    <div class="kicker">MULTIPLAYER · 5-DIGIT ROOM CODE · UP TO 8 PLAYERS · NO SIGN-UP</div>
+    <div class="kicker">MULTIPLAYER · 5-DIGIT ROOM CODE · UP TO 10 PLAYERS · 5v5 TEAM MODES · NO SIGN-UP</div>
     <div class="mpHead">
       <h1>MULTI<em>PLAYER</em></h1>
       <input class="mpInput" id="mpName" maxlength="12" value="SOLDIER" autocomplete="off" aria-label="Your name">
@@ -1638,7 +1987,7 @@ window.__spSave=(function(){
       <div class="chipRow">
         <button class="mpChip on" id="mpModeFfa">FREE FOR ALL</button>
         <button class="mpChip" id="mpModeTdm">TEAM DEATHMATCH</button>
-        <button class="mpChip" id="mpModeCoop">CO-OP WAVES</button><button class="mpChip" id="mpModeSd">SEARCH &amp; DESTROY</button><button class="mpChip" id="mpModeImp">IMPOSTOR</button>
+        <button class="mpChip" id="mpModeCoop">CO-OP WAVES</button><button class="mpChip" id="mpModeSd">SEARCH &amp; DESTROY</button><button class="mpChip" id="mpModeImp">IMPOSTOR</button><button class="mpChip" id="mpMode-gungame">GUN GAME</button><button class="mpChip" id="mpMode-br">BATTLE ROYALE</button><button class="mpChip" id="mpMode-ctf">CAPTURE FLAG</button><button class="mpChip" id="mpMode-snipers">SNIPERS+SHOTGUNS</button><button class="mpChip" id="mpMode-hideseek">HIDE &amp; SEEK</button><button class="mpChip" id="mpMode-prophunt">PROP HUNT</button>
       </div>
     </div>
     <div id="mpImpRow" style="display:none;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap">
@@ -1744,7 +2093,7 @@ window.__spSave=(function(){
       <button class="ghostBtn" id="mpSettingsBtn">⚙ SETTINGS</button>
       <button class="ghostBtn" id="mpLeave">BACK</button>
     </div>
-    <div class="mpNote">Host picks the mode and the match timer (OFF / 3 / 5 / 8 / 10 min — results at zero). FFA / TDM also have a kill target. No shrinking zone — spawn anywhere. CO-OP: defend together, revive friends. Phones connect directly when they can and fall back to a relay automatically — the lobby shows CONNECTED VIA RELAY. No account, no sign-up.</div>
+    <div class="mpNote">Host picks the mode and the match timer (OFF / 3 / 5 / 8 / 10 min — results at zero). Shrinking zone ONLY in BATTLE ROYALE, and everyone spawns inside it — every other mode has no zone. HIDE &amp; SEEK: hiders run and hide as soldiers. PROP HUNT: hiders disguise as props and can change prop — every 30s each living prop whistles and seekers get ♪ direction + distance markers. CO-OP: defend together, revive friends. Phones connect directly when they can and fall back to a relay automatically — the lobby shows CONNECTED VIA RELAY. No account, no sign-up.</div>
   </div>
 </div>
 
@@ -1992,6 +2341,80 @@ window.__spSave=(function(){
 
 
 <script>
+/* build 81: IMPOSTOR HUD controls — collapsible task list, map / chat /
+   settings icons, and red sabotage arrows pointing at the fix panels
+   (screen-edge, relative to where the player is looking). */
+(function(){
+  function el(id){return document.getElementById(id);}
+  var toggle=el('impTaskToggle');
+  if(toggle)toggle.addEventListener('click',function(){
+    var c=document.body.classList.toggle('impTasksCollapsed');
+    toggle.innerHTML=c?'&#9662;':'&#9652;';
+    toggle.setAttribute('aria-expanded',c?'false':'true');
+    toggle.setAttribute('aria-label',c?'Show task list':'Hide task list');
+  });
+  var mapBtn=el('impMapBtn');
+  if(mapBtn)mapBtn.addEventListener('click',function(){
+    var m=el('minimapWrap');
+    if(m)m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}));
+  });
+  var gearBtn=el('impGearBtn');
+  if(gearBtn)gearBtn.addEventListener('click',function(){
+    var p=el('pauseBtn');if(p)p.click();
+  });
+  var chatBtn=el('impChatBtn');
+  if(chatBtn)chatBtn.addEventListener('click',function(){
+    var box=el('chatBox'),inp=el('chatIn');if(!box)return;
+    if(box.style.display==='block'){box.style.display='none';if(inp)inp.blur();return;}
+    box.style.display='block';
+    if(document.exitPointerLock)document.exitPointerLock();
+    if(inp)setTimeout(function(){inp.focus();},30);
+  });
+  var wrap=el('impSabArrows');
+  var arrows=[el('impSabArrow0'),el('impSabArrow1')];
+  function targets(h){
+    if(!h||!h.sabotage||h.phase!=='play')return[];
+    var t=h.sabotage.type,f=h.fix||{};
+    if(t==='lights')return[f.lights];
+    if(t==='comms')return[f.comms];
+    if(t==='reactor')return[f.reactorA,f.reactorB];
+    if(t==='o2'){
+      var o=[];
+      if(!h.sabotage.fixedA)o.push(f.o2A);
+      if(!h.sabotage.fixedB)o.push(f.o2B);
+      return o;
+    }
+    return[];
+  }
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!document.body.classList.contains('impostor'))return;
+    var h=(window.__impDebug&&window.__impDebug.hud)?window.__impDebug.hud():null;
+    if(chatBtn)chatBtn.disabled=!(h&&h.inMatch);
+    var list=targets(h);
+    var W=wrap?wrap.clientWidth:0,H=wrap?wrap.clientHeight:0;
+    arrows.forEach(function(a,idx){
+      if(!a)return;
+      var p=list[idx];
+      if(!p||!W){a.classList.remove('on');return;}
+      var dx=p.x-h.x,dz=p.z-h.z,dist=Math.hypot(dx,dz);
+      if(dist<3.6){a.classList.remove('on');return;}
+      var ang=Math.atan2(dx*Math.cos(h.yaw)-dz*Math.sin(h.yaw),
+                         -dx*Math.sin(h.yaw)-dz*Math.cos(h.yaw));
+      var rx=Math.max(70,W/2-64),ry=Math.max(56,H/2-58);
+      a.style.left=(W/2+Math.sin(ang)*rx)+'px';
+      a.style.top=(H/2-Math.cos(ang)*ry)+'px';
+      a.querySelector('.rot').style.transform='rotate('+(ang*180/Math.PI)+'deg)';
+      var lbl=a.querySelector('.lbl');
+      var txt=p.name+' \u00b7 '+Math.round(dist)+'m';
+      if(lbl._t!==txt){lbl._t=txt;lbl.textContent=txt;}
+      a.classList.add('on');
+    });
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
 /* Loader: the landscape menu and progress bar are static HTML and paint
    immediately (the stage is already rotated sideways on a portrait screen
    by the script at the top of <body>). Loading starts right away — gating
@@ -2016,15 +2439,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=80'; /* build 80 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=81.2'; /* build 81 cache-bust (prop whistle hint) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=80',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=80',size:653397,name:'game files'}
+    {src:'assets/three.min.js?v=81',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=81',size:709176,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -2034,8 +2457,26 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   window.addEventListener('error',function(e){
     if(e&&e.message)lastError=String(e.message);
   });
+  var loadScreen=document.getElementById('loadScreen');
+  var loadFill2=document.getElementById('loadFill2');
+  var loadPctEl=document.getElementById('loadPct');
+  var loadTip=document.getElementById('loadTip');
+  var TIPS=['Tip: ULTRA graphics = 4K shadows + bloom. ADAPTIVE targets your FPS lock up to 120.',
+    'Tip: Battle Royale is the only mode with a shrinking zone — everyone spawns inside it.',
+    'Tip: Prop Hunt hiders can change prop. Hide & Seek hiders run — no disguise.',
+    'Tip: Gun Game — every kill swaps your gun. Final gun kill wins.',
+    'Tip: team modes are 5v5. Host picks mode + timer in the lobby.'];
+  var tipIdx=0;
+  if(loadTip)loadTip.textContent=TIPS[0];
+  var tipTimer=setInterval(function(){
+    if(finished){clearInterval(tipTimer);return;}
+    tipIdx=(tipIdx+1)%TIPS.length;
+    if(loadTip)loadTip.textContent=TIPS[tipIdx];
+  },4200);
   function setPct(p){
     pct=Math.max(pct,Math.min(p,96));fill.style.width=pct+'%';
+    if(loadFill2)loadFill2.style.width=pct+'%';
+    if(loadPctEl)loadPctEl.textContent=Math.round(pct)+'%';
   }
   function fmtKB(n){return Math.round(n/1024)+' KB';}
   function progressStatus(force){
@@ -2054,6 +2495,10 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   function ready(){
     finished=true;failed=false;clearInterval(statusTimer);
     fill.style.width='100%';
+    if(loadFill2)loadFill2.style.width='100%';
+    if(loadPctEl)loadPctEl.textContent='100%';
+    if(loadScreen){loadScreen.classList.add('done');
+      setTimeout(function(){loadScreen.style.display='none';},520);}
     btn.classList.remove('loading');
     btn.textContent='DEPLOY';
     status.textContent=statusDefault;
@@ -2064,6 +2509,9 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     if(finished)return;
     finished=true;failed=true;clearInterval(statusTimer);
     fill.style.width='100%';fill.style.background='#ff5a45';
+    if(loadTip)loadTip.textContent='Download problem — tap TAP TO RETRY.';
+    if(loadScreen){loadScreen.classList.add('done');
+      setTimeout(function(){loadScreen.style.display='none';},520);}
     btn.classList.remove('loading');
     btn.textContent='TAP TO RETRY';
     status.textContent=msg;
@@ -2104,6 +2552,17 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         }else resolve(null);
       }
       armStall();
+      var cacheKey=file.src+V;
+      var fromCache=(attempt===0&&window.caches)?caches.open('strikepoint-81')
+        .then(function(c){return c.match(cacheKey);})
+        .then(function(hit){return hit?hit.blob():null;})
+        .catch(function(){return null;}):Promise.resolve(null);
+      fromCache.then(function(cached){
+        if(cached&&cached.size>1000){
+          if(stall)clearTimeout(stall);
+          received[idx]=cached.size;lastByteAt=Date.now();progressStatus(true);
+          resolve(cached);return;
+        }
       fetch(file.src+V+(attempt>0?'&retry='+attempt:''),{
         cache:attempt>0?'reload':'default',
         signal:ctrl?ctrl.signal:undefined
@@ -2131,8 +2590,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       }).then(function(blob){
         if(stall)clearTimeout(stall);
         progressStatus(true);
+        if(window.caches&&blob){try{
+          caches.open('strikepoint-81').then(function(c){
+            c.put(cacheKey,new Response(blob.slice(0),
+              {headers:{'Content-Type':'text/javascript'}}));
+          }).catch(function(){});
+        }catch(e){}}
         resolve(blob);
       }).catch(function(){retryOrGiveUp();});
+      });
     });
   }
   function executeBlob(blob){
