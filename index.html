@@ -1254,6 +1254,104 @@ body.virtualLandscape #menu .menuBtnRow .ghostBtn{font-size:12.5px;letter-spacin
    vertically beside the play column instead of sitting top-heavy */
 #menu .menuLeft{display:flex;flex-direction:column;justify-content:center}
 #menu .mission{margin-bottom:0}
+
+/* ===== build 79 IMPOSTOR ===== */
+#impDark{inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(ellipse 62% 72% at 50% 50%,transparent 34%,rgba(2,4,8,.88) 78%,rgba(0,0,0,.97) 100%)}
+#impHud{top:calc(138px + env(safe-area-inset-top,0px));left:12px;width:min(250px,34vw);z-index:6;display:none;font-family:"Arial Narrow",sans-serif;color:#fff;text-shadow:0 2px 5px #000;background:rgba(8,11,8,.58);border:1px solid rgba(255,255,255,.28);padding:7px 10px 8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+body.impostor #impHud{display:block}
+#impRole{font-size:19px;font-weight:900;letter-spacing:.14em;line-height:1.05}
+#impRole .suit{display:inline-block;width:13px;height:13px;margin-right:7px;border:2px solid #fff;vertical-align:-1px}
+#impTaskBarWrap{height:9px;background:rgba(255,255,255,.2);margin:6px 0 5px;transform:skewX(-12deg);overflow:hidden}
+#impTaskBar{height:100%;width:0;background:#39d98a;transition:width .35s}
+#impObjective{font-size:14px;font-weight:800;letter-spacing:.05em;color:#ffd98a;line-height:1.25}
+#impTaskList{margin-top:4px;font-size:13.5px;font-weight:700;line-height:1.35;color:#f2efe6}
+#impTaskList .done{color:#7ee787;text-decoration:line-through}
+#impTaskList .fake{color:#ffb3ab}
+#impAlert{left:50%;top:calc(48px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:7;display:none;text-align:center;font-family:"Arial Narrow",sans-serif;font-weight:900;letter-spacing:.14em;color:#fff;background:rgba(120,16,8,.72);border:1.5px solid #ff6a55;padding:7px 18px;text-shadow:0 2px 5px #000;white-space:nowrap}
+#impPrompt{left:50%;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:7;display:none;font-family:"Arial Narrow",sans-serif;font-weight:900;letter-spacing:.12em;color:#fff;background:rgba(8,11,8,.68);border:1.5px solid #ffb320;padding:9px 16px;text-shadow:0 2px 5px #000;white-space:nowrap}
+#impActions{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:9;display:none;grid-template-columns:82px 82px;gap:9px}
+body.impostor #impActions{display:grid}
+.impAct{min-height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.72);background:rgba(10,14,10,.58);color:#fff;font-family:"Arial Narrow",sans-serif;font-size:15px;font-weight:900;letter-spacing:.08em;line-height:1.05;padding:5px}
+.impAct small{display:block;font-size:10px;letter-spacing:.12em;opacity:.9;margin-top:2px}
+.impAct:disabled{opacity:.38}
+.impAct.ready{border-color:#ffb320;background:rgba(120,80,10,.62)}
+#impKill{border-color:#ff5a45;background:rgba(120,20,10,.55)}
+#impReport{border-color:#ffd23e}
+#impVent{border-color:#b18cff}
+#impSab{border-color:#ff8a3c}
+body.impostor #btnFire,body.impostor #btnAds,body.impostor #btnReload,body.impostor #btnJump,body.impostor #btnCrouch,body.impostor #btnSprint,body.impostor #btnPeekL,body.impostor #btnPeekR,body.impostor #btnGrenade,body.impostor #btnHeal,body.impostor #btnPing,body.impostor #btnUse,body.impostor #btnSwap,body.impostor #zoomCtl,body.impostor #crosshair,body.impostor #ammoBox,body.impostor #healthBox,body.impostor #waveBox,body.impostor #scoreBox,body.impostor #killFeed,body.impostor #tutorialBox,body.impostor #streakBox,body.impostor #zipPrompt,body.impostor #channelBar,body.impostor #sdBar,body.impostor #teamMarkers,body.impostor #hostileMarkers,body.impostor #pingMarkers{display:none!important}
+body.impostor #chatBox{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#impOverlay{position:absolute;inset:0;z-index:21;display:none;align-items:center;justify-content:center;background:rgba(3,6,8,.72);padding:calc(10px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(14px + env(safe-area-inset-left,0px))}
+#impOverlay.open{display:flex}
+.impCard{width:min(880px,100%);max-height:100%;overflow:auto;touch-action:pan-y;background:rgba(9,13,14,.96);border:1.5px solid rgba(255,179,32,.65);border-top:5px solid #ffb320;padding:14px 18px;font-family:"Arial Narrow",sans-serif;color:#f2efe6;box-shadow:0 22px 60px rgba(0,0,0,.65)}
+.impCard h2{margin:0;font-size:38px;line-height:1;letter-spacing:.12em}
+.impCard h2 em{font-style:normal;color:#ffb320}
+.impSub{font-size:16px;font-weight:800;letter-spacing:.1em;color:#ffd98a;margin:5px 0 10px}
+.impGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.impBtn{min-height:48px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.42);color:#fff;font-family:inherit;font-size:17px;font-weight:900;letter-spacing:.07em;padding:8px}
+.impBtn.on{border-color:#ffb320;background:rgba(120,80,10,.55);color:#ffd98a}
+.impBtn:disabled{opacity:.4}
+.impBtn.danger{border-color:#ff5a45;background:rgba(120,20,10,.45)}
+.impClose{width:100%;margin-top:12px}
+.impSetGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:6px}
+.impSet{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);padding:6px 8px}
+.impSet .lab{flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:900;letter-spacing:.08em}
+.impSet button{width:38px;height:38px;flex:none;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-size:20px;font-weight:900}
+.impSet .val{flex:1;min-width:34px;text-align:center;font-size:16px;font-weight:900;color:#ffd98a}
+.impVoteGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.impVote{display:flex;align-items:center;gap:9px;text-align:left;min-height:54px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-family:inherit;padding:8px 10px}
+.impVote .suit{width:24px;height:32px;flex:none;border:2px solid #fff;border-radius:9px 9px 5px 5px;position:relative}
+.impVote .suit:after{content:"";position:absolute;left:3px;right:3px;top:6px;height:5px;border-radius:3px;background:rgba(10,16,22,.85)}
+.impVote b{font-size:17px;letter-spacing:.06em}
+.impVote small{display:block;color:#c9c5b6;font-weight:800;letter-spacing:.08em}
+.impVote.on{border-color:#ffb320;background:rgba(120,80,10,.55)}
+.impVote:disabled{opacity:.42}
+.impChat{height:64px;overflow:auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);padding:7px 9px;margin:8px 0;font-size:15px;font-weight:700;line-height:1.45}
+.impChatRow{display:flex;gap:7px}.impChatRow input{flex:1;min-width:0;background:rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.45);color:#fff;padding:10px;font-family:inherit;font-size:16px}
+.impQuick{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.impQuick button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);color:#fff;font-family:inherit;font-weight:800;padding:7px 9px}
+.impTaskStage{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.2);padding:14px;text-align:center}
+.impProgress{width:min(520px,92%);height:18px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);overflow:hidden}.impProgress i{display:block;height:100%;width:0;background:#39d98a}
+.impHold{width:min(300px,80%);min-height:62px;font-size:21px}
+.impWires{display:grid;grid-template-columns:1fr 1fr;gap:10px 54px;width:min(560px,96%)}
+.impWire{min-height:48px;border:2px solid #fff;color:#fff;font-family:inherit;font-size:16px;font-weight:900;letter-spacing:.1em}
+.impWire.on{outline:3px solid #fff;outline-offset:2px}.impWire.done{opacity:.45}
+.impKeys{display:grid;grid-template-columns:repeat(3,64px);gap:7px}.impKeys button{height:52px;font-size:21px}
+.impCode{font-size:34px;font-weight:900;letter-spacing:.28em;color:#8fd0ff}
+.impTargets{position:relative;width:min(560px,96%);height:190px;background:radial-gradient(circle at 70% 20%,rgba(143,208,255,.2),transparent 28%),#071018;border:1px solid rgba(143,208,255,.45);overflow:hidden}
+.impTarget{position:absolute;width:48px;height:48px;border-radius:50%;border:2px solid #ffd98a;background:rgba(255,90,69,.75);color:#fff;font-size:22px}
+.impSwitches{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.impSwitch{width:62px;height:92px;background:#20262a;border:2px solid rgba(255,255,255,.5);color:#fff;font-family:inherit;font-weight:900}.impSwitch i{display:block;width:34px;height:48px;margin:5px auto;background:#ff5a45}.impSwitch.on i{background:#39d98a}
+.impSlider{width:min(520px,92%);height:44px}
+.impRoleSuit{width:74px;height:74px;margin:8px auto;border-radius:18px 18px 10px 10px;border:3px solid rgba(255,255,255,.85);position:relative;box-shadow:inset 0 -18px 0 rgba(0,0,0,.28)}
+.impRoleSuit:after{content:'';position:absolute;left:10px;right:10px;top:16px;height:10px;border-radius:5px;background:rgba(10,16,22,.85)}
+.impCenter{text-align:center}.impBig{font-size:25px;font-weight:900;letter-spacing:.08em}
+#impSettingsBtn,#mpImpSettingsBtn{display:none}
+body.impSolo #impSettingsBtn{display:block}
+#fmImpLegend{display:none}body.impostor #fmImpLegend{display:block}body.impostor .fmNormalLegend{display:none}
+@media (orientation:landscape) and (max-height:540px){
+  #impHud{top:calc(98px + env(safe-area-inset-top,0px));width:min(218px,32vw);padding:5px 8px 6px}
+  #impRole{font-size:16px}#impObjective{font-size:12.5px}#impTaskList{font-size:12px;line-height:1.25}
+  #impActions{right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));grid-template-columns:68px 68px;gap:7px}
+  .impAct{min-height:54px;font-size:13px}
+  #impPrompt{bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:13px;padding:7px 11px}
+  .impCard{padding:10px 13px}.impCard h2{font-size:27px}.impTaskStage{min-height:138px;padding:9px}.impChat{height:56px}.impVote{min-height:46px}.impSet button{width:34px;height:34px}
+}
+body.virtualLandscape #impHud{top:calc(98px + env(safe-area-inset-right,0px));width:min(196px,30vh);padding:5px 8px 6px}
+body.virtualLandscape #impRole{font-size:16px}
+body.virtualLandscape #impObjective{font-size:12.5px}
+body.virtualLandscape #impTaskList{font-size:12px;line-height:1.25}
+body.virtualLandscape .impAct{min-height:54px;font-size:12.5px;letter-spacing:.03em}
+body.virtualLandscape .impCard{padding:10px 13px}
+body.virtualLandscape .impCard h2{font-size:27px}
+body.virtualLandscape .impTaskStage{min-height:138px;padding:9px}
+body.virtualLandscape .impChat{height:56px}
+body.virtualLandscape .impVote{min-height:46px}
+body.virtualLandscape .impSet button{width:30px;height:28px}
+body.virtualLandscape .impSet .lab{font-size:12px}
+body.virtualLandscape .impSet .val{font-size:14px;white-space:nowrap}
+body.virtualLandscape .impClose{margin-top:8px;min-height:42px}
+body.virtualLandscape .impSub{margin:2px 0 6px;font-size:14px}
+body.virtualLandscape .impSet{padding:4px 6px;gap:5px}
+body.virtualLandscape #impActions{right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 </style>
 </head>
 <body>
@@ -1412,6 +1510,10 @@ window.__spSave=(function(){
 <div id="scopeMag">4.0×</div>
 </div></div>
 <div class="hud" id="banner"><div class="big" id="bannerBig">WAVE 1</div><div class="sub" id="bannerSub">HOSTILES INBOUND</div></div>
+<div class="hud" id="impDark"></div>
+<div class="hud" id="impHud"><div id="impRole">CREWMATE</div><div id="impTaskBarWrap"><div id="impTaskBar"></div></div><div id="impObjective">TASKS</div><div id="impTaskList"></div></div>
+<div class="hud" id="impAlert"></div>
+<div class="hud" id="impPrompt"></div>
 <button id="pauseBtn" aria-label="Pause menu, or scoreboard in multiplayer">❚❚</button>
 <div id="fullMapOverlay" role="dialog" aria-label="Full map — tap anywhere to close">
   <div id="fullMapPanel">
@@ -1419,11 +1521,18 @@ window.__spSave=(function(){
     <div id="fullMapSide">
       <div class="fmTitle"><em>MAP</em></div>
       <div class="fmSub">A WEST · MID · B EAST</div>
-      <div class="fmLegend">
+      <div class="fmLegend fmNormalLegend">
         <div><i class="fmYou"></i>YOU</div>
         <div><i class="fmDot" style="background:#3d9bff"></i>TEAMMATE</div>
         <div><i class="fmDot" style="background:#ff3b30"></i><span id="fmEnemyLbl">ENEMY (KNOWN)</span></div>
         <div><i class="fmDot" style="background:#ff3b30;border:2px solid #1a0505"></i>💣 BOMB</div>
+      </div>
+      <div class="fmLegend" id="fmImpLegend">
+        <div><i class="fmYou"></i>YOU</div>
+        <div><i style="background:#ffd23e;transform:rotate(45deg)"></i>TASK</div>
+        <div><i class="fmDot" style="background:#ff3b30"></i>SABOTAGE FIX</div>
+        <div><i class="fmDot" style="background:#b18cff"></i>VENT</div>
+        <div><i class="fmDot" style="background:#39d98a"></i>EMERGENCY</div>
       </div>
       <div class="fmLegend" id="fmLegendDetails" style="display:none">
         <div><i style="background:#39d0d8"></i>LOOT</div>
@@ -1455,6 +1564,16 @@ window.__spSave=(function(){
 <button class="touch tbtn" id="btnSwap" aria-label="Swap weapon — primary gun or pistol">SWAP<small>WEAPON</small></button>
 <div id="zoomCtl" aria-label="Scope zoom adjust"><div class="zoomPlus">+</div><div id="zoomTrack"><div id="zoomThumb"></div></div><div class="zoomMinus">−</div><div id="zoomVal">4.0×</div></div>
 
+<div id="impActions" aria-label="Impostor actions">
+  <button class="impAct" id="impUse">USE<small>TASK</small></button>
+  <button class="impAct" id="impReport">REPORT<small>BODY</small></button>
+  <button class="impAct" id="impKill">KILL<small>READY</small></button>
+  <button class="impAct" id="impVent">VENT<small>ENTER</small></button>
+  <button class="impAct" id="impSab">SABOTAGE<small>OPEN</small></button>
+  <button class="impAct" id="impMeet">MEETING<small>BUTTON</small></button>
+</div>
+<div id="impOverlay" role="dialog" aria-modal="true" aria-label="Impostor panel"><div class="impCard" id="impCard"></div></div>
+
 <div id="buyMenu" role="dialog" aria-label="Buy menu"><div class="buyCard">
   <div class="buyHead"><h2>BUY <em>MENU</em></h2><span id="buyTimer"></span><span id="buyMoney">$800</span></div>
   <div class="buyGrid" id="buyGrid"></div>
@@ -1476,14 +1595,15 @@ window.__spSave=(function(){
     <div class="menuRight">
       <div class="homeGroup">
         <div class="homeLbl">SOLO</div>
-        <div id="soloModeRow"><div class="chipRow"><button class="mpChip on" id="soloModeWaves">WAVES</button><button class="mpChip" id="soloModePractice">PRACTICE</button><button class="mpChip" id="soloModeSd">S&amp;D</button></div></div>
+        <div id="soloModeRow"><div class="chipRow"><button class="mpChip on" id="soloModeWaves">WAVES</button><button class="mpChip" id="soloModePractice">PRACTICE</button><button class="mpChip" id="soloModeSd">S&amp;D</button><button class="mpChip" id="soloModeImp">IMPOSTOR</button></div></div>
+        <button class="ghostBtn" id="impSettingsBtn">IMPOSTOR SETTINGS</button>
         <div id="soloTimerRow"><span class="homeSub">⏱ TIMER</span><div class="chipRow" role="group" aria-label="Solo match timer"><button class="mpChip on" data-solo-dur="0">OFF</button><button class="mpChip" data-solo-dur="180">3 MIN</button><button class="mpChip" data-solo-dur="300">5 MIN</button><button class="mpChip" data-solo-dur="480">8 MIN</button><button class="mpChip" data-solo-dur="600">10 MIN</button></div></div>
       </div>
       <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 78 · multiplayer crash fix — GPU leak + recovery guards</div>
+      <div id="gyroStatus">build 79 · IMPOSTOR mode + glitch/pop-in recheck</div>
     </div>
   </div>
 </div>
@@ -1518,8 +1638,13 @@ window.__spSave=(function(){
       <div class="chipRow">
         <button class="mpChip on" id="mpModeFfa">FREE FOR ALL</button>
         <button class="mpChip" id="mpModeTdm">TEAM DEATHMATCH</button>
-        <button class="mpChip" id="mpModeCoop">CO-OP WAVES</button><button class="mpChip" id="mpModeSd">SEARCH &amp; DESTROY</button>
+        <button class="mpChip" id="mpModeCoop">CO-OP WAVES</button><button class="mpChip" id="mpModeSd">SEARCH &amp; DESTROY</button><button class="mpChip" id="mpModeImp">IMPOSTOR</button>
       </div>
+    </div>
+    <div id="mpImpRow" style="display:none;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap">
+      <span class="mpLbl" style="margin:0">IMPOSTOR</span>
+      <button class="mpChip" id="mpImpSettingsBtn">GAME SETTINGS</button>
+      <span class="mpNote" id="mpImpSummary" style="margin:0"></span>
     </div>
     <div id="mpVoiceRow" style="display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap">
       <span class="mpLbl" style="margin:0">VOICE</span>
@@ -1891,15 +2016,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=78'; /* build 78 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=79'; /* build 79 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=78',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=78',size:550982,name:'game files'}
+    {src:'assets/three.min.js?v=79',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=79',size:627339,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
