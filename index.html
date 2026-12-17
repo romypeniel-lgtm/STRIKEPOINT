@@ -75,8 +75,8 @@ button{font-family:inherit;cursor:pointer}
 #tutorialBox .done{color:#7ee787}
 #spectateTag{left:50%;top:calc(112px + env(safe-area-inset-top,0px));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:16px;font-weight:800;letter-spacing:.16em;color:#8fd0ff;text-shadow:0 2px 6px #000;display:none;text-align:center;white-space:nowrap}
 #btnSprint{left:158px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:58px;height:58px;font-size:10px;flex-direction:column;line-height:1.15}
-#soloModeRow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-#soloModeRow .mpLbl{margin:0;flex:none}
+#soloModeRow,#soloTimerRow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#soloModeRow .mpLbl,#soloTimerRow .mpLbl{margin:0;flex:none}
 #crosshair{left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 #crosshair span{position:absolute;background:#fff;box-shadow:0 0 3px #000,0 0 1px #000}
 #crosshair .t{left:50%;top:0;width:2px;height:11px;transform:translateX(-50%)}
@@ -130,7 +130,6 @@ button{font-family:inherit;cursor:pointer}
 #compassPings{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .cping{position:absolute;top:1px;width:0;height:0;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid #ff4030;filter:drop-shadow(0 1px 2px #000)}
 #streakBox{left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.18em;font-size:15px;color:#ffd98a;text-shadow:0 2px 5px #000;text-align:center;display:none}
-#zoneWarn{left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.2em;font-size:16px;color:#ff8a75;text-shadow:0 2px 5px #000;text-align:center;display:none}
 #zipPrompt{left:50%;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.18em;font-size:16px;color:#8fd0ff;background:rgba(8,18,26,.62);border:1.5px solid rgba(143,208,255,.75);padding:10px 18px;text-align:center;display:none;pointer-events:auto;cursor:pointer;white-space:nowrap}
 #respawnPanel{left:50%;bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);text-align:center;display:none;z-index:9;pointer-events:auto;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif}
 #respawnPanel .rpLbl{font-weight:800;letter-spacing:.22em;color:#ffd98a;text-shadow:0 2px 5px #000;margin-bottom:6px;font-size:14px}
@@ -189,8 +188,8 @@ body.virtualLandscape #fullMapSide .fmLegend{font-size:13px;line-height:1.55}
 #pingMarkers{inset:0;overflow:hidden}
 .pingMark{position:absolute;transform:translate(-50%,-100%);text-align:center;font-family:"Arial Narrow",sans-serif;font-weight:800;font-size:13px;letter-spacing:.1em;text-shadow:0 1px 5px #000;white-space:nowrap;animation:hostilePulse .7s infinite alternate}
 .pingMark .dia{display:block;font-size:22px;line-height:1}
-#soloModeRow .chipRow{flex-wrap:wrap}
-#soloModeRow .mpChip{white-space:nowrap;flex:1 1 auto;padding-left:8px;padding-right:8px}
+#soloModeRow .chipRow,#soloTimerRow .chipRow{flex-wrap:wrap}
+#soloModeRow .mpChip,#soloTimerRow .mpChip{white-space:nowrap;flex:1 1 auto;padding-left:8px;padding-right:8px}
 #btnPing{left:204px;top:calc(12px + env(safe-area-inset-top,0px));width:54px;height:54px;font-size:11px;flex-direction:column;line-height:1.1}
 #btnMic{left:268px;top:calc(12px + env(safe-area-inset-top,0px));width:54px;height:54px;font-size:11px;flex-direction:column;line-height:1.1}
 #btnMic.live{border-color:#7ee787;background:rgba(20,90,40,.6)}
@@ -252,7 +251,7 @@ body.dead #ammoBox,body.dead #healthBox{opacity:.35}
 #btnReload{font-size:10px;letter-spacing:.05em}
 #btnCrouch{font-size:10px;letter-spacing:.05em}
 #btnSprint small{display:block;font-size:8px;letter-spacing:.22em;margin-top:1px}
-#soloModeRow .mpChip{font-size:14px;letter-spacing:.06em;min-width:0;padding:0 4px}
+#soloModeRow .mpChip,#soloTimerRow .mpChip{font-size:14px;letter-spacing:.06em;min-width:0;padding:0 4px}
 #mpFoot{flex-wrap:wrap}
 #mpFoot{gap:10px}
 #mpFoot .ghostBtn{flex:1 1 96px;min-width:0;padding:0 4px;min-height:42px;margin-top:0;font-size:14px}
@@ -625,16 +624,28 @@ body.virtualLandscape .layoutHint{font-size:12px}
   #menu .mission{font-size:13px;line-height:1.35}
   #menu .ctrlGrid{font-size:12.5px;gap:3px 14px}
   #menu .ghostBtn{min-height:42px;margin-top:8px}
-  .deployRow #deployBtn,.deployRow #mpBtn{min-height:50px}
-  #gyroStatus{font-size:12px;margin-top:6px}
+  .deployRow #deployBtn,.deployRow #mpBtn{min-height:46px}
+  #gyroStatus{font-size:11.5px;margin-top:5px}
+  #menu h1{font-size:38px}
+  #soloModeRow,#soloTimerRow{margin-bottom:6px;gap:7px}
+  #soloModeRow .chipRow,#soloTimerRow .chipRow{flex-wrap:nowrap;gap:5px}
+  #soloModeRow .mpChip,#soloTimerRow .mpChip{min-height:30px;padding:2px 3px;font-size:12px;flex:1 1 0}
+  #menu .ghostBtn{min-height:38px;margin-top:6px}
+  #rotateHint{display:none}
 }
 body.virtualLandscape #menu .card{padding-top:calc(8px + env(safe-area-inset-right,0px));padding-bottom:calc(8px + env(safe-area-inset-left,0px))}
 body.virtualLandscape #menu h1{font-size:44px}
 body.virtualLandscape #menu .mission{font-size:13px;line-height:1.35}
 body.virtualLandscape #menu .ctrlGrid{font-size:12.5px;gap:3px 14px}
 body.virtualLandscape #menu .ghostBtn{min-height:42px;margin-top:8px}
-body.virtualLandscape .deployRow #deployBtn,body.virtualLandscape .deployRow #mpBtn{min-height:50px}
-body.virtualLandscape #gyroStatus{font-size:12px;margin-top:6px}
+body.virtualLandscape .deployRow #deployBtn,body.virtualLandscape .deployRow #mpBtn{min-height:46px}
+body.virtualLandscape #gyroStatus{font-size:11.5px;margin-top:5px}
+body.virtualLandscape #menu h1{font-size:38px}
+body.virtualLandscape #soloModeRow,body.virtualLandscape #soloTimerRow{margin-bottom:6px;gap:7px}
+body.virtualLandscape #soloModeRow .chipRow,body.virtualLandscape #soloTimerRow .chipRow{flex-wrap:nowrap;gap:5px}
+body.virtualLandscape #soloModeRow .mpChip,body.virtualLandscape #soloTimerRow .mpChip{min-height:30px;padding:2px 3px;font-size:12px;flex:1 1 0}
+body.virtualLandscape #menu .ghostBtn{min-height:38px;margin-top:6px}
+body.virtualLandscape #menu #rotateHint{display:none} /* build 75: menu fits short stages */
 .menuBtnRow .ghostBtn{overflow:hidden;text-overflow:ellipsis}
 @media (orientation:landscape) and (max-height:540px){#menu .menuBtnRow .ghostBtn{font-size:12px;letter-spacing:.03em}}
 body.virtualLandscape #menu .menuBtnRow .ghostBtn{font-size:12px;letter-spacing:.03em}
@@ -928,7 +939,7 @@ button{touch-action:manipulation}
 #chatLog div{border-radius:3px}
 #tutorialBox{background:var(--panel2)}
 #sdBar{background:var(--panel2)}
-#zoneWarn,#spectateTag{background:rgba(8,11,8,.55);padding:4px 12px;border-radius:999px}
+#spectateTag{background:rgba(8,11,8,.55);padding:4px 12px;border-radius:999px}
 #streakBox{background:rgba(8,11,8,.5);padding:3px 12px;border-radius:999px}
 #channelBar{background:rgba(8,11,8,.55);padding:6px 12px 9px;border-radius:6px}
 #minimapHint{font-size:9px;background:rgba(8,11,8,.62);padding:2px 5px;border-radius:3px}
@@ -949,8 +960,6 @@ body.virtualLandscape #rotateHint{display:block}
 #stage #compassWrap{top:calc(10px + var(--sat));width:min(420px,44%);
   transform:translateX(-50%) scale(var(--hudscale));transform-origin:top center}
 #stage #sdBar{top:calc(46px + var(--sat));transform:translateX(-50%) scale(var(--hudscale));
-  transform-origin:top center}
-#stage #zoneWarn{top:calc(48px + var(--sat));transform:translateX(-50%) scale(var(--hudscale));
   transform-origin:top center}
 #stage #btnPeekL{left:calc(50% - 176px);top:calc(78px + var(--sat));width:58px;height:58px}
 #stage #btnPeekR{left:calc(50% + 118px);top:calc(78px + var(--sat));width:58px;height:58px}
@@ -1005,7 +1014,6 @@ body.virtualLandscape #stage #zoomCtl{left:calc(50% - 216px);height:min(42%,300p
   #compass{font-size:13px;line-height:24px}
   #stage #sdBar{top:calc(40px + var(--sat));min-width:216px;padding:4px 12px 5px}
   #sdBar .sdScore{font-size:19px}#sdBar .sdSub{font-size:12px}
-  #stage #zoneWarn{top:calc(42px + var(--sat));font-size:14px;max-width:92%}
   #stage #btnPeekL,#stage #btnPeekR{top:calc(64px + var(--sat));width:52px;height:52px}
   #stage #btnPeekL{left:calc(50% - 168px)}
   #stage #btnPeekR{left:calc(50% + 116px)}
@@ -1137,7 +1145,6 @@ body.layoutEditing .layoutOverlap{outline:2px solid #ff4030!important;outline-of
 #reloadHint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:216px}
 #stage #chatBox{top:calc(168px + var(--sat));width:min(280px,30%)}
 #stage #sdBar{min-width:204px}
-#stage #zoneWarn{top:calc(100px + var(--sat));max-width:72%}
 #stage #channelBar{width:min(300px,38%)}
 #voiceTag{max-width:170px;overflow:hidden;text-overflow:ellipsis}
 @media (orientation:landscape) and (max-height:540px),
@@ -1156,7 +1163,6 @@ body.layoutEditing .layoutOverlap{outline:2px solid #ff4030!important;outline-of
   #stage #chatBox{top:calc(140px + var(--sat));width:min(238px,30%)}
   #stage #compassWrap{width:min(300px,36%)}
   #stage #sdBar{min-width:196px;padding:4px 10px 5px}
-  #stage #zoneWarn{top:calc(100px + var(--sat));font-size:13px}
   #stage #channelBar{width:min(260px,36%);bottom:calc(52px + var(--sab))}
   #stage #streakBox{bottom:calc(146px + var(--sab))}
   #stage #zipPrompt{bottom:calc(104px + var(--sab))}
@@ -1173,6 +1179,12 @@ body.layoutEditing .layoutOverlap{outline:2px solid #ff4030!important;outline-of
   #menu .ctrlGrid b{font-size:12px}
   #rotateHint{font-size:12px;margin-top:4px}
   #gyroStatus{font-size:11.5px;margin-top:4px}
+  /* build 75: solo mode + timer chips shrink inside the card —
+     long labels wrap instead of pushing the row off-stage */
+  #menu .card{overflow-x:hidden}
+  #soloModeRow .mpLbl,#soloTimerRow .mpLbl{font-size:11px;letter-spacing:.08em}
+  #soloModeRow .mpChip{white-space:normal;line-height:1.05;min-width:0}
+  #soloTimerRow .mpChip{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:11px;letter-spacing:0;padding:2px 1px}
 }
 </style>
 </head>
@@ -1324,7 +1336,6 @@ window.__spSave=(function(){
 <div class="hud" id="spectateTag"></div>
 <div class="hud" id="tutorialBox"></div>
 <div class="hud" id="streakBox"></div>
-<div class="hud" id="zoneWarn"></div>
 <div class="hud" id="zipPrompt"></div>
 <div class="hud" id="respawnPanel"><div class="rpLbl">RESPAWN AT</div><div id="spawnBtns"></div><div style="margin-top:7px"><button id="spectateBtn">SPECTATE TEAMMATE ▸</button></div></div>
 <div class="hud" id="channelBar"><span id="channelLbl">HEALING</span><div id="channelTrack"><div id="channelFill"></div></div></div>
@@ -1345,7 +1356,6 @@ window.__spSave=(function(){
         <div><i class="fmDot" style="background:#3d9bff"></i>TEAMMATE</div>
         <div><i class="fmDot" style="background:#ff3b30"></i>ENEMY (KNOWN)</div>
         <div><i class="fmDot" style="background:#ff3b30;border:2px solid #1a0505"></i>💣 BOMB</div>
-        <div><i class="fmDot" style="background:transparent;border:2px solid rgba(90,190,255,.95)"></i>ZONE</div>
       </div>
       <div class="fmLegend" id="fmLegendDetails" style="display:none">
         <div><i style="background:#39d0d8"></i>LOOT</div>
@@ -1411,19 +1421,20 @@ window.__spSave=(function(){
     </div>
     <div class="menuRight">
     <div id="soloModeRow"><span class="mpLbl">SOLO MODE</span><div class="chipRow"><button class="mpChip on" id="soloModeWaves">WAVES</button><button class="mpChip" id="soloModePractice">PRACTICE RANGE</button><button class="mpChip" id="soloModeSd">SEARCH &amp; DESTROY</button></div></div>
+    <div id="soloTimerRow"><span class="mpLbl">⏱ TIMER</span><div class="chipRow" role="group" aria-label="Solo match timer"><button class="mpChip on" data-solo-dur="0">OFF</button><button class="mpChip" data-solo-dur="180">3 MIN</button><button class="mpChip" data-solo-dur="300">5 MIN</button><button class="mpChip" data-solo-dur="480">8 MIN</button><button class="mpChip" data-solo-dur="600">10 MIN</button></div></div>
     <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
     <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
-    <div id="gyroStatus">build 74 · pop-in fix: no mesh pop where you aim, pillars steady, debris chunks stop instead of running away</div>
+    <div id="gyroStatus">build 75 · shrinking zone removed, spawn anywhere · match timer in solo setup + host lobby (saved)</div>
     </div>
   </div>
 </div>
 
 <div class="overlay" id="gameOver">
   <div class="card">
-    <div class="kicker">MISSION FAILED</div>
-    <h1>K.I.A.</h1>
+    <div class="kicker" id="overKicker">MISSION FAILED</div>
+    <h1 id="overTitle">K.I.A.</h1>
     <div id="deathRecap"></div>
     <div class="stats">
       <div><div class="n" id="finalScore">0</div><div class="l">SCORE</div></div>
@@ -1463,11 +1474,13 @@ window.__spSave=(function(){
       </div>
     </div>
     <div id="mpMatchRow" style="display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap">
-      <span class="mpLbl" style="margin:0">MATCH</span>
-      <div class="chipRow" id="mpDurChips" role="group" aria-label="Match length">
+      <span class="mpLbl" style="margin:0">⏱ MATCH TIMER</span>
+      <div class="chipRow" id="mpDurChips" role="group" aria-label="Match timer">
+        <button class="mpChip" data-dur="0">OFF</button>
         <button class="mpChip" data-dur="180">3 MIN</button>
         <button class="mpChip on" data-dur="300">5 MIN</button>
         <button class="mpChip" data-dur="480">8 MIN</button>
+        <button class="mpChip" data-dur="600">10 MIN</button>
       </div>
       <div class="chipRow" id="mpKillChips" role="group" aria-label="Kill target">
         <button class="mpChip" data-kills="10">FIRST TO 10</button>
@@ -1549,7 +1562,7 @@ window.__spSave=(function(){
       <button class="ghostBtn" id="mpSettingsBtn">⚙ SETTINGS</button>
       <button class="ghostBtn" id="mpLeave">BACK</button>
     </div>
-    <div class="mpNote">Host picks the mode. FFA / TDM: timed match, kill target, shrinking zone. CO-OP: defend together, revive friends. Phones connect directly when they can and fall back to a relay automatically — the lobby shows CONNECTED VIA RELAY. No account, no sign-up.</div>
+    <div class="mpNote">Host picks the mode and the match timer (OFF / 3 / 5 / 8 / 10 min — results at zero). FFA / TDM also have a kill target. No shrinking zone — spawn anywhere. CO-OP: defend together, revive friends. Phones connect directly when they can and fall back to a relay automatically — the lobby shows CONNECTED VIA RELAY. No account, no sign-up.</div>
   </div>
 </div>
 
@@ -1831,15 +1844,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=74'; /* build 74 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=75'; /* build 75 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=74',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=74',size:549540,name:'game files'}
+    {src:'assets/three.min.js?v=75',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=75',size:548916,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
