@@ -1249,6 +1249,11 @@ body.virtualLandscape #menu .menuBtnRow .ghostBtn{font-size:12.5px;letter-spacin
   #menu .mpChip{font-size:13px;letter-spacing:.03em;padding:0 3px;white-space:nowrap;min-width:0}
   #menu .menuBtnRow .ghostBtn{font-size:12.5px;letter-spacing:.04em}
 }
+
+/* build 77: control cards removed from home — title block centres
+   vertically beside the play column instead of sitting top-heavy */
+#menu .menuLeft{display:flex;flex-direction:column;justify-content:center}
+#menu .mission{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -1467,16 +1472,6 @@ window.__spSave=(function(){
       <div class="kicker">DESERT TOWN · LANDSCAPE · SOUND ON</div>
       <h1>STRIKE<em>POINT</em></h1>
       <p class="mission">A PALACE west · MID centre · B APARTMENTS east</p>
-      <div class="ctrlGrid">
-        <div><b>MOVE</b><span>left stick / WASD</span></div>
-        <div><b>AIM</b><span>drag / gyro / mouse</span></div>
-        <div><b>FIRE</b><span>FIRE button</span></div>
-        <div><b>SCOPE</b><span>AIM button</span></div>
-        <div><b>SPRINT</b><span>tap SPRINT</span></div>
-        <div><b>SLIDE</b><span>CROUCH while sprinting</span></div>
-        <div><b>PEEK</b><span>hold PEEK / Q · E</span></div>
-        <div><b>MAP</b><span>tap minimap / M</span></div>
-      </div>
     </div>
     <div class="menuRight">
       <div class="homeGroup">
@@ -1488,7 +1483,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 76 · enemies always on minimap · joystick + audio fixes · clean home + settings</div>
+      <div id="gyroStatus">build 77 · clean home — control cards removed</div>
     </div>
   </div>
 </div>
@@ -1896,15 +1891,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=76'; /* build 76 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=77'; /* build 77 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=76',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=76',size:548670,name:'game files'}
+    {src:'assets/three.min.js?v=77',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=77',size:548670,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
