@@ -1186,6 +1186,69 @@ body.layoutEditing .layoutOverlap{outline:2px solid #ff4030!important;outline-of
   #soloModeRow .mpChip{white-space:normal;line-height:1.05;min-width:0}
   #soloTimerRow .mpChip{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:11px;letter-spacing:0;padding:2px 1px}
 }
+
+/* ===== build 76: clean home + settings — grouped, short labels,
+   big tap targets, no long descriptions. Overrides only; every
+   control id/handler above is unchanged. ===== */
+#menu .mission{font-size:15px;color:#ffd98a;font-weight:700;letter-spacing:.06em;margin:6px 0 14px}
+#menu .ctrlGrid{gap:8px;margin:0}
+#menu .ctrlGrid>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:9px 12px;display:flex;flex-direction:column;gap:1px}
+#menu .ctrlGrid b{color:#ffb320;font-size:14px;letter-spacing:.16em}
+#menu .ctrlGrid span{font-size:13.5px;color:#e6e2d4}
+.homeGroup{border:1px solid rgba(255,179,32,.35);background:rgba(255,179,32,.05);padding:12px;margin-bottom:12px}
+.homeLbl{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.24em;font-size:13px;color:#ffb320;margin-bottom:8px}
+.homeSub{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.18em;font-size:12.5px;color:#ffd98a;flex:none}
+#soloModeRow,#soloTimerRow{display:flex;align-items:center;gap:10px}
+#soloTimerRow{margin-top:10px}
+#menu .mpChip{min-height:48px;font-size:16px}
+#menu .deployRow #deployBtn,#menu .deployRow #mpBtn{min-height:64px}
+#menu .menuBtnRow .ghostBtn{min-height:52px;font-size:16px}
+#rotateHint{text-align:center;color:#c9c5b6;font-size:13px;margin-top:10px}
+#gyroStatus{font-size:12.5px}
+.setTitle{font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.24em;font-size:15px;color:#ffb320;border-bottom:1px solid rgba(255,179,32,.35);padding-bottom:6px;margin-bottom:10px}
+#settingsMenu .setSec{padding:14px;margin-bottom:14px;background:rgba(255,255,255,.035)}
+#settingsMenu .setChip{min-height:48px;font-size:15px;padding:6px 12px}
+#settingsMenu .setSec .ghostBtn{min-height:50px;font-size:16px}
+#settingsMenu .mpLbl.sub{margin-top:14px;color:#c9c5b6}
+#settingsMenu .setNote{font-size:13px;color:#a9a595;margin-top:6px}
+#settingsMenu .sensRow input{height:40px}
+#settingsMenu .ghostBtn.danger{border-color:rgba(255,120,90,.8);color:#ffb09a}
+#settingsDone{min-height:56px}
+#pauseActions .ghostBtn{min-height:52px}
+@media (orientation:landscape) and (max-height:540px){
+  #menu .ctrlGrid>div{padding:6px 10px}
+  #menu .mission{margin:2px 0 8px;font-size:13.5px}
+  .homeGroup{padding:9px;margin-bottom:9px}
+  #menu .mpChip{min-height:40px;font-size:14px}
+  #menu .deployRow #deployBtn,#menu .deployRow #mpBtn{min-height:54px}
+  #menu .menuBtnRow .ghostBtn{min-height:44px}
+  #settingsMenu .setChip{min-height:42px}
+  #settingsMenu .setSec .ghostBtn{min-height:44px}
+  #settingsMenu .setSec{padding:10px;margin-bottom:10px}
+}
+body.virtualLandscape #menu .ctrlGrid>div{padding:6px 10px}
+body.virtualLandscape #menu .mpChip{min-height:40px;font-size:14px}
+body.virtualLandscape #menu .deployRow #deployBtn,body.virtualLandscape #menu .deployRow #mpBtn{min-height:54px}
+body.virtualLandscape #menu .menuBtnRow .ghostBtn{min-height:44px}
+body.virtualLandscape #settingsMenu .setChip{min-height:42px}
+body.virtualLandscape #settingsMenu .setSec .ghostBtn{min-height:44px}
+
+/* build 76 phone fit: right column gets the width, timer chips
+   never wrap or clip, long button labels shrink to fit */
+body.virtualLandscape #menu .card{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);column-gap:18px}
+body.virtualLandscape #menu .ctrlGrid{gap:6px}
+body.virtualLandscape #menu .ctrlGrid span{font-size:12px}
+body.virtualLandscape #soloTimerRow{flex-direction:column;align-items:stretch;gap:5px}
+body.virtualLandscape #soloTimerRow .chipRow{flex-wrap:nowrap}
+body.virtualLandscape #menu .mpChip{font-size:13px;letter-spacing:.03em;padding:0 3px;white-space:nowrap;min-width:0}
+body.virtualLandscape #menu .menuBtnRow .ghostBtn{font-size:12.5px;letter-spacing:.04em}
+@media (orientation:landscape) and (max-height:540px){
+  #menu .card{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);column-gap:18px}
+  #soloTimerRow{flex-direction:column;align-items:stretch;gap:5px}
+  #soloTimerRow .chipRow{flex-wrap:nowrap}
+  #menu .mpChip{font-size:13px;letter-spacing:.03em;padding:0 3px;white-space:nowrap;min-width:0}
+  #menu .menuBtnRow .ghostBtn{font-size:12.5px;letter-spacing:.04em}
+}
 </style>
 </head>
 <body>
@@ -1354,7 +1417,7 @@ window.__spSave=(function(){
       <div class="fmLegend">
         <div><i class="fmYou"></i>YOU</div>
         <div><i class="fmDot" style="background:#3d9bff"></i>TEAMMATE</div>
-        <div><i class="fmDot" style="background:#ff3b30"></i>ENEMY (KNOWN)</div>
+        <div><i class="fmDot" style="background:#ff3b30"></i><span id="fmEnemyLbl">ENEMY (KNOWN)</span></div>
         <div><i class="fmDot" style="background:#ff3b30;border:2px solid #1a0505"></i>💣 BOMB</div>
       </div>
       <div class="fmLegend" id="fmLegendDetails" style="display:none">
@@ -1401,32 +1464,31 @@ window.__spSave=(function(){
 <div class="overlay" id="menu">
   <div class="card">
     <div class="menuLeft">
-    <div class="kicker">TACTICAL OPS · DESERT TOWN</div>
-    <h1>STRIKE<em>POINT</em></h1>
-    <p class="mission">Mirage-inspired desert town: A PALACE west, MID WINDOW centre, B APARTMENTS east. Tap the minimap to open the full map. Landscape only, sound on.</p>
-    <div class="ctrlGrid">
-      <div><b>MOVE</b> — left stick / WASD</div>
-      <div><b>AIM</b> — drag / gyro / mouse</div>
-      <div><b>FIRE · AIM</b> — FIRE button, AIM to aim down sights</div>
-      <div><b>SPRINT · SLIDE</b> — tap SPRINT, CROUCH while sprinting</div>
-      <div><b>PEEK</b> — hold PEEK to lean (Q / E)</div>
-      <div><b>GRENADE · HEAL</b> — FRAG / MEDKIT, long-press to switch</div>
-      <div class="hideCompact"><b>ZIPLINE · VAULT</b> — JUMP at a cable or low cover</div>
-      <div><b>MAP</b> — tap the minimap (or press M) to open the full map</div>
-      <div class="hideCompact"><b>SEARCH &amp; DESTROY</b> — buy menu, plant/defuse, economy, custom rules (friendly fire / rounds / start money) in MULTIPLAYER</div>
-      <div class="hideCompact"><b>MAP</b> — wallbang panels at chokes, lineup rings for utility, DEFAULT plant spots</div>
-      <div><b>PING · VOICE</b> — PING marks for your team; tap MIC to mute/unmute, long-press MIC for quick chat</div>
-      <div><b>PAUSE ❚❚</b> — settings, layout, exit</div>
-    </div>
+      <div class="kicker">DESERT TOWN · LANDSCAPE · SOUND ON</div>
+      <h1>STRIKE<em>POINT</em></h1>
+      <p class="mission">A PALACE west · MID centre · B APARTMENTS east</p>
+      <div class="ctrlGrid">
+        <div><b>MOVE</b><span>left stick / WASD</span></div>
+        <div><b>AIM</b><span>drag / gyro / mouse</span></div>
+        <div><b>FIRE</b><span>FIRE button</span></div>
+        <div><b>SCOPE</b><span>AIM button</span></div>
+        <div><b>SPRINT</b><span>tap SPRINT</span></div>
+        <div><b>SLIDE</b><span>CROUCH while sprinting</span></div>
+        <div><b>PEEK</b><span>hold PEEK / Q · E</span></div>
+        <div><b>MAP</b><span>tap minimap / M</span></div>
+      </div>
     </div>
     <div class="menuRight">
-    <div id="soloModeRow"><span class="mpLbl">SOLO MODE</span><div class="chipRow"><button class="mpChip on" id="soloModeWaves">WAVES</button><button class="mpChip" id="soloModePractice">PRACTICE RANGE</button><button class="mpChip" id="soloModeSd">SEARCH &amp; DESTROY</button></div></div>
-    <div id="soloTimerRow"><span class="mpLbl">⏱ TIMER</span><div class="chipRow" role="group" aria-label="Solo match timer"><button class="mpChip on" data-solo-dur="0">OFF</button><button class="mpChip" data-solo-dur="180">3 MIN</button><button class="mpChip" data-solo-dur="300">5 MIN</button><button class="mpChip" data-solo-dur="480">8 MIN</button><button class="mpChip" data-solo-dur="600">10 MIN</button></div></div>
-    <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
-    <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
-    <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
-    <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
-    <div id="gyroStatus">build 75 · shrinking zone removed, spawn anywhere · match timer in solo setup + host lobby (saved)</div>
+      <div class="homeGroup">
+        <div class="homeLbl">SOLO</div>
+        <div id="soloModeRow"><div class="chipRow"><button class="mpChip on" id="soloModeWaves">WAVES</button><button class="mpChip" id="soloModePractice">PRACTICE</button><button class="mpChip" id="soloModeSd">S&amp;D</button></div></div>
+        <div id="soloTimerRow"><span class="homeSub">⏱ TIMER</span><div class="chipRow" role="group" aria-label="Solo match timer"><button class="mpChip on" data-solo-dur="0">OFF</button><button class="mpChip" data-solo-dur="180">3 MIN</button><button class="mpChip" data-solo-dur="300">5 MIN</button><button class="mpChip" data-solo-dur="480">8 MIN</button><button class="mpChip" data-solo-dur="600">10 MIN</button></div></div>
+      </div>
+      <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
+      <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
+      <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
+      <div id="rotateHint">↻ Hold phone sideways</div>
+      <div id="gyroStatus">build 76 · enemies always on minimap · joystick + audio fixes · clean home + settings</div>
     </div>
   </div>
 </div>
@@ -1618,27 +1680,28 @@ window.__spSave=(function(){
   <div class="card mpCard">
     <div class="setHead">
       <div>
-        <div class="kicker">SETTINGS · EVERYTHING AUTO-SAVES ON THIS DEVICE</div>
+        <div class="kicker">AUTO-SAVES ON THIS DEVICE</div>
         <h1>SETT<em>INGS</em></h1>
       </div>
       <button class="bigBtn" id="settingsDone">DONE</button>
     </div>
     <div id="pauseActions">
-      <button class="ghostBtn" id="pauseLayoutBtn">CUSTOMIZE LAYOUT</button>
+      <button class="ghostBtn" id="pauseLayoutBtn">LAYOUT</button>
       <button class="ghostBtn" id="pauseFsBtn">FULLSCREEN</button>
       <button class="ghostBtn" id="pauseExitBtn">EXIT TO MENU</button>
     </div>
     <div class="setGrid">
       <div>
         <div class="setSec">
-          <div class="mpLbl">GYRO AIM</div>
+          <div class="setTitle">AIM</div>
           <button class="ghostBtn" id="gyroBtn" aria-pressed="false">GYRO AIM: OFF</button>
           <button class="ghostBtn" id="gyroRecalBtn">RECALIBRATE GYRO</button>
-          <div class="sensRow"><span>GYRO SENSITIVITY</span><input type="range" id="gyroSens" min="40" max="200" value="100" aria-label="Gyro sensitivity"><span id="gyroSensVal">1.0×</span></div>
-          <div class="setNote" id="settingsGyroStatus">Turn gyro on once and the game remembers it every time you open it. Tilt and turn your phone to aim; it calibrates when you deploy.</div>
+          <div class="sensRow"><span>GYRO SENS</span><input type="range" id="gyroSens" min="40" max="200" value="100" aria-label="Gyro sensitivity"><span id="gyroSensVal">1.0×</span></div>
+          <div class="setNote" id="settingsGyroStatus">Tilt phone to aim. Calibrates on deploy.</div>
         </div>
         <div class="setSec">
-          <div class="mpLbl">GRAPHICS QUALITY</div>
+          <div class="setTitle">GRAPHICS</div>
+          <div class="mpLbl sub">QUALITY</div>
           <div class="setChips" id="qualityChips" role="group" aria-label="Graphics quality">
             <button class="setChip on" data-quality="adaptive">ADAPTIVE</button>
             <button class="setChip" data-quality="low">LOW</button>
@@ -1646,14 +1709,13 @@ window.__spSave=(function(){
             <button class="setChip" data-quality="high">HIGH</button>
             <button class="setChip" data-quality="ultra">ULTRA</button>
           </div>
-          <div class="setNote" id="qualityNote">ADAPTIVE raises and lowers quality by itself to hold a smooth frame rate — sun shadows and bloom at the top, shed first when FPS sags. LOW–ULTRA lock a fixed quality.</div>
-          <div class="mpLbl sub">COLOUR GRADE</div>
+          <div class="setNote" id="qualityNote">Auto quality for smooth FPS.</div>
+          <div class="mpLbl sub">COLOUR</div>
           <div class="setChips" id="gradeChips" role="group" aria-label="Colour grade">
             <button class="setChip on" data-grade="cinematic">CINEMATIC</button>
             <button class="setChip" data-grade="vivid">VIVID</button>
             <button class="setChip" data-grade="competitive">COMPETITIVE</button>
           </div>
-          <div class="setNote">Grade shapes the bloom/colour pass on HIGH, ULTRA and top ADAPTIVE. COMPETITIVE strips vignette and grain for maximum clarity.</div>
           <div class="mpLbl sub">FPS LOCK · <span id="refreshTxt">DISPLAY …Hz</span></div>
           <div class="setChips" id="fpsChips" role="group" aria-label="FPS lock">
             <button class="setChip" data-fps="60">60</button>
@@ -1661,102 +1723,92 @@ window.__spSave=(function(){
             <button class="setChip" data-fps="120">120</button>
             <button class="setChip on" data-fps="0">UNLIMITED</button>
           </div>
-          <div class="setNote">Your screen caps the real frame rate — 120 needs a 120Hz display (e.g. iPhone ProMotion); most phones top out at 60. A lock above your screen rate behaves like UNLIMITED. ADAPTIVE now targets your panel rate (90/120 where supported) and sheds quality to hold it; the HUD shows actual FPS and panel Hz.</div>
           <button class="ghostBtn" id="aaBtn" aria-pressed="false">ANTI-ALIASING: OFF</button>
-          <div class="mpLbl sub">SCOPE VIEW (2× TO 8× SCOPES)</div>
+          <div class="mpLbl sub">SCOPE VIEW</div>
           <div class="setChips" id="scopeViewChips" role="group" aria-label="Scope view mode">
-            <button class="setChip on" data-scope-view="full">FULL (PUBG STYLE)</button>
-            <button class="setChip" data-scope-view="fast">FAST (SMOOTHER)</button>
+            <button class="setChip on" data-scope-view="full">FULL</button>
+            <button class="setChip" data-scope-view="fast">FAST</button>
           </div>
-          <div class="setNote" id="scopeViewNote">FULL renders the blurred surroundings around the lens like PUBG Mobile (two passes). FAST renders the scope in one pass with a dark surround — much steadier FPS while scoped. LOW / MEDIUM quality and deep ADAPTIVE steps use FAST automatically.</div>
-          <div class="sensRow"><span>CAMERA VIEW (FPP)</span><input type="range" id="fovSlider" min="80" max="103" value="80" aria-label="Camera view, first-person"><span class="val" id="fovVal">80 · PUBG DEFAULT</span></div>
+          <div class="setNote" id="scopeViewNote">FAST = smoother scoped FPS.</div>
+          <div class="sensRow"><span>FOV</span><input type="range" id="fovSlider" min="80" max="103" value="80" aria-label="Camera view, first-person"><span class="val" id="fovVal">80 · PUBG DEFAULT</span></div>
         </div>
         <div class="setSec">
-          <div class="mpLbl">CONTROLS + DISPLAY</div>
-          <div class="mpLbl">AIM BUTTON</div>
+          <div class="setTitle">CONTROLS</div>
+          <div class="mpLbl sub">AIM BUTTON</div>
           <div class="setChips" id="adsModeChips" role="group" aria-label="Aim button mode">
             <button class="setChip" data-ads-mode="hold">HOLD</button>
             <button class="setChip on" data-ads-mode="tap">TAP</button>
           </div>
-          <div class="setNote" id="adsModeNote">TAP: tap AIM to aim down sights, tap again to lower the gun. FIRE and AIM only work from a touch that starts on the button itself — sliding off FIRE stops it.</div>
-          <div class="mpLbl">SPRINT BUTTON</div>
+          <div class="setNote" id="adsModeNote">Tap AIM on, tap again off.</div>
+          <div class="mpLbl sub">SPRINT BUTTON</div>
           <div class="setChips" id="sprintModeChips" role="group" aria-label="Sprint button mode">
             <button class="setChip" data-sprint-mode="hold">HOLD</button>
             <button class="setChip on" data-sprint-mode="toggle">TOGGLE</button>
           </div>
-          <div class="setNote" id="sprintModeNote">TOGGLE: tap SPRINT once to lock sprint on — it stays on while you move forward. Tap again, aim, fire, crouch or stop to cancel. CROUCH while sprinting slides; JUMP mid-slide launches out with the momentum. Saved on this device.</div>
+          <div class="setNote" id="sprintModeNote">Tap SPRINT to lock on.</div>
           <button class="ghostBtn on" id="ambienceBtn" aria-pressed="true">AMBIENT SOUND: ON</button>
-          <div class="setNote">Wind, birds, distant firefights and surface footsteps (sand, gravel, wood, concrete). Gunfire and enemy footsteps always stay on.</div>
-          <div class="mpLbl sub">VIBRATION (HAPTICS)</div>
+          <div class="mpLbl sub">VIBRATION</div>
           <div class="setChips" id="hapticsChips" role="group" aria-label="Vibration feedback">
             <button class="setChip on" data-haptics="on">ON</button>
             <button class="setChip" data-haptics="off">OFF</button>
           </div>
-          <div class="mpLbl sub">HUD TEXT SIZE</div>
+          <div class="mpLbl sub">HUD SIZE</div>
           <div class="setChips" id="hudTextChips" role="group" aria-label="HUD text size">
             <button class="setChip" data-hud-text="small">SMALL</button>
             <button class="setChip on" data-hud-text="standard">STANDARD</button>
             <button class="setChip" data-hud-text="large">LARGE</button>
           </div>
-          <div class="setNote">Larger HUD text also makes the touch buttons bigger. Fine-tune every button in CUSTOMIZE LAYOUT.</div>
           <button class="ghostBtn" id="layoutBtn">CUSTOMIZE LAYOUT</button>
           <button class="ghostBtn" id="fsBtn">⛶ FULLSCREEN</button>
-          <div class="setNote">Hold the PEEK buttons (or Q / E) to lean around cover PUBG Mobile style — body tilts from the waist, gun cants with it, deep offset, and your eye stops at walls instead of clipping through them. Every button, peek included, drags to where your thumbs want it in CUSTOMIZE LAYOUT.</div>
         </div>
       </div>
       <div>
         <div class="setSec">
-          <div class="mpLbl">SENSITIVITY · CAMERA + GYRO FOR EVERY SCOPE</div>
-          <div class="setNote">100% is the tuned default for that scope — higher magnification aims slower, PUBG Mobile style, and kicks harder when you fire.</div>
+          <div class="setTitle">SENSITIVITY</div>
+          <div class="setNote">100% = default, per scope.</div>
           <div id="sensRows"></div>
           <div class="menuBtnRow"><button class="ghostBtn" id="sensReset">RESET SENSITIVITY</button></div>
         </div>
         <div class="setSec">
-          <div class="mpLbl">BOT DIFFICULTY · SOLO WAVES</div>
+          <div class="setTitle">GAME</div>
+          <div class="mpLbl sub">BOTS · SOLO</div>
           <div class="setChips" id="diffChips" role="group" aria-label="Bot difficulty">
             <button class="setChip" data-diff="easy">EASY</button>
             <button class="setChip on" data-diff="normal">NORMAL</button>
             <button class="setChip" data-diff="hard">HARD</button>
             <button class="setChip" data-diff="veteran">VETERAN</button>
           </div>
-          <div class="setNote" id="diffNote">NORMAL is the tuned default. Harder bots are tougher, faster and shoot straighter — and pay more score.</div>
-        </div>
-        <div class="setSec">
-          <div class="mpLbl">YOUR STATS · SAVED ON THIS DEVICE</div>
-          <div class="statsGrid" id="statsGrid"></div>
-          <div class="mpLbl sub">DAILY CHALLENGES</div>
-          <div id="chalList"></div>
-        </div>
-        <div class="setSec">
-          <div class="mpLbl">VOICE CHAT · MULTIPLAYER</div>
+          <div class="setNote" id="diffNote">NORMAL · score ×1.</div>
+          <div class="mpLbl sub">VOICE · MULTIPLAYER</div>
           <div class="setChips" role="group" aria-label="Voice chat scope">
-            <button class="setChip" data-voice="open">OPEN MIC · ANYONE</button>
-            <button class="setChip on" data-voice="team">TEAM ONLY</button>
-            <button class="setChip" data-voice="ptt">PUSH-TO-TALK</button>
-            <button class="setChip" data-voice="off">OFF (MUTED)</button>
+            <button class="setChip" data-voice="open">OPEN</button>
+            <button class="setChip on" data-voice="team">TEAM</button>
+            <button class="setChip" data-voice="ptt">HOLD TO TALK</button>
+            <button class="setChip" data-voice="off">OFF</button>
           </div>
-          <div class="setNote" id="voiceNote">OPEN MIC: everyone in the room hears you, enemies too. TEAM ONLY: just your team. In both, tap the MIC button to mute or unmute yourself — the button shows LIVE or MUTED and glows while you speak. PUSH-TO-TALK: hold the MIC button (or V) to talk. Long-press MIC for quick chat. Voice uses a direct phone-to-phone audio link when possible; if that is blocked, quick chat and text chat still work. Saved on this device, applies live.</div>
+          <div class="setNote" id="voiceNote">Tap MIC to mute. Long-press = quick chat.</div>
         </div>
         <div class="setSec">
-          <div class="mpLbl">ACHIEVEMENTS · PROFILE</div>
+          <div class="setTitle">PROFILE</div>
+          <div class="statsGrid" id="statsGrid"></div>
+          <div class="mpLbl sub">DAILY</div>
+          <div id="chalList"></div>
+          <div class="mpLbl sub">ACHIEVEMENTS</div>
           <div id="achList"></div>
         </div>
         <div class="setSec">
-          <div class="mpLbl">CLOUD SAVE CODE · MOVE YOUR SAVE TO ANOTHER DEVICE</div>
-          <div class="setNote">No account or server: COPY SYNC LINK gives you a link with your whole save inside it — open it on your other phone/browser and the save imports itself (keep the link private). Or export a save code and paste it there. A backup copy is also kept automatically on this device.</div>
-          <div class="menuBtnRow"><button class="ghostBtn" id="saveExportBtn">EXPORT SAVE CODE</button><button class="ghostBtn" id="saveImportBtn">IMPORT SAVE CODE</button><button class="ghostBtn" id="saveSyncBtn">COPY SYNC LINK</button></div>
-          <textarea id="saveCodeBox" rows="3" placeholder="Your save code appears here — or paste a code and tap IMPORT" style="width:100%;margin-top:8px;background:rgba(8,11,8,.7);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-family:monospace;font-size:12px;padding:8px" aria-label="Save code"></textarea>
+          <div class="setTitle">SAVE</div>
+          <div class="setNote">Move save to another device:</div>
+          <div class="menuBtnRow"><button class="ghostBtn" id="saveExportBtn">EXPORT</button><button class="ghostBtn" id="saveImportBtn">IMPORT</button><button class="ghostBtn" id="saveSyncBtn">SYNC LINK</button></div>
+          <textarea id="saveCodeBox" rows="3" placeholder="Save code here" style="width:100%;margin-top:8px;background:rgba(8,11,8,.7);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-family:monospace;font-size:12px;padding:8px" aria-label="Save code"></textarea>
           <div class="setNote" id="saveCodeNote"></div>
-        </div>
-        <div class="setSec">
-          <div class="mpLbl">SAVED DATA</div>
-          <div class="setNote" id="saveNote">Everything auto-saves on this device — gyro on/off, graphics, character, sensitivity, loadout, layout and camera view are stored in this browser and load again next time you open the game. No account or server: clearing this browser's site data erases the save, and another browser or phone has its own.</div>
-          <button class="ghostBtn" id="resetSavedBtn">RESET SAVED DATA</button>
+          <div class="setNote" id="saveNote">Saved in this browser only.</div>
+          <button class="ghostBtn danger" id="resetSavedBtn">RESET SAVED DATA</button>
         </div>
       </div>
     </div>
   </div>
-  <div id="settingsScrollHint" aria-hidden="true">▼ SCROLL FOR MORE</div>
+  <div id="settingsScrollHint" aria-hidden="true">▼ SCROLL</div>
 </div>
 
 <div class="overlay" id="charMenu">
@@ -1844,15 +1896,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=75'; /* build 75 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=76'; /* build 76 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=75',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=75',size:548916,name:'game files'}
+    {src:'assets/three.min.js?v=76',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=76',size:548670,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
@@ -2311,7 +2363,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         b.classList.toggle('on',b.getAttribute('data-ads-mode')==='hold');
       });
     var amn=el('adsModeNote');
-    if(amn)amn.textContent='HOLD: hold AIM to stay aimed down sights, release (or slide off the button) to lower the gun. FIRE and AIM only work from a touch that starts on the button itself.';
+    if(amn)amn.textContent='Hold AIM to stay scoped.';
   }
   /* build 60: vibration + HUD text size reflect before game.js loads */
   window.__spHaptics=!(savedControls&&savedControls.haptics===false);
@@ -2365,7 +2417,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         b.classList.toggle('on',b.getAttribute('data-sprint-mode')==='hold');
       });
     var smn=el('sprintModeNote');
-    if(smn)smn.textContent='HOLD: hold SPRINT (or Shift, or push the stick fully forward) to sprint, release to stop. CROUCH while sprinting slides; JUMP mid-slide launches out with the momentum.';
+    if(smn)smn.textContent='Hold SPRINT to sprint.';
     var spb=el('btnSprint');
     if(spb){var sms=spb.querySelector('small');if(sms)sms.textContent='HOLD';}
   }
