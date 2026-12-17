@@ -1415,7 +1415,7 @@ window.__spSave=(function(){
     <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
     <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
     <div id="rotateHint">↻ Hold your phone sideways. FULLSCREEN hides browser bars where allowed.</div>
-    <div id="gyroStatus">build 73 · glitch fix: signs flush with backing boards, floating posters/vines/puddles fixed, soft decals, stable Hz readout</div>
+    <div id="gyroStatus">build 74 · pop-in fix: no mesh pop where you aim, pillars steady, debris chunks stop instead of running away</div>
     </div>
   </div>
 </div>
@@ -1831,15 +1831,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=73'; /* build 73 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=74'; /* build 74 cache-bust */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
   var FILES=[
-    {src:'assets/three.min.js?v=73',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=73',size:549540,name:'game files'}
+    {src:'assets/three.min.js?v=74',size:568631,name:'game engine'},
+    {src:'assets/game.js?v=74',size:549540,name:'game files'}
   ];
   var received=[0,0];
   var expected=FILES[0].size+FILES[1].size;
