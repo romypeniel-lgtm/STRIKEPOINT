@@ -490,6 +490,94 @@ body.layoutEditing .layoutSelected{outline:2px dashed #ffb320;outline-offset:3px
 .layoutRow input[type=range]{flex:1;accent-color:#ffb320;height:22px;min-width:40px}
 .layoutSelectedName{color:#ffb320;font-size:13.5px;letter-spacing:.14em;min-width:100px}
 .layoutRow .val{color:#ffd98a;min-width:34px}
+/* build 96 PUBG-style weapon slots: gun icon + name + mag/reserve,
+   tap to swap; both drag anywhere in CUSTOMIZE LAYOUT */
+.weaponSlot{position:fixed;z-index:8;width:150px;height:56px;display:grid;
+  grid-template-columns:16px 1fr auto;grid-template-rows:1fr auto;
+  align-items:center;column-gap:6px;padding:5px 9px 6px;text-align:left;
+  background:rgba(8,11,8,.62);border:1px solid rgba(255,255,255,.35);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
+  color:#fff;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;
+  cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.weaponSlot .wsNum{grid-row:1/3;font-size:15px;font-weight:800;color:#ffd98a;
+  border:1px solid rgba(255,217,138,.6);border-radius:3px;text-align:center;
+  padding:2px 0}
+.weaponSlot .wsIcon{grid-column:2/4;height:22px;display:flex;align-items:center}
+.weaponSlot .wsIcon svg{width:104px;height:22px;fill:#e8e4d8;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.weaponSlot .wsName{font-size:15px;font-weight:800;letter-spacing:.12em;
+  line-height:1;text-shadow:0 1px 3px #000;white-space:nowrap}
+.weaponSlot .wsAmmo{font-size:14px;font-weight:800;color:#ffd98a;
+  font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 1px 3px #000}
+.weaponSlot.active{background:rgba(120,80,10,.72);
+  border-color:#ffb320;box-shadow:inset 0 0 0 1px rgba(255,179,32,.8)}
+.weaponSlot.empty{opacity:.55}
+.weaponSlot.empty .wsIcon svg{fill:#8a8d84}
+.weaponSlot.low .wsAmmo{color:#ff7a5c}
+body.dead .weaponSlot{opacity:.35;pointer-events:none}
+body.impostor .weaponSlot{display:none}
+body.impostor.layoutEditing .weaponSlot{display:grid}
+#stage #slotPrimary{left:calc(50% - 156px);bottom:calc(14px + var(--sab))}
+#stage #slotSidearm{left:calc(50% + 6px);bottom:calc(14px + var(--sab))}
+/* build 98: duplicate big ammo counter removed — one compact
+   PUBG pair bottom-centre. Active slot carries name + mode/scope
+   + big mag/reserve; inactive stays small; reload hint is a pill
+   above the pair. Slots still drag/resize in CUSTOMIZE LAYOUT. */
+.weaponSlot{width:144px;height:50px;padding:4px 8px 5px;column-gap:5px;
+  grid-template-columns:15px 1fr auto;background:rgba(8,11,8,.58)}
+.weaponSlot .wsNum{font-size:12px;padding:1px 0}
+.weaponSlot .wsIcon{height:15px}
+.weaponSlot .wsIcon svg{width:102px;height:15px}
+.weaponSlot .wsNameWrap{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;line-height:1}
+.weaponSlot .wsName{font-size:13.5px;letter-spacing:.1em;overflow:hidden;
+  text-overflow:ellipsis}
+.weaponSlot .wsMeta{font-size:8.5px;font-weight:700;letter-spacing:.07em;
+  color:#ffd98a;white-space:nowrap;text-shadow:0 1px 3px #000}
+.weaponSlot .wsAmmo{font-size:13px;color:#cfd2c8}
+.weaponSlot .wsAmmo b{font-size:16px;color:#fff;font-weight:800}
+.weaponSlot .wsAmmo small{font-size:11px}
+.weaponSlot.active .wsAmmo b{font-size:21px;color:#ffd98a}
+.weaponSlot.active{background:rgba(120,80,10,.66)}
+.weaponSlot.empty .wsName{color:#9a9d92;letter-spacing:.22em}
+.weaponSlot.low .wsAmmo b{color:#ff5a45;animation:lowPulse .55s infinite alternate}
+#stage #slotPrimary{left:calc(50% - 146px);bottom:calc(12px + var(--sab))}
+#stage #slotSidearm{left:calc(50% + 2px);bottom:calc(12px + var(--sab))}
+#reloadHint{position:fixed;z-index:8;left:50%;transform:translateX(-50%);
+  bottom:calc(68px + var(--sab));padding:3px 12px;border-radius:999px;
+  background:rgba(8,11,8,.62);border:1px solid rgba(255,179,32,.55);
+  font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;
+  font-size:13px;font-weight:800;letter-spacing:.16em;color:#ffb320;
+  white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #000}
+#reloadHint:empty{display:none}
+body.impostor #reloadHint,body.layoutEditing #reloadHint{display:none!important}
+body.dead #reloadHint{opacity:.35}
+/* build 96: every HUD panel is a layout target. Panels that only
+   appear in some modes/states preview in the editor so they can
+   be dragged before they ever show in a match. */
+body.layoutEditing #tutorialBox,body.layoutEditing #sdBar,
+body.layoutEditing #voiceTag,body.layoutEditing #chatBox,
+body.layoutEditing #zoomCtl,body.layoutEditing #killFeed,
+body.layoutEditing #streakBox,body.layoutEditing #channelBar,
+body.layoutEditing #spectateTag,body.layoutEditing #zipPrompt,
+body.layoutEditing #gmHud,body.layoutEditing #gmPropBtn,
+body.layoutEditing #impHud,body.layoutEditing #respawnPanel,
+body.layoutEditing #killBanner,body.layoutEditing #pauseBtn{
+  display:block!important}
+body.layoutEditing #impActions{display:grid!important}
+body.layoutEditing #impTopRight{display:flex!important}
+body.layoutEditing #killFeed{min-width:160px;min-height:46px;
+  background:rgba(8,11,8,.55);padding:6px 8px}
+body.layoutEditing #gmHud{min-width:170px;min-height:34px}
+body.layoutEditing #streakBox,body.layoutEditing #spectateTag,
+body.layoutEditing #voiceTag{min-width:130px;min-height:26px}
+body.layoutEditing .layoutTarget[data-preview]::after{
+  content:attr(data-preview);position:absolute;top:-17px;left:0;
+  background:rgba(12,15,12,.88);border:1px solid rgba(255,179,32,.7);
+  color:#ffd98a;font-family:"Arial Narrow",sans-serif;font-size:11px;
+  font-weight:800;letter-spacing:.14em;padding:1px 6px;white-space:nowrap;
+  pointer-events:none;z-index:3}
+body.layoutEditing .layoutOverlap{outline:2px solid #ff4030!important;
+  outline-offset:3px}
 #fovVal{min-width:118px}
 .layoutChip.on{border-color:#7ee787;color:#bfffc9;background:rgba(46,160,67,.22)}
 .layoutChip{min-height:30px;padding:0 9px;background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.1em}
@@ -791,7 +879,7 @@ body.virtualLandscape #charMenu h1{font-size:28px}
   border:1.5px solid rgba(255,255,255,.4);color:#fff;
   font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;text-align:center}
 .loWeapon.on{border-color:#ffb320;background:rgba(255,179,32,.22)}
-.loWeapon span{display:block}
+.loWeapon span{display:block;overflow-wrap:break-word} /* build 111: role text clipped at card edges */
 .loWName{font-size:21px;font-weight:800;letter-spacing:.06em}
 .loWCls{font-size:12px;font-weight:700;letter-spacing:.14em;color:#ffd98a;margin-top:2px}
 .loWScope{font-size:11px;font-weight:700;letter-spacing:.08em;color:#c9c5b6;margin-top:3px}
@@ -844,7 +932,9 @@ body.virtualLandscape #loadoutMenu h1{font-size:26px}
 body.virtualLandscape #loadoutMenu .kicker{font-size:10.5px}
 body.virtualLandscape .loLayout{gap:14px;margin-top:5px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
 body.virtualLandscape .loWeapon{min-height:54px;padding:4px 2px}
-body.virtualLandscape .loWName{font-size:16px}
+body.virtualLandscape .loWName{font-size:15px}
+body.virtualLandscape .loWCls{font-size:9.5px;letter-spacing:.06em}
+body.virtualLandscape .loWScope{font-size:9px;letter-spacing:.03em;line-height:1.25}
 body.virtualLandscape .loGrid{gap:6px 12px;margin-top:7px}
 body.virtualLandscape .loGrid .mpLbl{font-size:11px;margin-bottom:3px}
 body.virtualLandscape .loChip{min-height:29px;font-size:12.5px;padding:2px 8px}
@@ -1029,6 +1119,14 @@ body.virtualLandscape #stage #zoomCtl{left:calc(50% - 216px);height:min(42%,300p
   #stage #joyBase{left:calc(18px + var(--sal));bottom:calc(68px + var(--sab));width:118px;height:118px}
   #stage #btnSprint{left:calc(146px + var(--sal));bottom:calc(64px + var(--sab));width:54px;height:54px}
   #stage #ammoBox{right:calc(14px + var(--sar));bottom:calc(8px + var(--sab))}
+  .weaponSlot{width:132px;height:44px;padding:3px 6px 4px} /* build 98 compact */
+  .weaponSlot .wsIcon svg{width:92px}
+  .weaponSlot .wsName{font-size:12px}
+  .weaponSlot .wsMeta{display:none}
+  .weaponSlot.active .wsAmmo b{font-size:18px}
+  #stage #slotPrimary{left:calc(50% - 135px);bottom:calc(8px + var(--sab))}
+  #stage #slotSidearm{left:calc(50% + 3px);bottom:calc(8px + var(--sab))}
+  #reloadHint{bottom:calc(58px + var(--sab));font-size:11.5px}
   #ammoBox .ammo{font-size:38px}#ammoBox .ammo small{font-size:19px}
   #ammoBox .gun{font-size:11.5px;letter-spacing:.14em}
   #reloadHint{font-size:12.5px;min-height:15px}
@@ -1378,10 +1476,10 @@ body.impostor #impTopRight{display:flex}
 .impIconBtn svg{width:21px;height:21px}
 .impIconBtn:active{background:rgba(255,179,32,.55);border-color:#ffd98a}
 .impIconBtn:disabled{opacity:.38;filter:grayscale(1)}
-body.impostor #stage #btnMic{left:auto!important;top:calc(10px + var(--sat))!important;right:calc(10px + var(--sar) + 168px)!important;bottom:auto!important;width:48px;height:48px;border-radius:12px;transform:scale(var(--hudbtn))!important;opacity:1!important}
+body.impostor #stage #btnMic{left:auto;top:calc(10px + var(--sat));right:calc(10px + var(--sar) + 168px);bottom:auto;width:48px;height:48px;border-radius:12px;transform:scale(var(--hudbtn))}
 body.impostor #stage #voiceTag{left:auto;right:calc(10px + var(--sar));top:calc(66px + var(--sat));max-width:230px}
 body.impostor #stage #chatBox{left:auto;right:calc(10px + var(--sar));top:calc(104px + var(--sat));bottom:auto;width:min(280px,34%)}
-body.impostor #stage #joyBase{left:calc(18px + var(--sal))!important;bottom:calc(18px + var(--sab))!important;top:auto!important;right:auto!important;width:118px;height:118px;transform:scale(var(--hudbtn))!important;opacity:1!important}
+body.impostor #stage #joyBase{left:calc(18px + var(--sal));bottom:calc(18px + var(--sab));top:auto;right:auto;width:118px;height:118px;transform:scale(var(--hudbtn))}
 #stage #impAlert{top:calc(12px + var(--sat));max-width:44%;white-space:normal;text-align:center;border-radius:8px;font-size:14px;padding:6px 14px}
 #stage #impPrompt{bottom:calc(104px + var(--sab));max-width:36%;white-space:normal;text-align:center;border-radius:999px;font-size:13px;padding:7px 14px}
 #stage #impActions{right:calc(14px + var(--sar));bottom:calc(14px + var(--sab));grid-template-columns:78px 78px 94px;grid-template-rows:78px 94px;grid-template-areas:"sab vent meet" "report kill use";gap:9px;align-items:end;justify-items:center}
@@ -1450,10 +1548,10 @@ body.impostor #impSabArrows{display:block}
   #stage #impTaskList{font-size:12px;line-height:1.32}
   .impIconBtn{width:44px;height:44px}
   .impIconBtn svg{width:19px;height:19px}
-  body.impostor #stage #btnMic{right:calc(10px + var(--sar) + 156px)!important;width:44px;height:44px}
+  body.impostor #stage #btnMic{right:calc(10px + var(--sar) + 156px);width:44px;height:44px}
   body.impostor #stage #voiceTag{top:calc(60px + var(--sat))}
   body.impostor #stage #chatBox{top:calc(94px + var(--sat))}
-  body.impostor #stage #joyBase{left:calc(14px + var(--sal))!important;bottom:calc(14px + var(--sab))!important;width:108px;height:108px}
+  body.impostor #stage #joyBase{left:calc(14px + var(--sal));bottom:calc(14px + var(--sab));width:108px;height:108px}
   #stage #impActions{grid-template-columns:68px 68px 82px;grid-template-rows:68px 82px;gap:7px;right:calc(10px + var(--sar));bottom:calc(10px + var(--sab))}
   .impAct{width:68px;height:68px;font-size:12px}
   #impSab{font-size:10.5px}
@@ -1677,6 +1775,272 @@ body.virtualLandscape #gyroStatus{white-space:normal;max-width:100%}
 
 /* build 81 phone fit 8: no top inset — compact menu fits as-is */
 body.virtualLandscape #menu{padding-top:4px}
+
+/* ===== build 85 TEST: screenshot-bug fixes (HUD) =====
+   FLASHBANG fits its button, gun name / reload hint wrap instead of
+   ellipsis-clipping, RANGE SCORE + FPS stay on one line each, and
+   the tutorial is a compact two-line strip (auto-hides when done). */
+#stage #btnGrenade{font-size:8.5px;letter-spacing:-.02em;padding:0 1px}
+#stage #btnHeal{font-size:9.5px;letter-spacing:0}
+#stage #ammoBox{max-width:238px}
+#ammoBox .gun{font-size:12.5px;letter-spacing:.06em;white-space:normal;
+  overflow:visible;text-overflow:clip;line-height:1.25}
+#reloadHint{white-space:normal;overflow:visible;text-overflow:clip;
+  max-width:238px;line-height:1.25}
+#stage #scoreBox{width:112px}
+#scoreBox .lbl{font-size:11px;letter-spacing:.14em;white-space:nowrap}
+#fpsTxt{font-size:10.5px;letter-spacing:.03em;white-space:nowrap;opacity:.88}
+#stage #tutorialBox{width:min(198px,30%);max-width:198px;height:auto;
+  max-height:58px;overflow:hidden;font-size:11.5px;line-height:1.35;padding:5px 9px}
+#tutorialBox .th{font-size:10.5px;letter-spacing:.14em;white-space:nowrap}
+@media (orientation:landscape) and (max-height:540px),
+       (orientation:portrait) and (max-width:540px){
+  #stage #ammoBox{max-width:196px}
+  #ammoBox .gun{font-size:11px}
+  #reloadHint{font-size:11px;max-width:196px}
+  #stage #scoreBox{width:104px}
+  #stage #tutorialBox{width:min(188px,30%);font-size:11px}
+}
+/* ===== build 86 TEST: map-wide screenshot-bug audit (HUD) =====
+   Tutorial third line was clipped by max-height; RANGE SCORE label
+   touched the panel edge; compass letters hard-clipped at the
+   slanted ends; kill feed / voice tag ellipsis-clipped names. */
+#stage #tutorialBox{width:min(300px,38%);max-width:300px;max-height:none;
+  overflow:visible;font-size:11px;line-height:1.32;padding:5px 10px 6px}
+#stage #scoreBox{width:126px;padding:5px 12px 6px 10px}
+#scoreBox .score{font-size:25px}
+#scoreBox .lbl{font-size:10px;letter-spacing:.07em;white-space:nowrap}
+#fpsTxt{font-size:10px;letter-spacing:.02em}
+#stage #waveBox{width:152px}
+#waveBox .s{white-space:nowrap;font-size:10px;letter-spacing:.01em}
+#stage #compassWrap{width:min(340px,36%);clip-path:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+#killFeed div{white-space:normal;overflow:visible;text-overflow:clip;
+  max-width:min(270px,36vw);margin-left:auto;line-height:1.3}
+#voiceTag{max-width:min(230px,32vw);overflow:visible;text-overflow:clip;white-space:normal}
+#stage #sdBar{max-width:92%}
+#sdBar .sdSub{white-space:normal;line-height:1.3}
+#stage #channelBar{max-width:92%;white-space:normal;line-height:1.3}
+#stage #zipPrompt{max-width:92%;white-space:normal;line-height:1.3}
+#banner .sub{letter-spacing:.18em;line-height:1.35}
+#btnMic svg{width:15px;height:15px}
+#stage #btnMic{font-size:10px;line-height:1.05}
+#btnMic small{font-size:8px;letter-spacing:.02em}
+/* build 86 audit catch: SNIPERS+SHOTGUNS chip ellipsis-clipped on
+   phones — mode/menu chips wrap instead of truncating */
+.gmChipRow .mpChip,#soloModeRow .mpChip,#mpModeRow .mpChip{
+  white-space:normal;overflow:visible;text-overflow:clip;
+  line-height:1.08;letter-spacing:.01em;overflow-wrap:break-word}
+#menu .gmChipRow .mpChip{font-size:11px;padding:2px 3px}
+.menuBtnRow .ghostBtn{white-space:normal;overflow:visible;
+  text-overflow:clip;line-height:1.15}
+@media (orientation:landscape) and (max-height:540px),
+       (orientation:portrait) and (max-width:540px){
+  #stage #tutorialBox{width:min(272px,38%);font-size:10.5px}
+  #stage #scoreBox{width:118px}
+  #stage #waveBox{width:144px}
+  #stage #compassWrap{width:min(300px,34%)}
+}
+/* ===== build 87 TEST: crate-position + screenshot-bug fixes (HUD) =====
+   Tutorial panel shrink-wraps its step text (was a wide mostly-empty
+   slab); practice panel grows to fit TARGETS HIT + timer (the clock
+   was clipped at the panel edge). */
+#stage #tutorialBox{width:auto;max-width:min(248px,34%)}
+#stage #waveBox{width:max-content;min-width:152px;max-width:208px}
+#waveBox .w{white-space:normal}
+@media (orientation:landscape) and (max-height:540px),
+       (orientation:portrait) and (max-width:540px){
+  #stage #tutorialBox{width:auto;max-width:min(228px,36%)}
+  #stage #waveBox{width:max-content;min-width:140px;max-width:188px}
+}
+
+/* ===== build 92 TEST: screenshot-bug audit (HUD panels) =====
+   Default-layout panel overlaps found by audit: pause button sat
+   under the widened score plate, kill feed started inside the
+   score plate's bottom edge, voice tag + chat sat on the wave
+   plate (which had grown to max-content), and the wave plate
+   resized every second as its timer text changed. Plates now
+   have fixed widths and clear lanes; custom layouts are kept
+   clear by the de-overlap engine below. */
+#stage #pauseBtn{right:calc(150px + var(--sar))}
+#stage #killFeed{top:calc(90px + var(--sat))}
+#stage #waveBox{width:196px;min-width:196px;max-width:196px}
+#stage #voiceTag{left:calc(12px + var(--sal));top:calc(198px + var(--sat));max-width:150px}
+#stage #chatBox{left:calc(174px + var(--sal));top:calc(196px + var(--sat))}
+#stage #tutorialBox{max-width:min(240px,32%)}
+@media (orientation:landscape) and (max-height:540px),
+       (orientation:portrait) and (max-width:540px){
+  #stage #pauseBtn{right:calc(140px + var(--sar))}
+  #stage #killFeed{top:calc(78px + var(--sat))}
+  #stage #waveBox{width:178px;min-width:178px;max-width:178px}
+  #stage #voiceTag{left:calc(10px + var(--sal));top:calc(158px + var(--sat));
+    max-width:128px;font-size:11.5px}
+  #stage #chatBox{left:calc(146px + var(--sal));top:calc(156px + var(--sat))}
+  #stage #tutorialBox{max-width:min(228px,34%)}
+}
+/* ===== build 94 TEST: gun-detail + screenshot-bug audit (HUD) =====
+   PRACTICE plate clipped its first letter at the panel edge and
+   the tutorial card sat over the AIM button. Plate text now
+   nowrap with breathing room and visible overflow; tutorial is
+   narrower, click-through and under the touch buttons. */
+#stage #waveBox{width:auto;min-width:176px;max-width:224px;overflow:visible;
+  padding:6px 14px 7px 12px}
+#waveBox .w{font-size:21px;letter-spacing:.06em;white-space:nowrap;overflow:visible}
+#waveBox .s{white-space:nowrap;overflow:visible}
+#stage #tutorialBox{max-width:min(224px,30%);pointer-events:none;z-index:5}
+/* build 102: pause always above the tutorial card and tappable,
+   tutorial narrower and clear of the top-right plates */
+#stage #pauseBtn{z-index:12}
+#stage #tutorialBox{max-width:min(206px,28%)}
+#stage .tbtn{z-index:8}
+@media (orientation:landscape) and (max-height:540px),
+       (orientation:portrait) and (max-width:540px){
+  #stage #waveBox{min-width:162px;max-width:204px}
+  #waveBox .w{font-size:19px}
+  #stage #tutorialBox{max-width:min(208px,32%)}
+}
+/* ===== build 97 TEST: layout editor groups =====
+   The editor used to preview every mode at once (shooter buttons +
+   impostor actions + every transient panel stacked together).
+   Now SHOOTER / IMPOSTOR / PANELS tabs show only that group's
+   controls; untouched panels sit in tidy preview spots (JS slots)
+   and impostor shared controls preview at their impostor spots. */
+.layoutTabs{display:flex;gap:6px;margin-top:7px}
+.layoutTabBtn{flex:1;min-height:38px;padding:0 6px;background:rgba(255,255,255,.06);
+  border:1.5px solid rgba(255,255,255,.45);color:#fff;font-family:inherit;
+  font-size:15px;font-weight:800;letter-spacing:.14em;cursor:pointer}
+.layoutTabBtn.on{background:#ffb320;border-color:#ffb320;color:#161206}
+.layoutTabBtn:active{background:rgba(255,179,32,.55)}
+#layoutTab .layoutTabBtn{flex:none;min-height:40px;padding:0 12px;font-size:13.5px;
+  border:0;border-right:1px solid rgba(255,255,255,.25);background:transparent}
+#layoutTab .layoutTabBtn.on{background:#ffb320;color:#161206}
+body.layoutEditing #stage .layoutGroupHidden{display:none!important}
+body.layoutEditing #stage #btnUse.layoutGroupHidden{display:none!important}
+body.layoutEditing:not(.layoutGroup-panels) .layoutTarget[data-preview]::after{display:none}
+body.layoutEditing.layoutGroup-panels #gmHud{overflow:visible}
+body.layoutEditing:not(.layoutGroup-shooter) .layoutPreset{display:none}
+/* group visibility wins over mode hiding, so e.g. the SHOOTER tab
+   still previews while an impostor match is paused behind it */
+body.layoutEditing.layoutGroup-shooter #stage #joyBase{display:block!important}
+body.layoutEditing.layoutGroup-shooter #stage .tbtn{display:flex!important}
+body.layoutEditing.layoutGroup-shooter #minimapWrap,
+body.layoutEditing.layoutGroup-shooter #healthBox,
+body.layoutEditing.layoutGroup-shooter #waveBox,
+body.layoutEditing.layoutGroup-shooter #scoreBox,
+body.layoutEditing.layoutGroup-shooter #compassWrap,
+body.layoutEditing.layoutGroup-shooter #pauseBtn{display:block!important}
+body.layoutEditing.layoutGroup-shooter .weaponSlot{display:grid!important}
+body.layoutEditing.layoutGroup-impostor #impHud{display:block!important}
+body.layoutEditing.layoutGroup-impostor #impActions{display:grid!important}
+body.layoutEditing.layoutGroup-impostor #impTopRight{display:flex!important}
+body.layoutEditing.layoutGroup-impostor #stage #joyBase{display:block!important;
+  left:calc(18px + var(--sal));bottom:calc(18px + var(--sab));top:auto;right:auto;
+  width:118px;height:118px}
+body.layoutEditing.layoutGroup-impostor #stage #btnMic{display:flex!important;
+  left:auto;top:calc(10px + var(--sat));right:calc(10px + var(--sar) + 168px);
+  bottom:auto;width:48px;height:48px;border-radius:12px}
+body.layoutEditing.layoutGroup-impostor #stage #voiceTag{display:block!important;
+  left:auto;right:calc(10px + var(--sar));top:calc(66px + var(--sat));max-width:230px}
+body.layoutEditing.layoutGroup-impostor #stage #chatBox{display:block!important;
+  left:auto;right:calc(10px + var(--sar));top:calc(104px + var(--sat));
+  bottom:auto;width:min(280px,34%)}
+body.layoutEditing.layoutGroup-panels #tutorialBox,
+body.layoutEditing.layoutGroup-panels #killFeed,
+body.layoutEditing.layoutGroup-panels #chatBox,
+body.layoutEditing.layoutGroup-panels #sdBar,
+body.layoutEditing.layoutGroup-panels #voiceTag,
+body.layoutEditing.layoutGroup-panels #zoomCtl,
+body.layoutEditing.layoutGroup-panels #streakBox,
+body.layoutEditing.layoutGroup-panels #channelBar,
+body.layoutEditing.layoutGroup-panels #spectateTag,
+body.layoutEditing.layoutGroup-panels #zipPrompt,
+body.layoutEditing.layoutGroup-panels #killBanner,
+body.layoutEditing.layoutGroup-panels #respawnPanel,
+body.layoutEditing.layoutGroup-panels #gmHud,
+body.layoutEditing.layoutGroup-panels #gmPropBtn{display:block!important}
+/* empty transient panels still get a grabbable preview box */
+body.layoutEditing.layoutGroup-panels #tutorialBox{min-width:170px;min-height:52px;
+  background:rgba(8,11,8,.55)}
+body.layoutEditing.layoutGroup-panels #killBanner{min-width:220px;min-height:62px;
+  background:rgba(8,11,8,.45)}
+body.layoutEditing.layoutGroup-panels #spectateTag,
+body.layoutEditing.layoutGroup-panels #streakBox,
+body.layoutEditing.layoutGroup-panels #zipPrompt{min-width:150px;min-height:34px;
+  background:rgba(8,11,8,.55)}
+body.layoutEditing.layoutGroup-panels #chatBox{background:rgba(8,11,8,.45);padding:6px 8px}
+/* non-target transients never clutter the editor */
+body.layoutEditing #banner,body.layoutEditing #hitmarker,
+body.layoutEditing #dmgDir,body.layoutEditing #teamMarkers,
+body.layoutEditing #hostileMarkers,body.layoutEditing #pingMarkers,
+body.layoutEditing #impPrompt,body.layoutEditing #impAlert,
+body.layoutEditing #impSabArrows,body.layoutEditing #gmMarkers{display:none!important}
+body.layoutEditing:not(.layoutGroup-shooter) #crosshair{display:none!important}
+body.layoutEditing .layoutSelected{z-index:30!important}
+@media (orientation:landscape) and (max-height:540px),
+       (orientation:portrait) and (max-width:540px){
+  .layoutTabBtn{min-height:40px;font-size:14px}
+  #layoutTab .layoutTabBtn{min-height:44px;padding:0 9px;font-size:12.5px}
+  body.layoutEditing.layoutGroup-impostor #stage #joyBase{
+    left:calc(14px + var(--sal));bottom:calc(14px + var(--sab));
+    width:108px;height:108px}
+  body.layoutEditing.layoutGroup-impostor #stage #btnMic{
+    right:calc(10px + var(--sar) + 156px);width:44px;height:44px}
+  body.layoutEditing.layoutGroup-impostor #stage #voiceTag{top:calc(60px + var(--sat))}
+  body.layoutEditing.layoutGroup-impostor #stage #chatBox{top:calc(94px + var(--sat))}
+}
+
+/* build 97: synchronous home-default measurement (see measureHome) */
+body.layoutEditing.layoutMeasuring #stage #joyBase{display:block!important;
+  left:calc(22px + var(--sal));bottom:calc(104px + var(--sab));
+  top:auto;right:auto;width:124px;height:124px}
+body.layoutEditing.layoutMeasuring #stage .tbtn{display:flex!important}
+body.layoutEditing.layoutMeasuring #stage #btnMic{
+  left:calc(142px + var(--sal));top:calc(12px + var(--sat));
+  right:auto;bottom:auto;width:54px;height:54px;border-radius:50%}
+body.layoutEditing.layoutMeasuring #stage #voiceTag{display:block!important;
+  left:calc(12px + var(--sal));top:calc(198px + var(--sat));
+  right:auto;bottom:auto;max-width:150px}
+body.layoutEditing.layoutMeasuring #stage #chatBox{display:block!important;
+  left:calc(174px + var(--sal));top:calc(196px + var(--sat));
+  right:auto;bottom:auto;width:min(300px,30%)}
+body.layoutEditing.layoutMeasuring #minimapWrap,
+body.layoutEditing.layoutMeasuring #healthBox,
+body.layoutEditing.layoutMeasuring #waveBox,
+body.layoutEditing.layoutMeasuring #scoreBox,
+body.layoutEditing.layoutMeasuring #compassWrap,
+body.layoutEditing.layoutMeasuring #pauseBtn,
+body.layoutEditing.layoutMeasuring #tutorialBox,
+body.layoutEditing.layoutMeasuring #killFeed,
+body.layoutEditing.layoutMeasuring #sdBar,
+body.layoutEditing.layoutMeasuring #zoomCtl,
+body.layoutEditing.layoutMeasuring #streakBox,
+body.layoutEditing.layoutMeasuring #channelBar,
+body.layoutEditing.layoutMeasuring #spectateTag,
+body.layoutEditing.layoutMeasuring #zipPrompt,
+body.layoutEditing.layoutMeasuring #killBanner,
+body.layoutEditing.layoutMeasuring #respawnPanel,
+body.layoutEditing.layoutMeasuring #gmHud,
+body.layoutEditing.layoutMeasuring #gmPropBtn,
+body.layoutEditing.layoutMeasuring #impHud{display:block!important}
+body.layoutEditing.layoutMeasuring .weaponSlot,
+body.layoutEditing.layoutMeasuring #impActions{display:grid!important}
+body.layoutEditing.layoutMeasuring #impTopRight{display:flex!important}
+@media (orientation:landscape) and (max-height:540px),
+       (orientation:portrait) and (max-width:540px){
+  body.layoutEditing.layoutMeasuring #stage #joyBase{
+    left:calc(18px + var(--sal));bottom:calc(68px + var(--sab));
+    width:118px;height:118px}
+  body.layoutEditing.layoutMeasuring #stage #btnMic{
+    left:calc(104px + var(--sal));top:calc(8px + var(--sat));
+    width:48px;height:48px}
+  body.layoutEditing.layoutMeasuring #stage #voiceTag{
+    left:calc(10px + var(--sal));top:calc(158px + var(--sat));max-width:128px}
+  body.layoutEditing.layoutMeasuring #stage #chatBox{
+    left:calc(146px + var(--sal));top:calc(156px + var(--sat));
+    width:min(260px,30%)}
+}
+
 </style>
 </head>
 <body>
@@ -1819,7 +2183,10 @@ window.__spSave=(function(){
 <div class="hud" id="scoreBox"><div class="score" id="scoreTxt">0</div><div class="lbl">SCORE</div><div id="fpsTxt">— FPS</div></div>
 <div class="hud" id="killFeed"></div>
 <div class="hud" id="healthBox"><div class="row"><span>HEALTH</span><span id="hpTxt">100</span></div><div id="healthBar"><div id="healthFill"></div></div><div id="armorRow"><span id="armorLbl">ARMOUR</span><div id="armorBar"><div id="armorFill"></div></div><span id="armorTxt">0</span></div><div id="staminaBar"><div id="staminaFill"></div></div></div>
-<div class="hud" id="ammoBox"><div class="gun" id="gunName">M4A1 · AUTO · RED DOT</div><div class="ammo"><span id="ammoTxt">30</span><small> / <span id="reserveTxt">180</span></small></div><div id="reloadHint"></div></div>
+<!-- build 98: big duplicate ammo counter removed; slots carry it -->
+<div id="reloadHint" aria-live="polite"></div>
+<button class="weaponSlot active" id="slotPrimary" type="button" aria-label="Primary weapon slot — tap to equip"><span class="wsNum">1</span><span class="wsIcon"></span><span class="wsNameWrap"><span class="wsName">M4A1</span><span class="wsMeta">AUTO · RED DOT</span></span><span class="wsAmmo"><b>30</b><small> / 180</small></span></button>
+<button class="weaponSlot" id="slotSidearm" type="button" aria-label="Secondary weapon slot — tap to equip"><span class="wsNum">2</span><span class="wsIcon"></span><span class="wsNameWrap"><span class="wsName">USP</span><span class="wsMeta"></span></span><span class="wsAmmo"><b>12</b><small> / 0</small></span></button>
 <div class="hud" id="crosshair"><span class="ring"></span><span class="t"></span><span class="b"></span><span class="l"></span><span class="r"></span><span class="dot"></span></div>
 <div class="hud" id="hitmarker"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
 <div class="hud" id="dmgDir"><div class="arc"></div></div>
@@ -1952,7 +2319,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 81 · IMPOSTOR Among Us HUD + smaller task window · NEW MODES + prop whistle hints · max HD visuals test (ULTRA/HIGH) · 5v5 team modes</div>
+      <div id="gyroStatus">build 112 · PUBG footsteps (grass/dirt/gravel/wood/tile/concrete/metal) · fast loading, deploy only when the world is fully ready · 120 FPS adaptive</div>
     </div>
   </div>
 </div>
@@ -2311,12 +2678,17 @@ window.__spSave=(function(){
     <div class="layoutHead" title="Drag to move this panel">
       <div>
         <div class="kicker">⠿ CUSTOMIZE LAYOUT</div>
-        <div class="layoutHint">Drag a control to place it (it snaps to the centre lines) · tap one, then use SIZE and OPACITY · red outline means it overlaps another control · auto-saves</div>
+        <div class="layoutHint" id="layoutHint">Shooter controls only · drag to place · tap one, then SIZE / OPACITY · auto-saves</div>
       </div>
       <div class="layoutHeadBtns">
         <button class="layoutMin" id="layoutMin" aria-label="Minimize customization panel">− MINIMIZE</button>
         <button class="layoutDone" id="layoutDone">DONE</button>
       </div>
+    </div>
+    <div class="layoutTabs" role="tablist" aria-label="Layout group">
+      <button class="layoutTabBtn on" data-layout-group="shooter" role="tab" aria-selected="true">SHOOTER</button>
+      <button class="layoutTabBtn" data-layout-group="impostor" role="tab" aria-selected="false">IMPOSTOR</button>
+      <button class="layoutTabBtn" data-layout-group="panels" role="tab" aria-selected="false">PANELS</button>
     </div>
     <div class="layoutRow layoutSliders">
       <span class="layoutSelectedName" id="layoutSelectedName">FIRE BUTTON</span>
@@ -2324,16 +2696,19 @@ window.__spSave=(function(){
       <label>OPACITY <input type="range" id="layoutOpacity" min="25" max="100" value="100"><span class="val" id="layoutOpacityVal">100%</span></label>
     </div>
     <div class="layoutRow">
-      <span>LAYOUT</span>
-      <button class="layoutChip" data-preset="default">DEFAULT</button>
-      <button class="layoutChip" data-preset="three">3-FINGER</button>
-      <button class="layoutChip" data-preset="claw">4-FINGER CLAW</button>
-      <button class="layoutChip" id="layoutReset">RESET LAYOUT</button>
+      <span class="layoutPreset">LAYOUT</span>
+      <button class="layoutChip layoutPreset" data-preset="default">DEFAULT</button>
+      <button class="layoutChip layoutPreset" data-preset="three">3-FINGER</button>
+      <button class="layoutChip layoutPreset" data-preset="claw">4-FINGER CLAW</button>
+      <button class="layoutChip" id="layoutReset">RESET GROUP</button>
       <button class="layoutChip" id="layoutSettingsBtn">⚙ SETTINGS</button>
     </div>
   </div>
   <div id="layoutTab">
-    <button id="layoutTabExpand" aria-label="Expand customization panel">⚙ CUSTOMIZE</button>
+    <button class="layoutTabBtn on" data-layout-group="shooter">SHOOTER</button>
+    <button class="layoutTabBtn" data-layout-group="impostor">IMPOSTOR</button>
+    <button class="layoutTabBtn" data-layout-group="panels">PANELS</button>
+    <button id="layoutTabExpand" aria-label="Expand customization panel for size, opacity and presets">⚙ SIZE</button>
     <button id="layoutTabDone">DONE</button>
   </div>
 </div>
@@ -2439,18 +2814,114 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=81.2'; /* build 81 cache-bust (prop whistle hint) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=112'; /* build 112 cache-bust (PUBG footsteps + fast ready-gated loading, TEST) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
+  /* build 83: the loader also preloads every photo PBR texture file
+     (50 JPGs, ~2.7MB) and decodes them before game.js runs, so the
+     first frame is textured and the bar counts real texture bytes.
+     A texture that fails after retries is skipped — that material
+     keeps its canvas fallback and the game still starts. */
   var FILES=[
-    {src:'assets/three.min.js?v=81',size:568631,name:'game engine'},
-    {src:'assets/game.js?v=81',size:709176,name:'game files'}
+    {src:'assets/three.min.js',size:865452,name:'game engine'},
+    {src:'assets/game.js',size:799490,name:'game files'},
+    {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
+    {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
+    {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
+    {src:'assets/textures/corrugated-c.jpg.b64',size:77383,name:'photo textures',kind:'tex',key:'corrugated-c'},
+    {src:'assets/textures/corrugated-n.jpg.b64',size:20305,name:'photo textures',kind:'tex',key:'corrugated-n'},
+    {src:'assets/textures/corrugated-r.jpg.b64',size:26845,name:'photo textures',kind:'tex',key:'corrugated-r'},
+    {src:'assets/textures/crate-c.jpg.b64',size:222527,name:'photo textures',kind:'tex',key:'crate-c'},
+    {src:'assets/textures/crate-n.jpg.b64',size:7845,name:'photo textures',kind:'tex',key:'crate-n'},
+    {src:'assets/textures/crate-r.jpg.b64',size:14222,name:'photo textures',kind:'tex',key:'crate-r'},
+    {src:'assets/textures/crate2-c.jpg.b64',size:226951,name:'photo textures',kind:'tex',key:'crate2-c'},
+    {src:'assets/textures/ground-c.jpg.b64',size:236674,name:'photo textures',kind:'tex',key:'ground-c'},
+    {src:'assets/textures/ground-n.jpg.b64',size:58170,name:'photo textures',kind:'tex',key:'ground-n'},
+    {src:'assets/textures/ground-r.jpg.b64',size:69885,name:'photo textures',kind:'tex',key:'ground-r'},
+    {src:'assets/textures/gunmetal-c.jpg.b64',size:107470,name:'photo textures',kind:'tex',key:'gunmetal-c'},
+    {src:'assets/textures/gunmetal-n.jpg.b64',size:7226,name:'photo textures',kind:'tex',key:'gunmetal-n'},
+    {src:'assets/textures/gunmetal-r.jpg.b64',size:16143,name:'photo textures',kind:'tex',key:'gunmetal-r'},
+    {src:'assets/textures/gunwood-c.jpg.b64',size:26811,name:'photo textures',kind:'tex',key:'gunwood-c'},
+    {src:'assets/textures/gunwood-n.jpg.b64',size:903,name:'photo textures',kind:'tex',key:'gunwood-n'},
+    {src:'assets/textures/gunwood-r.jpg.b64',size:6686,name:'photo textures',kind:'tex',key:'gunwood-r'},
+    {src:'assets/textures/hull-c.jpg.b64',size:80293,name:'photo textures',kind:'tex',key:'hull-c'},
+    {src:'assets/textures/hull-n.jpg.b64',size:871,name:'photo textures',kind:'tex',key:'hull-n'},
+    {src:'assets/textures/hull-r.jpg.b64',size:16940,name:'photo textures',kind:'tex',key:'hull-r'},
+    {src:'assets/textures/metal-c.jpg.b64',size:8318,name:'photo textures',kind:'tex',key:'metal-c'},
+    {src:'assets/textures/metal-n.jpg.b64',size:871,name:'photo textures',kind:'tex',key:'metal-n'},
+    {src:'assets/textures/metal-r.jpg.b64',size:16940,name:'photo textures',kind:'tex',key:'metal-r'},
+    {src:'assets/textures/planks-c.jpg.b64',size:227655,name:'photo textures',kind:'tex',key:'planks-c'},
+    {src:'assets/textures/planks-n.jpg.b64',size:7845,name:'photo textures',kind:'tex',key:'planks-n'},
+    {src:'assets/textures/planks-r.jpg.b64',size:14222,name:'photo textures',kind:'tex',key:'planks-r'},
+    {src:'assets/textures/plate-c.jpg.b64',size:291201,name:'photo textures',kind:'tex',key:'plate-c'},
+    {src:'assets/textures/plate-n.jpg.b64',size:19285,name:'photo textures',kind:'tex',key:'plate-n'},
+    {src:'assets/textures/plate-r.jpg.b64',size:24580,name:'photo textures',kind:'tex',key:'plate-r'},
+    {src:'assets/textures/polymer-c.jpg.b64',size:55571,name:'photo textures',kind:'tex',key:'polymer-c'},
+    {src:'assets/textures/polymer-n.jpg.b64',size:35878,name:'photo textures',kind:'tex',key:'polymer-n'},
+    {src:'assets/textures/polymer-r.jpg.b64',size:11783,name:'photo textures',kind:'tex',key:'polymer-r'},
+    {src:'assets/textures/roof-c.jpg.b64',size:53818,name:'photo textures',kind:'tex',key:'roof-c'},
+    {src:'assets/textures/roof-n.jpg.b64',size:46715,name:'photo textures',kind:'tex',key:'roof-n'},
+    {src:'assets/textures/roof-r.jpg.b64',size:44187,name:'photo textures',kind:'tex',key:'roof-r'},
+    {src:'assets/textures/rust-c.jpg.b64',size:58370,name:'photo textures',kind:'tex',key:'rust-c'},
+    {src:'assets/textures/rust-m.jpg.b64',size:20187,name:'photo textures',kind:'tex',key:'rust-m'},
+    {src:'assets/textures/rust-n.jpg.b64',size:6390,name:'photo textures',kind:'tex',key:'rust-n'},
+    {src:'assets/textures/rust-r.jpg.b64',size:14789,name:'photo textures',kind:'tex',key:'rust-r'},
+    {src:'assets/textures/wall-c.jpg.b64',size:215315,name:'photo textures',kind:'tex',key:'wall-c'},
+    {src:'assets/textures/wall-n.jpg.b64',size:94953,name:'photo textures',kind:'tex',key:'wall-n'},
+    {src:'assets/textures/wall-r.jpg.b64',size:58021,name:'photo textures',kind:'tex',key:'wall-r'},
+    {src:'assets/textures/fabric-c.jpg.b64',size:43470,name:'photo textures',kind:'tex',key:'fabric-c'},
+    {src:'assets/textures/fabric-n.jpg.b64',size:22016,name:'photo textures',kind:'tex',key:'fabric-n'},
+    {src:'assets/textures/fabric-r.jpg.b64',size:7166,name:'photo textures',kind:'tex',key:'fabric-r'},
+    {src:'assets/textures/leather-c.jpg.b64',size:81049,name:'photo textures',kind:'tex',key:'leather-c'},
+    {src:'assets/textures/leather-n.jpg.b64',size:49988,name:'photo textures',kind:'tex',key:'leather-n'},
+    {src:'assets/textures/leather-r.jpg.b64',size:11148,name:'photo textures',kind:'tex',key:'leather-r'},
+    {src:'assets/models/m4.glb.b64',size:352948,name:'3D models',kind:'model',key:'m4'},
+    {src:'assets/models/akm.glb.b64',size:440416,name:'3D models',kind:'model',key:'akm'},
+    {src:'assets/models/ump.glb.b64',size:346956,name:'3D models',kind:'model',key:'ump'},
+    {src:'assets/models/mp5.glb.b64',size:229412,name:'3D models',kind:'model',key:'mp5'},
+    {src:'assets/models/p90.glb.b64',size:243348,name:'3D models',kind:'model',key:'p90'},
+    {src:'assets/models/s1897.glb.b64',size:378480,name:'3D models',kind:'model',key:'s1897'},
+    {src:'assets/models/galil.glb.b64',size:232488,name:'3D models',kind:'model',key:'galil'},
+    {src:'assets/models/famas.glb.b64',size:297136,name:'3D models',kind:'model',key:'famas'},
+    {src:'assets/models/kar98.glb.b64',size:460384,name:'3D models',kind:'model',key:'kar98'},
+    {src:'assets/models/awp.glb.b64',size:452288,name:'3D models',kind:'model',key:'awp'},
+    {src:'assets/models/m249.glb.b64',size:449348,name:'3D models',kind:'model',key:'m249'},
+    {src:'assets/models/usp.glb.b64',size:155312,name:'3D models',kind:'model',key:'usp'},
+    {src:'assets/models/deagle.glb.b64',size:165380,name:'3D models',kind:'model',key:'deagle'},
+    {src:'assets/models/frag.glb.b64',size:66128,name:'3D models',kind:'model',key:'frag'},
+    {src:'assets/models/flash.glb.b64',size:64064,name:'3D models',kind:'model',key:'flash'},
+    {src:'assets/models/ammocrate.glb.b64',size:40960,name:'3D models',kind:'model',key:'ammocrate'},
+    {src:'assets/models/soldier.glb.b64',size:1369332,name:'character models',kind:'model',key:'soldier'},
+    {src:'assets/models/soldier2.glb.b64',size:1250752,name:'character models',kind:'model',key:'soldier2'}
   ];
-  var received=[0,0];
-  var expected=FILES[0].size+FILES[1].size;
+  /* build 101 loading sweep: every past build left its own ~12MB
+     in Cache Storage forever (keys carry the version). Purge stale
+     entries in the background — this build's files stay cached. */
+  if(window.caches&&caches.keys){
+    caches.keys().then(function(names){
+      names.forEach(function(name){
+        if(name.indexOf('strikepoint')!==0)return;
+        caches.open(name).then(function(c){
+          return c.keys().then(function(reqs){
+            reqs.forEach(function(r){
+              /* build 112: textures/models are cached WITHOUT the
+                 build version (they rarely change), so a new build
+                 no longer re-downloads ~12MB — that was the slow
+                 loading. Only stale scripts are purged. If a tex/
+                 model file's bytes ever change, rename the file. */
+              if(/tex-|\/models\//.test(r.url))return;
+              if(r.url.indexOf(V)<0)c.delete(r);
+            });
+          });
+        }).catch(function(){});
+      });
+    }).catch(function(){});
+  }
+  var received=FILES.map(function(){return 0;});
+  var expected=FILES.reduce(function(a,f){return a+f.size;},0);
   var finished=false,failed=false,pct=6,lastError='';
   var phase='download',startedAt=Date.now(),lastByteAt=Date.now();
   var statusTimer=null,lastStatusAt=0;
@@ -2461,7 +2932,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var loadFill2=document.getElementById('loadFill2');
   var loadPctEl=document.getElementById('loadPct');
   var loadTip=document.getElementById('loadTip');
-  var TIPS=['Tip: ULTRA graphics = 4K shadows + bloom. ADAPTIVE targets your FPS lock up to 120.',
+  var TIPS=['Tip: build 112 — PUBG Mobile footsteps: every surface sounds different, enemy steps carry ~38m. Loading is faster and DEPLOY waits until textures, models, shadows and bloom are fully ready — no flat half-loaded world.',
     'Tip: Battle Royale is the only mode with a shrinking zone — everyone spawns inside it.',
     'Tip: Prop Hunt hiders can change prop. Hide & Seek hiders run — no disguise.',
     'Tip: Gun Game — every kill swaps your gun. Final gun kill wins.',
@@ -2484,7 +2955,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     var now=Date.now();
     if(!force&&now-lastStatusAt<200)return;
     lastStatusAt=now;
-    var got=received[0]+received[1];
+    var got=received.reduce(function(a,n){return a+n;},0);
     var pctDl=Math.min(99,Math.floor(got/expected*100));
     setPct(6+88*Math.min(1,got/expected));
     var stalled=now-lastByteAt>8000;
@@ -2552,18 +3023,24 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         }else resolve(null);
       }
       armStall();
-      var cacheKey=file.src+V;
-      var fromCache=(attempt===0&&window.caches)?caches.open('strikepoint-81')
-        .then(function(c){return c.match(cacheKey);})
+      /* build 112: assets fetch + cache under their plain path so
+         HTTP cache and Cache Storage survive build bumps; scripts
+         keep the version query. ignoreSearch also finds the old
+         ?v=111 entries, so this build reuses last build's cache. */
+      var isAsset=file.kind==='tex'||file.kind==='model';
+      var fileUrl=file.src+(isAsset?'':V);
+      var cacheKey=fileUrl;
+      var fromCache=(attempt===0&&window.caches)?caches.open('strikepoint-84')
+        .then(function(c){return c.match(cacheKey,{ignoreSearch:true});})
         .then(function(hit){return hit?hit.blob():null;})
         .catch(function(){return null;}):Promise.resolve(null);
       fromCache.then(function(cached){
-        if(cached&&cached.size>1000){
+        if(cached&&cached.size>100){
           if(stall)clearTimeout(stall);
           received[idx]=cached.size;lastByteAt=Date.now();progressStatus(true);
           resolve(cached);return;
         }
-      fetch(file.src+V+(attempt>0?'&retry='+attempt:''),{
+      fetch(fileUrl+(attempt>0?(isAsset?'?retry=':'&retry=')+attempt:''),{
         cache:attempt>0?'reload':'default',
         signal:ctrl?ctrl.signal:undefined
       }).then(function(resp){
@@ -2573,13 +3050,13 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         if(!resp.body||!resp.body.getReader){
           return resp.arrayBuffer().then(function(buf){
             received[idx]=buf.byteLength;lastByteAt=Date.now();progressStatus(true);
-            return new Blob([buf],{type:'text/javascript'});
+            return new Blob([buf],{type:file.kind==='tex'?'image/jpeg':'text/javascript'});
           });
         }
         var reader=resp.body.getReader(),chunks=[];
         function pump(){
           return reader.read().then(function(r){
-            if(r.done)return new Blob(chunks,{type:'text/javascript'});
+            if(r.done)return new Blob(chunks,{type:file.kind==='tex'?'image/jpeg':'text/javascript'});
             chunks.push(r.value);
             received[idx]+=r.value.byteLength;
             lastByteAt=Date.now();armStall();progressStatus(false);
@@ -2588,12 +3065,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         }
         return pump();
       }).then(function(blob){
+        if(blob&&/\.b64$/.test(file.src))return blob.text().then(function(t){var bin=atob(t.trim()),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:file.kind==='tex'?'image/jpeg':'application/octet-stream'});});
+        return blob;
+      }).then(function(blob){
         if(stall)clearTimeout(stall);
         progressStatus(true);
         if(window.caches&&blob){try{
-          caches.open('strikepoint-81').then(function(c){
+          caches.open('strikepoint-84').then(function(c){
             c.put(cacheKey,new Response(blob.slice(0),
-              {headers:{'Content-Type':'text/javascript'}}));
+              {headers:{'Content-Type':file.kind==='tex'?'image/jpeg':'text/javascript'}}));
           }).catch(function(){});
         }catch(e){}}
         resolve(blob);
@@ -2653,7 +3133,86 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       return okThree;
     });
   });
-  Promise.all([threeReady,download(1,0)]).then(function(results){
+  function decodeTex(blob){
+    return new Promise(function(resolve){
+      if(!blob){resolve(null);return;}
+      if(window.createImageBitmap){
+        /* build 84 UPSIDE-DOWN FIX: never hand three.js a raw
+           ImageBitmap — WebGL ignores UNPACK_FLIP_Y for ImageBitmap
+           sources, so build 83's photo textures all rendered
+           vertically flipped (crate stencil upside down). Drawing
+           the bitmap onto a canvas gives a source flipY applies to,
+           on every browser, so textures orient like the canvas
+           signs/decals. One-off load cost, same GPU upload. */
+        createImageBitmap(blob).then(function(bmp){
+          try{
+            var c=document.createElement('canvas');
+            c.width=bmp.width;c.height=bmp.height;
+            c.getContext('2d').drawImage(bmp,0,0);
+            if(bmp.close)bmp.close();
+            resolve(c);
+          }catch(e){resolve(bmp);}
+        },function(){resolve(null);});
+        return;
+      }
+      var url=URL.createObjectURL(blob),img=new Image();
+      img.onload=function(){resolve(img);};
+      img.onerror=function(){URL.revokeObjectURL(url);resolve(null);};
+      img.src=url;
+    });
+  }
+  /* build 101/112: cap texture decode at 10 at a time (was 6 —
+     the queue, not the network, was the bottleneck once assets
+     are cached); downloads stream in parallel */
+  var texQueue=FILES.map(function(f,i){return [f,i];})
+    .filter(function(pr){return pr[0].kind==='tex';});
+  var texPairs=[],texNext=0;
+  function texWorker(){
+    if(texNext>=texQueue.length)return Promise.resolve();
+    var pr=texQueue[texNext++];
+    return download(pr[1],0).then(decodeTex).then(function(img){
+      texPairs.push([pr[0].key,img]);
+      return texWorker();
+    });
+  }
+  var texReady=Promise.all([texWorker(),texWorker(),texWorker(),
+    texWorker(),texWorker(),texWorker(),texWorker(),texWorker(),
+    texWorker(),texWorker()]).then(function(){
+    return texPairs;
+  }).then(function(pairs){
+    window.__spTexImages={};
+    pairs.forEach(function(pr){if(pr[1])window.__spTexImages[pr[0]]=pr[1];});
+    return true;
+  });
+  /* build 93 stage 4: real GLB model files stream in parallel but
+     never block the start — the game boots on the code models and
+     each gun/grenade/crate swaps to its model file as it lands
+     (game.js registers window.__spModelArrived). A model that fails
+     after retries simply keeps its code model. */
+  window.__spModelBuffers={};
+  /* build 112 fast start: build 111 waited for every model file
+     before game.js even ran, serialising download -> init ->
+     warm-up. Now models keep streaming while the game boots and
+     warms up; the in-game deploy gate (window.__spModelsPending)
+     holds DEPLOY until they have all landed and parsed, so the
+     no-pop-in guarantee stays without the serial wait. */
+  window.__spModelsPending=0;
+  FILES.forEach(function(f,i){
+    if(f.kind!=='model')return;
+    window.__spModelsPending++;
+    download(i,0).then(function(blob){
+      if(!blob)return null;
+      return blob.arrayBuffer();
+    }).then(function(buf){
+      if(buf&&buf.byteLength>=100){
+        window.__spModelBuffers[f.key]=buf;
+        if(window.__spModelArrived)window.__spModelArrived(f.key,buf);
+      }
+    }).catch(function(){}).then(function(){
+      window.__spModelsPending--;
+    });
+  });
+  Promise.all([threeReady,download(1,0),texReady]).then(function(results){
     phase='start';setPct(95);
     if(!finished)status.textContent='Starting the game…';
     if(!results[0]||!window.THREE){
@@ -2664,7 +3223,25 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     return runFile(1,results[1]);
   }).then(function(okGame){
     if(okGame===null||finished)return;
-    if(okGame&&window.__gameReady)ready();
+    if(okGame&&window.__gameReady){
+      /* build 112: files down is not world ready. Hold the loading
+         screen (DEPLOY queued taps included) until the game has
+         uploaded textures, parsed models and staged shadows/post
+         behind it — deploying into the flat half-loaded world in
+         Romy's screenshot is exactly what this prevents. The
+         game's own gate caps at 12s and signals ready itself;
+         the 30s timer below is only a failsafe if that signal
+         somehow never arrives, so nobody is trapped here. */
+      if(window.__spDeployReady){ready();return;}
+      phase='prepare';setPct(97);
+      btn.textContent='PREPARING…';
+      status.textContent='Preparing the world — textures, models, shadows…';
+      if(loadTip)loadTip.textContent='Preparing the world…';
+      var prepCap=setTimeout(function(){if(!finished)ready();},30000);
+      window.__spOnDeployReady=function(){
+        clearTimeout(prepCap);if(!finished)ready();};
+      return;
+    }
     else if(!okGame)fail('The game files could not be downloaded. Check your connection, then tap TAP TO RETRY.');
     else fail('The game could not start on this device'+(lastError?' ('+lastError+')':'')+'. Tap TAP TO RETRY to reload.');
   }).catch(function(){
@@ -2700,10 +3277,68 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {id:'btnSwap',label:'SWAP WEAPON BUTTON'},
     {id:'minimapWrap',label:'MINIMAP'},
     {id:'healthBox',label:'HEALTH BAR'},
-    {id:'ammoBox',label:'AMMO COUNTER'},
     {id:'waveBox',label:'WAVE / HOSTILES'},
-    {id:'scoreBox',label:'SCORE'}
+    {id:'scoreBox',label:'SCORE'},
+    {id:'compassWrap',label:'COMPASS'},
+    {id:'tutorialBox',label:'TUTORIAL',preview:'TUTORIAL'},
+    {id:'pauseBtn',label:'PAUSE BUTTON'},
+    {id:'killFeed',label:'KILL FEED',preview:'KILL FEED'},
+    {id:'chatBox',label:'CHAT',preview:'CHAT'},
+    {id:'sdBar',label:'S&D SCORE BAR'},
+    {id:'voiceTag',label:'VOICE TAG',preview:'VOICE'},
+    {id:'zoomCtl',label:'SCOPE ZOOM SLIDER',preview:'ZOOM'},
+    {id:'streakBox',label:'STREAK',preview:'STREAK'},
+    {id:'channelBar',label:'HEAL / PLANT BAR',preview:'CHANNEL BAR'},
+    {id:'spectateTag',label:'SPECTATE TAG',preview:'SPECTATING'},
+    {id:'zipPrompt',label:'ZIPLINE PROMPT',preview:'ZIPLINE'},
+    {id:'killBanner',label:'KILL BANNER',preview:'KILL BANNER'},
+    {id:'respawnPanel',label:'RESPAWN PANEL',preview:'RESPAWN'},
+    {id:'gmHud',label:'MODE HUD',preview:'MODE HUD'},
+    {id:'gmPropBtn',label:'CHANGE PROP BUTTON'},
+    {id:'impHud',label:'IMPOSTOR TASKS',preview:'IMPOSTOR TASKS'},
+    {id:'impTopRight',label:'IMPOSTOR TOP BUTTONS'},
+    {id:'impActions',label:'IMPOSTOR ACTIONS'},
+    {id:'slotPrimary',label:'PRIMARY WEAPON SLOT'},
+    {id:'slotSidearm',label:'SECONDARY WEAPON SLOT'}
   ];
+  /* transient panels: previewed in the editor, but they never act
+     as de-overlap obstacles and stay exactly where placed */
+  var previewIds={};
+  targets.forEach(function(t){if(t.preview)previewIds[t.id]=1;});
+  /* build 97: editor groups — only one group's controls preview at
+     a time, instead of every mode stacked together. Shared controls
+     (joystick, mic, voice, chat) appear in each group they serve in
+     and keep one shared position. */
+  var GROUPS={
+    shooter:['joyBase','btnFire','btnAds','btnReload','btnJump',
+      'btnCrouch','btnSprint','btnPeekL','btnPeekR','btnGrenade',
+      'btnHeal','btnPing','btnMic','btnUse','btnSwap','minimapWrap',
+      'healthBox','waveBox','scoreBox','compassWrap',
+      'pauseBtn','slotPrimary','slotSidearm'],
+    impostor:['joyBase','btnMic','voiceTag','chatBox','impHud',
+      'impTopRight','impActions'],
+    panels:['tutorialBox','killFeed','chatBox','sdBar','voiceTag',
+      'zoomCtl','streakBox','channelBar','spectateTag','zipPrompt',
+      'killBanner','respawnPanel','gmHud','gmPropBtn']};
+  var GROUP_HINT={
+    shooter:'Shooter controls only · drag to place · tap one, then SIZE / OPACITY · auto-saves',
+    impostor:'Impostor controls only · drag to place · shared controls keep one position in every mode · auto-saves',
+    panels:'Mode panels only · untouched panels sit in tidy preview spots — drag one to set its real spot · auto-saves'};
+  var GROUP_FIRST={shooter:'btnFire',impostor:'impActions',panels:'sdBar'};
+  /* tidy preview spots (stage fractions) for untouched panels: their
+     real defaults overlap because they never show together, so the
+     editor spreads them in a grid until one is dragged for real */
+  var PANEL_SLOTS={
+    tutorialBox:[0.14,0.23],sdBar:[0.38,0.23],gmHud:[0.62,0.23],
+    killFeed:[0.86,0.23],chatBox:[0.15,0.47],zoomCtl:[0.36,0.47,0.68],
+    killBanner:[0.60,0.47],zipPrompt:[0.85,0.47],voiceTag:[0.14,0.69],
+    spectateTag:[0.34,0.69],streakBox:[0.56,0.69],gmPropBtn:[0.86,0.69],
+    channelBar:[0.32,0.89],respawnPanel:[0.68,0.88]};
+  /* shared controls whose impostor spot differs from their shooter
+     spot; in the IMPOSTOR tab they preview at the impostor spot */
+  var IMP_PREVIEW={joyBase:1,btnMic:1,voiceTag:1,chatBox:1};
+  var layoutGroup='shooter';
+  function inGroup(id,g){return GROUPS[g||layoutGroup].indexOf(id)>=0;}
   var state={},selectedId='btnFire',drag=null;
   var touchIds=['joyBase','btnFire','btnAds','btnReload','btnJump','btnCrouch','btnSprint','btnPeekL','btnPeekR','btnGrenade','btnHeal','btnPing','btnMic','btnUse','btnSwap'];
   /* build 60: the MAP button is gone (tap the minimap instead) —
@@ -2714,13 +3349,25 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   if(savedLayout&&savedLayout.targets&&savedLayout.targets.btnMap){
     delete savedLayout.targets.btnMap;layoutMigrated=true;
   }
+  /* build 98: ammo counter merged into the weapon slots — drop its
+     saved spot and reset the slots once to the compact bottom-
+     centre pair (the build-96 editor had scattered them); after
+     that they stay wherever the player drags them */
+  var slot98Done=!(savedLayout&&savedLayout.targets)||!!savedLayout.slot98;
+  if(savedLayout&&savedLayout.targets&&!savedLayout.slot98){
+    delete savedLayout.targets.ammoBox;
+    delete savedLayout.targets.slotPrimary;
+    delete savedLayout.targets.slotSidearm;
+    slot98Done=1;layoutMigrated=true;
+  }
   if(savedLayout&&savedLayout.targets){
     targets.forEach(function(t){
       var s=savedLayout.targets[t.id];
       if(s&&isFinite(s.x)&&isFinite(s.y)){
         state[t.id]={x:clamp(s.x,0,1),y:clamp(s.y,0,1),
           scale:clamp(+s.scale||1,0.6,1.6),
-          opacity:clamp(+s.opacity||1,0.25,1),custom:!!s.custom};
+          opacity:clamp(+s.opacity||1,0.25,1),custom:!!s.custom,
+          preview:!!s.preview};
       }
     });
   }
@@ -2738,7 +3385,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   function saveLayout(){
     if(window.__spSave)window.__spSave.save('layout',
       {targets:state,fov:+document.getElementById('fovSlider').value,
-       panel:panelPos,tab:tabPos});
+       panel:panelPos,tab:tabPos,slot98:slot98Done?1:0});
   }
   var returnToMenu=false,returnToGameOver=false,returnToSettings=false;
   function el(id){return document.getElementById(id);}
@@ -2766,8 +3413,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       b:parseFloat(cs.paddingBottom)||0,l:parseFloat(cs.paddingLeft)||0};
   }
   function hudFactor(id){
-    var panel=(id==='minimapWrap'||id==='healthBox'||id==='ammoBox'||
-      id==='waveBox'||id==='scoreBox');
+    var panel=touchIds.indexOf(id)<0&&id!=='pauseBtn'&&id!=='gmPropBtn';
     var v=parseFloat(getComputedStyle(document.body)
       .getPropertyValue(panel?'--hudscale':'--hudbtn'));
     return isFinite(v)&&v>0?v:1;
@@ -2775,9 +3421,34 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   function apply(id){
     var e=el(id),st=state[id];
     if(!e)return;
+    var editing=document.body.classList.contains('layoutEditing');
+    /* build 97: untouched (or size-only) panels preview in their
+       tidy slot; their real position is untouched until dragged */
+    if(editing&&layoutGroup==='panels'&&PANEL_SLOTS[id]&&
+       (!st||!st.custom||st.preview)){
+      var slot=PANEL_SLOTS[id],W0=stageW(),H0=stageH();
+      var sc0=(st?st.scale:1)*hudFactor(id)*(slot[2]||0.85);
+      e.style.left=(slot[0]*W0-e.offsetWidth/2)+'px';
+      e.style.top=(slot[1]*H0-e.offsetHeight/2)+'px';
+      e.style.right='auto';e.style.bottom='auto';
+      e.style.transformOrigin='center';
+      e.style.transform='scale('+sc0+')';
+      e.style.opacity=st?st.opacity:1;
+      return;
+    }
+    /* size-only shared control in the IMPOSTOR tab: CSS places it at
+       its impostor spot, inline scale/opacity still apply */
+    if(editing&&layoutGroup==='impostor'&&IMP_PREVIEW[id]&&
+       st&&st.custom&&st.preview){
+      e.style.left='';e.style.top='';e.style.right='';e.style.bottom='';
+      e.style.transformOrigin='center';
+      e.style.transform='scale('+(st.scale*hudFactor(id))+')';
+      e.style.opacity=st.opacity;
+      return;
+    }
     if(!st||!st.custom){
       e.style.left='';e.style.top='';e.style.right='';e.style.bottom='';
-      e.style.transform='';e.style.opacity='';
+      e.style.transform='';e.style.transformOrigin='';e.style.opacity='';
       return;
     }
     var W=stageW(),H=stageH(),ins=safeInsets();
@@ -2789,6 +3460,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     e.style.left=(cx-e.offsetWidth/2)+'px';
     e.style.top=(cy-e.offsetHeight/2)+'px';
     e.style.right='auto';e.style.bottom='auto';
+    e.style.transformOrigin='center';
     e.style.transform='scale('+sc+')';
     e.style.opacity=st.opacity;
   }
@@ -2801,11 +3473,37 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     var p=virtual()?{x:cy,y:innerWidth-cx}:{x:cx,y:cy};
     return {x:p.x/stageW(),y:p.y/stageH()};
   }
+  /* centre of the element at its real (home) default, measured with
+     group preview styling briefly lifted — synchronous, no paint,
+     so no flicker. Used when SIZE/OPACITY is changed on an element
+     that is only previewing in a slot / impostor spot: resizing
+     must not lock the preview spot as its real position. */
+  function measureHome(id){
+    var e=el(id),body=document.body;
+    var saved={l:e.style.left,t:e.style.top,r:e.style.right,
+      b:e.style.bottom,tr:e.style.transform,o:e.style.opacity};
+    var hidden=e.classList.contains('layoutGroupHidden');
+    e.classList.remove('layoutGroupHidden');
+    body.classList.add('layoutMeasuring');
+    e.style.left='';e.style.top='';e.style.right='';e.style.bottom='';
+    e.style.transform='';e.style.opacity='';
+    var c=centerFraction(e);
+    body.classList.remove('layoutMeasuring');
+    if(hidden)e.classList.add('layoutGroupHidden');
+    e.style.left=saved.l;e.style.top=saved.t;e.style.right=saved.r;
+    e.style.bottom=saved.b;e.style.transform=saved.tr;
+    e.style.opacity=saved.o;
+    return c;
+  }
   function materialize(id){
     var st=ensure(id);
     if(!st.custom){
-      var c=centerFraction(el(id));
+      var c=measureHome(id);
       st.x=c.x;st.y=c.y;st.custom=true;
+      /* still only previewing here: keep showing the preview spot
+         until the element is actually dragged */
+      st.preview=(layoutGroup==='panels'&&!!PANEL_SLOTS[id])||
+        (layoutGroup==='impostor'&&!!IMP_PREVIEW[id]);
     }
     return st;
   }
@@ -2825,7 +3523,41 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     });
     syncSliders();
   }
-  targets.forEach(function(t){el(t.id).classList.add('layoutTarget');});
+  targets.forEach(function(t){
+    el(t.id).classList.add('layoutTarget');
+    if(t.preview)el(t.id).setAttribute('data-preview',t.preview);
+  });
+  /* build 97: switch the visible group. Switching from the expanded
+     panel collapses it to the tab bar, so the group is seen clean
+     full-screen; the tab bar carries the same group tabs plus
+     SIZE (expand) and DONE. */
+  function setGroup(g,collapse){
+    if(!GROUPS[g])g='shooter';
+    layoutGroup=g;
+    ['shooter','impostor','panels'].forEach(function(k){
+      document.body.classList.toggle('layoutGroup-'+k,k===g);});
+    targets.forEach(function(t){
+      el(t.id).classList.toggle('layoutGroupHidden',!inGroup(t.id,g));});
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-layout-group]'),function(b){
+        var on=b.getAttribute('data-layout-group')===g;
+        b.classList.toggle('on',on);
+        b.setAttribute('aria-selected',on?'true':'false');
+      });
+    var hint=el('layoutHint');
+    if(hint)hint.textContent=GROUP_HINT[g];
+    if(!inGroup(selectedId,g))select(GROUP_FIRST[g]);
+    applyAll();
+    if(collapse)minimizePanel();
+  }
+  Array.prototype.forEach.call(
+    document.querySelectorAll('[data-layout-group]'),function(b){
+      b.addEventListener('click',function(){
+        if(suppressTabClick){suppressTabClick=false;return;}
+        setGroup(b.getAttribute('data-layout-group'),
+          !editor.classList.contains('collapsed'));
+      });
+    });
   select(selectedId);
   applyAll(); /* saved positions from the first frame */
   if(layoutMigrated)saveLayout();
@@ -2837,9 +3569,14 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      shortest way clear (keeping the player's layout intent), inside
      the safe rect, whenever the HUD shows, resizes, a preset is
      picked or a drag ends. */
-  var panelIds=['compassWrap','tutorialBox','chatBox','killFeed',
-    'pauseBtn','sdBar','voiceTag','zoomCtl'];
+  var panelIds=[]; /* build 96: panels are targets now */
   function stageRect(e){
+    /* build 92: hidden plates (tutorial before practice, chat with
+       no messages, voice tag off) must not act as obstacles, and
+       a plate that later APPEARS must be re-checked — the tutorial
+       showing over a custom RANGE SCORE plate was exactly that */
+    var cs=getComputedStyle(e);
+    if(cs.display==='none'||cs.visibility==='hidden')return null;
     var r=e.getBoundingClientRect();
     if(!r.width||!r.height)return null;
     if(virtual())return {l:r.top,t:innerWidth-r.right,
@@ -2852,7 +3589,10 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   function obstacleRects(selfId){
     var out=[];
     targets.forEach(function(t){
-      if(t.id===selfId)return;
+      /* build 102: the tutorial is a real obstacle when visible —
+         excluding it let the pause button sit under the tutorial
+         card (screenshot) */
+      if(t.id===selfId||(previewIds[t.id]&&t.id!=='tutorialBox'))return;
       var r=stageRect(el(t.id));if(r)out.push(r);
     });
     panelIds.forEach(function(id){
@@ -2873,15 +3613,28 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         if(rectHit(r,obs[i],6)){hit=obs[i];break;}
       if(!hit)break;
       var gap=8;
-      var moves=[
-        {dx:hit.l-gap-r.r,dy:0},{dx:hit.r+gap-r.l,dy:0},
-        {dx:0,dy:hit.t-gap-r.b},{dx:0,dy:hit.b+gap-r.t}];
-      moves.sort(function(a,b){
-        return Math.abs(a.dx)+Math.abs(a.dy)-Math.abs(b.dx)-Math.abs(b.dy);});
+      /* build 92: candidate search. The old engine tried only the
+         4 flush moves around the first obstacle hit and gave up
+         ("boxed in") when each landing spot touched something
+         else — leaving e.g. the score plate under the tutorial.
+         Now every obstacle contributes flush placements (both
+         axes, edge-aligned variants), nearest clear spot wins. */
+      var cands=[];
+      obs.forEach(function(o){
+        cands.push({l:o.l-gap-r.w,t:r.t},{l:o.r+gap,t:r.t},
+          {l:r.l,t:o.t-gap-r.h},{l:r.l,t:o.b+gap},
+          {l:o.l-gap-r.w,t:o.t},{l:o.r+gap,t:o.t},
+          {l:o.l-gap-r.w,t:o.b-r.h},{l:o.r+gap,t:o.b-r.h},
+          {l:o.l,t:o.t-gap-r.h},{l:o.r-r.w,t:o.t-gap-r.h},
+          {l:o.l,t:o.b+gap},{l:o.r-r.w,t:o.b+gap});
+      });
+      cands.sort(function(a,b){
+        return (Math.abs(a.l-r.l)+Math.abs(a.t-r.t))-
+               (Math.abs(b.l-r.l)+Math.abs(b.t-r.t));});
       var placed=false;
-      for(var m=0;m<moves.length;m++){
-        var nr={l:r.l+moves[m].dx,t:r.t+moves[m].dy,
-          r:r.r+moves[m].dx,b:r.b+moves[m].dy,w:r.w,h:r.h};
+      for(var m=0;m<cands.length;m++){
+        var nr={l:cands[m].l,t:cands[m].t,
+          r:cands[m].l+r.w,b:cands[m].t+r.h,w:r.w,h:r.h};
         if(nr.l<ins.l+2||nr.t<ins.t+2||
            nr.r>W-ins.r-2||nr.b>H-ins.b-2)continue;
         var bad=false;
@@ -2892,16 +3645,19 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         st.y=clamp((nr.t+nr.h/2)/H,0.02,0.98);
         apply(id);changed=true;placed=true;break;
       }
-      if(!placed)break; /* boxed in: leave it rather than fling it away */
+      if(!placed)break; /* truly boxed in: leave it rather than fling it away */
     }
     return changed;
   }
   function deOverlapAll(){
     var changed=false;
-    /* buttons first (plates stay where the player put them), then plates */
+    /* build 96: only touch buttons snap clear of other elements;
+       HUD panels and weapon slots stay exactly where placed.
+       Build 102: pause + tutorial join in — whichever was custom-
+       placed yields so they can never overlap (screenshot). */
+    if(deOverlapOne('pauseBtn'))changed=true;
     touchIds.forEach(function(id){if(deOverlapOne(id))changed=true;});
-    targets.forEach(function(t){
-      if(touchIds.indexOf(t.id)<0&&deOverlapOne(t.id))changed=true;});
+    if(deOverlapOne('tutorialBox'))changed=true;
     if(changed)saveLayout();
     return changed;
   }
@@ -3011,13 +3767,17 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   editor.addEventListener('pointerdown',function(e){
     if(e.target.closest&&(e.target.closest('.layoutPanel')||
        e.target.closest('#layoutTab')))return;
-    /* topmost control under the finger wins (buttons sit above HUD boxes) */
+    /* topmost control of this group under the finger wins (buttons
+       sit above HUD boxes); a tap only selects — the element is
+       materialized once it actually moves, so tapping a preview
+       spot never locks that spot as its real position */
     for(var i=targets.length-1;i>=0;i--){
+      if(!inGroup(targets[i].id))continue;
       var r=el(targets[i].id).getBoundingClientRect();
       if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){
         select(targets[i].id);
-        var st=materialize(targets[i].id);
-        drag={id:targets[i].id,sx:e.clientX,sy:e.clientY,x:st.x,y:st.y};
+        var c=centerFraction(el(targets[i].id));
+        drag={id:targets[i].id,sx:e.clientX,sy:e.clientY,x:c.x,y:c.y};
         try{editor.setPointerCapture(e.pointerId);}catch(err){}
         e.preventDefault();
         return;
@@ -3036,7 +3796,11 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
     /* a tap selects without nudging: movement starts after 6px */
     if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<6)return;
-    drag.moved=true;
+    if(!drag.moved){
+      drag.moved=true;
+      var dst=ensure(drag.id);
+      dst.custom=true;dst.preview=false; /* dragged for real now */
+    }
     /* screen delta -> stage delta under the 90deg rotation: (dx,dy)->(dy,-dx) */
     if(virtual()){var t=dx;dx=dy;dy=-t;}
     var st=ensure(drag.id),W=stageW(),H=stageH();
@@ -3053,7 +3817,10 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     e.preventDefault();
   });
   function endDrag(){
-    if(drag&&drag.moved){deOverlapOne(drag.id);saveLayout();} /* build 66 snap clear */
+    if(drag&&drag.moved){
+      if(touchIds.indexOf(drag.id)>=0)deOverlapOne(drag.id);
+      saveLayout();
+    } /* build 66 snap clear (buttons); panels stay put (build 96) */
     if(drag)el(drag.id).classList.remove('layoutOverlap');
     if(guideV)guideV.style.display='none';
     if(guideH)guideH.style.display='none';
@@ -3181,12 +3948,12 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   function resetIds(ids){
     ids.forEach(function(id){
       var st=ensure(id);
-      st.custom=false;st.scale=1;st.opacity=1;
+      st.custom=false;st.preview=false;st.scale=1;st.opacity=1;
       apply(id);
     });
   }
   var presets={
-    'default':function(){resetIds(touchIds);},
+    'default':function(){resetIds(GROUPS.shooter);},
     'three':function(){
       setPos('joyBase',0.13,0.70,1);
       setPos('btnFire',0.905,0.62,1.15);
@@ -3230,10 +3997,13 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     });
   });
   el('layoutReset').addEventListener('click',function(){
-    resetIds(targets.map(function(t){return t.id;}));
-    fovSlider.value=80;
-    fovSlider.dispatchEvent(new Event('input'));
-    select('btnFire');saveLayout();
+    /* build 97: reset only the group on screen */
+    resetIds(GROUPS[layoutGroup]);
+    if(layoutGroup==='shooter'){
+      fovSlider.value=80;
+      fovSlider.dispatchEvent(new Event('input'));
+    }
+    select(GROUP_FIRST[layoutGroup]);saveLayout();
   });
   /* RESET SAVED DATA (sensitivity screen): two taps, then back to
      factory defaults — clears the on-device save and reloads. */
@@ -3266,7 +4036,9 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     if(returnToSettings)settings.style.display='none';
     document.body.classList.add('layoutEditing');
     editor.classList.remove('collapsed'); /* always open expanded */
-    applyAll();
+    /* build 97: open on the group that matches the current mode */
+    setGroup(document.body.classList.contains('impostor')?
+      'impostor':'shooter');
     applyPanelPos();
     select(selectedId);
     if(window.__layoutPause)window.__layoutPause(true);
@@ -3276,6 +4048,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     document.body.classList.remove('layoutEditing');
     editor.classList.remove('collapsed');
     drag=null;chromeDrag=null;
+    applyAll(); /* preview slots off: real positions restored */
     deOverlapAll(); /* build 66 */
     if(returnToMenu)menu.style.display='flex';
     if(returnToGameOver)gameOver.style.display='flex';
