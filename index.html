@@ -2319,7 +2319,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 115 · all 22 visuals: GI bounce · reflections · volumetric fog · subsurface skin · hair · 4K detail · destruction · water · soft shadows · HDR filmic · lens flare · TAA · photogrammetry detail · parallax · displacement · anisotropic · caustics · particle lighting · screen-space GI · temporal upscaling · Nanite-style LOD · denoising</div>
+      <div id="gyroStatus">build 116 · NO ADAPTIVE FPS option — SETTINGS → GRAPHICS → pick LOW / MEDIUM / HIGH / ULTRA to LOCK quality: resolution, shadows, post + all 22 visuals never shed for FPS (FPS may fall, phone may heat). ADAPTIVE still sheds to hold FPS.</div>
     </div>
   </div>
 </div>
@@ -2537,7 +2537,7 @@ window.__spSave=(function(){
         </div>
         <div class="setSec">
           <div class="setTitle">GRAPHICS</div>
-          <div class="mpLbl sub">QUALITY</div>
+          <div class="mpLbl sub">QUALITY · LOW–ULTRA = LOCKED, NO ADAPTIVE DROP</div>
           <div class="setChips" id="qualityChips" role="group" aria-label="Graphics quality">
             <button class="setChip on" data-quality="adaptive">ADAPTIVE</button>
             <button class="setChip" data-quality="low">LOW</button>
@@ -2545,7 +2545,7 @@ window.__spSave=(function(){
             <button class="setChip" data-quality="high">HIGH</button>
             <button class="setChip" data-quality="ultra">ULTRA</button>
           </div>
-          <div class="setNote" id="qualityNote">Auto quality for smooth FPS.</div>
+          <div class="setNote" id="qualityNote">ADAPTIVE sheds effects to hold FPS. LOW–ULTRA lock quality — no adaptive drop, FPS may fall.</div>
           <div class="mpLbl sub">COLOUR</div>
           <div class="setChips" id="gradeChips" role="group" aria-label="Colour grade">
             <button class="setChip on" data-grade="cinematic">CINEMATIC</button>
@@ -2814,7 +2814,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=115'; /* build 115 cache-bust (all 22 visuals) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=116'; /* build 116 cache-bust (no adaptive FPS locked quality option) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
@@ -2827,7 +2827,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      keeps its canvas fallback and the game still starts. */
   var FILES=[
     {src:'assets/three.min.js',size:865452,name:'game engine'},
-    {src:'assets/game.js',size:835967,name:'game files'},
+    {src:'assets/game.js',size:835702,name:'game files'},
     {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
     {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
     {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
@@ -2896,7 +2896,6 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {src:'assets/models/ammocrate.glb.b64',size:40960,name:'3D models',kind:'model',key:'ammocrate'},
     {src:'assets/models/soldier.glb.b64',size:1369332,name:'character models',kind:'model',key:'soldier'},
     {src:'assets/models/soldier2.glb.b64',size:1250752,name:'character models',kind:'model',key:'soldier2'}
-  
   ];
   /* build 101 loading sweep: every past build left its own ~12MB
      in Cache Storage forever (keys carry the version). Purge stale
@@ -2933,7 +2932,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var loadFill2=document.getElementById('loadFill2');
   var loadPctEl=document.getElementById('loadPct');
   var loadTip=document.getElementById('loadTip');
-  var TIPS=['Tip: build 115 — all 22 visual upgrades in: GI bounce, reflections, volumetric fog, subsurface skin, destruction (shoot the corner crates/barrels in solo), water ripples, caustics, lens flare, TAA and denoising. FPS ladder still protects frame rate — effects shed first.',
+  var TIPS=['Tip: build 116 — NO ADAPTIVE FPS option: SETTINGS → GRAPHICS → LOW / MEDIUM / HIGH / ULTRA locks quality, nothing sheds for FPS (FPS may fall / phone may heat). ADAPTIVE still sheds effects first to hold FPS. All 22 visuals from build 115 stay in.',
     'Tip: Battle Royale is the only mode with a shrinking zone — everyone spawns inside it.',
     'Tip: Prop Hunt hiders can change prop. Hide & Seek hiders run — no disguise.',
     'Tip: Gun Game — every kill swaps your gun. Final gun kill wins.',
