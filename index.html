@@ -2319,7 +2319,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 112 · PUBG footsteps (grass/dirt/gravel/wood/tile/concrete/metal) · fast loading, deploy only when the world is fully ready · 120 FPS adaptive</div>
+      <div id="gyroStatus">build 115 · all 22 visuals: GI bounce · reflections · volumetric fog · subsurface skin · hair · 4K detail · destruction · water · soft shadows · HDR filmic · lens flare · TAA · photogrammetry detail · parallax · displacement · anisotropic · caustics · particle lighting · screen-space GI · temporal upscaling · Nanite-style LOD · denoising</div>
     </div>
   </div>
 </div>
@@ -2814,7 +2814,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=112'; /* build 112 cache-bust (PUBG footsteps + fast ready-gated loading, TEST) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=115'; /* build 115 cache-bust (all 22 visuals) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
@@ -2827,7 +2827,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      keeps its canvas fallback and the game still starts. */
   var FILES=[
     {src:'assets/three.min.js',size:865452,name:'game engine'},
-    {src:'assets/game.js',size:799490,name:'game files'},
+    {src:'assets/game.js',size:835967,name:'game files'},
     {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
     {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
     {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
@@ -2896,6 +2896,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {src:'assets/models/ammocrate.glb.b64',size:40960,name:'3D models',kind:'model',key:'ammocrate'},
     {src:'assets/models/soldier.glb.b64',size:1369332,name:'character models',kind:'model',key:'soldier'},
     {src:'assets/models/soldier2.glb.b64',size:1250752,name:'character models',kind:'model',key:'soldier2'}
+  
   ];
   /* build 101 loading sweep: every past build left its own ~12MB
      in Cache Storage forever (keys carry the version). Purge stale
@@ -2932,7 +2933,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var loadFill2=document.getElementById('loadFill2');
   var loadPctEl=document.getElementById('loadPct');
   var loadTip=document.getElementById('loadTip');
-  var TIPS=['Tip: build 112 — PUBG Mobile footsteps: every surface sounds different, enemy steps carry ~38m. Loading is faster and DEPLOY waits until textures, models, shadows and bloom are fully ready — no flat half-loaded world.',
+  var TIPS=['Tip: build 115 — all 22 visual upgrades in: GI bounce, reflections, volumetric fog, subsurface skin, destruction (shoot the corner crates/barrels in solo), water ripples, caustics, lens flare, TAA and denoising. FPS ladder still protects frame rate — effects shed first.',
     'Tip: Battle Royale is the only mode with a shrinking zone — everyone spawns inside it.',
     'Tip: Prop Hunt hiders can change prop. Hide & Seek hiders run — no disguise.',
     'Tip: Gun Game — every kill swaps your gun. Final gun kill wins.',
