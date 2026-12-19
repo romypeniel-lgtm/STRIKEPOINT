@@ -2041,6 +2041,80 @@ body.layoutEditing.layoutMeasuring #impTopRight{display:flex!important}
     width:min(260px,30%)}
 }
 
+/* ===== build 118 TEST: gun preview + customization + firing range =====
+   Loadout is now a gunsmith screen: rotatable/zoomable 3D preview of
+   the exact gun+attachments+skin on the left, weapons/attachments/
+   skins on the right, stats under the preview, and a FIRING RANGE
+   button that deploys straight into the practice range holding the
+   gun being customized. */
+#loadoutMenu .mpCard{padding-left:max(calc(18px + env(safe-area-inset-left,0px)),calc((100% - 1180px)/2));padding-right:max(calc(18px + env(safe-area-inset-right,0px)),calc((100% - 1180px)/2))}
+body.virtualLandscape #loadoutMenu .mpCard{padding-left:max(calc(16px + env(safe-area-inset-top,0px)),calc((100% - 1180px)/2));padding-right:max(calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))),calc((100% - 1180px)/2))}
+#loadoutMenu .loLayout{grid-template-columns:minmax(0,1.02fr) minmax(0,1.28fr);gap:16px;margin-top:8px}
+.loPreviewWrap{position:relative;height:min(40vh,330px);min-height:200px;overflow:hidden;border:1px solid rgba(255,179,32,.55);background:radial-gradient(ellipse 85% 62% at 50% 32%,rgba(255,183,92,.24),transparent 65%),linear-gradient(180deg,#33424f 0%,#4a4230 62%,#1c1a13 100%)}
+body.virtualLandscape .loPreviewWrap{height:min(40vw,330px)}
+#loPreview{position:absolute;inset:0;cursor:grab;touch-action:none}
+#loPreview:active{cursor:grabbing}
+.loPvName{position:absolute;top:8px;left:11px;pointer-events:none;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:24px;font-weight:800;letter-spacing:.1em;color:#fff;text-shadow:0 2px 6px #000}
+.loPvName small{display:block;font-size:11.5px;letter-spacing:.22em;color:#ffd98a}
+.loPvBuild{position:absolute;left:11px;right:11px;bottom:8px;pointer-events:none;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.09em;color:#ffe9bd;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loPvHint{position:absolute;top:9px;right:11px;pointer-events:none;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:11px;font-weight:800;letter-spacing:.18em;color:rgba(255,233,189,.85);text-shadow:0 1px 4px #000;text-align:right}
+.loPvBtns{display:flex;gap:6px;margin-top:6px}
+.loPvBtn{flex:1;min-height:38px;padding:2px 4px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.5);color:#fff;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:13.5px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.loPvBtn.on{border-color:#ffb320;background:rgba(255,179,32,.25);color:#ffd98a}
+.loPvBtn:active{background:rgba(255,179,32,.45)}
+#loStats{margin-top:10px}
+#loRangeBtn{margin-top:8px}
+#loadoutMenu .loSide .ghostBtn{margin-top:8px}
+#rangeBackBtn{position:fixed;z-index:9;top:calc(150px + env(safe-area-inset-top,0px));right:12px;display:none;min-height:40px;padding:4px 12px;background:rgba(12,15,12,.72);border:1.5px solid #ffb320;color:#ffd98a;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:14px;font-weight:800;letter-spacing:.1em}
+body.virtualLandscape #rangeBackBtn{top:calc(150px + env(safe-area-inset-right,0px));right:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media (orientation:landscape) and (max-height:540px){
+  #loadoutMenu .loLayout{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px;margin-top:4px}
+  .loPreviewWrap{height:min(42vh,240px);min-height:150px}
+  .loPvName{font-size:19px}.loPvName small{font-size:10px}
+  .loPvHint{display:none}
+  .loPvBtn{min-height:32px;font-size:12px}
+  #loStats{margin-top:6px}
+  #loadoutMenu .loStat{margin-bottom:4px}
+  #loadoutMenu .bigBtn{min-height:40px;font-size:18px}
+  #loadoutMenu .ghostBtn{min-height:36px;font-size:14px}
+  #rangeBackBtn{top:calc(112px + env(safe-area-inset-top,0px));min-height:36px;font-size:12.5px}
+}
+body.virtualLandscape #loadoutMenu .loLayout{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px;margin-top:4px}
+body.virtualLandscape .loPreviewWrap{height:min(42vw,240px);min-height:150px}
+body.virtualLandscape .loPvName{font-size:19px}
+body.virtualLandscape .loPvHint{display:none}
+body.virtualLandscape .loPvBtn{min-height:32px;font-size:12px}
+body.virtualLandscape #loStats{margin-top:6px}
+body.virtualLandscape #loadoutMenu .loStat{margin-bottom:4px}
+body.virtualLandscape #loadoutMenu .bigBtn{min-height:40px;font-size:18px}
+body.virtualLandscape #loadoutMenu .ghostBtn{min-height:36px;font-size:14px}
+body.virtualLandscape #rangeBackBtn{top:calc(112px + env(safe-area-inset-right,0px));min-height:36px;font-size:12.5px}
+@media (max-width:700px) and (orientation:portrait){
+  #loadoutMenu .loLayout{grid-template-columns:minmax(0,1fr)}
+  .loPreviewWrap{height:250px}
+}
+
+/* build 118 fit pass: DONE in header, preview controls overlay the
+   preview, stats two-column — FIRING RANGE stays on the first screen
+   of a short landscape phone instead of below the fold */
+.loHead{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#loDone{flex:none;width:150px;margin-top:0;min-height:44px;border-color:#ffb320;color:#ffd98a}
+.loPvBtns{position:absolute;left:6px;right:6px;bottom:6px;margin-top:0;z-index:2}
+.loPvBtn{background:rgba(10,12,10,.74)}
+.loPvBuild{bottom:50px}
+#loStats{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+#loadoutMenu .loStat{grid-template-columns:60px 1fr 66px;gap:7px;margin-bottom:6px}
+#loadoutMenu .loStatName{font-size:11.5px;letter-spacing:.05em}
+#loadoutMenu .loStatVal{font-size:12px}
+@media (orientation:landscape) and (max-height:540px){
+  .loPreviewWrap{height:min(40vh,190px);min-height:148px}
+  #loDone{width:118px;min-height:38px;font-size:15px}
+  #loadoutMenu .loStat{margin-bottom:4px}
+}
+body.virtualLandscape .loPreviewWrap{height:min(40vw,190px);min-height:148px}
+body.virtualLandscape #loDone{width:118px;min-height:38px;font-size:15px}
+body.virtualLandscape #loadoutMenu .loStat{margin-bottom:4px}
+
 </style>
 </head>
 <body>
@@ -2201,6 +2275,7 @@ window.__spSave=(function(){
 <div class="hud" id="hostileMarkers"></div>
 <div class="hud" id="spectateTag"></div>
 <div class="hud" id="tutorialBox"></div>
+<button id="rangeBackBtn" type="button">⚙ BACK TO LOADOUT</button>
 <div class="hud" id="streakBox"></div>
 <div class="hud" id="zipPrompt"></div>
 <div class="hud" id="respawnPanel"><div class="rpLbl">RESPAWN AT</div><div id="spawnBtns"></div><div style="margin-top:7px"><button id="spectateBtn">SPECTATE TEAMMATE ▸</button></div></div>
@@ -2319,7 +2394,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 116 · NO ADAPTIVE FPS option — SETTINGS → GRAPHICS → pick LOW / MEDIUM / HIGH / ULTRA to LOCK quality: resolution, shadows, post + all 22 visuals never shed for FPS (FPS may fall, phone may heat). ADAPTIVE still sheds to hold FPS.</div>
+      <div id="gyroStatus">build 121 · LOADOUT + CHARACTER crash fix take 3: phone texture memory cut (2048px maps decode at 1024px on touch — same look at phone resolution), previews pre-built/pre-compiled behind the loading screen, and opening LOADOUT no longer rebuilds the hidden backdrop gun. Plus build 118 gunsmith + FIRING RANGE and build 117 visuals + Warzone guns. LOCK quality in SETTINGS → GRAPHICS or ADAPTIVE to hold FPS.</div>
     </div>
   </div>
 </div>
@@ -2489,9 +2564,28 @@ window.__spSave=(function(){
 
 <div class="overlay" id="loadoutMenu">
   <div class="card mpCard">
-    <div class="kicker">LOADOUT · CUSTOMIZE YOUR DEFAULT STARTING WEAPON</div>
-    <h1>LOAD<em>OUT</em></h1>
+    <div class="loHead"><div>
+      <div class="kicker">LOADOUT · GUN PREVIEW · ATTACHMENTS · SKINS · FIRING RANGE</div>
+      <h1>LOAD<em>OUT</em></h1>
+    </div><button class="ghostBtn" id="loDone">DONE</button></div>
     <div class="loLayout">
+      <div class="loSide">
+        <div class="loPreviewWrap">
+          <div id="loPreview" aria-label="3D gun preview — drag to rotate, pinch or scroll to zoom"></div>
+          <div class="loPvName" id="loPvName">M4A1<small>ASSAULT RIFLE</small></div>
+          <div class="loPvHint">DRAG ROTATE<br>PINCH / SCROLL ZOOM</div>
+          <div class="loPvBuild" id="loPvBuild"></div>
+        <div class="loPvBtns">
+          <button class="loPvBtn on" id="loPvAuto" type="button">⟳ AUTO-SPIN</button>
+          <button class="loPvBtn" id="loPvInspect" type="button">INSPECT</button>
+          <button class="loPvBtn" id="loPvFire" type="button">TEST FIRE</button>
+          <button class="loPvBtn" id="loPvReset" type="button">RESET VIEW</button>
+        </div>
+        </div>
+        <div id="loStats"></div>
+        <button class="bigBtn" id="loRangeBtn" type="button">🎯 FIRING RANGE — TEST THIS GUN</button>
+        <button class="ghostBtn" id="loSetDefault">SET AS DEFAULT STARTING WEAPON</button>
+      </div>
       <div class="loMain">
         <div id="loWeapons"></div>
         <div class="loGrid">
@@ -2501,12 +2595,7 @@ window.__spSave=(function(){
           <div><div class="mpLbl">MAGAZINE + STOCK</div><div class="loChips" id="loMagStock"></div></div>
           <div style="grid-column:1/-1"><div class="mpLbl">WEAPON SKIN · SAVED PER GUN · FRIENDS SEE IT IN MULTIPLAYER</div><div class="loChips" id="loSkin"></div></div>
         </div>
-      </div>
-      <div class="loSide">
-        <div id="loStats"></div>
         <div class="mpNote" id="loNote"></div>
-        <button class="ghostBtn" id="loSetDefault">SET AS DEFAULT STARTING WEAPON</button>
-        <button class="bigBtn" id="loDone">DONE</button>
       </div>
     </div>
   </div>
@@ -2814,7 +2903,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=116'; /* build 116 cache-bust (no adaptive FPS locked quality option) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=121'; /* build 121 cache-bust (loadout crash fix take 3) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
@@ -2827,7 +2916,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      keeps its canvas fallback and the game still starts. */
   var FILES=[
     {src:'assets/three.min.js',size:865452,name:'game engine'},
-    {src:'assets/game.js',size:835702,name:'game files'},
+    {src:'assets/game.js',size:871507,name:'game files'},
     {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
     {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
     {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
@@ -2878,6 +2967,20 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {src:'assets/textures/leather-c.jpg.b64',size:81049,name:'photo textures',kind:'tex',key:'leather-c'},
     {src:'assets/textures/leather-n.jpg.b64',size:49988,name:'photo textures',kind:'tex',key:'leather-n'},
     {src:'assets/textures/leather-r.jpg.b64',size:11148,name:'photo textures',kind:'tex',key:'leather-r'},
+    {src:'assets/textures/sky117-c.jpg.b64',size:85799,name:'hi-res textures',kind:'tex',key:'sky117-c'},
+    {src:'assets/textures/ground117-c.jpg.b64',size:1829731,name:'hi-res textures',kind:'tex',key:'ground117-c'},
+    {src:'assets/textures/wall117-c.jpg.b64',size:1545228,name:'hi-res textures',kind:'tex',key:'wall117-c'},
+    {src:'assets/textures/gun117-c.jpg.b64',size:1349197,name:'hi-res textures',kind:'tex',key:'gun117-c'},
+    {src:'assets/textures/poly117-c.jpg.b64',size:1615993,name:'hi-res textures',kind:'tex',key:'poly117-c'},
+    {src:'assets/textures/wear117-c.jpg.b64',size:1229640,name:'hi-res textures',kind:'tex',key:'wear117-c'},
+    {src:'assets/textures/wear117-r.jpg.b64',size:800373,name:'hi-res textures',kind:'tex',key:'wear117-r'},
+    {src:'assets/textures/skin117-c.jpg.b64',size:287840,name:'hi-res textures',kind:'tex',key:'skin117-c'},
+    {src:'assets/textures/skin117-n.jpg.b64',size:203369,name:'hi-res textures',kind:'tex',key:'skin117-n'},
+    {src:'assets/textures/weave117-c.jpg.b64',size:340177,name:'hi-res textures',kind:'tex',key:'weave117-c'},
+    {src:'assets/textures/weave117-n.jpg.b64',size:229598,name:'hi-res textures',kind:'tex',key:'weave117-n'},
+    {src:'assets/textures/water117-n.jpg.b64',size:37580,name:'hi-res textures',kind:'tex',key:'water117-n'},
+    {src:'assets/textures/cloud117-c.jpg.b64',size:33932,name:'hi-res textures',kind:'tex',key:'cloud117-c'},
+    {src:'assets/textures/hair117-c.jpg.b64',size:145722,name:'hi-res textures',kind:'tex',key:'hair117-c'},
     {src:'assets/models/m4.glb.b64',size:352948,name:'3D models',kind:'model',key:'m4'},
     {src:'assets/models/akm.glb.b64',size:440416,name:'3D models',kind:'model',key:'akm'},
     {src:'assets/models/ump.glb.b64',size:346956,name:'3D models',kind:'model',key:'ump'},
@@ -2932,7 +3035,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var loadFill2=document.getElementById('loadFill2');
   var loadPctEl=document.getElementById('loadPct');
   var loadTip=document.getElementById('loadTip');
-  var TIPS=['Tip: build 116 — NO ADAPTIVE FPS option: SETTINGS → GRAPHICS → LOW / MEDIUM / HIGH / ULTRA locks quality, nothing sheds for FPS (FPS may fall / phone may heat). ADAPTIVE still sheds effects first to hold FPS. All 22 visuals from build 115 stay in.',
+  var TIPS=['Tip: build 121 — LOADOUT crash fix take 3: lighter phone texture memory + previews pre-compiled at load. Drag the gun preview to rotate, pinch to zoom, then FIRING RANGE test-fires that exact build.',
+    'Tip: build 117 visuals + Warzone guns stay in. LOCK quality in SETTINGS → GRAPHICS for no adaptive drop; ADAPTIVE sheds first to hold FPS.',
     'Tip: Battle Royale is the only mode with a shrinking zone — everyone spawns inside it.',
     'Tip: Prop Hunt hiders can change prop. Hide & Seek hiders run — no disguise.',
     'Tip: Gun Game — every kill swaps your gun. Final gun kill wins.',
@@ -3146,9 +3250,24 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
            signs/decals. One-off load cost, same GPU upload. */
         createImageBitmap(blob).then(function(bmp){
           try{
+            /* build 121 LOADOUT CRASH FIX: every texture was decoded
+               to a full-size canvas held for the whole session —
+               the six build-117 2048px maps alone are ~100MB of
+               canvas RAM plus ~128MB of GPU texture with mips, on
+               top of everything else. The webview was being killed
+               for memory when LOADOUT/CHARACTER added their spike
+               on top (builds 119/120 shrank the preview, but the
+               baseline never moved). On touch devices decoded
+               textures now cap at 1024px (the pre-117 standard,
+               indistinguishable at phone render resolution);
+               desktop keeps full 2048. Files on disk unchanged. */
+            var cap=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||
+              ('ontouchstart' in window&&innerWidth<1024)?1024:4096;
+            var sc=Math.min(1,cap/Math.max(bmp.width,bmp.height));
             var c=document.createElement('canvas');
-            c.width=bmp.width;c.height=bmp.height;
-            c.getContext('2d').drawImage(bmp,0,0);
+            c.width=Math.max(1,Math.round(bmp.width*sc));
+            c.height=Math.max(1,Math.round(bmp.height*sc));
+            c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
             if(bmp.close)bmp.close();
             resolve(c);
           }catch(e){resolve(bmp);}
