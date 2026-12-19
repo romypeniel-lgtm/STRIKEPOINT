@@ -357,6 +357,13 @@ body.virtualLandscape .mpCard{padding-left:max(calc(20px + env(safe-area-inset-t
 .mpInput{flex:1;min-width:0;max-width:280px;margin-left:auto;min-height:46px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:20px;font-weight:700;letter-spacing:.14em;padding:0 12px;text-transform:uppercase;touch-action:manipulation;user-select:text;-webkit-user-select:text}
 .mpInput:focus{outline:2px solid #ffb320;border-color:#ffb320}
 #mpModeRow{display:flex;align-items:center;gap:12px;margin-top:12px}
+#soloMapRow{display:flex;align-items:center;gap:10px;margin-top:8px}
+#soloMapRow .chipRow{flex-wrap:nowrap}
+#soloMapRow .mpChip{white-space:nowrap;min-width:0;padding-left:6px;padding-right:6px}
+#mpMapRow{display:flex;align-items:center;gap:12px;margin-top:10px}
+#mpMapRow .mpLbl{margin:0;flex:none}
+#mpMapRow .chipRow{flex-wrap:wrap}
+#mpMapRow .mpChip{flex:1 1 40%;min-width:0;white-space:normal;line-height:1.1}
 #mpRulesRow,#mpFriendRow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
 #friendList{display:flex;flex-direction:column;gap:6px;width:100%}
 .friendRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px 10px}
@@ -2379,9 +2386,9 @@ window.__spSave=(function(){
 <div class="overlay" id="menu">
   <div class="card">
     <div class="menuLeft">
-      <div class="kicker">DESERT TOWN · LANDSCAPE · SOUND ON</div>
+      <div class="kicker" id="missionKicker">DESERT TOWN · LANDSCAPE · SOUND ON</div>
       <h1>STRIKE<em>POINT</em></h1>
-      <p class="mission">A PALACE west · MID centre · B APARTMENTS east</p>
+      <p class="mission" id="missionLine">A PALACE west · MID centre · B APARTMENTS east</p>
     </div>
     <div class="menuRight">
       <div class="homeGroup">
@@ -2389,12 +2396,13 @@ window.__spSave=(function(){
         <div id="soloModeRow"><div class="chipRow"><button class="mpChip on" id="soloModeWaves">WAVES</button><button class="mpChip" id="soloModePractice">PRACTICE</button><button class="mpChip" id="soloModeSd">S&amp;D</button><button class="mpChip" id="soloModeImp">IMPOSTOR</button></div></div><div class="gmChipRow" role="group" aria-label="More solo modes"><button class="mpChip" id="soloMode-gungame">GUN GAME</button><button class="mpChip" id="soloMode-br">BATTLE ROYALE</button><button class="mpChip" id="soloMode-ctf">CAPTURE FLAG</button><button class="mpChip" id="soloMode-snipers">SNIPERS+SHOTGUNS</button><button class="mpChip" id="soloMode-hideseek">HIDE &amp; SEEK</button><button class="mpChip" id="soloMode-prophunt">PROP HUNT</button><button class="mpChip" id="soloMode-aimtrainer">AIM TRAINER</button></div><div id="soloModeNote" style="display:none"></div>
         <button class="ghostBtn" id="impSettingsBtn">IMPOSTOR SETTINGS</button>
         <div id="soloTimerRow"><span class="homeSub">⏱ TIMER</span><div class="chipRow" role="group" aria-label="Solo match timer"><button class="mpChip on" data-solo-dur="0">OFF</button><button class="mpChip" data-solo-dur="180">3 MIN</button><button class="mpChip" data-solo-dur="300">5 MIN</button><button class="mpChip" data-solo-dur="480">8 MIN</button><button class="mpChip" data-solo-dur="600">10 MIN</button></div></div>
+        <div id="soloMapRow"><span class="homeSub">🗺 MAP</span><div class="chipRow" role="group" aria-label="Map"><button class="mpChip on" data-map="town">DESERT TOWN</button><button class="mpChip" data-map="dust">DUSTLINE · DUST II STYLE</button></div></div>
       </div>
       <div class="deployRow"><button class="bigBtn loading" id="deployBtn">LOADING…</button><button id="mpBtn">MULTIPLAYER</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 121 · LOADOUT + CHARACTER crash fix take 3: phone texture memory cut (2048px maps decode at 1024px on touch — same look at phone resolution), previews pre-built/pre-compiled behind the loading screen, and opening LOADOUT no longer rebuilds the hidden backdrop gun. Plus build 118 gunsmith + FIRING RANGE and build 117 visuals + Warzone guns. LOCK quality in SETTINGS → GRAPHICS or ADAPTIVE to hold FPS.</div>
+      <div id="gyroStatus">build 125 · DUSTLINE MORE ROUTES — 6 new concrete cut-throughs with decks/ramps: WEST CUT (Long corner ↔ Mid north), SOUTH CUT (Long doors ↔ Mid ledge), EAST LINK (Mid ledge ↔ B tunnels), B LINK (East Link → B site flank), B SOUTH LINK (Mid ↔ B tunnel entry), SHORT LINK (CT ↔ A Short). Concrete + elevations kept: Long terrace/lookout, Mid ledges, B walkway, two-tier plats/heavens. Pick MAP → DUSTLINE solo, host picks in multiplayer; every shooter mode + core gameplay same, IMPOSTOR keeps its ship. LOCK quality in SETTINGS → GRAPHICS or ADAPTIVE to hold FPS.</div>
     </div>
   </div>
 </div>
@@ -2430,6 +2438,13 @@ window.__spSave=(function(){
         <button class="mpChip on" id="mpModeFfa">FREE FOR ALL</button>
         <button class="mpChip" id="mpModeTdm">TEAM DEATHMATCH</button>
         <button class="mpChip" id="mpModeCoop">CO-OP WAVES</button><button class="mpChip" id="mpModeSd">SEARCH &amp; DESTROY</button><button class="mpChip" id="mpModeImp">IMPOSTOR</button><button class="mpChip" id="mpMode-gungame">GUN GAME</button><button class="mpChip" id="mpMode-br">BATTLE ROYALE</button><button class="mpChip" id="mpMode-ctf">CAPTURE FLAG</button><button class="mpChip" id="mpMode-snipers">SNIPERS+SHOTGUNS</button><button class="mpChip" id="mpMode-hideseek">HIDE &amp; SEEK</button><button class="mpChip" id="mpMode-prophunt">PROP HUNT</button>
+      </div>
+    </div>
+    <div id="mpMapRow">
+      <span class="mpLbl">MAP</span>
+      <div class="chipRow" role="group" aria-label="Map — host picks">
+        <button class="mpChip on" data-map="town">DESERT TOWN</button>
+        <button class="mpChip" data-map="dust">DUSTLINE · DUST II STYLE</button>
       </div>
     </div>
     <div id="mpImpRow" style="display:none;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap">
@@ -2535,7 +2550,7 @@ window.__spSave=(function(){
       <button class="ghostBtn" id="mpSettingsBtn">⚙ SETTINGS</button>
       <button class="ghostBtn" id="mpLeave">BACK</button>
     </div>
-    <div class="mpNote">Host picks the mode and the match timer (OFF / 3 / 5 / 8 / 10 min — results at zero). Shrinking zone ONLY in BATTLE ROYALE, and everyone spawns inside it — every other mode has no zone. HIDE &amp; SEEK: hiders run and hide as soldiers. PROP HUNT: hiders disguise as props and can change prop — every 30s each living prop whistles and seekers get ♪ direction + distance markers. CO-OP: defend together, revive friends. Phones connect directly when they can and fall back to a relay automatically — the lobby shows CONNECTED VIA RELAY. No account, no sign-up.</div>
+    <div class="mpNote">Host picks the mode, the map (DESERT TOWN / DUSTLINE) and the match timer (OFF / 3 / 5 / 8 / 10 min — results at zero). Shrinking zone ONLY in BATTLE ROYALE, and everyone spawns inside it — every other mode has no zone. HIDE &amp; SEEK: hiders run and hide as soldiers. PROP HUNT: hiders disguise as props and can change prop — every 30s each living prop whistles and seekers get ♪ direction + distance markers. CO-OP: defend together, revive friends. Phones connect directly when they can and fall back to a relay automatically — the lobby shows CONNECTED VIA RELAY. No account, no sign-up.</div>
   </div>
 </div>
 
@@ -2903,7 +2918,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=121'; /* build 121 cache-bust (loadout crash fix take 3) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=125'; /* build 125 cache-bust (DUSTLINE more routes) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
@@ -2916,7 +2931,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      keeps its canvas fallback and the game still starts. */
   var FILES=[
     {src:'assets/three.min.js',size:865452,name:'game engine'},
-    {src:'assets/game.js',size:871507,name:'game files'},
+    {src:'assets/game.js',size:904045,name:'game files'},
     {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
     {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
     {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
@@ -3035,12 +3050,12 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var loadFill2=document.getElementById('loadFill2');
   var loadPctEl=document.getElementById('loadPct');
   var loadTip=document.getElementById('loadTip');
-  var TIPS=['Tip: build 121 — LOADOUT crash fix take 3: lighter phone texture memory + previews pre-compiled at load. Drag the gun preview to rotate, pinch to zoom, then FIRING RANGE test-fires that exact build.',
+  var TIPS=['Tip: build 125 — DUSTLINE more routes: WEST CUT + SOUTH CUT (Long ↔ Mid), EAST LINK + B LINK (Mid ↔ B site), B SOUTH LINK, SHORT LINK (CT ↔ A Short) — concrete decks/ramps, signs at every mouth. Pick MAP → DUSTLINE solo; host picks in multiplayer.',
     'Tip: build 117 visuals + Warzone guns stay in. LOCK quality in SETTINGS → GRAPHICS for no adaptive drop; ADAPTIVE sheds first to hold FPS.',
     'Tip: Battle Royale is the only mode with a shrinking zone — everyone spawns inside it.',
     'Tip: Prop Hunt hiders can change prop. Hide & Seek hiders run — no disguise.',
     'Tip: Gun Game — every kill swaps your gun. Final gun kill wins.',
-    'Tip: team modes are 5v5. Host picks mode + timer in the lobby.'];
+    'Tip: team modes are 5v5. Host picks mode, map + timer in the lobby.'];
   var tipIdx=0;
   if(loadTip)loadTip.textContent=TIPS[0];
   var tipTimer=setInterval(function(){
