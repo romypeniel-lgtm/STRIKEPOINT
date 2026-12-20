@@ -130,6 +130,7 @@ button{font-family:inherit;cursor:pointer}
 #compassPings{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .cping{position:absolute;top:1px;width:0;height:0;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid #ff4030;filter:drop-shadow(0 1px 2px #000)}
 #streakBox{left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.18em;font-size:15px;color:#ffd98a;text-shadow:0 2px 5px #000;text-align:center;display:none}
+#pickPrompt{left:50%;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.16em;font-size:16px;color:#ffd98a;background:rgba(26,18,4,.68);border:1.5px solid rgba(255,179,32,.85);padding:10px 18px;text-align:center;display:none;pointer-events:auto;cursor:pointer;white-space:nowrap;z-index:9}
 #zipPrompt{left:50%;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:800;letter-spacing:.18em;font-size:16px;color:#8fd0ff;background:rgba(8,18,26,.62);border:1.5px solid rgba(143,208,255,.75);padding:10px 18px;text-align:center;display:none;pointer-events:auto;cursor:pointer;white-space:nowrap}
 #respawnPanel{left:50%;bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);text-align:center;display:none;z-index:9;pointer-events:auto;font-family:"Arial Narrow","Liberation Sans Narrow",sans-serif}
 #respawnPanel .rpLbl{font-weight:800;letter-spacing:.22em;color:#ffd98a;text-shadow:0 2px 5px #000;margin-bottom:6px;font-size:14px}
@@ -194,6 +195,7 @@ body.virtualLandscape #fullMapSide .fmLegend{font-size:13px;line-height:1.55}
 #btnMic{left:268px;top:calc(12px + env(safe-area-inset-top,0px));width:54px;height:54px;font-size:11px;flex-direction:column;line-height:1.1}
 #btnMic.live{border-color:#7ee787;background:rgba(20,90,40,.6)}
 #btnMic small,#btnPing small{font-size:9px;letter-spacing:.06em}
+#btnUse{white-space:pre-line;text-align:center;padding:4px}
 #btnUse{right:292px;bottom:calc(236px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:64px;height:64px;font-size:12px;flex-direction:column;line-height:1.12;display:none;border-color:#ffb320}
 #btnSwap{right:228px;bottom:calc(176px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;font-size:10px;flex-direction:column;line-height:1.1}
 #voiceTag{left:12px;top:calc(150px + env(safe-area-inset-top,0px));display:none;font-family:"Arial Narrow",sans-serif;font-weight:800;font-size:13px;letter-spacing:.1em;color:#7ee787;text-shadow:0 1px 4px #000}
@@ -2260,7 +2262,7 @@ window.__spSave=(function(){
   <div class="lsSub">DESERT TOWN · HD</div>
   <div class="lsBar"><div id="loadFill2"></div></div>
   <div id="loadPct">6%</div>
-  <div id="loadVersion">BUILD 140</div>
+  <div id="loadVersion">BUILD 141</div>
   <div id="loadStatus">Downloading the game…</div>
   <button id="loadEscape" type="button">DEPLOY ANYWAY</button>
 </div></div>
@@ -2299,6 +2301,7 @@ window.__spSave=(function(){
 <button id="rangeBackBtn" type="button">⚙ BACK TO LOADOUT</button>
 <div class="hud" id="streakBox"></div>
 <div class="hud" id="zipPrompt"></div>
+<div class="hud" id="pickPrompt" role="button" aria-label="Pick up weapon"></div>
 <div class="hud" id="respawnPanel"><div class="rpLbl">RESPAWN AT</div><div id="spawnBtns"></div><div style="margin-top:7px"><button id="spectateBtn">SPECTATE TEAMMATE ▸</button></div></div>
 <div class="hud" id="channelBar"><span id="channelLbl">HEALING</span><div id="channelTrack"><div id="channelFill"></div></div></div>
 <div class="hud" id="scopeOverlay"><div id="scopeBlur"></div><div class="scopeLens">
@@ -2416,7 +2419,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 140 · crash/reload/orange fix: boot textures no longer upscale to full 1024×1024 canvases (the hidden memory stack), no background downloads/decodes/precache while playing, 2K concrete kept, sun/fog/grade de-oranged with stronger surface contrast. No frame cap toward FPS target 120.</div>
+      <div id="gyroStatus">build 141 · crash fix + faster scope + manual gun pickup: phone photo textures cap at 512px (gun/sky keep 1024, concrete stays 2K), duplicate gun-texture GPU uploads shared, warm-up/audio baking throttled in play. Scope ADS is faster with an earlier lens. Guns no longer auto-switch — tap PICK UP when you want one.</div>
     </div>
   </div>
 </div>
@@ -2932,7 +2935,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=1401'; /* build 140 cache-bust (crash/reload/orange fix) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=1411'; /* build 141 cache-bust (crash + ADS + manual pickup) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
@@ -2964,7 +2967,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      keeps its canvas fallback and the game still starts. */
   var FILES=[
     {src:'assets/three.min.js',size:865452,name:'game engine'},
-    {src:'assets/game.js',size:942986,name:'game files'},
+    {src:'assets/game.js',size:945444,name:'game files'},
     {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
     {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
     {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
@@ -3047,8 +3050,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {src:'assets/models/ammocrate.glb.b64',size:40960,name:'3D models',kind:'model',key:'ammocrate'},
     {src:'assets/models/soldier.glb.b64',size:1369332,name:'character models',kind:'model',key:'soldier'},
     {src:'assets/models/soldier2.glb.b64',size:1250752,name:'character models',kind:'model',key:'soldier2'}
-  ];
-  /* build 135 BOOT LANE: game.js used to wait for ALL 64 photo
+  ];  /* build 135 BOOT LANE: game.js used to wait for ALL 64 photo
      textures (~11MB incl. six 2K hi-res maps) while 18 models and
      both scripts fought for the same phone connection — 30
      concurrent fetches, and the world/4K stream could not even
@@ -3168,7 +3170,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         navigator.storage.persist().catch(function(){});
     }catch(e){}
     var extra=['assets/tex-basis-transcoder.js',
-      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=140',
+      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=141',
       'assets/peerjs.min.js','assets/manifest.webmanifest',
       'assets/icon.webp'];
     /* the 4K pack itself is cached by the stream as it lands;
@@ -3184,7 +3186,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       .concat(extra).concat(['./']); /* entry document */
     var seen={},queue=[];
     urls.forEach(function(u){if(!seen[u]){seen[u]=1;queue.push(u);}});
-    setTimeout(function(){
+    setTimeout(function(){ /* build 141: precache waits well past DEPLOY-ready */
       caches.open('strikepoint-84').then(function(cache){
         var i=0;
         (function next(){
@@ -3200,7 +3202,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
           }).catch(function(){setTimeout(next,120);});
         })();
       }).catch(function(){});
-    },4000);
+    },full?20000:60000);
   }
   function fail(msg){
     if(finished)return;
@@ -3462,13 +3464,18 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       return okThree;
     });
   });
-  function decodeTex(blob){
+  function texCap141(key){ /* build 141 crash fix: hero gun/sky maps keep 1024 on phones; every other photo map caps at 512 (concrete pack stays 2K). Boot canvases were ~79MiB before GPU copies. */
+    var touch=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window&&innerWidth<1024);
+    if(!touch)return 2048;
+    return (key==='gun117-c'||key==='poly117-c'||key==='sky117-c')?1024:512;
+  }
+  function decodeTex(blob,key){
     /* build 135: a hung decode (memory pressure) used to stall
        the whole boot lane forever — time out, caller retries. */
-    return Promise.race([decodeTexInner(blob),
+    return Promise.race([decodeTexInner(blob,key),
       new Promise(function(r){setTimeout(function(){r(null);},15000);})]);
   }
-  function decodeTexInner(blob){
+  function decodeTexInner(blob,key){
     return new Promise(function(resolve){
       if(!blob){resolve(null);return;}
       if(window.createImageBitmap){
@@ -3501,8 +3508,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
                textures now cap at 1024px (the pre-117 standard,
                indistinguishable at phone render resolution);
                desktop keeps full 2048. Files on disk unchanged. */
-            var cap=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||
-              ('ontouchstart' in window&&innerWidth<1024)?1024:2048; /* build 139: 2K cap */
+            var cap=texCap141(key); /* build 141 */
             var sc=Math.min(1,cap/Math.max(bmp.width,bmp.height));
             var c=document.createElement('canvas');
             c.width=Math.max(1,Math.round(bmp.width*sc));
@@ -3520,8 +3526,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
           var url2=URL.createObjectURL(blob),img2=new Image();
           img2.onload=function(){
             try{
-              var cap2=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||
-                ('ontouchstart' in window&&innerWidth<1024)?1024:2048; /* build 139: 2K cap */
+              var cap2=texCap141(key); /* build 141 */
               var sc2=Math.min(1,cap2/Math.max(img2.naturalWidth,img2.naturalHeight));
               var c2=document.createElement('canvas');
               c2.width=Math.max(1,Math.round(img2.naturalWidth*sc2));
@@ -3554,10 +3559,10 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     function worker(){
       if(next>=queue.length)return Promise.resolve();
       var pr=queue[next++];
-      return download(pr[1],0).then(decodeTex).then(function(img){
+      return download(pr[1],0).then(function(b){return decodeTex(b,pr[0].key);}).then(function(img){
         if(img)return img;
         return new Promise(function(r){setTimeout(r,400);})
-          .then(function(){return download(pr[1],1);}).then(decodeTex);
+          .then(function(){return download(pr[1],1);}).then(function(b){return decodeTex(b,pr[0].key);});
       }).then(function(img){
         onPair(pr[0].key,img);
         return worker();
@@ -3605,7 +3610,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       if(di>=deferTexQ.length)return;
       if(window.__spInPlay){setTimeout(nextDefer,3000);return;}
       var pr=deferTexQ[di++];
-      download(pr[1],0).then(decodeTex).then(function(img){
+      download(pr[1],0).then(function(b){return decodeTex(b,pr[0].key);}).then(function(img){
         if(img){
           if(window.__spTexImages)window.__spTexImages[pr[0].key]=img;
           if(window.__spTexArrived){try{window.__spTexArrived(pr[0].key,img);}catch(e){}}
@@ -3618,7 +3623,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   var deferPoll=setInterval(function(){
     if(window.__spDeployReady&&!deferReadyAt)deferReadyAt=Date.now();
     if(deferReadyAt&&Date.now()-deferReadyAt>
-       (window.__spSafeBoot?20000:8000)){
+       (window.__spSafeBoot?30000:20000) /* build 141: deferred detail waits longer, menu-only */){
       clearInterval(deferPoll);startDeferTex();}
   },800);
   /* build 93 stage 4: real GLB model files stream in parallel but
@@ -3651,9 +3656,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   });
   Promise.all([threeReady,download(1,0),texReady]).then(function(results){
     phase='start';setPct(90);syncLoadStatus();
-    precacheAll138(); /* build 138: first load populates cache
-       incrementally from here (sequential, delayed, disk-only) —
-       even if the 4K stage later stalls, the cache is filled */
+    /* build 141: no precache during loading at all — it starts 20s after DEPLOY-ready, menu-only (ready() below) */
     if(!finished)status.textContent='Starting the game…';
     if(!results[0]||!window.THREE){
       fail('The game engine could not be downloaded. Check your connection, then tap TAP TO RETRY.');
