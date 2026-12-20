@@ -28,8 +28,11 @@ self.onmessage = function (e) {
     if (w !== 4096 || h !== 4096)
       throw new Error('ktx2-size-' + w + 'x' + h);
     if (!ktx.startTranscoding()) throw new Error('transcode-start');
+    /* build 139: game sends startMip 1 — all nine maps upload
+       at 2048 (2K crash fix; source files stay 4096 mip chains) */
+    var startMip = Math.min(levels - 1, Math.max(0, d.startMip | 0));
     var mips = [], gpu = 0, transfer = [];
-    for (var mip = 0; mip < levels; mip++) {
+    for (var mip = startMip; mip < levels; mip++) {
       var size = ktx.getImageTranscodedSizeInBytes(mip, 0, 0, d.fmt);
       var dst = new Uint8Array(size);
       if (!ktx.transcodeImage(dst, mip, 0, 0, d.fmt, 0, -1, -1))
@@ -40,7 +43,8 @@ self.onmessage = function (e) {
       gpu += size;
     }
     ktx.close(); ktx.delete(); ktx = null;
-    self.postMessage({ type: 'done', id: d.id, mips: mips, gpu: gpu },
+    self.postMessage({ type: 'done', id: d.id, mips: mips, gpu: gpu,
+      w: Math.max(1, w >> startMip), h: Math.max(1, h >> startMip) },
       transfer);
   } catch (err) {
     if (ktx) { try { ktx.close(); ktx.delete(); } catch (_e) {} }

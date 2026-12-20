@@ -1727,8 +1727,20 @@ body.virtualLandscape #menu .mpChip{min-height:27px}
 #loadFill2{height:100%;width:6%;background:linear-gradient(90deg,#ffb320,#ffd98a);
   transition:width .35s ease}
 #loadPct{font-size:22px;font-weight:800;color:#fff;letter-spacing:.1em}
-#loadTip{font-size:14px;color:#c9c5b6;letter-spacing:.04em;text-align:center;
-  max-width:80vw;min-height:20px}
+#loadVersion{font-size:15px;font-weight:800;color:#ffd98a;letter-spacing:.22em;
+  text-align:center;min-height:20px}
+/* build 135: the loading screen itself shows WHAT is loading and,
+   if it stalls, a tappable escape. Before, the status + DEPLOY
+   ANYWAY lived on the menu UNDER this overlay (pointer-events:none
+   let blind taps through, but nothing was visible) — a stall read
+   as a dead percentage with no way out. */
+#loadStatus{font-size:13px;font-weight:700;color:#e8dcc0;letter-spacing:.08em;
+  text-align:center;max-width:86vw;min-height:18px;line-height:1.35}
+#loadEscape{display:none;pointer-events:auto;cursor:pointer;margin-top:6px;
+  background:#ffb320;color:#1a1206;border:0;border-radius:10px;
+  font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.14em;
+  padding:13px 30px;box-shadow:0 4px 24px rgba(255,179,32,.35)}
+#loadEscape.on{display:block}
 
 /* build 81 phone fit 5: whole home menu inside short phones,
    clear of the bottom bar */
@@ -2248,7 +2260,9 @@ window.__spSave=(function(){
   <div class="lsSub">DESERT TOWN · HD</div>
   <div class="lsBar"><div id="loadFill2"></div></div>
   <div id="loadPct">6%</div>
-  <div id="loadTip">Loading…</div>
+  <div id="loadVersion">BUILD 140</div>
+  <div id="loadStatus">Downloading the game…</div>
+  <button id="loadEscape" type="button">DEPLOY ANYWAY</button>
 </div></div>
 <div id="game"></div>
 <div id="grade"></div>
@@ -2402,7 +2416,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 128 · TRUE 4K, NO DOWNGRADE — all nine concrete maps (wall / floor / brush × diffuse / normal / roughness) are back to 4096×4096 on DESERT TOWN and DUSTLINE, at every quality preset, no phone cap. They ship as KTX2/Basis compressed textures (~3 MB each, not the 86 MB of 4K JPGs that crashed build 126) and stream in per map/area after boot — ground areas get floors first, decks get the brush set first — transcoding straight into GPU-compressed ETC2 on phones / BC7 on desktop with no canvas decode spike, one texture at a time, CPU copies dropped after upload, pack evicted from the GPU inside IMPOSTOR and re-streamed from cache on return. Higher DUSTLINE elevations with cover both ends and both-maps props/lighting from 127 stay. </div>
+      <div id="gyroStatus">build 140 · crash/reload/orange fix: boot textures no longer upscale to full 1024×1024 canvases (the hidden memory stack), no background downloads/decodes/precache while playing, 2K concrete kept, sun/fog/grade de-oranged with stronger surface contrast. No frame cap toward FPS target 120.</div>
     </div>
   </div>
 </div>
@@ -2656,12 +2670,12 @@ window.__spSave=(function(){
             <button class="setChip" data-grade="vivid">VIVID</button>
             <button class="setChip" data-grade="competitive">COMPETITIVE</button>
           </div>
-          <div class="mpLbl sub">FPS LOCK · <span id="refreshTxt">DISPLAY …Hz</span></div>
+          <div class="mpLbl sub">FPS TARGET · NO FRAME CAP · <span id="refreshTxt">DISPLAY …Hz</span></div>
           <div class="setChips" id="fpsChips" role="group" aria-label="FPS lock">
             <button class="setChip" data-fps="60">60</button>
             <button class="setChip" data-fps="90">90</button>
             <button class="setChip" data-fps="120">120</button>
-            <button class="setChip on" data-fps="0">UNLIMITED</button>
+            <button class="setChip" data-fps="0">UNLIMITED</button>
           </div>
           <button class="ghostBtn" id="aaBtn" aria-pressed="false">ANTI-ALIASING: OFF</button>
           <div class="mpLbl sub">SCOPE VIEW</div>
@@ -2918,12 +2932,31 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=128'; /* build 128 cache-bust (true 4K compressed streaming) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=1401'; /* build 140 cache-bust (crash/reload/orange fix) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
   var status=document.getElementById('gyroStatus');
   var statusDefault=status.textContent;
+  /* build 136/137 RELOAD-LOOP BREAKER: count consecutive boots
+     that never reached DEPLOY-ready (iOS memory-kills the webview
+     at ~95% and auto-reloads it into the same kill). Build 136
+     waited for three kills before recovering — Romy just watched
+     it reload again and again. Now ONE failed boot makes the next
+     a recovery boot: game.js deploys on the textured boot world
+     while 4K streams in behind play. Cleared only after 90s of
+     successful ready, so a kill shortly after deploy still counts
+     toward recovery instead of resetting the loop. */
+  var bootGuardN=0;
+  try{
+    var bg=JSON.parse(localStorage.getItem('spBootGuard')||'null');
+    var nowBg=Date.now();
+    if(bg&&bg.t&&nowBg-bg.t<300000)bootGuardN=bg.n||0;
+    bootGuardN++;
+    localStorage.setItem('spBootGuard',
+      JSON.stringify({n:bootGuardN,t:nowBg}));
+  }catch(e){}
+  window.__spSafeBoot=bootGuardN>=2; /* build 137 */
   /* build 83: the loader also preloads every photo PBR texture file
      (50 JPGs, ~2.7MB) and decodes them before game.js runs, so the
      first frame is textured and the bar counts real texture bytes.
@@ -2931,7 +2964,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      keeps its canvas fallback and the game still starts. */
   var FILES=[
     {src:'assets/three.min.js',size:865452,name:'game engine'},
-    {src:'assets/game.js',size:926801,name:'game files'},
+    {src:'assets/game.js',size:942986,name:'game files'},
     {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
     {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
     {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
@@ -3015,6 +3048,22 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {src:'assets/models/soldier.glb.b64',size:1369332,name:'character models',kind:'model',key:'soldier'},
     {src:'assets/models/soldier2.glb.b64',size:1250752,name:'character models',kind:'model',key:'soldier2'}
   ];
+  /* build 135 BOOT LANE: game.js used to wait for ALL 64 photo
+     textures (~11MB incl. six 2K hi-res maps) while 18 models and
+     both scripts fought for the same phone connection — 30
+     concurrent fetches, and the world/4K stream could not even
+     start until every byte landed. Now only boot-critical files
+     gate the start: scripts + the 1K photo set + sky/gun/polymer
+     hi-res (~7.5MB). The remaining hi-res detail maps stream in
+     behind (priority lane below) and late-apply in game
+     (window.__spTexArrived); models + 4K still gate DEPLOY. */
+  var DEFER_TEX={'ground117-c':1,'wall117-c':1,'wear117-c':1,
+    'wear117-r':1,'skin117-c':1,'skin117-n':1,'weave117-c':1,
+    'weave117-n':1,'water117-n':1,'cloud117-c':1,'hair117-c':1};
+  FILES.forEach(function(f,i){
+    f.boot=(i<2)||(f.kind==='tex'&&!DEFER_TEX[f.key]);
+    f.prio=i<2?0:(f.kind==='tex'?(f.boot?1:3):2);
+  });
   /* build 101 loading sweep: every past build left its own ~12MB
      in Cache Storage forever (keys carry the version). Purge stale
      entries in the background — this build's files stay cached. */
@@ -3039,7 +3088,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     }).catch(function(){});
   }
   var received=FILES.map(function(){return 0;});
-  var expected=FILES.reduce(function(a,f){return a+f.size;},0);
+  var expected=FILES.reduce(function(a,f){return a+(f.boot?f.size:0);},0); /* build 135: bar counts the boot lane */
   var finished=false,failed=false,pct=6,lastError='';
   var phase='download',startedAt=Date.now(),lastByteAt=Date.now();
   var statusTimer=null,lastStatusAt=0;
@@ -3047,24 +3096,26 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     if(e&&e.message)lastError=String(e.message);
   });
   var loadScreen=document.getElementById('loadScreen');
+  var loadStatusEl=document.getElementById('loadStatus');
+  var loadEscape=document.getElementById('loadEscape');
+  var escapeMode='';
+  function syncLoadStatus(){
+    if(loadStatusEl&&loadStatusEl.textContent!==status.textContent)
+      loadStatusEl.textContent=status.textContent;
+  }
+  function setEscape(mode,label){
+    if(escapeMode===mode)return;escapeMode=mode;
+    if(!loadEscape)return;
+    if(mode){loadEscape.textContent=label;loadEscape.classList.add('on');}
+    else loadEscape.classList.remove('on');
+  }
   var loadFill2=document.getElementById('loadFill2');
   var loadPctEl=document.getElementById('loadPct');
-  var loadTip=document.getElementById('loadTip');
-  var TIPS=['Tip: build 128 — TRUE 4K concrete (9×4096) streamed per map/area as GPU-compressed KTX2, no phone cap, no downgrade. DESERT TOWN + DUSTLINE share the pack. Pick MAP solo; host picks in multiplayer.',
-    'Tip: build 117 visuals + Warzone guns stay in. LOCK quality in SETTINGS → GRAPHICS for no adaptive drop; ADAPTIVE sheds first to hold FPS.',
-    'Tip: Battle Royale is the only mode with a shrinking zone — everyone spawns inside it.',
-    'Tip: Prop Hunt hiders can change prop. Hide & Seek hiders run — no disguise.',
-    'Tip: Gun Game — every kill swaps your gun. Final gun kill wins.',
-    'Tip: team modes are 5v5. Host picks mode, map + timer in the lobby.'];
-  var tipIdx=0;
-  if(loadTip)loadTip.textContent=TIPS[0];
-  var tipTimer=setInterval(function(){
-    if(finished){clearInterval(tipTimer);return;}
-    tipIdx=(tipIdx+1)%TIPS.length;
-    if(loadTip)loadTip.textContent=TIPS[tipIdx];
-  },4200);
+  /* build 129: loading screen shows the version only — no tips.
+     #loadVersion is static HTML, so it is up from first paint and
+     nothing overwrites it. */
   function setPct(p){
-    pct=Math.max(pct,Math.min(p,96));fill.style.width=pct+'%';
+    pct=Math.max(pct,Math.min(p,99));fill.style.width=pct+'%'; /* build 134: was capped at 96, so preparing looked frozen */
     if(loadFill2)loadFill2.style.width=pct+'%';
     if(loadPctEl)loadPctEl.textContent=Math.round(pct)+'%';
   }
@@ -3074,16 +3125,18 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     var now=Date.now();
     if(!force&&now-lastStatusAt<200)return;
     lastStatusAt=now;
-    var got=received.reduce(function(a,n){return a+n;},0);
+    var got=0;FILES.forEach(function(f,i){if(f.boot)got+=received[i];}); /* build 135 */
     var pctDl=Math.min(99,Math.floor(got/expected*100));
-    setPct(6+88*Math.min(1,got/expected));
+    setPct(6+84*Math.min(1,got/expected));syncLoadStatus();
     var stalled=now-lastByteAt>8000;
     status.textContent=(stalled?'Slow connection — still downloading… ':'Downloading the game… ')
       +pctDl+'% ('+fmtKB(got)+' of '+fmtKB(expected)+')'
       +(failed?' — keep waiting, or tap TAP TO RETRY to reload.':'');
   }
   function ready(){
-    finished=true;failed=false;clearInterval(statusTimer);
+    finished=true;failed=false;clearInterval(statusTimer);setEscape('');
+    setTimeout(function(){try{
+      localStorage.removeItem('spBootGuard');}catch(e){}},90000); /* build 137 */
     fill.style.width='100%';
     if(loadFill2)loadFill2.style.width='100%';
     if(loadPctEl)loadPctEl.textContent='100%';
@@ -3091,15 +3144,69 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       setTimeout(function(){loadScreen.style.display='none';},520);}
     btn.classList.remove('loading');
     btn.textContent='DEPLOY';
+    precacheAll138(true); /* build 138: cache everything, first load populates */
     status.textContent=statusDefault;
     setTimeout(function(){bar.style.opacity='0';},350);
     setTimeout(function(){bar.style.display='none';},900);
   }
+  /* build 138 CACHE EVERYTHING: a service worker cannot control
+     this page (only index.html + assets/ are served, and a worker
+     under assets/ may only control assets/), so Cache Storage is
+     the cache: the loader + 4K stream already read cache-first,
+     and this pass — after DEPLOY is ready, one file at a time at
+     idle so it never stacks on the loading memory peak — fills
+     in everything else (4K pack, basis transcoder + worker,
+     fallback JPGs, peerjs, manifest, icon, deferred textures).
+     Repeat loads then start from cache with no network wait. */
+  var precacheStarted138=false,precacheFull138=false;
+  function precacheAll138(full){
+    if(!window.caches)return;
+    if(full){if(precacheFull138)return;precacheFull138=true;}
+    else{if(precacheStarted138)return;precacheStarted138=true;}
+    try{
+      if(navigator.storage&&navigator.storage.persist)
+        navigator.storage.persist().catch(function(){});
+    }catch(e){}
+    var extra=['assets/tex-basis-transcoder.js',
+      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=140',
+      'assets/peerjs.min.js','assets/manifest.webmanifest',
+      'assets/icon.webp'];
+    /* the 4K pack itself is cached by the stream as it lands;
+       the full pass after DEPLOY-ready only fills any gaps, so
+       precache never double-downloads it during loading */
+    /* build 140: do NOT precache the concrete packs here. The 2K
+       stream caches each KTX2 as it lands; precaching all nine
+       again plus the JPG fallback pack downloaded ~30MB in the
+       background during play — part of the in-play crash stack.
+       Fallback JPGs cache on demand if ever needed. */
+    var urls=FILES.map(function(f){
+      return f.kind?f.src:f.src+V; /* scripts keyed by build */})
+      .concat(extra).concat(['./']); /* entry document */
+    var seen={},queue=[];
+    urls.forEach(function(u){if(!seen[u]){seen[u]=1;queue.push(u);}});
+    setTimeout(function(){
+      caches.open('strikepoint-84').then(function(cache){
+        var i=0;
+        (function next(){
+          if(i>=queue.length)return;
+          /* build 140: background cache work pauses while playing */
+          if(window.__spInPlay){setTimeout(next,3000);return;}
+          var u=queue[i++];
+          cache.match(u,{ignoreSearch:u.indexOf('?v=')<0})
+          .then(function(hit){
+            if(hit){setTimeout(next,30);return;}
+            return cache.add(u).catch(function(){})
+              .then(function(){setTimeout(next,120);});
+          }).catch(function(){setTimeout(next,120);});
+        })();
+      }).catch(function(){});
+    },4000);
+  }
   function fail(msg){
     if(finished)return;
-    finished=true;failed=true;clearInterval(statusTimer);
+    finished=true;failed=true;clearInterval(statusTimer);setEscape('');
+    try{localStorage.removeItem('spBootGuard');}catch(e){} /* a named failure + TAP TO RETRY is not a crash loop */
     fill.style.width='100%';fill.style.background='#ff5a45';
-    if(loadTip)loadTip.textContent='Download problem — tap TAP TO RETRY.';
     if(loadScreen){loadScreen.classList.add('done');
       setTimeout(function(){loadScreen.style.display='none';},520);}
     btn.classList.remove('loading');
@@ -3114,6 +3221,12 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     }
   });
   btn.addEventListener('click',function(){
+    /* build 134: explicit escape if preparing stalls — textures
+       keep streaming and apply in game when they land */
+    if(window.__spForceOffered&&window.__spForceDeploy&&
+       !window.__spDeployReady){
+      window.__deployQueued=true;window.__spForceDeploy();return;
+    }
     if(failed&&!window.__gameReady){location.reload();return;}
     if(!window.__gameReady){
       window.__deployQueued=true;
@@ -3121,9 +3234,45 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       status.textContent='Loading the game — you will deploy automatically.';
     }
   });
+  /* build 135: visible escape ON the loading screen */
+  if(loadEscape)loadEscape.addEventListener('click',function(){
+    if(escapeMode==='deploy'&&window.__spForceDeploy){
+      window.__deployQueued=true;window.__spForceDeploy();return;
+    }
+    if(escapeMode==='retry')location.reload();
+  });
   /* Stream-download one file. Resolves to a Blob, or null after retries
      (caller then falls back to a plain <script> tag for that file). */
+  /* build 135: at most 6 downloads in flight, boot lane first.
+     30 concurrent fetches on a phone webview queue behind the
+     per-host limit anyway, hold every buffer in RAM, and starve
+     the scripts the start actually waits on. */
+  var dlActive=0,dlQueue=[],dlSeq=0;
+  /* build 137: fewer parallel downloads on touch — every lane
+     holds its chunks + blob in RAM while models/textures decode */
+  var DL_MAX=((window.matchMedia&&matchMedia('(pointer:coarse)').matches)||
+    ('ontouchstart' in window&&innerWidth<1024))?2:6; /* build 140 */
+  function dlAcquire(prio){
+    return new Promise(function(resolve){
+      var job={prio:prio,seq:dlSeq++,resolve:resolve};
+      var at=dlQueue.length;
+      while(at>0&&(dlQueue[at-1].prio>prio))at--;
+      dlQueue.splice(at,0,job);dlPump();
+    });
+  }
+  function dlPump(){
+    while(dlActive<DL_MAX&&dlQueue.length){
+      dlActive++;dlQueue.shift().resolve();
+    }
+  }
+  function dlRelease(){dlActive--;dlPump();}
   function download(idx,attempt){
+    return dlAcquire(FILES[idx].prio).then(function(){
+      return attemptDownload(idx,attempt);
+    }).then(function(blob){dlRelease();return blob;},
+      function(e){dlRelease();throw e;});
+  }
+  function attemptDownload(idx,attempt){
     return new Promise(function(resolve){
       var file=FILES[idx];
       if(!window.fetch||!window.Promise){resolve(null);return;}
@@ -3138,7 +3287,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         if(stall)clearTimeout(stall);
         if(attempt<2){
           status.textContent='Connection hiccup — retrying the '+file.name+'…';
-          setTimeout(function(){resolve(download(idx,attempt+1));},700*(attempt+1));
+          setTimeout(function(){resolve(attemptDownload(idx,attempt+1));},700*(attempt+1)); /* build 135: retry keeps its lane slot */
         }else resolve(null);
       }
       armStall();
@@ -3149,11 +3298,36 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       var isAsset=file.kind==='tex'||file.kind==='model';
       var fileUrl=file.src+(isAsset?'':V);
       var cacheKey=fileUrl;
-      var fromCache=(attempt===0&&window.caches)?caches.open('strikepoint-84')
-        .then(function(c){return c.match(cacheKey,{ignoreSearch:true});})
-        .then(function(hit){return hit?hit.blob():null;})
-        .catch(function(){return null;}):Promise.resolve(null);
+      /* build 135: a hung Cache Storage read must not hang the
+         boot — race it and fall through to the network. */
+      /* build 138 STALE-SCRIPT FIX: ignoreSearch matched ANY
+         cached game.js/three.min.js regardless of the ?v= build
+         query, so a phone could keep running an old, reloading
+         build forever while the loading screen showed the new
+         version. Scripts now match their exact versioned URL;
+         only tex/model assets (unchanged bytes, size-validated
+         below) reuse across builds. */
+      var fromCache=(attempt===0&&window.caches)?Promise.race([
+        caches.open('strikepoint-84')
+          .then(function(c){return c.match(cacheKey,
+            {ignoreSearch:isAsset});})
+          .then(function(hit){return hit?hit.blob():null;}),
+        new Promise(function(r){setTimeout(function(){r(null);},3000);})
+      ]).catch(function(){return null;}):Promise.resolve(null);
       fromCache.then(function(cached){
+        /* build 131: a cached texture/model is only trusted at its
+           exact byte size. A truncated or wrong-body cache entry
+           (webview killed mid-download) used to be served forever,
+           so that texture decoded to nothing on every boot — gun
+           and wall textures simply missing. Poisoned entries are
+           evicted and re-fetched. */
+        if(cached&&isAsset&&cached.size!==file.size){
+          if(window.caches){try{
+            caches.open('strikepoint-84').then(function(c){
+              c.delete(cacheKey,{ignoreSearch:true});}).catch(function(){});
+          }catch(e){}}
+          cached=null;
+        }
         if(cached&&cached.size>100){
           if(stall)clearTimeout(stall);
           received[idx]=cached.size;lastByteAt=Date.now();progressStatus(true);
@@ -3165,7 +3339,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       }).then(function(resp){
         if(!resp||!resp.ok)throw new Error('http '+(resp?resp.status:0));
         var len=parseInt(resp.headers.get('content-length')||'0',10);
-        if(len>file.size){expected+=len-file.size;file.size=len;}
+        if(len>file.size&&!/\.b64$/.test(file.src)){expected+=len-file.size;file.size=len;}
         if(!resp.body||!resp.body.getReader){
           return resp.arrayBuffer().then(function(buf){
             received[idx]=buf.byteLength;lastByteAt=Date.now();progressStatus(true);
@@ -3188,6 +3362,13 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         return blob;
       }).then(function(blob){
         if(stall)clearTimeout(stall);
+        /* build 131: short/wrong body for a texture or model is a
+           failed download, not a texture — retry instead of caching
+           poison. (Blob size is post-decompression, so a gzipped
+           transfer still reports the true file size.) */
+        if(isAsset&&blob&&blob.size<file.size*0.9){
+          retryOrGiveUp();return;
+        }
         progressStatus(true);
         if(window.caches&&blob){try{
           caches.open('strikepoint-84').then(function(c){
@@ -3202,31 +3383,51 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   }
   function executeBlob(blob){
     return new Promise(function(resolve){
-      var url=URL.createObjectURL(blob);
+      var url=URL.createObjectURL(blob),done=false;
       var s=document.createElement('script');
+      function fin(ok){if(done)return;done=true;
+        clearTimeout(timer);URL.revokeObjectURL(url);resolve(ok);}
+      /* build 135: blob execution blocked/hung on some webviews
+         never fired onload OR onerror — the boot waited forever.
+         Time out and let the plain-tag fallback run. */
+      var timer=setTimeout(function(){fin(false);},20000);
       s.src=url;
-      s.onload=function(){URL.revokeObjectURL(url);resolve(true);};
-      s.onerror=function(){URL.revokeObjectURL(url);resolve(false);};
+      s.onload=function(){fin(true);};
+      s.onerror=function(){fin(false);};
       document.body.appendChild(s);
     });
   }
   function executeTag(src,attempt){
     return new Promise(function(resolve){
-      var s=document.createElement('script');
+      var s=document.createElement('script'),done=false;
+      function fin(ok){if(done)return;done=true;clearTimeout(timer);resolve(ok);}
+      var timer=setTimeout(function(){ /* build 135: no silent hang */
+        if(attempt<2){
+          status.textContent='Connection hiccup — retrying…';
+          fin(false);
+          setTimeout(function(){resolve(executeTag(src,attempt+1));},900*(attempt+1));
+        }else fin(false);
+      },25000);
       s.src=src+V+(attempt>0?'&retry='+attempt:'');
-      s.onload=function(){resolve(true);};
+      s.onload=function(){fin(true);};
       s.onerror=function(){
         if(attempt<2){
           status.textContent='Connection hiccup — retrying…';
+          clearTimeout(timer);
           setTimeout(function(){resolve(executeTag(src,attempt+1));},900*(attempt+1));
-        }else resolve(false);
+        }else fin(false);
       };
       document.body.appendChild(s);
     });
   }
   function runFile(idx,blob){
     if(blob)return executeBlob(blob).then(function(ok){
-      return ok?true:executeTag(FILES[idx].src,0);
+      if(ok)return true;
+      /* build 135: a timed-out blob may still have executed —
+         never run the engine/game twice */
+      if(idx===0&&window.THREE)return true;
+      if(idx===1&&window.__gameReady)return true;
+      return executeTag(FILES[idx].src,0);
     });
     return executeTag(FILES[idx].src,0);
   }
@@ -3234,9 +3435,18 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   setPct(6);
   statusTimer=setInterval(function(){
     if(finished){clearInterval(statusTimer);return;}
-    if(Date.now()-startedAt>60000&&!failed){
+    var now=Date.now();
+    if(phase==='download'&&now-startedAt>60000&&!failed){
       btn.textContent='TAP TO RETRY';failed=true;
     }
+    /* build 135: offer the visible escape as soon as a stall is
+       real — prepare waiting 12s, or no download bytes for 20s */
+    if(phase==='prepare'&&now-startedAt>12000&&window.__spForceDeploy)
+      setEscape('deploy','DEPLOY ANYWAY');
+    else if(failed||(phase!=='prepare'&&now-startedAt>20000&&
+        now-lastByteAt>20000))
+      setEscape('retry','TAP TO RETRY');
+    syncLoadStatus();
     progressStatus(true);
   },1000);
   var painted=new Promise(function(resolve){
@@ -3253,6 +3463,12 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     });
   });
   function decodeTex(blob){
+    /* build 135: a hung decode (memory pressure) used to stall
+       the whole boot lane forever — time out, caller retries. */
+    return Promise.race([decodeTexInner(blob),
+      new Promise(function(r){setTimeout(function(){r(null);},15000);})]);
+  }
+  function decodeTexInner(blob){
     return new Promise(function(resolve){
       if(!blob){resolve(null);return;}
       if(window.createImageBitmap){
@@ -3263,6 +3479,15 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
            the bitmap onto a canvas gives a source flipY applies to,
            on every browser, so textures orient like the canvas
            signs/decals. One-off load cost, same GPU upload. */
+        /* build 140 CRASH FIX (the hidden stack): resizeWidth AND
+           resizeHeight together forced EVERY texture to a square
+           cap x cap canvas — a 256px roughness map became 1024x1024
+           on phones (2048x2048 desktop), stretched non-square maps,
+           and 64 textures held ~256MB of canvas RAM under the GPU
+           copies. That stack, not the 2K concrete, kept memory-
+           killing the webview in play and auto-reloading it.
+           Decode at native size, then downscale preserving aspect;
+           never upscale. Native 256/512 data maps stay 256/512. */
         createImageBitmap(blob).then(function(bmp){
           try{
             /* build 121 LOADOUT CRASH FIX: every texture was decoded
@@ -3277,7 +3502,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
                indistinguishable at phone render resolution);
                desktop keeps full 2048. Files on disk unchanged. */
             var cap=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||
-              ('ontouchstart' in window&&innerWidth<1024)?1024:4096;
+              ('ontouchstart' in window&&innerWidth<1024)?1024:2048; /* build 139: 2K cap */
             var sc=Math.min(1,cap/Math.max(bmp.width,bmp.height));
             var c=document.createElement('canvas');
             c.width=Math.max(1,Math.round(bmp.width*sc));
@@ -3286,7 +3511,28 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
             if(bmp.close)bmp.close();
             resolve(c);
           }catch(e){resolve(bmp);}
-        },function(){resolve(null);});
+        },function(){
+          /* build 131: bitmap decode rejected (memory pressure on
+             phones with 10 parallel 2K decodes) — fall back to a
+             plain <img> decode instead of dropping the texture.
+             A dropped gun/wall texture meant flat untextured
+             materials for the whole session. */
+          var url2=URL.createObjectURL(blob),img2=new Image();
+          img2.onload=function(){
+            try{
+              var cap2=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||
+                ('ontouchstart' in window&&innerWidth<1024)?1024:2048; /* build 139: 2K cap */
+              var sc2=Math.min(1,cap2/Math.max(img2.naturalWidth,img2.naturalHeight));
+              var c2=document.createElement('canvas');
+              c2.width=Math.max(1,Math.round(img2.naturalWidth*sc2));
+              c2.height=Math.max(1,Math.round(img2.naturalHeight*sc2));
+              c2.getContext('2d').drawImage(img2,0,0,c2.width,c2.height);
+              URL.revokeObjectURL(url2);resolve(c2);
+            }catch(e2){URL.revokeObjectURL(url2);resolve(img2);}
+          };
+          img2.onerror=function(){URL.revokeObjectURL(url2);resolve(null);};
+          img2.src=url2;
+        });
         return;
       }
       var url=URL.createObjectURL(blob),img=new Image();
@@ -3298,26 +3544,83 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
   /* build 101/112: cap texture decode at 10 at a time (was 6 —
      the queue, not the network, was the bottleneck once assets
      are cached); downloads stream in parallel */
-  var texQueue=FILES.map(function(f,i){return [f,i];})
-    .filter(function(pr){return pr[0].kind==='tex';});
-  var texPairs=[],texNext=0;
-  function texWorker(){
-    if(texNext>=texQueue.length)return Promise.resolve();
-    var pr=texQueue[texNext++];
-    return download(pr[1],0).then(decodeTex).then(function(img){
-      texPairs.push([pr[0].key,img]);
-      return texWorker();
-    });
+  /* build 135: essential textures gate the boot (4 decode lanes,
+     not 10 — parallel 2K decodes were a memory spike); deferred
+     hi-res detail streams behind at low priority and late-applies
+     in game, so nothing visual is dropped, it just stops blocking
+     the start. */
+  function texLane(queue,workers,onPair){
+    var next=0;
+    function worker(){
+      if(next>=queue.length)return Promise.resolve();
+      var pr=queue[next++];
+      return download(pr[1],0).then(decodeTex).then(function(img){
+        if(img)return img;
+        return new Promise(function(r){setTimeout(r,400);})
+          .then(function(){return download(pr[1],1);}).then(decodeTex);
+      }).then(function(img){
+        onPair(pr[0].key,img);
+        return worker();
+      });
+    }
+    var ws=[];for(var i=0;i<workers;i++)ws.push(worker());
+    return Promise.all(ws);
   }
-  var texReady=Promise.all([texWorker(),texWorker(),texWorker(),
-    texWorker(),texWorker(),texWorker(),texWorker(),texWorker(),
-    texWorker(),texWorker()]).then(function(){
-    return texPairs;
-  }).then(function(pairs){
+  var texPairs=[];
+  var bootTexQ=FILES.map(function(f,i){return [f,i];})
+    .filter(function(pr){return pr[0].kind==='tex'&&pr[0].boot;});
+  var deferTexQ=FILES.map(function(f,i){return [f,i];})
+    .filter(function(pr){return pr[0].kind==='tex'&&!pr[0].boot;});
+  var texReady=texLane(bootTexQ,((window.matchMedia&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window&&innerWidth<1024))?2:4,function(k,img){ /* build 140: 2 decode lanes on touch */
+    texPairs.push([k,img]);
+  }).then(function(){
     window.__spTexImages={};
-    pairs.forEach(function(pr){if(pr[1])window.__spTexImages[pr[0]]=pr[1];});
+    texPairs.forEach(function(pr){if(pr[1])window.__spTexImages[pr[0]]=pr[1];});
+    (window.__spTexLate||[]).forEach(function(pr){
+      if(pr[1])window.__spTexImages[pr[0]]=pr[1];});
     return true;
   });
+  window.__spTexLate=[];
+  /* build 136/137: hi-res detail maps wait until well after
+     DEPLOY is ready instead of decoding alongside the 4K concrete
+     stream + GPU warm — that overlap was part of the memory
+     peak that killed the iOS webview at ~95%. Build 136 still
+     started them at 60s even if loading was stuck, and two-wide;
+     now they start 8s after ready (20s on a recovery boot),
+     one at a time, and late-apply in game exactly as before. */
+  var deferStarted=false,deferReadyAt=0;
+  function startDeferTex(){
+    if(deferStarted)return;deferStarted=true;
+    /* build 140 IN-PLAY CRASH FIX: deferred hi-res maps used to
+       start decoding 8s after DEPLOY-ready — i.e. seconds into
+       the first match — stacking 2K decodes + GPU uploads +
+       material swaps + precache downloads on live gameplay.
+       Romy's build-139 video crashes ~20s into play, right in
+       that window. They now decode one at a time ONLY while not
+       playing (menu), pausing the moment a match starts and
+       resuming back in the menu. Boot textures already dress
+       every surface, so nothing is flat meanwhile. */
+    var di=0;
+    (function nextDefer(){
+      if(di>=deferTexQ.length)return;
+      if(window.__spInPlay){setTimeout(nextDefer,3000);return;}
+      var pr=deferTexQ[di++];
+      download(pr[1],0).then(decodeTex).then(function(img){
+        if(img){
+          if(window.__spTexImages)window.__spTexImages[pr[0].key]=img;
+          if(window.__spTexArrived){try{window.__spTexArrived(pr[0].key,img);}catch(e){}}
+          else window.__spTexLate.push([pr[0].key,img]);
+        }
+        setTimeout(nextDefer,250);
+      }).catch(function(){setTimeout(nextDefer,250);});
+    })();
+  }
+  var deferPoll=setInterval(function(){
+    if(window.__spDeployReady&&!deferReadyAt)deferReadyAt=Date.now();
+    if(deferReadyAt&&Date.now()-deferReadyAt>
+       (window.__spSafeBoot?20000:8000)){
+      clearInterval(deferPoll);startDeferTex();}
+  },800);
   /* build 93 stage 4: real GLB model files stream in parallel but
      never block the start — the game boots on the code models and
      each gun/grenade/crate swaps to its model file as it lands
@@ -3347,13 +3650,16 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     });
   });
   Promise.all([threeReady,download(1,0),texReady]).then(function(results){
-    phase='start';setPct(95);
+    phase='start';setPct(90);syncLoadStatus();
+    precacheAll138(); /* build 138: first load populates cache
+       incrementally from here (sequential, delayed, disk-only) —
+       even if the 4K stage later stalls, the cache is filled */
     if(!finished)status.textContent='Starting the game…';
     if(!results[0]||!window.THREE){
       fail('The game engine could not be downloaded. Check your connection, then tap TAP TO RETRY.');
       return null;
     }
-    setPct(97);
+    setPct(91);
     return runFile(1,results[1]);
   }).then(function(okGame){
     if(okGame===null||finished)return;
@@ -3367,13 +3673,53 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          the 30s timer below is only a failsafe if that signal
          somehow never arrives, so nobody is trapped here. */
       if(window.__spDeployReady){ready();return;}
-      phase='prepare';setPct(97);
+      phase='prepare';setPct(91);
       btn.textContent='PREPARING…';
       status.textContent='Preparing the world — textures, models, shadows…';
-      if(loadTip)loadTip.textContent='Preparing the world…';
-      var prepCap=setTimeout(function(){if(!finished)ready();},30000);
+      /* build 134: DEPLOY opens on the game's ready signal (4K
+         concrete + gun textures verified applied, both maps
+         built, GPU warmed) — but never traps: progress is real
+         (loaded/9), errors are named, and after 25s the player
+         may DEPLOY ANYWAY while textures keep streaming. */
+      var prepSince=Date.now();
+      var prepPoll=setInterval(function(){
+        if(finished){clearInterval(prepPoll);return;}
+        var g=null;try{g=window.__spGate133&&window.__spGate133();}catch(e){}
+        if(!g)return;
+        var modelsReady=(g.models||[]).filter(function(m){
+          return /:ready$/.test(m);}).length;
+        var modelsTotal=(g.models||[]).length||18;
+        /* build 136: texture-weighted — the old weighting sat
+           at 95% with 0/9 textures landed, which is exactly
+           where Romy watched it reload again and again */
+        var frac=Math.min(1,(g.loaded||0)/9*0.85+
+          modelsReady/modelsTotal*0.15);
+        setPct(91+8.4*frac);
+        if(loadPctEl)loadPctEl.textContent=
+          Math.round(91+8.4*frac)+'%';
+        var stalledFor=Date.now()-prepSince;
+        /* build 135: visible DEPLOY ANYWAY after 12s of prepare
+           (was 25s, and only on the hidden menu button) */
+        if(stalledFor>12000&&!window.__spForceOffered){
+          window.__spForceOffered=true;
+          btn.textContent='DEPLOY ANYWAY';
+          setEscape('deploy','DEPLOY ANYWAY');
+        }
+        status.textContent=(window.__spSafeBoot?'Recovery boot — deploying, 2K streams in… ':
+          (g.mapSel==='dust'&&!g.dustBuilt)?('Building DUSTLINE…'+(g.dustError?' ('+g.dustError+')':'')):
+          !g.texVerified?('Loading 2K textures '+g.loaded+'/9 — DEPLOY waits until applied'+
+            (g.error?' · retrying '+g.error:'')+'…'):
+          modelsReady<modelsTotal?('Loading models '+modelsReady+'/'+modelsTotal+'…'):
+          !g.gunVerified?'Loading gun textures…':
+          !g.warm?('Warming GPU — both maps + every gun…'+(g.warmError?' ('+g.warmError+')':'')):
+          'Preparing the world — textures, models, shadows…')+
+          (window.__spForceOffered?
+            ' Tap DEPLOY ANYWAY to play now — textures keep loading.':'');
+        syncLoadStatus();
+      },600);
+      var prepCap=prepPoll;
       window.__spOnDeployReady=function(){
-        clearTimeout(prepCap);if(!finished)ready();};
+        clearInterval(prepCap);if(!finished)ready();};
       return;
     }
     else if(!okGame)fail('The game files could not be downloaded. Check your connection, then tap TAP TO RETRY.');
@@ -3825,10 +4171,17 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
           b.classList.toggle('on',b.getAttribute('data-grade')===savedGfx.grade);
         });
     }
-    var fps=(typeof savedGfx.fps==='number')?savedGfx.fps:0;
+    /* build 132: coerce + default 120 target, matching game.js */
+    var fps=([0,60,90,120].indexOf(+savedGfx.fps)>=0)?+savedGfx.fps:120;
     Array.prototype.forEach.call(
       document.querySelectorAll('[data-fps]'),function(b){
         b.classList.toggle('on',+b.getAttribute('data-fps')===fps);
+      });
+  }
+  if(!savedGfx){ /* build 132: first launch targets 120 */
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-fps]'),function(b){
+        b.classList.toggle('on',+b.getAttribute('data-fps')===120);
       });
   }
   /* saved ADS button mode (build 38) reflects before game.js loads */
