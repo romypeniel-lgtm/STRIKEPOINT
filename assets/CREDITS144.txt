@@ -1,0 +1,20 @@
+Build 144 footstep samples (assets/steps144.mp3)
+Real recorded footsteps, trimmed, EQ'd, layered and loudness-matched
+into one sprite (4 takes x sand/grass/gravel/wood/tile/concrete/metal).
+
+- Kenney "Impact Sounds" (footstep_concrete / footstep_grass /
+  footstep_wood / footstep_carpet) by Kenney (www.kenney.nl)
+  https://kenney.nl/assets/impact-sounds
+  Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+- "Fantozzi's Footsteps (Grass/Sand & Stone)" by Fantozzi
+  https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+  Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+- Gravel footsteps by Ali_6868
+  https://freesound.org/people/Ali_6868/packs/21608/
+  Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+- Metal footsteps derived from "fboots on aluminum ladder 01" by Eelke
+  https://freesound.org/people/Eelke/sounds/462598/
+  Licence: CC BY 3.0 http://creativecommons.org/licenses/by/3.0/
