@@ -2262,7 +2262,7 @@ window.__spSave=(function(){
   <div class="lsSub">DESERT TOWN · HD</div>
   <div class="lsBar"><div id="loadFill2"></div></div>
   <div id="loadPct">6%</div>
-  <div id="loadVersion">BUILD 145</div>
+  <div id="loadVersion">BUILD 146</div>
   <div id="loadStatus">Downloading the game…</div>
   <button id="loadEscape" type="button">DEPLOY ANYWAY</button>
 </div></div>
@@ -2419,7 +2419,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 145 · echo cut down — footsteps are almost dry now (recorded boot tails trimmed, room send barely a hint), gun slap-back and indoor reverb are shorter and quieter. Indoor shots still sound indoors, just without the long ring. Headphones recommended.</div>
+      <div id="gyroStatus">build 146 · hit sound — every shot that lands on an enemy now ticks loud and clear over your own gunfire, headshots tick higher with a helmet crack, and a kill confirms with a double tick and thock. Headphones recommended.</div>
     </div>
   </div>
 </div>
@@ -2935,7 +2935,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=1451'; /* build 145 cache-bust (dry echo pass) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=1461'; /* build 146 cache-bust (hit sound) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
@@ -2967,7 +2967,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      keeps its canvas fallback and the game still starts. */
   var FILES=[
     {src:'assets/three.min.js',size:865452,name:'game engine'},
-    {src:'assets/game.js',size:949905,name:'game files'},
+    {src:'assets/game.js',size:950268,name:'game files'},
     {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
     {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
     {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
@@ -3170,7 +3170,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         navigator.storage.persist().catch(function(){});
     }catch(e){}
     var extra=['assets/tex-basis-transcoder.js',
-      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=145',
+      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=146',
       'assets/peerjs.min.js','assets/manifest.webmanifest',
       'assets/icon.webp'];
     /* the 4K pack itself is cached by the stream as it lands;
