@@ -2262,7 +2262,7 @@ window.__spSave=(function(){
   <div class="lsSub">OPERATOR · GUNSMITH · HD</div>
   <div class="lsBar"><div id="loadFill2"></div></div>
   <div id="loadPct">6%</div>
-  <div id="loadVersion">BUILD 153</div>
+  <div id="loadVersion">BUILD 154</div>
   <div id="loadStatus">Downloading the game…</div>
   <button id="loadEscape" type="button">DEPLOY ANYWAY</button>
 </div></div>
@@ -2419,7 +2419,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 153 · FPS 60→28 FIX — the real cost was lights: 7 point lights were evaluated on every pixel (3 site lights + muzzle + world flash + interior bounce + gun fill), even the ones 80m away. Now 4: nearest site light only, muzzle/world flash share one light. Sky dome shades last instead of being overdrawn by buildings, fog/cloud-shadow layers stop shading past 78m, bots behind you are not drawn, wall/ground/post shader taps cut, 8x anisotropy below ULTRA. Same resolution, shadows, post and visuals on every preset — locked presets still never shed, 2K concrete kept.</div>
+      <div id="gyroStatus">build 154 · REAL 3D PROPS/BUILDINGS + NOTHING OUTSIDE THE MAP — inside the playable map only: louvred shutters, terracotta window lintels + sill corbels, door canopies/surrounds/kick plates/hinges, string-course bands, corner quoins, eaves gutters, foundation vents and roof plant (water tanks, satellite dishes, antennas, AC ducts) on every town building; utility poles with crossarms, insulators, transformer cans and sagging wires over MID/A/B, dumpsters, gas-canister cages, cable spools and manholes; DUSTLINE gets shuttered windows with AC boxes, plank doors with ring handles, arch keystones, corridor pilasters and overhead wires. REMOVED everything outside the map: Warzone skyline/highway/jets/searchlights, mesas, distant town, water tower, mountains, acacias, boulders, outside bushes, dunes, cloud sprites and birds — flat empty ground fades to the horizon. All merged statics, no new lights/textures, build-153 FPS fix kept.</div>
     </div>
   </div>
 </div>
@@ -2936,7 +2936,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=1531'; /* build 153 cache-bust (fps 60 to 28 fix) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=1541'; /* build 154 cache-bust (in-map detail, outside removed) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
@@ -2968,7 +2968,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      keeps its canvas fallback and the game still starts. */
   var FILES=[
     {src:'assets/three.min.js',size:865452,name:'game engine'},
-    {src:'assets/game.js',size:992000,name:'game files'},
+    {src:'assets/game.js',size:980173,name:'game files'},
     {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
     {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
     {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
@@ -3172,7 +3172,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         navigator.storage.persist().catch(function(){});
     }catch(e){}
     var extra=['assets/tex-basis-transcoder.js',
-      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=153',
+      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=154',
       'assets/peerjs.min.js','assets/manifest.webmanifest',
       'assets/icon.webp'];
     /* the 4K pack itself is cached by the stream as it lands;
