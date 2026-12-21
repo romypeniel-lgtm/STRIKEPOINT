@@ -1,6 +1,6 @@
 Empires of the Age — credits
 
-3D models (when present under assets/models/):
+3D models (under assets/models/):
 - KayKit Medieval Hexagon Pack and KayKit Character Pack: Adventurers
   by Kay Lousberg (KayKit), CC0 1.0.
 - Quaternius animated animals and cannons, CC0 1.0.

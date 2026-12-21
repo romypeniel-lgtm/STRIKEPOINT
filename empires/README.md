@@ -10,6 +10,8 @@ Play: https://romypeniel-lgtm.github.io/STRIKEPOINT/empires/
 Hosted free on GitHub Pages (in the STRIKEPOINT repository, under `empires/`,
 so STRIKEPOINT itself is untouched). Game code in `index.html`; libraries
 stream separately from `assets/` (PeerJS, three.js) so the page itself stays
-small and assets cache between visits. Real 3D models stream from
-`assets/models/` when present; the game falls back to procedural models
-until they are added.
+small and assets cache between visits. Real 3D models (KayKit/Quaternius CC0, see CREDITS.txt) stream from
+`assets/models/` — buildings/trees as self-contained .gltf, characters/
+animals/cannons as base64 .glb.b64 decoded in the browser. The start
+button waits for them (progress shown); procedural models are only a
+fallback if a file fails to load.

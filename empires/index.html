@@ -2344,7 +2344,7 @@ function loadModels(){
  if(typeof THREE==="undefined"||!THREE.GLTFLoader){MODELS.ready=true;return}
  const loader=new THREE.GLTFLoader();
  const entries=Object.entries(MODEL_FILES);MODELS.total=entries.length;
- entries.forEach(([key,file])=>loader.load("assets/models/"+file,g=>{
+ const onModel=(key)=>(g)=>{
    g.scene.traverse(o=>{
      if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
        if(o.geometry)o.geometry.userData.shared=true;
@@ -2360,14 +2360,24 @@ function loadModels(){
    MODELS.tpl[key]=g.scene;
    if(g.animations&&g.animations.length)MODELS.anim[key]=g.animations;
    modelDone();
- },undefined,()=>modelDone()));
+ };
+ entries.forEach(([key,file])=>{
+   if(file.endsWith(".glb")){
+     /* GitHub Pages copy: binary models stream as base64 text (.glb.b64) */
+     fetch("assets/models/"+file+".b64").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
+       .then(t=>{const bin=atob(t.trim());const buf=new ArrayBuffer(bin.length);
+         const u8=new Uint8Array(buf);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+         loader.parse(buf,"assets/models/",onModel(key),()=>modelDone())})
+       .catch(()=>modelDone());
+   }else loader.load("assets/models/"+file,onModel(key),undefined,()=>modelDone());
+ });
  setTimeout(()=>{if(!MODELS.ready){MODELS.ready=true;
-   if(typeof updateStartBtn==="function")updateStartBtn()}},15000);
+   if(typeof updateStartBtn==="function")updateStartBtn()}},60000);
 }
 function modelDone(){
  MODELS.loaded++;
- if(MODELS.loaded>=MODELS.total&&!MODELS.ready){
-   MODELS.ready=true;
+ if(MODELS.loaded>=MODELS.total&&!MODELS.swapped){
+   MODELS.swapped=true;MODELS.ready=true;
    /* swap any procedural fallbacks already on screen for the real models */
    for(const rec of entMeshes.values()){entGroup.remove(rec.g);disposeGroup(rec.g)}
    entMeshes.clear();ghostKey="";
