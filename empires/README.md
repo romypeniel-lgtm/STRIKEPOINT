@@ -1,8 +1,8 @@
 # Empires of the Age
 
 Age of Empires IV-style browser RTS: procedural random maps, villagers and
-resources, ages and landmarks, Sacred Sites and relics, AI opponent, and
-5-digit room-code multiplayer with mic voice chat (PeerJS/WebRTC).
+resources, ages and landmarks, Sacred Sites and relics, AI opponent (Rusher/Boomer/Turtler/Balanced personalities, up to
+Legendary difficulty), cinematic sky/ambient graphics, and 5-digit room-code multiplayer with mic voice chat (PeerJS/WebRTC).
 Landscape, fullscreen borderless.
 
 Play: https://romypeniel-lgtm.github.io/STRIKEPOINT/empires/

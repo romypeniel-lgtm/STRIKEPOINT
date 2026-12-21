@@ -44,7 +44,8 @@ body.short-land #startBtn{grid-column:1/-1;grid-row:4;padding:10px;margin-top:0;
    so that edge gets the bottom safe-area inset instead. */
 body.forced-land .menuWrap{padding-right:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.forced-land #topbar,body.forced-land #bottombar{padding-right:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#87a8c8;filter:saturate(1.15) contrast(1.06) brightness(1.015)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#87a8c8;filter:saturate(1.22) contrast(1.08) brightness(1.02)}
+#grade{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse 118% 96% at 50% 42%,transparent 58%,rgba(10,18,12,.34) 100%),linear-gradient(180deg,rgba(255,214,140,.10),transparent 34%,transparent 78%,rgba(8,20,14,.16))}
 #ov{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:4}
 #err{position:absolute;top:46px;left:50%;transform:translateX(-50%);z-index:30;display:none;background:rgba(60,10,10,.92);color:#ffd8d0;border:1px solid #c0392b;padding:8px 14px;font-size:13px;font-weight:700;max-width:92%;text-align:center}
 /* ---------- MENU ---------- */
@@ -162,12 +163,12 @@ label.f select,label.f input{width:100%;margin-top:5px;background:#0d141d;color:
      <option value="forest">Black Forest (dense)</option><option value="river">Riverlands</option>
      <option value="mountain">Mountain Clearing</option></select></label>
    <label class="f">Map seed<input id="seed" inputmode="numeric" placeholder="Random"></label>
-   <label class="f">Enemy AI<select id="difficulty"><option value="easy">Easy</option><option value="standard" selected>Standard</option><option value="hard">Hard</option></select></label>
+   <label class="f">Enemy AI<select id="difficulty"><option value="easy">Easy</option><option value="standard" selected>Standard</option><option value="hard">Hard</option><option value="legendary">Legendary</option></select></label>
    <label class="f">Starting age<select id="startAge"><option value="0">I · Dark Age</option><option value="1">II · Feudal Age</option><option value="2">III · Castle Age</option></select></label>
   </div>
   <div class="mapRow" style="margin-top:9px"><canvas id="mapPreview" width="456" height="272"></canvas>
   <div><button class="smallBtn" id="diceBtn">🎲 New random seed</button>
-  <p id="netStatus" style="max-width:420px">Every seed generates a new world: forests, gold, stone, berries, deer, wolves &amp; water. Same seed = same map. Blue = you, red = enemy, gold = Sacred Sites.</p></div></div>
+  <p id="netStatus" style="max-width:420px">Every seed generates a new world: forests, gold, stone, berries, deer, wolves &amp; water. Same seed = same map. Blue = you, red = enemy, gold = Sacred Sites. Every seed rolls a different enemy personality — rusher, boomer, turtler or balanced — and it scouts before it counter-builds you.</p></div></div>
  </div>
 
  <div class="panel"><h2>3 · Play</h2>
@@ -195,6 +196,7 @@ label.f select,label.f input{width:100%;margin-top:5px;background:#0d141d;color:
 
 <div id="game">
  <canvas id="cv"></canvas>
+ <div id="grade"></div>
  <canvas id="ov"></canvas>
  <div id="err"></div>
  <div id="topbar">
@@ -235,6 +237,7 @@ label.f select,label.f input{width:100%;margin-top:5px;background:#0d141d;color:
 "use strict";
 /* ================= CORE DATA ================= */
 const $=id=>document.getElementById(id);
+const escHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const WORLD=2560,TILE=40,GRID=WORLD/TILE; // 64x64
 const AGES=["Dark Age","Feudal Age","Castle Age","Imperial Age"];
 const AGE_COST=[null,{food:350,gold:180},{food:900,gold:500},{food:1700,gold:900}];
@@ -1091,7 +1094,7 @@ function simulate(dt){
  if(removed)G.ents=G.ents.filter(e=>!e._gone);
  // fog + AI
  G.fogT-=dt;if(G.fogT<=0){G.fogT=0.45;updateFog()}
- if(role!=="guest"&&G.players[1]&&soloAI){G.aiT-=dt;if(G.aiT<=0){G.aiT=1;aiTick()}}
+ if(role!=="guest"&&G.players[1]&&soloAI){G.aiT-=dt;if(G.aiT<=0){G.aiT=G.difficulty==="easy"?1.35:G.difficulty==="legendary"?0.55:G.difficulty==="hard"?0.8:1;aiTick()}}
 }
 let soloAI=true;
 function sendToDrop(u){
@@ -1207,185 +1210,519 @@ function isVisible(e){
    return !!(G.stealthReveal&&G.stealthReveal[gy*GRID+gx]);
  return true;
 }
-/* ================= AI ================= */
+/* ================= AI =================
+   A proper RTS brain, not a script: each match the enemy rolls a
+   personality (rusher / boomer / turtler / balanced) from the seed,
+   scouts with its scout, only counter-builds what it has actually
+   seen, balances its economy toward what it is saving for, repairs,
+   expands, stages its army, splits cavalry raids off the main push,
+   retreats losing fights, and all-ins a Wonder or a Sacred Site
+   victory timer instead of feeding units into a lost battle. */
+const AI_PERS=[
+ {id:"rusher",icon:"⚔️",name:"Rusher",vill:0.88,wave:0.72,first:300,def:0.7,expand:1.25,age:1.12},
+ {id:"boomer",icon:"🌾",name:"Boomer",vill:1.28,wave:1.18,first:560,def:1,expand:0.62,age:0.82},
+ {id:"turtler",icon:"🏰",name:"Turtler",vill:1.05,wave:1.3,first:640,def:1.7,expand:1.05,age:0.95},
+ {id:"balanced",icon:"⚖️",name:"Balanced",vill:1,wave:1,first:460,def:1,expand:0.9,age:0.95}];
+function aiPersonality(seed){
+ let h=(seed>>>0)^0x9e3779b9;h=Math.imul(h^h>>>16,2246822519);h^=h>>>13;
+ return AI_PERS[(h>>>0)%AI_PERS.length];
+}
+function aiPower(units){ /* rough fighting strength, for engage / retreat calls */
+ let p=0;for(const u of units){const d=UNITS[u.type];
+   p+=(u.hp*0.55+d.atk*9)*(d.siege?1.25:d.ranged?1.08:1)}return p;
+}
 function aiTick(){
  const o=1,P=G.players[o],diff=G.difficulty;
- const mult=diff==="easy"?0.75:diff==="hard"?1.35:1;
+ const pers=aiPersonality(G.seed||1);
+ const mult=diff==="easy"?0.72:diff==="hard"?1.32:diff==="legendary"?1.55:1;
+ const smart=diff!=="easy"; /* easy plays fair and forgetful */
+ if(!G.ai)G.ai={seen:{cav:0,ranged:0,siege:0,armor:0,total:0,at:-99},
+   stage:null,stageAt:0,waveReadyAt:0,raidAt:0,defendUntil:0,scoutWp:0,
+   lastWavePower:0,homeGuard:[]};
+ const AI=G.ai;
  const my=G.ents.filter(e=>e.owner===o&&!e.dead);
- const vills=my.filter(e=>e.type==="villager"),army=my.filter(e=>e.kind==="unit"&&e.type!=="villager"&&e.type!=="scout"&&e.type!=="monk");
- const tc=my.find(e=>e.type==="tc");if(!tc)return;
- // economy trickle on hard/easy handicap (keeps AI competitive without cheating units)
+ const vills=my.filter(e=>e.type==="villager"&&!e.garrisoned);
+ const army=my.filter(e=>e.kind==="unit"&&e.type!=="villager"&&e.type!=="scout"&&e.type!=="monk"&&!e.garrisoned);
+ const monks=my.filter(e=>e.type==="monk");
+ const tcs=my.filter(e=>e.type==="tc"&&e.built>=1);
+ const tc=tcs[0]||my.find(e=>e.type==="tc");if(!tc)return;
+ const foeAll=G.ents.filter(e=>e.kind==="unit"&&e.owner===0&&e.type!=="villager"&&!e.dead&&!e.garrisoned);
+ const playerTc=G.ents.find(e=>e.owner===0&&e.type==="tc");
+ const toFoe=playerTc?Math.atan2(playerTc.y-tc.y,playerTc.x-tc.x):0;
+ /* economy handicap by difficulty (legendary also thinks faster) */
  if(diff==="hard"){P.res.food+=6;P.res.wood+=5;P.res.gold+=3}
- // villagers flee raiders: run to the TC and garrison if it is close
- const raiders=G.ents.filter(e=>e.kind==="unit"&&e.owner===0&&e.type!=="villager"&&!e.dead);
+ if(diff==="legendary"){P.res.food+=8;P.res.wood+=7;P.res.gold+=4;P.res.stone+=1}
+ /* ---- scouting memory: counter only what has actually been seen ---- */
+ {
+   const eyes=my.filter(e=>e.kind==="unit"||e.kind==="building");
+   let cav=0,ranged=0,siege=0,armor=0,total=0;
+   for(const f of foeAll){
+     let seen=false;
+     for(const e of eyes){const sight=e.type==="scout"?560:e.kind==="building"?430:400;
+       if(d2(e.x,e.y,f.x,f.y)<sight){seen=true;break}}
+     if(!seen)continue;
+     total++;const d=UNITS[f.type];
+     if(d.cav)cav++;if(d.ranged&&!d.siege)ranged++;
+     if(d.siege)siege++;if((d.armor||0)>0)armor++;
+   }
+   if(total>0)AI.seen={cav,ranged,siege,armor,total,at:G.time};
+   else if(G.time-AI.seen.at>110){ /* stale intel fades */
+     AI.seen.cav*=0.6;AI.seen.ranged*=0.6;AI.seen.siege*=0.6;
+     AI.seen.armor*=0.6;AI.seen.total*=0.6;AI.seen.at=G.time-40;
+   }
+ }
+ const seen=AI.seen;
+ /* ---- villagers flee raiders to the nearest shelter, then go back ---- */
+ const wolves=G.ents.filter(e=>e.type==="wolf"&&!e.dead);
+ const raiders=foeAll.concat(wolves);
+ const shelters=my.filter(e=>e.kind==="building"&&e.built>=1&&
+   ["tc","keep","outpost"].includes(e.type));
  for(const v of vills){
-   if(v.garrisoned||v.state==="togarrison")continue;
-   const danger=raiders.some(r=>d2(r.x,r.y,v.x,v.y)<240);
-   if(danger){
-     if(d2(v.x,v.y,tc.x,tc.y)<560)
-       execCmd(o,{a:"order",ids:[v.id],x:tc.x,y:tc.y,targetId:tc.id});
-     else execCmd(o,{a:"order",ids:[v.id],x:tc.x+120,y:tc.y+120});
+   if(v.state==="togarrison")continue;
+   const playerDanger=foeAll.some(r=>d2(r.x,r.y,v.x,v.y)<250);
+   const wolfDanger=wolves.some(r=>d2(r.x,r.y,v.x,v.y)<190);
+   if(playerDanger||wolfDanger){
+     const sh=shelters.slice().sort((a,b)=>d2(a.x,a.y,v.x,v.y)-d2(b.x,b.y,v.x,v.y))[0]||tc;
+     if(d2(v.x,v.y,sh.x,sh.y)<700)
+       execCmd(o,{a:"garrison",ids:[v.id],x:sh.x,y:sh.y});
+     else execCmd(o,{a:"order",ids:[v.id],x:sh.x+110,y:sh.y+110});
      v._fleeing=true;
    }else if(v._fleeing&&v.state==="idle")v._fleeing=false;
  }
- // assign idle villagers
- const want={food:0.42,wood:0.30,gold:0.20,stone:0.08};
- const counts={food:0,wood:0,gold:0,stone:0};
- for(const v of vills){const n=G.byId[v.gatherNode];if(n)counts[n.kind==="building"?"food":n.resType]++}
- for(const v of vills){
-   if(v.state!=="idle"||v._fleeing)continue;
-   let bestRes="food",bestScore=-1;
-   for(const r in want){const score=want[r]*Math.max(vills.length,1)-counts[r];if(score>bestScore){bestScore=score;bestRes=r}}
-   let node=null;
-   if(bestRes==="food"){const farm=my.find(e=>e.type==="farm"&&e.built>=1&&!vills.some(x=>x.gatherNode===e.id));node=farm||nearestNode(tc.x,tc.y,"food",900)}
-   else node=nearestNode(tc.x,tc.y,bestRes,1100);
-   if(node){counts[bestRes]++;execCmd(o,{a:"order",ids:[v.id],x:node.x,y:node.y,targetId:node.id})}
+ /* ungarrison once the coast is clear so the economy restarts */
+ if(G.ents.some(e=>e.garrisoned)){if(!AI.garrSince)AI.garrSince=G.time}
+ else AI.garrSince=0;
+ for(const b of shelters)
+   if(G.ents.some(e=>e.garrisoned===b.id)&&
+      !foeAll.some(r=>d2(r.x,r.y,b.x,b.y)<720)&&
+      (!wolves.some(r=>d2(r.x,r.y,b.x,b.y)<300)||
+       (AI.garrSince&&G.time-AI.garrSince>35)))
+     execCmd(o,{a:"eject",buildingId:b.id});
+ /* ---- repair: keep landmarks / TC / production alive ---- */
+ if(smart){
+   const hurt=my.filter(e=>e.kind==="building"&&e.built>=1&&e.hp<e.maxhp*0.55&&
+     ["tc","landmark","keep","barracks","archery","stable","siege","monastery"].includes(e.type))
+     .sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];
+   if(hurt&&!raiders.some(r=>d2(r.x,r.y,hurt.x,hurt.y)<300)){
+     const fixers=vills.filter(v=>v.state==="idle"||v.state==="gather")
+       .sort((a,b)=>d2(a.x,a.y,hurt.x,hurt.y)-d2(b.x,b.y,hurt.x,hurt.y)).slice(0,2);
+     for(const v of fixers)execCmd(o,{a:"order",ids:[v.id],x:hurt.x,y:hurt.y,targetId:hurt.id});
+   }
  }
- // train villagers
- const villTarget=diff==="easy"?16:diff==="hard"?34:24;
- if(vills.length<villTarget&&tc.queue.length<2)execCmd(o,{a:"train",buildingId:tc.id,unit:"villager"});
- // houses
- if(popCap(o)-popUsed(o)<4&&P.res.wood>=50){
+ /* unfinished buildings always get a builder back (builder died / fled) */
+ const unfinished=my.filter(e=>e.kind==="building"&&e.built<1);
+ for(const b of unfinished){
+   if(b._builtSeen===undefined||b.built>b._builtSeen+0.001){
+     b._builtSeen=b.built;b._builtAt=G.time;
+   }else if(G.time-(b._builtAt||0)>18){
+     b._builtAt=G.time; /* builders stuck: re-path them + send help */
+     for(const v of vills.filter(x=>x.state==="tobuild"&&x.targetId===b.id))
+       execCmd(o,{a:"order",ids:[v.id],x:b.x,y:b.y,targetId:b.id});
+     const help=vills.filter(x=>x.state==="idle"||x.state==="gather")
+       .sort((a,c)=>d2(a.x,a.y,b.x,b.y)-d2(c.x,c.y,b.x,b.y))[0];
+     if(help)execCmd(o,{a:"order",ids:[help.id],x:b.x,y:b.y,targetId:b.id});
+     continue;
+   }
+   if(vills.some(v=>v.state==="tobuild"&&v.targetId===b.id))continue;
+   const v=vills.filter(x=>x.state==="idle"||x.state==="gather")
+     .sort((a,c)=>d2(a.x,a.y,b.x,b.y)-d2(c.x,c.y,b.x,b.y))[0];
+   if(v)execCmd(o,{a:"order",ids:[v.id],x:b.x,y:b.y,targetId:b.id});
+ }
+ const buildCap=diff==="legendary"?3:2;
+ const canStartBuild=unfinished.length<buildCap;
+ /* ---- economy: allocate toward the plan, not a fixed ratio ---- */
+ const ageCost=P.age<3?AGE_COST[P.age+1]:null;
+ const savingForAge=ageCost&&!P.ageUp&&G.time>110*(P.age+1)*pers.age/mult;
+ const want=P.age===0?{food:0.38,wood:0.38,gold:0.16,stone:0.08}:
+   {food:0.40,wood:0.31,gold:0.20,stone:0.09};
+ if(savingForAge){want.food+=0.17;want.gold+=0.08;want.wood-=0.13;want.stone-=0.05}
+ if(P.age>=2){want.gold+=0.06;want.food-=0.03;want.wood-=0.03}
+ if(pers.id==="boomer")want.food+=0.05;
+ if(pers.id==="turtler")want.stone+=0.09;
+ for(const r in want){ /* stop piling up what is already banked */
+   if(P.res[r]>750)want[r]*=0.35;else if(P.res[r]>450)want[r]*=0.65;
+   if(P.res[r]<90)want[r]*=1.5;
+ }
+ const counts={food:0,wood:0,gold:0,stone:0};
+ for(const v of vills){const n=G.byId[v.gatherNode];
+   if(n&&(v.state==="gather"||v.state==="togather"||v.state==="todrop"))
+     counts[n.kind==="building"?"food":n.resType]++}
+ const assignVill=v=>{
+   let bestRes="food",bestScore=-1e9;
+   for(const r in want){const score=want[r]*Math.max(vills.length,1)-counts[r];
+     if(score>bestScore){bestScore=score;bestRes=r}}
+   let node=null;
+   if(bestRes==="food"){
+     node=my.filter(e=>e.type==="farm"&&e.built>=1&&
+       !vills.some(x=>x.gatherNode===e.id&&x.id!==v.id))
+       .sort((a,b)=>d2(a.x,a.y,v.x,v.y)-d2(b.x,b.y,v.x,v.y))[0]||null;
+   }
+   if(!node){
+     let bestScore2=1e18;
+     for(const e of G.ents){
+       if(e.kind!=="node"||e.type==="relic"||e.resType!==bestRes||e.amount<=0)continue;
+       const home=Math.min(...tcs.map(b=>d2(e.x,e.y,b.x,b.y)),d2(e.x,e.y,tc.x,tc.y));
+       if(home>1250)continue;
+       const drop=nearestDrop(o,e.x,e.y,bestRes);
+       let score=d2(v.x,v.y,e.x,e.y)*0.55+home*0.45+
+         (drop?d2(drop.x,drop.y,e.x,e.y)*0.8:500);
+       if(wolves.some(w=>d2(w.x,w.y,e.x,e.y)<300))score+=900;
+       if(score<bestScore2){bestScore2=score;node=e}
+     }
+   }
+   if(node){counts[bestRes]++;
+     execCmd(o,{a:"order",ids:[v.id],x:node.x,y:node.y,targetId:node.id});return true}
+   return false;
+ };
+ for(const v of vills)if(v.state==="idle"&&!v._fleeing)assignVill(v);
+ /* gentle rebalance: one over-assigned gatherer swaps each tick */
+ if(smart&&vills.length>12){
+   for(let tries=0;tries<3;tries++)for(const r in want){
+     if(counts[r]>want[r]*vills.length+3){
+       const v=vills.find(x=>{const n=G.byId[x.gatherNode];
+         return n&&(n.kind==="building"?"food":n.resType)===r&&x.state==="gather"&&x.carry<4});
+       if(v){counts[r]--;assignVill(v)}break;
+     }
+   }
+ }
+ /* market: turn a stockpile into what is actually missing */
+ if(smart&&my.some(e=>e.type==="market"&&e.built>=1)){
+   for(const r of["food","wood","stone"])
+     if(P.res[r]>800&&P.res.gold<350)execCmd(o,{a:"market",sell:r});
+   if(P.res.gold>650&&P.res.food<160)execCmd(o,{a:"market",buy:"food"});
+   if(P.res.gold>650&&P.res.wood<140)execCmd(o,{a:"market",buy:"wood"});
+ }
+ /* train villagers (boomers boom, rushers cut corners) */
+ const villTarget=Math.round((diff==="easy"?16:diff==="hard"?34:diff==="legendary"?40:25)*pers.vill);
+ const totalVills=my.filter(e=>e.type==="villager").length;
+ const pauseVills=savingForAge&&ageCost&&P.res.food<ageCost.food*0.85&&
+   G.time>135*(P.age+1)*pers.age/mult&&
+   totalVills>=(pers.id==="boomer"?38:20);
+ for(const b of tcs)
+   if(!pauseVills&&totalVills<villTarget&&b.queue.length<(P.res.food>320?3:2))
+     execCmd(o,{a:"train",buildingId:b.id,unit:"villager"});
+ /* houses ahead of the cap, scaled to production */
+ if(popCap(o)-popUsed(o)<(smart?9:4)&&P.res.wood>=50&&(canStartBuild||popCap(o)-popUsed(o)<2)){
    const spot=findBuildSpot(o,"house",tc);if(spot)aiBuild(o,"house",spot);
  }
- // build order
- const plan=[["barracks",0],["mill",0],["lumber",0],["mining",0],["archery",1],["stable",1],["blacksmith",1],
-   ["market",1],["monastery",2],["siege",2],["outpost",1],["keep",2],["siege",2],["barracks",2],["archery",2],["stable",2]];
+ /* ---- build order, adapted: defence first if being rushed ---- */
+ const underPressure=raiders.some(r=>d2(r.x,r.y,tc.x,tc.y)<760)||
+   (seen.total>=6&&G.time<480);
+ const plan=[["barracks",0],["mill",0],["lumber",0],["mining",0],
+   ["archery",1],["stable",1],["blacksmith",1],["market",1],
+   ["monastery",2],["siege",2],["outpost",1],["keep",2],["siege",2],
+   ["barracks",2],["archery",2],["stable",2]];
+ if(pers.id==="turtler"||underPressure)plan.splice(4,0,["outpost",1]);
+ if(pers.id==="boomer")plan.splice(4,0,["market",1]);
+ if(P.age>=2&&P.res.wood>520)plan.push(["barracks",2],["archery",2],["stable",2],["siege",2]);
  for(const[type,age]of plan){
    if(P.age<age)continue;
-   const have=my.filter(e=>e.type===type).length,need=plan.filter(p=>p[0]===type).length;
-   if(have<need&&canAfford(o,buildCost(o,type))&&vills.length>7){
-     const spot=findBuildSpot(o,type,tc);if(spot){aiBuild(o,type,spot);break}
+   const have=my.filter(e=>e.type===type).length;
+   const need=plan.filter(p=>p[0]===type).length;
+   const essential=["barracks","archery","stable","lumber","mining","mill"].includes(type);
+   if(have<need&&canStartBuild&&canAfford(o,buildCost(o,type))&&vills.length>7&&
+      (essential||P.res.wood>190||army.length>=10)){
+     /* outposts / keeps face the enemy, economy buildings hug the TC */
+     let spot=null;
+     if(type==="outpost"||type==="keep"){
+       const d=type==="keep"?330:430;
+       const gx=clamp(tc.x+Math.cos(toFoe)*d,110,WORLD-110);
+       const gy=clamp(tc.y+Math.sin(toFoe)*d,110,WORLD-110);
+       spot=findBuildSpot(o,type,{x:gx,y:gy})||findBuildSpot(o,type,tc);
+     }else spot=findBuildSpot(o,type,tc);
+     if(spot){aiBuild(o,type,spot);break}
    }
  }
- // expand: a second Town Center by a fresh gold patch in Castle Age
- if(P.age>=2&&diff!=="easy"&&my.filter(e=>e.type==="tc").length<2&&
-    P.res.wood>=400&&P.res.stone>=100&&vills.length>14){
-   const gold=nearestNode(tc.x,tc.y,"gold",1500);
-   if(gold&&d2(gold.x,gold.y,tc.x,tc.y)>520){
-     const spot={x:clamp(gold.x+(gold.x<WORLD/2?150:-150),120,WORLD-120),
-                 y:clamp(gold.y+(gold.y<WORLD/2?130:-130),120,WORLD-120)};
+ /* drop-off camps where villagers are walking too far */
+ if(smart&&canStartBuild&&P.res.wood>240&&rng()<0.6){
+   for(const v of vills){
+     if(v.state!=="gather")continue;
+     const n=G.byId[v.gatherNode];if(!n||n.kind!=="node")continue;
+     const drop=nearestDrop(o,n.x,n.y,n.resType);
+     if(drop&&d2(drop.x,drop.y,n.x,n.y)>460){
+       const type=n.resType==="wood"?"lumber":n.resType==="food"?"mill":"mining";
+       if(!my.some(e=>e.type===type&&d2(e.x,e.y,n.x,n.y)<380)){
+         const spot=findBuildSpot(o,type,{x:n.x,y:n.y});
+         if(spot&&canAfford(o,buildCost(o,type))){aiBuild(o,type,spot);break}
+       }
+     }
+   }
+ }
+ /* expand: fresh TC on gold (boomers early, legendary takes a third) */
+ const tcWant=diff==="easy"?1:diff==="legendary"&&P.age>=3?3:2;
+ if(P.age>=(pers.id==="boomer"?1:2)&&tcs.length<tcWant&&
+    G.time>420*pers.expand/mult&&P.res.wood>=400&&P.res.stone>=100&&vills.length>14){
+   const gold=nearestNode(tc.x,tc.y,"gold",1700);
+   if(gold&&d2(gold.x,gold.y,tc.x,tc.y)>520&&
+      !tcs.some(b=>d2(b.x,b.y,gold.x,gold.y)<560)){
+     const spot={x:clamp(gold.x+(gold.x<WORLD/2?160:-160),130,WORLD-130),
+                 y:clamp(gold.y+(gold.y<WORLD/2?140:-140),130,WORLD-130)};
      if(placementValid("tc",spot.x,spot.y))aiBuild(o,"tc",spot);
+     else{const s2=findBuildSpot(o,"tc",spot);if(s2)aiBuild(o,"tc",s2)}
    }
  }
- // farms
+ /* farms scale with villagers, near mills / TCs */
  const farms=my.filter(e=>e.type==="farm").length;
- if(farms<Math.min(10,vills.length*0.35)&&P.res.wood>140){
+ if(farms<Math.min(14,vills.length*0.38)&&P.res.wood>160&&canStartBuild){
    const mill=my.find(e=>e.type==="mill"&&e.built>=1)||tc;
    const spot=findBuildSpot(o,"farm",mill);if(spot)aiBuild(o,"farm",spot);
  }
- // age up
- if(P.age<3&&!P.ageUp&&G.time>150*(P.age+1)/mult){
+ /* ---- age up: save for it, pick the landmark that fits the plan ---- */
+ if(P.age<3&&!P.ageUp&&G.time>150*(P.age+1)*pers.age/mult){
    const cost=AGE_COST[P.age+1];
    if(canAfford(o,cost)){
-     const spot=findBuildSpot(o,"landmark",tc);
-     if(spot)execCmd(o,{a:"ageup",choice:rng()<0.5?0:1,x:spot.x,y:spot.y,ids:vills.slice(0,3).map(v=>v.id)});
+     const spot=findBuildSpot(o,"landmark",tc)||
+       findBuildSpot(o,"landmark",{x:clamp(tc.x+Math.cos(toFoe)*620,140,WORLD-140),
+         y:clamp(tc.y+Math.sin(toFoe)*620,140,WORLD-140)})||
+       findBuildSpot(o,"landmark",{x:WORLD/2,y:WORLD/2});
+     const choice=pers.id==="boomer"?1:pers.id==="turtler"&&P.civ==="english"?1:0;
+     if(spot)execCmd(o,{a:"ageup",choice,x:spot.x,y:spot.y,
+       ids:vills.slice(0,3).map(v=>v.id)});
    }
  }
- // techs
- if(my.some(e=>e.type==="blacksmith"&&e.built>=1)&&rng()<0.4){
-   const t=TECHS.find(t=>!P.techs[t.id]&&P.age>=t.age&&canAfford(o,t.cost));
-   if(t&&P.res.gold>250)execCmd(o,{a:"tech",tech:t.id});
+ /* Wonder: a rich late-game AI actually tries to win with it */
+ if(smart&&P.age>=3&&pers.id!=="rusher"&&G.time>1500&&
+    !my.some(e=>e.type==="wonder")&&army.length>=16&&
+    canAfford(o,BUILDS.wonder.cost)&&P.res.food>1500){
+   const spot=findBuildSpot(o,"wonder",tc)||
+     findBuildSpot(o,"wonder",{x:WORLD/2,y:WORLD/2});
+   if(spot)aiBuild(o,"wonder",spot);
  }
- // train army — counter what the player is fielding
- const foe=G.ents.filter(e=>e.kind==="unit"&&e.owner===0&&e.type!=="villager"&&!e.dead);
- const foeCav=foe.filter(e=>UNITS[e.type].cav).length,
-       foeRanged=foe.filter(e=>UNITS[e.type].ranged&&!UNITS[e.type].siege).length,
-       foeSiege=foe.filter(e=>UNITS[e.type].siege).length,
-       foeArmor=foe.filter(e=>(UNITS[e.type].armor||0)>0).length;
- const comp=P.age===0?["spearman"]:P.age===1?["spearman","archer","horseman"]:P.age===2?
-   ["maa","crossbow","knight","spearman","mangonel","ram","monk"]:["maa","handcannon","knight","bombard","springald","monk"];
+ /* techs in priority order, matched to the army being built */
+ if(my.some(e=>e.type==="blacksmith"&&e.built>=1)){
+   const order=seen.armor>4?["rangeAtk","meleeAtk","meleeArm","wheel","elite"]:
+     ["meleeAtk","rangeAtk","meleeArm","wheel","elite"];
+   for(const id of order){
+     const t=TECHS.find(x=>x.id===id);
+     if(t&&!P.techs[t.id]&&P.age>=t.age&&canAfford(o,t.cost)&&
+        (id!=="elite"||P.res.gold>500)){execCmd(o,{a:"tech",tech:id});break}
+   }
+ }
+ /* ---- train army: counter the scouted comp, keep ratios sane ---- */
+ const comp=P.age===0?["spearman"]:P.age===1?["spearman","archer","horseman"]:
+   P.age===2?["maa","crossbow","knight","spearman","mangonel","ram","monk"]:
+   ["maa","handcannon","knight","bombard","springald","monk","spearman"];
+ const nSiege=army.filter(a=>UNITS[a.type].siege).length;
+ const nRanged=army.filter(a=>UNITS[a.type].ranged&&!UNITS[a.type].siege).length;
  const weight=u=>{
-   let w=1;
-   if(u==="spearman")w+=foeCav*0.55;
-   if(u==="horseman"||u==="knight")w+=foeRanged*0.4+foeSiege*0.5;
-   if(u==="crossbow"||u==="handcannon")w+=foeArmor*0.45;
-   if(u==="springald")w+=foeSiege*0.9;
-   if(u==="mangonel")w+=Math.max(0,foe.length-10)*0.08;
-   if(u==="monk")w=my.some(e=>e.type==="monk")?0.15:0.8;
-   if(UNITS[u].siege&&army.filter(a=>UNITS[a.type].siege).length>=3)w*=0.25;
+   let w=1;const d=UNITS[u];
+   if(u==="spearman")w+=seen.cav*0.6;
+   if(u==="horseman"||u==="knight")w+=seen.ranged*0.42+seen.siege*0.55;
+   if(u==="crossbow"||u==="handcannon")w+=seen.armor*0.5;
+   if(u==="springald")w+=seen.siege*1.0;
+   if(u==="mangonel")w+=Math.max(0,seen.total-9)*0.09;
+   if(u==="ram")w+=P.age>=2?0.55:0;
+   if(u==="monk")w=monks.length>=2?0.05:0.85;
+   if(d.siege&&nSiege>=Math.max(2,army.length*0.16))w*=0.12;
+   if(d.ranged&&!d.siege&&nRanged>army.length*0.45)w*=0.3;
+   if(pers.id==="rusher"&&(u==="horseman"||u==="archer"))w*=1.5;
+   if(P.civ==="french"&&u==="knight")w*=1.5;
+   if(P.civ==="english"&&u==="archer")w*=1.4;
+   if(P.civ==="hre"&&u==="maa")w*=1.4;
+   if(P.civ==="mongols"&&UNITS[u].cav)w*=1.4;
    return w;
  };
+ /* staging point in front of the base: new units gather as one army */
+ const stageHome={x:clamp(tc.x+Math.cos(toFoe)*300,90,WORLD-90),
+                  y:clamp(tc.y+Math.sin(toFoe)*300,90,WORLD-90)};
+ const saving=savingForAge&&ageCost&&
+   (P.res.food<ageCost.food*1.15||P.res.gold<ageCost.gold*1.4);
  for(const b of my){
-   if(b.kind!=="building"||b.built<1||b.queue.length>=2)continue;
+   if(b.kind!=="building"||b.built<1||b.queue.length>=(P.res.gold>420?3:2))continue;
    const trains=BUILDS[b.type].trains||[];
    const options=comp.filter(u=>trains.includes(u)&&P.age>=UNITS[u].age);
    if(!options.length)continue;
+   if(smart&&(Math.abs((b.rallyX||0)-stageHome.x)>60||Math.abs((b.rallyY||0)-stageHome.y)>60))
+     execCmd(o,{a:"rally",buildingId:b.id,x:stageHome.x,y:stageHome.y});
    let total=0;for(const u of options)total+=weight(u);
    let roll=rng()*total,pick=options[0];
    for(const u of options){roll-=weight(u);if(roll<=0){pick=u;break}}
-   if(army.length<38*mult)execCmd(o,{a:"train",buildingId:b.id,unit:pick});
+   const ageDue=savingForAge&&G.time>150*(P.age+1)*pers.age/mult;
+   if(saving&&army.length>=6&&(ageDue||rng()<0.8)&&!underPressure)continue;
+   if(army.length<Math.round(40*mult))execCmd(o,{a:"train",buildingId:b.id,unit:pick});
  }
- // monk: capture a sacred site, else fetch a relic
- const monk=my.find(e=>e.type==="monk"&&e.state==="idle");
- if(monk&&G.time>300){
-   if(monk.relic){const mon=my.find(e=>e.type==="monastery"&&e.built>=1);
-     if(mon)execCmd(o,{a:"order",ids:[monk.id],x:mon.x,y:mon.y,targetId:mon.id})}
-   else{
-     const site=(G.sites||[]).find(x=>x.owner!==o);
-     const relic=G.ents.find(e=>e.kind==="node"&&e.type==="relic");
-     if(site&&rng()<0.65)execCmd(o,{a:"order",ids:[monk.id],x:site.x,y:site.y});
-     else if(relic)execCmd(o,{a:"order",ids:[monk.id],x:relic.x,y:relic.y,targetId:relic.id});
+ /* ---- monks: sites, relics, then ride with the army ---- */
+ for(const monk of monks){
+   if(monk.state!=="idle"||G.time<260)continue;
+   if(monk.relic){
+     const mon=my.find(e=>e.type==="monastery"&&e.built>=1);
+     if(mon)execCmd(o,{a:"order",ids:[monk.id],x:mon.x,y:mon.y,targetId:mon.id});
+     continue;
+   }
+   const site=(G.sites||[]).find(x=>x.owner!==o);
+   const relic=G.ents.find(e=>e.kind==="node"&&e.type==="relic");
+   if(site&&rng()<0.7)execCmd(o,{a:"order",ids:[monk.id],x:site.x,y:site.y});
+   else if(relic)execCmd(o,{a:"order",ids:[monk.id],x:relic.x,y:relic.y,targetId:relic.id});
+   else if(army.length>=8){ /* follow the push and heal it */
+     const cx=army.reduce((a,u)=>a+u.x,0)/army.length;
+     const cy=army.reduce((a,u)=>a+u.y,0)/army.length;
+     if(d2(monk.x,monk.y,cx,cy)>260)
+       execCmd(o,{a:"order",ids:[monk.id],x:cx,y:cy});
    }
  }
- // scout roam
+ /* ---- scout: keep mapping the player, flee trouble ---- */
  const scout=my.find(e=>e.type==="scout");
- if(scout&&scout.state==="idle"&&G.time<420)execCmd(o,{a:"order",ids:[scout.id],x:300+rng()*(WORLD-600),y:300+rng()*(WORLD-600)});
- // defend: nearest defenders answer a raid, the rest holds position
- const threat=G.ents.find(e=>e.kind==="unit"&&e.owner===0&&e.type!=="villager"&&d2(e.x,e.y,tc.x,tc.y)<560);
- if(threat&&army.length){
-   const raiderCount=G.ents.filter(e=>e.kind==="unit"&&e.owner===0&&e.type!=="villager"&&d2(e.x,e.y,tc.x,tc.y)<700).length;
-   const defenders=[...army].sort((a,b)=>d2(a.x,a.y,threat.x,threat.y)-d2(b.x,b.y,threat.x,threat.y))
-     .slice(0,Math.max(4,Math.min(army.length,raiderCount+4)));
-   execCmd(o,{a:"order",ids:defenders.map(u=>u.id),x:threat.x,y:threat.y,targetId:threat.id,attackMove:true});
+ if(scout){
+   const danger=raiders.some(r=>d2(r.x,r.y,scout.x,scout.y)<300);
+   if(danger)execCmd(o,{a:"order",ids:[scout.id],x:tc.x,y:tc.y});
+   else if(scout.state==="idle"){
+     const spots=[];
+     if(playerTc)spots.push({x:playerTc.x+((AI.scoutWp%2)?420:-420),y:playerTc.y+((AI.scoutWp%3)-1)*360});
+     for(const s of G.sites||[])spots.push({x:s.x,y:s.y});
+     spots.push({x:WORLD/2,y:WORLD/2},
+       {x:300+rng()*(WORLD-600),y:300+rng()*(WORLD-600)});
+     const wp=spots[AI.scoutWp%spots.length];AI.scoutWp++;
+     execCmd(o,{a:"order",ids:[scout.id],
+       x:clamp(wp.x,90,WORLD-90),y:clamp(wp.y,90,WORLD-90)});
+   }
+ }
+ /* ---- defence: answer raids anywhere, keep a home guard ---- */
+ const threatened=my.filter(e=>e.kind==="building"&&
+   raiders.some(r=>d2(r.x,r.y,e.x,e.y)<560))
+   .sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];
+ const villThreat=vills.find(v=>raiders.some(r=>d2(r.x,r.y,v.x,v.y)<330));
+ if((threatened||villThreat)&&army.length){
+   const anchor=threatened||villThreat;
+   const threat=raiders.slice().sort((a,b)=>
+     d2(a.x,a.y,anchor.x,anchor.y)-d2(b.x,b.y,anchor.x,anchor.y))[0];
+   const raiderCount=raiders.filter(r=>d2(r.x,r.y,anchor.x,anchor.y)<720).length;
+   const wantDef=Math.max(4,Math.min(army.length,
+     Math.round((raiderCount+4)*pers.def)));
+   const defenders=army.slice()
+     .sort((a,b)=>d2(a.x,a.y,threat.x,threat.y)-d2(b.x,b.y,threat.x,threat.y))
+     .slice(0,wantDef);
+   execCmd(o,{a:"order",ids:defenders.map(u=>u.id),x:threat.x,y:threat.y,
+     targetId:threat.id,attackMove:true});
+   AI.defendUntil=G.time+14;AI.stage=null;
    return;
  }
- // retreat a battered army to heal under the TC instead of feeding kills
+ /* wounded expensive units pull out instead of dying for free */
+ if(smart)for(const u of army){
+   if(u.hp<u.maxhp*0.22&&(UNITS[u.type].siege||UNITS[u.type].ranged)&&
+      foeAll.some(r=>d2(r.x,r.y,u.x,u.y)<330)&&d2(u.x,u.y,tc.x,tc.y)>420)
+     execCmd(o,{a:"order",ids:[u.id],x:stageHome.x,y:stageHome.y});
+ }
+ /* ---- retreat a losing fight, regroup under the TC ---- */
  const armyHp=army.reduce((a,u)=>a+u.hp,0),armyMax=army.reduce((a,u)=>a+u.maxhp,0)||1;
- const nearFoe=foe.filter(e=>army.some(u=>d2(u.x,u.y,e.x,e.y)<340)).length;
- if(army.length>=6&&armyHp/armyMax<0.38&&nearFoe>army.length*0.8&&
+ const nearFoe=foeAll.filter(e=>army.some(u=>d2(u.x,u.y,e.x,e.y)<360));
+ const desperate=(G.sacredHold&&G.sacredHold[0]>25)||
+   G.ents.some(e=>e.owner===0&&e.type==="wonder"&&e.built>=1);
+ if(army.length>=6&&!desperate&&nearFoe.length>=4&&
+    aiPower(nearFoe)>aiPower(army)*1.25&&
+    army.some(u=>d2(u.x,u.y,tc.x,tc.y)>460)){
+   execCmd(o,{a:"order",ids:army.map(u=>u.id),x:stageHome.x,y:stageHome.y});
+   AI.waveReadyAt=G.time+45;AI.stage=null;
+   return;
+ }
+ if(army.length>=6&&armyHp/armyMax<0.36&&nearFoe.length>army.length*0.8&&
     army.some(u=>d2(u.x,u.y,tc.x,tc.y)>420)){
    execCmd(o,{a:"order",ids:army.map(u=>u.id),x:tc.x+150,y:tc.y+150});
+   AI.waveReadyAt=G.time+40;AI.stage=null;
    return;
  }
- // attack waves
- const waveSize=diff==="easy"?9:diff==="hard"?15:12;
- if(army.length>=waveSize&&G.time>420/mult){
-   const idle=army.filter(u=>u.state==="idle"||u.state==="move");
-   if(idle.length>=waveSize*0.7){
-     const hasSiege=idle.some(u=>UNITS[u.type].siege);
-     const playerTc=G.ents.find(e=>e.owner===0&&e.type==="tc");
-     let target=null;
-     if(hasSiege||army.length>=waveSize*1.7){
-       target=G.ents.filter(e=>e.owner===0&&(e.type==="tc"||e.type==="landmark"||e.type==="wonder"))
-         .sort((a,b)=>d2(a.x,a.y,tc.x,tc.y)-d2(b.x,b.y,tc.x,tc.y))[0];
-     }else{ /* raid the economy: drop-offs, farms, then villagers */
-       target=G.ents.filter(e=>e.owner===0&&e.kind==="building"&&
-         ["mill","lumber","mining","farm","house"].includes(e.type))
-         .sort((a,b)=>d2(a.x,a.y,tc.x,tc.y)-d2(b.x,b.y,tc.x,tc.y))[0]||playerTc;
-     }
-     /* sometimes contest a Sacred Site instead */
-     const site=(G.sites||[]).find(x=>x.owner===0);
-     if(site&&rng()<0.3&&P.age>=2)
-       execCmd(o,{a:"order",ids:idle.map(u=>u.id),x:site.x,y:site.y,attackMove:true,formation:"box"});
-     else if(target)
-       execCmd(o,{a:"order",ids:idle.map(u=>u.id),x:target.x,y:target.y,attackMove:true,formation:"line"});
+ /* ---- attack: stage, flank, split a cavalry raid, pick a target ---- */
+ const waveSize=Math.max(6,Math.round(
+   (diff==="easy"?9:diff==="hard"?15:diff==="legendary"?18:12)*pers.wave));
+ const firstAt=pers.first/mult;
+ if(army.length<waveSize||G.time<firstAt||G.time<AI.waveReadyAt)return;
+ const idle=army.filter(u=>u.state==="idle"||u.state==="move"||u.state==="attackmove");
+ if(idle.length<waveSize*0.65)return;
+ /* urgent objectives override the normal target list */
+ const playerWonder=G.ents.find(e=>e.owner===0&&e.type==="wonder");
+ const playerSites=(G.sites||[]).filter(x=>x.owner===0);
+ let target=null,urgent=false;
+ if(playerWonder){target=playerWonder;urgent=true}
+ else if(G.sacredHold&&G.sacredHold[0]>20&&playerSites.length){
+   target=playerSites[0];urgent=true;
+ }else{
+   const hasSiege=idle.some(u=>UNITS[u.type].siege);
+   const big=army.length>=waveSize*1.6;
+   const score=e=>{
+     let v={tc:100,landmark:95,wonder:120,keep:38,barracks:55,archery:55,
+       stable:55,siege:60,monastery:50,market:42,blacksmith:40,mill:34,
+       lumber:34,mining:34,farm:22,house:26,outpost:30}[e.type]||30;
+     if(!hasSiege&&(e.type==="tc"||e.type==="landmark"||e.type==="keep"))v-=55;
+     if(e.hp<e.maxhp*0.6)v+=22;               /* finish wounded buildings */
+     v-=d2(e.x,e.y,tc.x,tc.y)/46;             /* nearer is cheaper */
+     if(e.type==="keep"&&!big)v-=30;          /* don't dive a keep */
+     return v;
+   };
+   const cands=G.ents.filter(e=>e.owner===0&&e.kind==="building"&&e.built>=1);
+   if(cands.length)target=cands.slice().sort((a,b)=>score(b)-score(a))[0];
+   if(!target)target=playerTc;
+   /* sometimes contest a Sacred Site instead of a building */
+   const site=(G.sites||[]).find(x=>x.owner===0);
+   if(site&&rng()<0.28&&P.age>=2&&!hasSiege)target=site;
+ }
+ if(!target)return;
+ /* don't suicide into a much bigger defending army (unless desperate) */
+ if(smart&&!urgent&&!desperate){
+   const defendersNear=foeAll.filter(r=>d2(r.x,r.y,target.x,target.y)<620);
+   if(defendersNear.length>=6&&aiPower(defendersNear)>aiPower(idle)*1.35){
+     AI.waveReadyAt=G.time+35; /* build up, try again bigger */
+     return;
    }
  }
+ /* stage on a flank first so the army arrives together, from one side */
+ if(smart&&!urgent&&!AI.stage){
+   const flank=(rng()<0.5?-1:1)*(pers.id==="rusher"?0.35:0.62);
+   const mx=(tc.x+target.x)/2,my2=(tc.y+target.y)/2;
+   const dx=target.x-tc.x,dy=target.y-tc.y,len=Math.hypot(dx,dy)||1;
+   AI.stage={x:clamp(mx-dy/len*len*flank*0.42,90,WORLD-90),
+             y:clamp(my2+dx/len*len*flank*0.42,90,WORLD-90)};
+   AI.stageAt=G.time;
+   execCmd(o,{a:"order",ids:idle.map(u=>u.id),x:AI.stage.x,y:AI.stage.y,
+     attackMove:true,formation:"box"});
+   return;
+ }
+ if(AI.stage){
+   const arrived=idle.filter(u=>d2(u.x,u.y,AI.stage.x,AI.stage.y)<340).length;
+   if(arrived<idle.length*0.62&&G.time-AI.stageAt<26&&!urgent)return;
+   AI.stage=null;
+ }
+ /* cavalry raid splits off to burn the economy while the main body pushes */
+ let main=idle;
+ if(smart&&G.time>=AI.raidAt&&(diff!=="easy")){
+   const cav=idle.filter(u=>UNITS[u.type].cav);
+   const playerVills=G.ents.filter(e=>e.owner===0&&e.type==="villager"&&!e.garrisoned);
+   if(cav.length>=4&&idle.length>=waveSize+4&&playerVills.length){
+     const raid=cav.slice(0,Math.min(6,cav.length-2));
+     const cluster=playerVills.slice().sort((a,b)=>
+       playerVills.filter(v=>d2(v.x,v.y,b.x,b.y)<300).length-
+       playerVills.filter(v=>d2(v.x,v.y,a.x,a.y)<300).length)[0];
+     execCmd(o,{a:"order",ids:raid.map(u=>u.id),x:cluster.x,y:cluster.y,
+       attackMove:true,formation:"line"});
+     main=idle.filter(u=>!raid.includes(u));
+     AI.raidAt=G.time+95;
+   }
+ }
+ execCmd(o,{a:"order",ids:main.map(u=>u.id),x:target.x,y:target.y,
+   attackMove:true,formation:main.some(u=>UNITS[u.type].siege)?"box":"line"});
+ AI.lastWavePower=aiPower(main);
+ AI.waveReadyAt=G.time+(urgent?30:70/mult);
 }
 function findBuildSpot(owner,type,near){
- for(let i=0;i<40;i++){
-   const a=rng()*Math.PI*2,r=190+rng()*260;
-   const x=clamp(near.x+Math.cos(a)*r,90,WORLD-90),y=clamp(near.y+Math.sin(a)*r,90,WORLD-90);
-   if(placementValid(type,x,y))return{x,y};
+ const d=BUILDS[type];
+ for(let i=0;i<64;i++){
+   const a=rng()*Math.PI*2,r=(type==="farm"?130:185)+rng()*(type==="wonder"?420:300);
+   const x=clamp(near.x+Math.cos(a)*r,90,WORLD-90);
+   const y=clamp(near.y+Math.sin(a)*r,90,WORLD-90);
+   if(!placementValid(type,x,y))continue;
+   /* keep a walkable gap from other buildings so units don't jam */
+   const jam=G.ents.some(e=>e.kind==="building"&&e.owner===owner&&
+     Math.abs(e.x-x)<(e.w+d.w)/2+34&&Math.abs(e.y-y)<(e.h+d.h)/2+34);
+   if(!jam||i>44)return{x,y};
  }
  return null;
 }
 function aiBuild(owner,type,spot){
- const vills=G.ents.filter(e=>e.owner===owner&&e.type==="villager"&&e.state!=="tobuild");
+ const vills=G.ents.filter(e=>e.owner===owner&&e.type==="villager"&&
+   e.state!=="tobuild"&&!e.garrisoned);
  if(!vills.length)return;
- vills.sort((a,b)=>d2(a.x,a.y,spot.x,spot.y)-d2(b.x,b.y,spot.x,spot.y));
- execCmd(owner,{a:"build",type,x:spot.x,y:spot.y,ids:[vills[0].id]});
+ vills.sort((a,b)=>((a.state==="idle"?0:1)-(b.state==="idle"?0:1))||
+   d2(a.x,a.y,spot.x,spot.y)-d2(b.x,b.y,spot.x,spot.y));
+ const crew=type==="wonder"||type==="tc"||type==="keep"?vills.slice(0,3):[vills[0]];
+ execCmd(owner,{a:"build",type,x:spot.x,y:spot.y,ids:crew.map(v=>v.id)});
 }
 /* ================= TRUE 3D RENDERING (WebGL / three.js) =================
    The gameplay grid is unchanged; the world is now a real 3D scene:
@@ -1520,7 +1857,7 @@ function mat(c,o){o=o||{};
  const nrm=tex&&tex.userData?tex.userData.normal:undefined;
  if(!MATS[key])MATS[key]=new THREE.MeshStandardMaterial({color:c,map:tex||undefined,
    normalMap:nrm,normalScale:nrm?new THREE.Vector2(0.65,0.65):undefined,
-   roughness:o.r===undefined?0.85:o.r,metalness:o.m||0,envMapIntensity:0.55,
+   roughness:o.r===undefined?0.82:o.r,metalness:o.m||0,envMapIntensity:0.72,
    flatShading:!!o.flat,
    emissive:o.e||0x000000,emissiveIntensity:o.ei||1,
    side:o.ds?THREE.DoubleSide:THREE.FrontSide});
@@ -1617,19 +1954,19 @@ function makeTextures(){
      gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;
      g.beginPath();g.arc(x,y,r,0,7);g.fill()}});
  cloudTex.wrapS=cloudTex.wrapT=THREE.ClampToEdgeWrapping;
- detailTex=canvasTex(512,(g,s)=>{g.fillStyle="#e9e9e2";g.fillRect(0,0,s,s);
+ detailTex=canvasTex(1024,(g,s)=>{g.fillStyle="#e9e9e2";g.fillRect(0,0,s,s);
    for(let i=0;i<150;i++){const v=192+Math.random()*48|0; /* dirt / moss blotches */
      g.fillStyle="rgba("+v+","+(v-8)+","+(v-38)+",.5)";
      g.beginPath();g.ellipse(Math.random()*s,Math.random()*s,16+Math.random()*52,8+Math.random()*22,Math.random()*3,0,7);g.fill()}
-   for(let i=0;i<15000;i++){const v=196+Math.random()*59|0;
+   for(let i=0;i<34000;i++){const v=196+Math.random()*59|0;
      g.fillStyle="rgb("+v+","+v+","+(v-12)+")";
      g.fillRect(Math.random()*s,Math.random()*s,1+Math.random()*3,1+Math.random()*2)}
    g.lineWidth=1.2; /* grass strokes */
-   for(let i=0;i<3400;i++){const x=Math.random()*s,y=Math.random()*s,v=166+Math.random()*74|0;
+   for(let i=0;i<8000;i++){const x=Math.random()*s,y=Math.random()*s,v=166+Math.random()*74|0;
      g.strokeStyle="rgba("+(v-30)+","+v+","+(v-60)+",.55)";
      g.beginPath();g.moveTo(x,y);g.lineTo(x+(Math.random()-0.5)*4,y-4-Math.random()*7);g.stroke()}
    for(let i=0;i<480;i++){g.fillStyle="rgba(108,98,86,.42)";
-     g.fillRect(Math.random()*s,Math.random()*s,3.4,2.2)}},56);
+     g.fillRect(Math.random()*s,Math.random()*s,3.4,2.2)}},74);
  detailNormal=normalTexFrom(detailTex,2.4);detailTex.userData.normal=detailNormal;
  stoneTex=canvasTex(512,(g,s)=>{g.fillStyle="#c9c9c9";g.fillRect(0,0,s,s);
    const bh=s/8,bw=s*0.328;
@@ -1739,12 +2076,13 @@ function applyQuality(){
  if(grassInst)grassInst.visible=quality.tier<3;
  if(foamInst)foamInst.visible=quality.tier<3;
  clouds.forEach((c,i)=>c.visible=quality.tier<3||i%2===0);
+ applyAmbientQuality();
  resize();
 }
 function governQuality(dt){
- quality.emaMs=quality.emaMs*0.94+Math.min(dt*1000,100)*0.06;
+ quality.emaMs=quality.emaMs*0.9+Math.min(dt*1000,300)*0.1;
  quality.fps=Math.round(1000/Math.max(quality.emaMs,1));
- quality.evalT+=dt;
+ quality.evalT+=Math.min(dt,1.5);
  if(quality.evalT<2)return;
  quality.evalT=0;
  const now=performance.now();
@@ -1768,7 +2106,7 @@ function ensure3D(){
  try{
   renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,stencil:false,
     powerPreference:"high-performance"});
-  MAX_ANISO=Math.min(16,renderer.capabilities.getMaxAnisotropy()||4);
+  MAX_ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy()||4);
   try{ /* start at the tier the GPU can actually hold; governor adjusts after */
     const dbg=renderer.getContext().getExtension("WEBGL_debug_renderer_info");
     const gpu=dbg?String(renderer.getContext().getParameter(dbg.UNMASKED_RENDERER_WEBGL)):"";
@@ -1783,7 +2121,7 @@ function ensure3D(){
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate=false; /* draw() flags updates (every 2nd frame on Balanced) */
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.16;
+  renderer.toneMappingExposure=1.24;
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   scene=new THREE.Scene();
   try{ /* image-based light from an outdoor sky (sun + horizon + ground
@@ -1803,7 +2141,7 @@ function ensure3D(){
     envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16),skyMat));
     const pmrem=new THREE.PMREMGenerator(renderer);
     scene.environment=pmrem.fromScene(envScene,0.035,0.1,100).texture;
-    if("environmentIntensity" in scene)scene.environmentIntensity=0.55;
+    if("environmentIntensity" in scene)scene.environmentIntensity=0.72;
     pmrem.dispose();
   }catch(e){
     try{const pmrem=new THREE.PMREMGenerator(renderer);
@@ -1822,20 +2160,21 @@ function ensure3D(){
       g.beginPath();g.ellipse(Math.random()*s,Math.random()*s*0.55,40+Math.random()*90,7+Math.random()*13,0,0,7);g.fill()}});
   /* distance haze only: near enough to soften the horizon hills,
      far enough that it never bleaches the playable map pale */
-  scene.fog=new THREE.Fog(0xc3d4c8,2600,8200);
+  scene.fog=new THREE.Fog(0xc9d8c4,2400,8600);
+  buildSky();
   camera=new THREE.PerspectiveCamera(42,VIEW.w/VIEW.h,8,9500);
-  const hemi=new THREE.HemisphereLight(0xcfe5ff,0x5d7a44,0.82);scene.add(hemi);
-  const bounce=new THREE.DirectionalLight(0xffe2b0,0.42); /* warm ground bounce, no shadow */
+  const hemi=new THREE.HemisphereLight(0xd6ecff,0x66804a,0.98);scene.add(hemi);
+  const bounce=new THREE.DirectionalLight(0xffe2b0,0.55); /* warm ground bounce, no shadow */
   bounce.position.set(600,300,800);scene.add(bounce);
-  const rim=new THREE.DirectionalLight(0xbdd8f2,0.32);
+  const rim=new THREE.DirectionalLight(0xbdd8f2,0.45);
   rim.position.set(700,500,-900);scene.add(rim);
-  sunLight=new THREE.DirectionalLight(0xfff0d0,3.0);
+  sunLight=new THREE.DirectionalLight(0xffe9c2,3.45);
   sunLight.castShadow=true;
   const sm0=[2048,2048,1536,1024][quality.tier];
   sunLight.shadow.mapSize.set(sm0,sm0);
   const sc=sunLight.shadow.camera;
   sc.left=-820;sc.right=820;sc.top=820;sc.bottom=-820;sc.near=100;sc.far=2800;
-  sunLight.shadow.bias=-0.00035;sunLight.shadow.normalBias=1.4;
+  sunLight.shadow.bias=-0.00035;sunLight.shadow.normalBias=1.4;sunLight.shadow.radius=2.2;
   scene.add(sunLight);scene.add(sunLight.target);
   worldGroup=new THREE.Group();scene.add(worldGroup);
   entGroup=new THREE.Group();scene.add(entGroup);
@@ -1854,7 +2193,7 @@ function disposeGroup(g){
 function clearGroup(g){while(g.children.length){const c=g.children[0];g.remove(c);disposeGroup(c)}}
 /* called by genMap once the world data exists */
 function buildTerrainCanvas(){builtForG=null}
-const TILE_COL=["#86b05c","#c9aa69","#678a4e","#1e4d63","#dec48c","#86827a"];
+const TILE_COL=["#7cab4e","#c9a45e","#557f42","#17475e","#e2c98e","#7f7c74"];
 const sstep=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
 /* smooth value noise over world coords, for the land beyond the map */
 function vnoise(x,y,scale){
@@ -1905,8 +2244,8 @@ function tileColorAt(gx,gy,out){
  out.multiplyScalar(v*(1+(G.height?G.height[i]:0)*0.0022));
  if(t===0||t===2){ /* meadow patches: olive / dry / deep green */
    const patch=hash2((gx/5)|0,(gy/5)|0);
-   if(patch>0.72)out.lerp(new THREE.Color("#a8a04e"),0.28);
-   else if(patch<0.24)out.lerp(new THREE.Color("#3d6634"),0.3);
+   if(patch>0.72)out.lerp(new THREE.Color("#b3a24c"),0.36);
+   else if(patch<0.24)out.lerp(new THREE.Color("#35602e"),0.4);
  }
  if(G.height){ /* slope shading: steep faces read as exposed earth/rock */
    const hx=Math.abs((G.height[gy*GRID+clamp(gx+1,0,GRID-1)]||0)-(G.height[gy*GRID+clamp(gx-1,0,GRID-1)]||0));
@@ -1999,6 +2338,139 @@ function refreshTerrainColors(){
    for(const im of touched)if(im.instanceColor)im.instanceColor.needsUpdate=true;
  }
 }
+/* ---------- cinematic sky, cloud shadows & ambient life ----------
+   A shader sky dome with a real sun disc and warm horizon, soft cloud
+   shadows drifting over the battlefield, circling bird flocks and
+   golden pollen drifting near the camera. All cheap, all quality-gated. */
+let skyDome=null,sunGlow=null,cloudShadows=[],birdFlocks=[],pollenPts=null,pollenSeed=[];
+function buildSky(){
+ if(skyDome||!scene)return;
+ const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+  vertexShader:"varying vec3 vDir;void main(){vDir=normalize(position);"+
+    "vec4 mv=modelViewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*mv;}",
+  fragmentShader:"varying vec3 vDir;void main(){"+
+    "vec3 d=normalize(vDir);float h=clamp(d.y,-1.0,1.0);"+
+    "vec3 zen=vec3(0.13,0.34,0.66);"+
+    "vec3 mid=vec3(0.42,0.64,0.86);"+
+    "vec3 hor=vec3(0.86,0.90,0.82);"+
+    "vec3 col=h>0.28?mix(mid,zen,smoothstep(0.28,0.85,h))"+
+    ":mix(hor,mid,smoothstep(-0.02,0.28,h));"+
+    "if(h<0.0)col=mix(hor,vec3(0.36,0.44,0.32),smoothstep(0.0,-0.35,h));"+
+    "vec3 sunDir=normalize(vec3(-0.55,0.62,-0.42));"+
+    "float s=max(dot(d,sunDir),0.0);"+
+    "float s2=s*s,s8=s2*s2*s2*s2;"+
+    "col+=vec3(1.0,0.82,0.52)*s8*s8*0.34;"+              /* warm haze around sun */
+    "float s16=s8*s8;col+=vec3(1.0,0.90,0.66)*s16*s16*s16*s16*1.5;"+ /* inner glow */
+    "col+=vec3(1.0,0.97,0.88)*smoothstep(0.9993,0.9997,s)*2.4;"+ /* disc */
+    "gl_FragColor=vec4(col,1.0);}"});
+ skyDome=new THREE.Mesh(new THREE.SphereGeometry(8600,28,14),skyMat);
+ skyDome.frustumCulled=false;skyDome.renderOrder=-10;
+ scene.add(skyDome);
+ sunGlow=sprite(scene,0xffedb8,2600,0,0,0,0.55);
+ sunGlow.material.fog=false;sunGlow.renderOrder=-9;
+}
+function buildAmbientLife(){
+ cloudShadows=[];birdFlocks=[];pollenPts=null;pollenSeed=[];
+ /* cloud shadows: big soft dark pools sliding over the land */
+ for(let i=0;i<9;i++){
+   const m=new THREE.Mesh(geo("cloudshadow",()=>{
+       const g=new THREE.CircleGeometry(1,26);g.rotateX(-Math.PI/2);return g}),
+     new THREE.MeshBasicMaterial({map:softTex,color:0x14261a,transparent:true,
+       opacity:0.10+hash2(i,71)*0.07,depthWrite:false}));
+   m.material.userData.cloned=true;m.renderOrder=1;m.frustumCulled=false;
+   const sc=430+hash2(i,73)*420;
+   m.scale.set(sc,1,sc*(0.62+hash2(i,79)*0.3));
+   m.position.set((hash2(i,83)-0.5)*4200,26,(hash2(i,89)-0.5)*4200);
+   m.userData.sp=13+hash2(i,97)*11;
+   worldGroup.add(m);cloudShadows.push(m);
+ }
+ /* bird flocks circling high over the map */
+ const wingGeo=geo("birdwing",()=>{
+   const g=new THREE.PlaneGeometry(17,4.6);g.translate(8.5,0,0);return g});
+ const birdMat=mat("#26313d",{ds:true,r:0.9});
+ for(let f=0;f<3;f++){
+   const flock={cx:(hash2(f,101)-0.5)*2400,cz:(hash2(f,103)-0.5)*2400,
+     r:520+hash2(f,107)*620,h:430+hash2(f,109)*190,
+     sp:(0.045+hash2(f,113)*0.03)*(f%2?1:-1),ph:hash2(f,127)*6.28,birds:[]};
+   for(let i=0;i<7;i++){
+     const b=new THREE.Group();
+     const body=M(b,geo("birdbody",()=>new THREE.ConeGeometry(2.1,11,6)),
+       birdMat,0,0,0,{rx:Math.PI/2,cast:false});
+     body.scale.y=1;
+     const wl=M(b,wingGeo,birdMat,0,0.6,0,{cast:false});
+     const wr=M(b,wingGeo,birdMat,0,0.6,0,{cast:false});
+     wr.rotation.y=Math.PI;
+     b.userData={wl,wr,off:i,ph:hash2(f*10+i,131)*6.28};
+     const sc=0.85+hash2(i,137)*0.5;b.scale.set(sc,sc,sc);
+     worldGroup.add(b);flock.birds.push(b);
+   }
+   birdFlocks.push(flock);
+ }
+ /* golden pollen / dust motes drifting in the sunlight near camera */
+ const N=240,pos=new Float32Array(N*3);
+ for(let i=0;i<N;i++){
+   pollenSeed.push({x:hash2(i,139),y:hash2(i,149),z:hash2(i,151),ph:hash2(i,157)*6.28});
+   pos[i*3]=0;pos[i*3+1]=-999;pos[i*3+2]=0;
+ }
+ const pg=new THREE.BufferGeometry();
+ pg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+ pollenPts=new THREE.Points(pg,new THREE.PointsMaterial({size:3.4,map:softTex,
+   color:0xffe6a3,transparent:true,opacity:0.5,depthWrite:false,
+   blending:THREE.AdditiveBlending,sizeAttenuation:true}));
+ pollenPts.material.userData.cloned=true;
+ pollenPts.frustumCulled=false;pollenPts.renderOrder=6;
+ worldGroup.add(pollenPts);
+ applyAmbientQuality();
+}
+function applyAmbientQuality(){
+ const on=quality.tier<3;
+ for(const m of cloudShadows)m.visible=quality.tier<2;
+ for(const f of birdFlocks)for(const b of f.birds)b.visible=on;
+ if(pollenPts)pollenPts.visible=quality.tier<2;
+}
+function updateAmbientLife(t,dt){
+ if(skyDome&&camera){
+   skyDome.position.copy(camera.position);
+   if(sunGlow)sunGlow.position.set(
+     camera.position.x-0.55*7800,camera.position.y+0.62*7800,
+     camera.position.z-0.42*7800);
+ }
+ if(quality.tier>=3)return;
+ for(const m of cloudShadows){
+   m.position.x+=dt*m.userData.sp*AMB();
+   m.position.z+=dt*m.userData.sp*0.32*AMB();
+   if(m.position.x>2700)m.position.x=-2700;
+   if(m.position.z>2700)m.position.z=-2700;
+   const gx=clamp(m.position.x+WORLD/2,0,WORLD),gy=clamp(m.position.z+WORLD/2,0,WORLD);
+   m.position.y=groundZ(gx,gy)+7;
+ }
+ for(const f of birdFlocks){
+   const a=f.ph+t*f.sp*AMB();
+   for(const b of f.birds){
+     const i=b.userData.off;
+     const lag=i*0.055,side=(i%2?1:-1)*Math.ceil(i/2)*30;
+     const ba=a-lag*Math.sign(f.sp);
+     const bx=f.cx+Math.cos(ba)*(f.r+side),bz=f.cz+Math.sin(ba)*(f.r+side);
+     b.position.set(bx,f.h+Math.sin(t*0.7+b.userData.ph)*13,bz);
+     b.rotation.y=-ba+(f.sp>0?0:Math.PI);
+     const flap=Math.sin(t*8.5+b.userData.ph)*0.72*AMB();
+     b.userData.wl.rotation.z=flap;
+     b.userData.wr.rotation.z=-flap;
+   }
+ }
+ if(pollenPts&&quality.tier<2){
+   const pa=pollenPts.geometry.getAttribute("position"),arr=pa.array;
+   const cx=cam.x-WORLD/2,cz=cam.y-WORLD/2,cy=groundZ(cam.x,cam.y);
+   for(let i=0;i<pollenSeed.length;i++){
+     const s=pollenSeed[i];
+     const drift=(t*0.012+s.x)%1;
+     arr[i*3]=cx+(drift-0.5)*1150+Math.sin(t*0.6+s.ph)*26;
+     arr[i*3+1]=cy+16+s.y*130+Math.sin(t*0.9+s.ph*2)*11;
+     arr[i*3+2]=cz+(s.z-0.5)*1150+Math.cos(t*0.5+s.ph)*26;
+   }
+   pa.needsUpdate=true;
+ }
+}
 function buildWorld(){
  ensure3D();if(glFailed)return;
  clearGroup(worldGroup);clearGroup(entGroup);clearGroup(fxGroup);
@@ -2033,8 +2505,8 @@ function buildWorld(){
  tg.setIndex(idx);tg.computeVertexNormals();
  terrainMesh=new THREE.Mesh(tg,new THREE.MeshStandardMaterial({
    vertexColors:true,map:detailTex,normalMap:detailNormal,
-   normalScale:new THREE.Vector2(0.55,0.55),
-   roughness:0.96,metalness:0,envMapIntensity:0.32}));
+   normalScale:new THREE.Vector2(0.85,0.85),
+   roughness:0.94,metalness:0,envMapIntensity:0.42}));
  terrainMesh.receiveShadow=true;
  worldGroup.add(terrainMesh);
  /* --- water surface over the water tiles --- */
@@ -2052,16 +2524,16 @@ function buildWorld(){
    wg.setAttribute("uv",new THREE.Float32BufferAttribute(wu,2));
    wg.setIndex(wi);wg.computeVertexNormals();
    waterMesh=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({map:waterTex,
-     normalMap:waterNormal,normalScale:new THREE.Vector2(0.85,0.85),
-     color:0xcfe8f4,transparent:true,opacity:0.88,
-     roughness:0.13,metalness:0.05,envMapIntensity:1.35,
+     normalMap:waterNormal,normalScale:new THREE.Vector2(1.15,1.15),
+     color:0xbfe0f2,transparent:true,opacity:0.9,
+     roughness:0.07,metalness:0.08,envMapIntensity:1.75,
      emissive:0x0e3a50,emissiveIntensity:0.5}));
    waterMesh.receiveShadow=true;
    worldGroup.add(waterMesh);
    waterMesh2=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({map:waterTex,
      normalMap:waterNormal,normalScale:new THREE.Vector2(0.6,0.6),
-     color:0xe2f4fc,transparent:true,opacity:0.3,depthWrite:false,
-     roughness:0.05,metalness:0.05,envMapIntensity:1.6,
+     color:0xe8f6fd,transparent:true,opacity:0.36,depthWrite:false,
+     roughness:0.03,metalness:0.08,envMapIntensity:2.0,
      emissive:0x144a66,emissiveIntensity:0.45}));
    waterMesh2.position.y=0.9;waterMesh2.renderOrder=1;
    worldGroup.add(waterMesh2);
@@ -2250,14 +2722,15 @@ function buildWorld(){
    hill.scale.z=0.55+hash2(i,17)*0.5;hill.rotation.y=hash2(i,19)*3;
  }
  clouds=[];
- for(let i=0;i<18;i++){
-   const cl=sprite(worldGroup,0xffffff,560+hash2(i,43)*700,
+ for(let i=0;i<26;i++){
+   const cl=sprite(worldGroup,0xffffff,640+hash2(i,43)*820,
      (hash2(i,47)-0.5)*5400,780+hash2(i,53)*340,(hash2(i,59)-0.5)*5400,
      0.5+hash2(i,61)*0.34,cloudTex);
    cl.scale.y*=0.36;clouds.push(cl);
  }
  buildNodeInstances();
  buildGrassAndDecor();
+ buildAmbientLife();
  buildSites();
  refreshFog3D();
 }
@@ -2350,9 +2823,9 @@ function loadModels(){
        if(o.geometry)o.geometry.userData.shared=true;
        if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];
          for(const mm of ms){
-           mm.roughness=clamp(mm.roughness??0.8,0.52,0.92);
+           mm.roughness=clamp(mm.roughness??0.8,0.44,0.9);
            mm.metalness=Math.max(mm.metalness||0,0.06);
-           mm.envMapIntensity=0.72;
+           mm.envMapIntensity=0.88;
            if(mm.map)mm.map.anisotropy=MAX_ANISO;
            if(mm.normalMap)mm.normalMap.anisotropy=MAX_ANISO;
          }}}
@@ -2737,14 +3210,14 @@ function buildGrassAndDecor(){
  for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
    const i=gy*GRID+gx,t=G.terrain[i];
    if(t===3||(G.roads&&G.roads[i]))continue;
-   const n=(t===0||t===2)?3:1;
+   const n=(t===0||t===2)?4:2;
    for(let j=0;j<n;j++){
-     if(hash2(gx*7+j,gy*11)<0.4)continue;
+     if(hash2(gx*7+j,gy*11)<0.30)continue;
      const x=gx*TILE+5+hash2(gx+j*3,gy)*30,y=gy*TILE+5+hash2(gx,gy+j*5)*30;
      grassData.push({x,y,cell:i,s:0.7+hash2(gx*3,gy+j)*0.9,
-       dry:t===1||t===4||t===5,flower:hash2(gx*13,gy*17+j)>0.93});
+       dry:t===1||t===4||t===5,flower:hash2(gx*13,gy*17+j)>0.90});
    }
-   if(hash2(gx*19,gy*23)>0.94&&t!==3){
+   if(hash2(gx*19,gy*23)>0.90&&t!==3){
      const x=gx*TILE+20,y=gy*TILE+20;
      decorData.push({x,y,cell:i,s:0.5+hash2(gx,gy*3)*0.9,rock:hash2(gx*3,gy)>0.45});
    }
@@ -2776,7 +3249,7 @@ function updateGrassAndDecor(){
      const dim=G.visible[g.cell]?1:0.5;
      setInst(grassInst,i,g.x-WORLD/2,groundZ(g.x,g.y)-1,g.y-WORLD/2,
        hash2(g.x,g.y)*3,g.s);
-     grassInst.setColorAt(i,_c.set(g.flower?"#e8d878":g.dry?"#a8a04e":"#4a7a3a")
+     grassInst.setColorAt(i,_c.set(g.flower?["#f2d86b","#f4f0e2","#c98ad8","#e88ab0"][(hash2(g.x*3,g.y*5)*4)|0]:g.dry?"#a8a04e":"#477c36")
        .multiplyScalar(dim*(0.8+hash2(g.y,g.x)*0.45)));i++;
    }
    grassInst.count=i;grassInst.instanceMatrix.needsUpdate=true;
@@ -4102,9 +4575,9 @@ function syncEffects(t){
    const geoP=new THREE.BufferGeometry();
    geoP.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(900*3),3));
    geoP.setAttribute("color",new THREE.Float32BufferAttribute(new Float32Array(900*3),3));
-   particlePts=new THREE.Points(geoP,new THREE.PointsMaterial({size:6.4,
+   particlePts=new THREE.Points(geoP,new THREE.PointsMaterial({size:7.4,
      map:softTex,vertexColors:true,transparent:true,opacity:0.95,
-     depthWrite:false,sizeAttenuation:true}));
+     depthWrite:false,sizeAttenuation:true,blending:THREE.AdditiveBlending}));
    particlePts.frustumCulled=false;particlePts.renderOrder=5;
    fxGroup.add(particlePts);
  }
@@ -4223,6 +4696,7 @@ function draw(){
  if(waterNormal){waterNormal.offset.x=(-t*0.011*AMB())%1;waterNormal.offset.y=(t*0.017*AMB())%1}
  if(waterMesh2)waterMesh2.position.y=0.9+Math.sin(t*1.7)*0.55*AMB();
  if(foamInst)foamInst.material.opacity=0.24+0.13*Math.sin(t*2.1)*AMB();
+ updateAmbientLife(t,dt);
  for(const cl of clouds){
    cl.position.x+=dt*9*AMB();
    if(cl.position.x>2900)cl.position.x=-2900;
@@ -4349,15 +4823,15 @@ function refreshActions(force){
    const e=first;
    const name=e.kind==="building"?(e.lmName||BUILDS[e.type].name):e.kind==="node"?(e.type[0].toUpperCase()+e.type.slice(1)):UNITS[e.type].name;
    let desc="";
-   if(e.kind==="unit"){const d=UNITS[e.type];desc="⚔️ "+d.atk+(d.range>40?" · range "+d.range:"")+" · "+e.state+
-     (e.carry>0?" · carrying "+Math.floor(e.carry)+" "+e.carryType:"")}
+   if(e.kind==="unit"){const d=UNITS[e.type];desc="⚔️ "+d.atk+(d.range>40?" · range "+d.range:"")+" · "+escHtml(e.state)+
+     (e.carry>0?" · carrying "+Math.floor(e.carry)+" "+escHtml(e.carryType):"")}
    else if(e.kind==="building")desc=e.built<1?"Under construction "+Math.round(e.built*100)+"% — send villagers":
      e.type==="tc"?"Trains villagers · drop-off for all resources":
      e.type==="house"?"+"+BUILDS.house.popCap+" population":
      e.lmName?"Landmark of your civilization":
      e.type==="wonder"?"Defend it — victory in 5:00 from completion":"";
    else desc=Math.floor(e.amount)+" "+e.resType+" remaining";
-   info.innerHTML="<h3>"+(e.kind==="building"?BUILDS[e.type].icon:e.kind==="unit"?UNITS[e.type].icon:"🌲")+" "+name+"</h3>"+
+   info.innerHTML="<h3>"+(e.kind==="building"?BUILDS[e.type].icon:e.kind==="unit"?UNITS[e.type].icon:"🌲")+" "+escHtml(name)+"</h3>"+
      '<div class="hpbar"><div style="width:'+clamp(e.hp/e.maxhp*100,0,100)+'%"></div></div>'+
      "<p>❤️ "+Math.ceil(e.hp)+" / "+Math.round(e.maxhp)+"<br>"+desc+
      (e.queue&&e.queue.length?"<br>Training: "+e.queue.map((q,qi)=>UNITS[q.type].icon+(qi===0?" "+Math.round((1-q.t/q.total)*100)+"%":"")).join(" "):"")+"</p>";
@@ -4930,7 +5404,13 @@ function applySnapshot(s){
  G.time=s.time;if(s.sites)G.sites=s.sites;if(s.sacredHold)G.sacredHold=s.sacredHold;if(s.alert)G.alert=s.alert;
  G.players=s.players.map(p=>Object.assign(newPlayer(p.civ,p.age),p));
  const seen=new Set();
+ const LM_NAMES=new Set(LANDMARKS.flat().map(l=>l.name));
+ const LM_ICONS=new Set(LANDMARKS.flat().map(l=>l.icon));
+ const LM_BONUS=new Set(["council","abbey","cavalry","trade","speed","meinwerk","aachen"]);
  for(const se of s.ents){
+   if(se.lmName&&!LM_NAMES.has(se.lmName))se.lmName=null;
+   if(se.lmIcon&&!LM_ICONS.has(se.lmIcon))se.lmIcon=null;
+   if(se.lmBonus&&!LM_BONUS.has(se.lmBonus))se.lmBonus=null;
    seen.add(se.id);
    let e=G.byId[se.id];
    if(!e){e=Object.assign({},se);e._fx=se.x;e._fy=se.y;e._tx=se.x;e._ty=se.y;
@@ -5021,7 +5501,8 @@ function beginGame(cfg,owner){
  cam.z=VIEW.w<900?1.12:1.22;
  $("endScreen").style.display="none";
  goFullscreen();
- toast("🏰 "+CIVS.find(c=>c.id===cfg.civs[myOwner]).name+" · seed "+cfg.seed+(VIEW.rot?" — ↻ turn phone sideways, landscape locked":" — gather, build, advance ages!"));
+ const persNote=role==="solo"?" · Enemy: "+aiPersonality(cfg.seed).icon+" "+aiPersonality(cfg.seed).name+" AI ("+cfg.difficulty+")":"";
+ toast("🏰 "+CIVS.find(c=>c.id===cfg.civs[myOwner]).name+" · seed "+cfg.seed+persNote+(VIEW.rot?" — ↻ turn phone sideways, landscape locked":" — gather, build, advance ages!"));
  sfx("horn");startAmbience();
  refreshHUD();
 }
@@ -5033,7 +5514,7 @@ function loop(now){
  requestAnimationFrame(loop);
  let rawDt=(now-lastT)/1000;
  let dt=Math.min(rawDt,0.1);lastT=now;
- if(G&&$("game").style.display==="block")governQuality(Math.min(rawDt,0.25));
+ if(G&&$("game").style.display==="block")governQuality(rawDt);
  if(!G||$("game").style.display!=="block")return;
  // camera keys + edge pan, relative to the 3D camera yaw
  const pan=660*dt/cam.z;
