@@ -25,11 +25,13 @@ self.onmessage = function (e) {
     ktx = new mod.KTX2File(new Uint8Array(d.buf));
     if (!ktx.isValid() || !ktx.isETC1S()) throw new Error('ktx2-invalid');
     var w = ktx.getWidth(), h = ktx.getHeight(), levels = ktx.getLevels();
-    if (w !== 4096 || h !== 4096)
+    if (!((w === 2048 || w === 1024) && w === h))
       throw new Error('ktx2-size-' + w + 'x' + h);
     if (!ktx.startTranscoding()) throw new Error('transcode-start');
-    /* build 139: game sends startMip 1 — all nine maps upload
-       at 2048 (2K crash fix; source files stay 4096 mip chains) */
+    /* build 155: files ship only the used mips (2048 diffuse/
+       normal, 1024 roughness), so startMip is 0 and the pack
+       downloads 5.7MB instead of 26MB of 4096 chains whose top
+       mips were always discarded. GPU output is identical. */
     var startMip = Math.min(levels - 1, Math.max(0, d.startMip | 0));
     var mips = [], gpu = 0, transfer = [];
     for (var mip = startMip; mip < levels; mip++) {
