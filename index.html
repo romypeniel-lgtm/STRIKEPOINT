@@ -2262,7 +2262,7 @@ window.__spSave=(function(){
   <div class="lsSub">OPERATOR · GUNSMITH · HD</div>
   <div class="lsBar"><div id="loadFill2"></div></div>
   <div id="loadPct">6%</div>
-  <div id="loadVersion">BUILD 151</div>
+  <div id="loadVersion">BUILD 153</div>
   <div id="loadStatus">Downloading the game…</div>
   <button id="loadEscape" type="button">DEPLOY ANYWAY</button>
 </div></div>
@@ -2419,7 +2419,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="loadoutBtn">LOADOUT</button><button class="ghostBtn" id="charBtn">CHARACTER · DUMMY</button></div>
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
-      <div id="gyroStatus">build 151 · FRAME-DROP FIX — character posing rewritten allocation-free (the 149/150 rig was creating ~60 throwaway objects per bot per frame and re-walking every kit mesh 3x per bot: the GC hitches), far/behind bots pose at 1/2–1/3 rate with near bots and scoped targets still full rate, settled corpses stop re-posing, and ADAPTIVE sheds sooner in a deep sag. Same visuals, same character fixes as 150.</div>
+      <div id="gyroStatus">build 153 · FPS 60→28 FIX — the real cost was lights: 7 point lights were evaluated on every pixel (3 site lights + muzzle + world flash + interior bounce + gun fill), even the ones 80m away. Now 4: nearest site light only, muzzle/world flash share one light. Sky dome shades last instead of being overdrawn by buildings, fog/cloud-shadow layers stop shading past 78m, bots behind you are not drawn, wall/ground/post shader taps cut, 8x anisotropy below ULTRA. Same resolution, shadows, post and visuals on every preset — locked presets still never shed, 2K concrete kept.</div>
     </div>
   </div>
 </div>
@@ -2936,7 +2936,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=1511'; /* build 151 cache-bust (frame-drop fix) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=1531'; /* build 153 cache-bust (fps 60 to 28 fix) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
@@ -2968,7 +2968,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      keeps its canvas fallback and the game still starts. */
   var FILES=[
     {src:'assets/three.min.js',size:865452,name:'game engine'},
-    {src:'assets/game.js',size:990637,name:'game files'},
+    {src:'assets/game.js',size:992000,name:'game files'},
     {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
     {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
     {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
@@ -3172,7 +3172,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         navigator.storage.persist().catch(function(){});
     }catch(e){}
     var extra=['assets/tex-basis-transcoder.js',
-      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=151',
+      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=153',
       'assets/peerjs.min.js','assets/manifest.webmanifest',
       'assets/icon.webp'];
     /* the 4K pack itself is cached by the stream as it lands;
