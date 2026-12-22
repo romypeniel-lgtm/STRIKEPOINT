@@ -20,6 +20,18 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
+Latest update: Manor Lords village visuals with procedural PBR materials,
+weathering and distance LOD, plus a Graphics settings sheet (menu and HUD,
+saved on device). Optional Life Mode (Off/Light/Full) — people are born,
+grow up, form families, work jobs, age, retire and die — and all 16
+village systems in 3 stages (Village core: supply chains, farming/livestock,
+housing, taxes/treasury, logistics; People: health, education,
+religion/festivals, crime/law, army life; World: disasters, wildlife,
+dynamic trade, diplomacy, maintenance/decay, village politics), with a
+Village overview sheet. Play Alone auto-selects Full life + All 16; normal
+RTS defaults to Light + Stage 1. Animal/winter textures, HUD overlaps,
+camera clipping and performance were fixed in the same update.
+
 Play: https://romypeniel-lgtm.github.io/STRIKEPOINT/empires/
 
 Hosted free on GitHub Pages (in the STRIKEPOINT repository, under `empires/`,
