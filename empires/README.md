@@ -32,6 +32,15 @@ Village overview sheet. Play Alone auto-selects Full life + All 16; normal
 RTS defaults to Light + Stage 1. Animal/winter textures, HUD overlaps,
 camera clipping and performance were fixed in the same update.
 
+Cloud sync: the ☁️ Cloud panel (by the save slots) syncs save slots,
+autosave, the custom editor map and graphics settings across devices via
+Supabase. Create a sync code on one device, enter the same code on another;
+saves upload automatically after saving and are checked on menu open, with
+Sync now, conflict choice with a local backup, and an offline queue. The
+payload is gzip-compressed and AES-GCM-encrypted with a key derived from the
+sync code; the code itself is never stored server-side (the row id is its
+SHA-256 hash).
+
 Play: https://romypeniel-lgtm.github.io/STRIKEPOINT/empires/
 
 Hosted free on GitHub Pages (in the STRIKEPOINT repository, under `empires/`,

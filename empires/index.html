@@ -378,6 +378,48 @@ body.hud-compact #selInfo p{max-height:none}
 #codeCard h3{margin:0 0 8px;font-family:Georgia,serif;color:#ffe9a8}
 #codeText{width:100%;height:110px;background:#102e2a;color:#fff;border:1px solid #556;border-radius:8px;padding:9px;font-size:11px;word-break:break-all}
 #codeCard .saveRow{justify-content:flex-end}
+/* ===== cloud sync (Supabase) panel ===== */
+#cloudWrap{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;background:rgba(4,8,13,.78);padding:10px}
+#cloudWrap.open{display:flex}
+#cloudCard{width:min(96%,780px);max-height:96%;overflow-y:auto;background:linear-gradient(180deg,rgba(15,45,42,.98),rgba(9,30,28,.98));border:1px solid rgba(201,164,76,.85);border-radius:14px;padding:12px 14px;color:#e8e0c8;box-shadow:0 22px 60px rgba(0,0,0,.7)}
+#cloudHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#cloudHead h3{margin:0;font-family:Georgia,serif;color:#ffe9a8;font-size:18px}
+#cloudHead .sp{flex:1}
+#cloudHead .smallBtn{padding:7px 12px;min-height:36px;font-size:12.5px}
+#cloudStatusPill{font-size:11px;font-weight:900;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:#17403a;border:1px solid #5a7a6e;color:#d8e6cc;white-space:nowrap}
+#cloudStatusPill.ok{background:#1d5c38;border-color:#57b87a;color:#dff5e2}
+#cloudStatusPill.warn{background:#7a5a12;border-color:#e8c15a;color:#ffe9a8}
+#cloudStatusPill.bad{background:#6e2318;border-color:#d97a5a;color:#ffe2d8}
+#cloudBanner{margin-top:9px;background:rgba(122,90,18,.28);border:1px solid rgba(232,193,90,.7);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;color:#ffe9a8}
+.cloudGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:640px){body:not(.forced-land) .cloudGrid{grid-template-columns:1fr}}
+.cloudBox{background:rgba(8,26,23,.55);border:1px solid rgba(201,164,76,.4);border-radius:11px;padding:10px;min-width:0}
+.cloudBox h4{margin:0 0 7px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#f3d98b}
+.cloudBtnRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.cloudBtnRow .smallBtn{padding:8px 12px;min-height:38px;font-size:12.5px}
+.cloudBtnRow .smallBtn:disabled{opacity:.45;cursor:default}
+#cloudCodeText{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15.5px;font-weight:800;letter-spacing:.05em;background:#102e2a;border:1px solid #556;border-radius:9px;padding:9px 8px;color:#ffe9a8;word-break:break-all;text-align:center}
+.cloudWarn{font-size:11.5px;color:#f0c9a8;line-height:1.4;margin:7px 0 0}
+.cloudNote{font-size:12px;color:#cfe0d2;line-height:1.45;margin:6px 0 0}
+#cloudStatusMsg{font-weight:700;color:#f4ecd4}
+#cloudEnterInput,#cloudDeviceInput{width:100%;background:#102e2a;color:#fff;border:1px solid #556;border-radius:8px;padding:9px 10px;font-size:14px;font-weight:700}
+#cloudEnterInput{font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.04em;font-size:12.5px}
+.cloudLab{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#cbbd8f;margin:9px 0 4px}
+.cloudLab:first-child{margin-top:0}
+#cloudConflictBox{margin-top:10px;background:rgba(110,35,24,.35);border:1px solid rgba(217,122,90,.8);border-radius:11px;padding:10px}
+#cloudConflictBox b{color:#ffd8c8}
+#cloudSetupBody{margin-top:8px}
+#cloudSetupBody ol{margin:6px 0;padding-left:20px;font-size:12.5px;line-height:1.55;color:#e8e0c8}
+#cloudSql{background:#0a1f1c;border:1px solid #3d5a50;border-radius:9px;padding:9px 10px;font-size:11px;line-height:1.45;overflow:auto;white-space:pre;color:#d8f0dc;max-height:190px;margin:8px 0 0}
+body.short-land #cloudCard{padding:9px 11px}
+body.short-land #cloudHead h3{font-size:15px}
+body.short-land #cloudBanner{font-size:11px;padding:6px 8px;margin-top:6px}
+body.short-land .cloudGrid{gap:7px;margin-top:7px}
+body.short-land .cloudBox{padding:8px}
+body.short-land #cloudCodeText{font-size:12.5px;padding:7px 5px}
+body.short-land .cloudBtnRow .smallBtn{min-height:32px;padding:6px 10px;font-size:11.5px}
+body.short-land #cloudEnterInput,body.short-land #cloudDeviceInput{padding:7px 9px}
+
 body.short-land .saveRow{margin-top:5px}
 body.short-land .saveRow .smallBtn{min-height:30px;padding:5px 8px;font-size:11px}
 body.short-land #customMapStatus{display:none}
@@ -424,7 +466,7 @@ body.short-land .civs{gap:4px}
 #pickKeys button.done{background:linear-gradient(180deg,#e8c15a,#a87c1e);color:#241a02;border:0}
 .civ .short{display:none}
 /* editor + code modals rotate with the landscape frame too */
-body.forced-land #editorWrap,body.forced-land #codeWrap{inset:auto;left:50%;top:50%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}
+body.forced-land #editorWrap,body.forced-land #codeWrap,body.forced-land #cloudWrap{inset:auto;left:50%;top:50%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}
 #editorCard{width:min(97%,1040px);height:min(96%,680px)}
 #codeCard{width:min(94%,560px)}
 /* ===== one clean landscape phone screen: civs | map | play, then START ===== */
@@ -661,9 +703,10 @@ body.short-land #gfxClose{min-height:32px;padding:5px;font-size:13px;margin-top:
   </div>
   <div class="saveRow"><span class="saveLab">💾 Save / resume</span>
    <span id="saveSlots"></span>
-   <button class="smallBtn" id="importSaveBtn" title="Import save code">Import</button></div>
+   <button class="smallBtn" id="importSaveBtn" title="Import save code">Import</button>
+   <button class="smallBtn" id="cloudBtn" title="Cloud sync (Supabase)">☁️ Cloud</button></div>
   <div class="help" style="margin-top:9px">
-   <b>✨ New:</b> 🐴 <b>animal texture fix</b> (real coat/mane/eye/hoof colours, winter snow only as dusting) · ❄️ winter trees/terrain de-washed · 🧑‍🤝‍🧑 <b>Life Mode</b> (families, jobs, routines, ageing) · 🏡 <b>all 16 village systems</b> in 3 stages (supply, health, education, crime, army life, disasters, wildlife, trade, diplomacy, maintenance, politics) ·  🎨 <b>PBR visuals + all 14</b> (weathered colour/normal/roughness/AO materials with distance LOD, GI bounce + contact grounding, volumetric clouds &amp; light shafts, terrain micro-detail, grass that bends around feet/horses/carts, leaf translucency, planar water reflections + refraction foam, wet-weather roofs/mud/drips, cloth banners/laundry/sails, detailed faces/hair/hands/armour scratches/cloth weave, foot-planting on slopes, distant villages &amp; church towers, temporal AA + sharpening, HDR sky — honest approximations, quality-gated for FPS/heat) · ⚙️ <b>Graphics settings</b> (menu + ▾ HUD: preset, shadows, reflections, grass, effects, image, detail/LOD, FPS cap — saved on this device, applied instantly) · 🗺️ <b>2.5D map editor</b> (isometric cliffs, water depth, brush footprint, pan/zoom + live 3D preview) · 🎨 <b>all 12 visual upgrades</b> (terrain blending, water foam/reflections, forest leaves, civ/age building detail, unit faces/armour/trails, battle dust/sparks, destruction &amp; forest fire, god rays + night torches, village chickens/laundry, road wear/puddles, tilt-shift + photo mode, painted minimap) · 🏰 <b>Manor Lords village</b> (muted earth palette, timber-frame thatch/shingle houses on stone bases, long irregular burgage plots with sheds &amp; gardens, curved worn roads with grassy centres, farm strips that plough/sow/grow/harvest by season, meadow &amp; forest-floor detail, mill wheels/reeds/wooden bridges, lived-in props, seasonal mud/frost/snow roofs/blossom, morning mist &amp; golden-hour light, lower cinematic camera, varied militia in ranked formations, staged construction) · 🌊 <b>smoother movement</b> (acceleration, weighted turns, gait matched to ground speed) · 💾 <b>Save &amp; resume</b> (3 slots + autosave, export/import codes) · 🗺️ <b>Map Editor</b> with shareable map codes · 🌸☀️🍂❄️ <b>all seasons</b>, rain/storm/snow + 🌅 day/night · ⭐ <b>Hero</b> with War Cry (Castle Age, Town Center/Keep) · 🐴 <b>Trade Carts</b> (Market → Trade Posts) + tribute/diplomacy · 🧱 stronger walls, <b>Stone Gate</b>, tower/keep upgrades · 🔥 <b>Fire Ship</b>, 🏴‍☠️ <b>Boarding Ship</b> (captures ships), 🛠️ <b>Repair Ship</b> · 🚀 <b>120 FPS mode</b> + 🧊 heat saver · 🎵 music, unit voices &amp; richer battle sound.<br>
+   <b>✨ New:</b> ☁️ <b>Cloud sync</b> (Supabase connected &amp; tested — tap ☁️ Cloud by the save slots and create your sync code) · 🐴 <b>animal texture fix</b> (real coat/mane/eye/hoof colours, winter snow only as dusting) · ❄️ winter trees/terrain de-washed · 🧑‍🤝‍🧑 <b>Life Mode</b> (families, jobs, routines, ageing) · 🏡 <b>all 16 village systems</b> in 3 stages (supply, health, education, crime, army life, disasters, wildlife, trade, diplomacy, maintenance, politics) ·  🎨 <b>PBR visuals + all 14</b> (weathered colour/normal/roughness/AO materials with distance LOD, GI bounce + contact grounding, volumetric clouds &amp; light shafts, terrain micro-detail, grass that bends around feet/horses/carts, leaf translucency, planar water reflections + refraction foam, wet-weather roofs/mud/drips, cloth banners/laundry/sails, detailed faces/hair/hands/armour scratches/cloth weave, foot-planting on slopes, distant villages &amp; church towers, temporal AA + sharpening, HDR sky — honest approximations, quality-gated for FPS/heat) · ⚙️ <b>Graphics settings</b> (menu + ▾ HUD: preset, shadows, reflections, grass, effects, image, detail/LOD, FPS cap — saved on this device, applied instantly) · 🗺️ <b>2.5D map editor</b> (isometric cliffs, water depth, brush footprint, pan/zoom + live 3D preview) · 🎨 <b>all 12 visual upgrades</b> (terrain blending, water foam/reflections, forest leaves, civ/age building detail, unit faces/armour/trails, battle dust/sparks, destruction &amp; forest fire, god rays + night torches, village chickens/laundry, road wear/puddles, tilt-shift + photo mode, painted minimap) · 🏰 <b>Manor Lords village</b> (muted earth palette, timber-frame thatch/shingle houses on stone bases, long irregular burgage plots with sheds &amp; gardens, curved worn roads with grassy centres, farm strips that plough/sow/grow/harvest by season, meadow &amp; forest-floor detail, mill wheels/reeds/wooden bridges, lived-in props, seasonal mud/frost/snow roofs/blossom, morning mist &amp; golden-hour light, lower cinematic camera, varied militia in ranked formations, staged construction) · 🌊 <b>smoother movement</b> (acceleration, weighted turns, gait matched to ground speed) · 💾 <b>Save &amp; resume</b> (3 slots + autosave, export/import codes) · 🗺️ <b>Map Editor</b> with shareable map codes · 🌸☀️🍂❄️ <b>all seasons</b>, rain/storm/snow + 🌅 day/night · ⭐ <b>Hero</b> with War Cry (Castle Age, Town Center/Keep) · 🐴 <b>Trade Carts</b> (Market → Trade Posts) + tribute/diplomacy · 🧱 stronger walls, <b>Stone Gate</b>, tower/keep upgrades · 🔥 <b>Fire Ship</b>, 🏴‍☠️ <b>Boarding Ship</b> (captures ships), 🛠️ <b>Repair Ship</b> · 🚀 <b>120 FPS mode</b> + 🧊 heat saver · 🎵 music, unit voices &amp; richer battle sound.<br>
    <b>🕹️ Control a character:</b> tap <b>🕹️ Control</b> (or zoom into TPP) — <b>left joystick / WASD</b> walks, rides or sails the character yourself, <b>⚔️ button / Space</b> attacks (villagers gather, monks heal, boats fish), <b>🏃 / Shift</b> sprints, <b>◀ ▶</b> switch character, drag to look around.<br>
    <b>🌊 River:</b> every map now has a river line from coast to coast with sandy banks, fish and two wooden bridges — armies cross the bridges, ships sail the river until a bridge blocks them, and the centre Sacred Site sits on its island in the stream.<br>
    <b>Desktop:</b> left-drag box-select · right-click move / gather / attack · <b>Shift+right-click</b> queue orders · WASD or edge pan · wheel zoom — <b>keep zooming in past max: RTS → 🎥 TPP</b> (zoom stops at TPP; zoom out to return, <b>V</b> or the 🎥 button toggles, drag to look in TPP) · <b>Q/E</b> rotate the 3D camera · <b>A</b> attack-move · <b>P</b> patrol · <b>S</b> stop · <b>Space</b> jump to attack alert · <b>Ctrl+1–9</b> control groups · <b>H</b> Town Center · <b>.</b> idle villager.<br>
@@ -855,6 +898,61 @@ body.short-land #gfxClose{min-height:32px;padding:5px;font-size:13px;margin-top:
   <button class="smallBtn" id="codeCopyBtn">📋 Copy</button>
   <button class="smallBtn" id="codeOkBtn">✔ Use code</button>
   <button class="smallBtn" id="codeCloseBtn">✕ Close</button></div>
+</div></div>
+<div id="cloudWrap" aria-label="Cloud sync"><div id="cloudCard">
+ <div id="cloudHead"><h3>☁️ Cloud Sync</h3><span id="cloudStatusPill">…</span><span class="sp"></span>
+  <button class="smallBtn" id="cloudCloseBtn">✕ Close</button></div>
+ <div id="cloudBanner" style="display:none">☁️ <b>Cloud not set up yet.</b> Local saves keep working as normal. Follow the setup steps at the bottom.</div>
+ <p class="cloudNote" id="cloudStatusMsg"></p>
+ <div class="cloudGrid">
+  <div class="cloudBox"><h4>Sync code</h4>
+   <div id="cloudLinkedBox" style="display:none">
+    <div id="cloudCodeText">••••</div>
+    <div class="cloudBtnRow">
+     <button class="smallBtn" id="cloudCopyBtn">📋 Copy code</button>
+     <button class="smallBtn" id="cloudShowBtn">👁 Show</button>
+     <button class="smallBtn" id="cloudUnlinkBtn">Unlink</button>
+    </div>
+    <p class="cloudWarn">⚠️ Anyone with this code can access your cloud saves. Keep it private — enter the same code on your other devices.</p>
+   </div>
+   <div id="cloudSetupBox">
+    <div class="cloudBtnRow" style="margin-top:0">
+     <button class="smallBtn" id="cloudCreateBtn">✨ Create sync code</button>
+    </div>
+    <label class="cloudLab" for="cloudEnterInput">Already have a code?</label>
+    <input id="cloudEnterInput" type="text" placeholder="EMP-XXXX-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div class="cloudBtnRow"><button class="smallBtn" id="cloudEnterBtn">🔗 Link this device</button></div>
+    <p class="cloudWarn">⚠️ Anyone with the code can access the cloud saves — treat it like a password.</p>
+   </div>
+  </div>
+  <div class="cloudBox"><h4>This device</h4>
+   <label class="cloudLab" for="cloudDeviceInput">Device name</label>
+   <input id="cloudDeviceInput" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+   <p class="cloudNote" id="cloudLastSync">Last synced: never</p>
+   <p class="cloudNote">Syncs save slots, autosave, your custom editor map &amp; graphics settings. Everything is encrypted on this device before upload — Supabase only stores scrambled data.</p>
+   <div class="cloudBtnRow"><button class="smallBtn" id="cloudSyncNowBtn">🔄 Sync now</button></div>
+  </div>
+ </div>
+ <div id="cloudConflictBox" style="display:none">
+  <b>⚠️ Saves changed in two places</b>
+  <p class="cloudNote" id="cloudConflictInfo">This device and the cloud both changed since the last sync. The copy you don't keep is backed up on this device first.</p>
+  <div class="cloudBtnRow">
+   <button class="smallBtn" id="cloudKeepMineBtn">Keep mine (upload)</button>
+   <button class="smallBtn" id="cloudUseCloudBtn">Use cloud (download)</button>
+  </div>
+ </div>
+ <div class="cloudBtnRow"><button class="smallBtn" id="cloudSetupToggleBtn">🛠️ Supabase setup steps + SQL</button></div>
+ <div id="cloudSetupBody" style="display:none">
+  <ol>
+   <li>✅ Your Supabase project URL + publishable key are already embedded in this build — nothing to send.</li>
+   <li>✅ The one-time setup SQL has already been run in your Supabase project and real sync has been tested end-to-end — you don't need to run it again. (The SQL below is kept only for reference / a fresh project.)</li>
+   <li>Come back here, tap <b>✨ Create sync code</b> (or enter your existing code), then <b>🔄 Sync now</b>.</li>
+   <li>Enter the same code on your other devices. <b>Never share the service_role key or database password with anyone.</b></li>
+  </ol>
+  <p class="cloudNote">The anon key is public by design — safety comes from your sync code: saves are AES-GCM encrypted with a key derived from the code, the cloud row id is a SHA-256 hash of the code (the code itself is never stored in Supabase), and the database only allows fetching or saving the single row for your code — rows can't be listed.</p>
+  <pre id="cloudSql"></pre>
+  <div class="cloudBtnRow"><button class="smallBtn" id="cloudCopySqlBtn">📋 Copy SQL</button></div>
+ </div>
 </div></div>
 <audio id="remoteAudio" autoplay playsinline></audio>
 
@@ -12977,6 +13075,7 @@ function saveToSlot(slot,quiet){
    if(!quiet){toast("💾 Saved to slot "+slot+" — "+fmtTime(G.time)+" · "+AGES[G.players[myOwner].age]);
      sfx("coin")}
    refreshSaveSlots();
+   cloudQueueUpload(slot==="auto"?"autosave":"save");
    return true;
  }catch(err){
    if(!quiet)toast("⚠️ Save failed: "+err.message);return false;
@@ -13069,6 +13168,745 @@ function refreshSaveSlots(){
    wrap.appendChild(b);return;
  }
  mk("Auto","auto");mk("Slot 1","1");mk("Slot 2","2");mk("Slot 3","3");
+}
+/* ================= CLOUD SYNC (Supabase, sync code) =================
+   One encrypted row per sync code in the empires_saves table.
+   - Row id = SHA-256 hash of the code (the code itself never leaves
+     this device except as the encryption key source).
+   - Payload = save slots + autosave + custom editor map + graphics
+     settings, gzip-compressed when possible, then AES-GCM encrypted
+     with a PBKDF2 key derived from the sync code.
+   - Newest wins; if both sides changed since the last sync the player
+     picks, and the overwritten copy is backed up locally first.
+   - Async + debounced only: never blocks gameplay or FPS.
+   Fill in the two constants below from the free Supabase project
+   (Project Settings -> API). The anon/publishable key is public by
+   design; NEVER put the service_role key here. */
+const SUPABASE_URL="https://thhwyleehygcpaxvwbvq.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable__ThekZPAmmKDE0FyeIU3Xw_hE5IIdzl"; /* publishable key (public) */
+const CLOUD_STATE_KEY="empires_cloud_v1";
+const CLOUD_BACKUP_KEY="empires_cloud_backup_v1";
+const CUSTOM_MAP_KEY="empires_custom_map_v1";
+const CLOUD_SETUP_SQL=[
+"create table if not exists public.empires_saves (",
+"  id text primary key check (id ~ '^[0-9a-f]{64}$'),",
+"  payload text not null check (char_length(payload) <= 8000000),",
+"  updated_at timestamptz not null default now(),",
+"  device text,",
+"  version int not null default 1",
+");",
+"alter table public.empires_saves enable row level security;",
+"-- No direct anon table policies: rows cannot be listed, read,",
+"-- overwritten or deleted through the table API. The only way in",
+"-- is the two functions below, each touching the single row whose",
+"-- id is the SHA-256 hash of the player's sync code.",
+"create or replace function public.empires_get_save(p_id text)",
+"returns table(id text, payload text, updated_at timestamptz,",
+"              device text, version int)",
+"language sql security definer set search_path = public as $$",
+"  select id, payload, updated_at, device, version",
+"  from public.empires_saves where id = p_id;",
+"$$;",
+"create or replace function public.empires_put_save(",
+"  p_id text, p_payload text, p_updated_at timestamptz,",
+"  p_device text, p_version int)",
+"returns table(id text, payload text, updated_at timestamptz,",
+"              device text, version int)",
+"language sql security definer set search_path = public as $$",
+"  insert into public.empires_saves",
+"    (id, payload, updated_at, device, version)",
+"  values (p_id, p_payload, p_updated_at, p_device, p_version)",
+"  on conflict (id) do update set",
+"    payload = excluded.payload,",
+"    updated_at = excluded.updated_at,",
+"    device = excluded.device,",
+"    version = excluded.version",
+"  returning id, payload, updated_at, device, version;",
+"$$;",
+"revoke all on function public.empires_get_save(text) from public;",
+"revoke all on function public.empires_put_save(text, text, timestamptz, text, int) from public;",
+"grant execute on function public.empires_get_save(text) to anon;",
+"grant execute on function public.empires_put_save(text, text, timestamptz, text, int) to anon;"
+].join("\n");
+let cloudConfigOverride=null; /* self-test hook */
+let cloudFetch=(...a)=>fetch(...a); /* self-test hook */
+let cloudForceNoGzip=false; /* self-test hook */
+function cloudConfig(){return cloudConfigOverride||{url:SUPABASE_URL,key:SUPABASE_ANON_KEY}}
+function cloudConfigured(){const c=cloudConfig();return !!(c.url&&c.key)}
+let cloudState={code:"",device:"",lastSyncAt:0,lastCloudUpdatedAt:"",
+  lastLocalHash:"",pendingUpload:false,conflict:false};
+try{const raw=localStorage.getItem(CLOUD_STATE_KEY);
+  if(raw)cloudState=Object.assign(cloudState,JSON.parse(raw));}catch(e){}
+function cloudSaveState(){
+  try{localStorage.setItem(CLOUD_STATE_KEY,JSON.stringify(cloudState))}catch(e){}}
+let cloudStatus={kind:"notsetup",msg:""};
+let cloudSyncing=false,cloudConflictRow=null,cloudQueueTimer=0;
+let cloudShowCode=false,cloudUnlinkArm=0;
+function cloudSetStatus(kind,msg){cloudStatus={kind,msg:msg||""}}
+function cloudFmtTime(ts){
+  if(!ts)return "never";
+  try{return new Date(ts).toLocaleString([],{month:"short",day:"numeric",
+    hour:"2-digit",minute:"2-digit"})}catch(e){return new Date(ts).toLocaleString()}}
+function cloudDefaultDevice(){
+  const ua=navigator.userAgent||"";
+  if(/iPhone/.test(ua))return "iPhone";
+  if(/iPad/.test(ua))return "iPad";
+  if(/Android/.test(ua))return "Android phone";
+  return "Computer";
+}
+/* ---- sync code: EMP-XXXX-XXXX-XXXX-XXXX-XXXX (~99 bits) ---- */
+const CLOUD_CODE_ALPHABET="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; /* no I/L/O/0/1 */
+function cloudGenerateCode(){
+  const chars=[];
+  while(chars.length<20){
+    const buf=new Uint8Array(32);crypto.getRandomValues(buf);
+    for(const b of buf){
+      if(b>=248)continue; /* rejection sample: 248 = 31*8, no modulo bias */
+      chars.push(CLOUD_CODE_ALPHABET[b%31]);
+      if(chars.length>=20)break;
+    }
+  }
+  const groups=[];
+  for(let i=0;i<20;i+=4)groups.push(chars.slice(i,i+4).join(""));
+  return "EMP-"+groups.join("-");
+}
+function cloudNormalizeCode(text){
+  const clean=String(text||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!/^EMP[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{20}$/.test(clean))return "";
+  const body=clean.slice(3),groups=[];
+  for(let i=0;i<20;i+=4)groups.push(body.slice(i,i+4));
+  return "EMP-"+groups.join("-");
+}
+/* ---- crypto helpers ---- */
+function cloudBytesToB64(bytes){
+  let s="";const CH=0x8000;
+  for(let i=0;i<bytes.length;i+=CH)
+    s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+  return btoa(s);
+}
+function cloudB64ToBytes(b64){
+  const s=atob(b64),out=new Uint8Array(s.length);
+  for(let i=0;i<s.length;i++)out[i]=s.charCodeAt(i);
+  return out;
+}
+async function cloudSha256Hex(text){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function cloudRowId(code){return cloudSha256Hex("empires-sync-v1:"+code)}
+async function cloudDeriveKey(code,salt,iterations){
+  const base=await crypto.subtle.importKey("raw",
+    new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    {name:"PBKDF2",salt,iterations,hash:"SHA-256"},base,
+    {name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function cloudGzip(bytes){
+  if(cloudForceNoGzip||typeof CompressionStream==="undefined")return null;
+  try{
+    const stream=new Blob([bytes]).stream()
+      .pipeThrough(new CompressionStream("gzip"));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }catch(e){return null}
+}
+async function cloudGunzip(bytes){
+  const stream=new Blob([bytes]).stream()
+    .pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function cloudEncryptPack(pack,code){
+  let bytes=new TextEncoder().encode(JSON.stringify(pack));
+  const gz=await cloudGzip(bytes);
+  const isGz=!!gz;if(gz)bytes=gz;
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const iterations=150000;
+  const key=await cloudDeriveKey(code,salt,iterations);
+  const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,bytes);
+  return JSON.stringify({v:1,enc:"AES-GCM",kdf:"PBKDF2-SHA256",
+    iter:iterations,gz:isGz,salt:cloudBytesToB64(salt),
+    iv:cloudBytesToB64(iv),data:cloudBytesToB64(new Uint8Array(cipher))});
+}
+async function cloudDecryptPack(payload,code){
+  const env=JSON.parse(payload);
+  if(!env||env.v!==1||env.enc!=="AES-GCM")throw new Error("bad cloud payload");
+  const key=await cloudDeriveKey(code,cloudB64ToBytes(env.salt),env.iter||150000);
+  let bytes=new Uint8Array(await crypto.subtle.decrypt(
+    {name:"AES-GCM",iv:cloudB64ToBytes(env.iv)},key,cloudB64ToBytes(env.data)));
+  if(env.gz)bytes=await cloudGunzip(bytes);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+/* ---- pack / unpack everything that syncs ---- */
+function cloudPackLocal(){
+  const slots={};
+  for(const s of["auto","1","2","3"])
+    slots[s]=localStorage.getItem(SAVE_PREFIX+s);
+  let customMap=null;
+  try{const raw=localStorage.getItem(CUSTOM_MAP_KEY);
+    customMap=raw?JSON.parse(raw):(pendingCustomMap||null);
+  }catch(e){customMap=pendingCustomMap||null}
+  return{v:1,packedAt:Date.now(),device:cloudState.device||"",
+    slots,customMap,gfx:localStorage.getItem("empires_gfx_v1")};
+}
+function cloudFingerprint(pack){
+  return JSON.stringify({slots:pack.slots,customMap:pack.customMap,gfx:pack.gfx})}
+function cloudHasLocalData(pack){
+  return Object.values(pack.slots||{}).some(Boolean)||!!pack.customMap}
+function cloudBackupLocal(reason){
+  try{localStorage.setItem(CLOUD_BACKUP_KEY,JSON.stringify(
+    {at:Date.now(),reason:reason||"",pack:cloudPackLocal()}))}catch(e){}
+}
+function cloudShowCustomMapStatus(){
+  if(!pendingCustomMap)return;
+  try{
+    const seedEl=$("seed"),typeEl=$("mapType"),st=$("customMapStatus");
+    if(seedEl)seedEl.value=pendingCustomMap.seed;
+    if(typeEl&&pendingCustomMap.mapType)typeEl.value=pendingCustomMap.mapType;
+    if(st)st.textContent="🗺️ Custom map ready — seed "+pendingCustomMap.seed+
+      " · press START.";
+  }catch(e){}
+}
+function cloudApplyPack(pack,reason){
+  cloudBackupLocal(reason||"cloud-download");
+  for(const s of["auto","1","2","3"]){
+    const v=pack.slots?pack.slots[s]:null;
+    if(v)localStorage.setItem(SAVE_PREFIX+s,v);
+    else localStorage.removeItem(SAVE_PREFIX+s);
+  }
+  if(pack.customMap){
+    pendingCustomMap=pack.customMap;
+    try{localStorage.setItem(CUSTOM_MAP_KEY,JSON.stringify(pack.customMap))}catch(e){}
+    cloudShowCustomMapStatus();
+  }else{
+    pendingCustomMap=null;
+    try{localStorage.removeItem(CUSTOM_MAP_KEY)}catch(e){}
+  }
+  if(pack.gfx){
+    try{
+      const g=JSON.parse(pack.gfx);
+      localStorage.setItem("empires_gfx_v1",pack.gfx);
+      if(g&&GFX_PRESETS[g.preset]){
+        Object.assign(GFX,g);GFX.fpsCap=String(GFX.fpsCap);
+        applyQuality();syncGfxUI();
+      }
+    }catch(e){}
+  }
+  refreshSaveSlots();
+}
+function cloudPersistCustomMap(){
+  try{if(pendingCustomMap)
+    localStorage.setItem(CUSTOM_MAP_KEY,JSON.stringify(pendingCustomMap))}catch(e){}
+  cloudQueueUpload("map");
+}
+function cloudRestoreCustomMap(){
+  try{
+    const raw=localStorage.getItem(CUSTOM_MAP_KEY);if(!raw)return;
+    const data=JSON.parse(raw);
+    if(data&&data.seed&&data.edits){
+      pendingCustomMap=data;cloudShowCustomMapStatus();
+    }
+  }catch(e){}
+}
+/* ---- Supabase REST (PostgREST) ---- */
+function cloudHeaders(extra){
+  const c=cloudConfig();
+  return Object.assign({apikey:c.key,Authorization:"Bearer "+c.key,
+    "Content-Type":"application/json"},extra||{});
+}
+function cloudRestUrl(path){
+  return cloudConfig().url.replace(/\/+$/,"")+"/rest/v1/"+path}
+/* RPC-only access: the anon key cannot list or touch table rows
+   directly, only fetch/upsert the one row for this sync code. */
+async function cloudFetchRow(id){
+  const res=await cloudFetch(cloudRestUrl("rpc/empires_get_save"),{
+    method:"POST",headers:cloudHeaders(),
+    body:JSON.stringify({p_id:id})});
+  if(!res.ok){
+    let t="";try{t=await res.text()}catch(e){}
+    throw new Error("Cloud read failed ("+res.status+")"+
+      (t?": "+String(t).slice(0,200):""));
+  }
+  const rows=await res.json();
+  return rows&&rows[0]?rows[0]:null;
+}
+async function cloudUpsertRow(row){
+  const res=await cloudFetch(cloudRestUrl("rpc/empires_put_save"),{
+    method:"POST",
+    headers:cloudHeaders(),
+    body:JSON.stringify({p_id:row.id,p_payload:row.payload,
+      p_updated_at:row.updated_at,p_device:row.device,
+      p_version:row.version})});
+  if(!res.ok){
+    let t="";try{t=await res.text()}catch(e){}
+    throw new Error("Cloud write failed ("+res.status+")"+
+      (t?": "+String(t).slice(0,140):""));
+  }
+  const rows=await res.json().catch(()=>null);
+  return rows&&rows[0]?rows[0]:row;
+}
+async function cloudUploadPack(id,pack,localHash){
+  const payload=await cloudEncryptPack(pack,cloudState.code);
+  const row=await cloudUpsertRow({id,payload,
+    updated_at:new Date().toISOString(),
+    device:cloudState.device||"",version:1});
+  cloudState.lastSyncAt=Date.now();
+  cloudState.lastCloudUpdatedAt=row.updated_at;
+  cloudState.lastLocalHash=localHash;
+  cloudState.pendingUpload=false;cloudState.conflict=false;
+  cloudSaveState();
+  cloudSetStatus("synced","Synced · "+cloudFmtTime(cloudState.lastSyncAt));
+}
+async function cloudDownloadRow(row){
+  const pack=await cloudDecryptPack(row.payload,cloudState.code);
+  cloudApplyPack(pack,"cloud-download");
+  cloudState.lastSyncAt=Date.now();
+  cloudState.lastCloudUpdatedAt=row.updated_at;
+  cloudState.lastLocalHash=
+    await cloudSha256Hex(cloudFingerprint(cloudPackLocal()));
+  cloudState.pendingUpload=false;cloudState.conflict=false;
+  cloudSaveState();
+  cloudSetStatus("synced","Synced · "+cloudFmtTime(cloudState.lastSyncAt)+
+    (row.device?" · from "+row.device:""));
+}
+async function cloudSyncNow(manual){
+  if(!cloudConfigured()){
+    cloudSetStatus("notconfigured",
+      "Cloud not set up yet — local saves keep working.");
+    renderCloud();return false;
+  }
+  if(!cloudState.code){
+    cloudSetStatus("notsetup","☁️ Supabase connected — create or enter a sync code to start syncing.");
+    renderCloud();return false;
+  }
+  if(cloudSyncing)return false;
+  cloudSyncing=true;
+  cloudSetStatus("syncing","Syncing…");renderCloud();
+  try{
+    const id=await cloudRowId(cloudState.code);
+    const row=await cloudFetchRow(id);
+    const pack=cloudPackLocal();
+    const localHash=await cloudSha256Hex(cloudFingerprint(pack));
+    const localChanged=cloudState.lastLocalHash
+      ?localHash!==cloudState.lastLocalHash
+      :cloudHasLocalData(pack);
+    if(!row){
+      await cloudUploadPack(id,pack,localHash);
+    }else{
+      const cloudChanged=!cloudState.lastCloudUpdatedAt||
+        row.updated_at!==cloudState.lastCloudUpdatedAt;
+      if(cloudChanged&&localChanged){
+        cloudConflictRow=row;cloudState.conflict=true;cloudSaveState();
+        cloudSetStatus("conflict",
+          "Both this device and the cloud changed — choose below.");
+      }else if(cloudChanged){
+        await cloudDownloadRow(row);
+      }else if(localChanged){
+        await cloudUploadPack(id,pack,localHash);
+      }else{
+        cloudState.lastSyncAt=Date.now();
+        cloudState.lastCloudUpdatedAt=row.updated_at;
+        cloudState.lastLocalHash=localHash;
+        cloudState.pendingUpload=false;cloudState.conflict=false;
+        cloudSaveState();
+        cloudSetStatus("synced",
+          "Synced · "+cloudFmtTime(cloudState.lastSyncAt));
+      }
+    }
+    renderCloud();return cloudStatus.kind!=="conflict";
+  }catch(err){
+    const offline=!navigator.onLine||
+      /fetch|network|load failed/i.test((err&&err.message)||"");
+    if(offline){
+      cloudState.pendingUpload=true;cloudSaveState();
+      cloudSetStatus("offline","Offline — upload queued, will retry.");
+    }else{
+      cloudSetStatus("error","Error: "+((err&&err.message)||err));
+    }
+    renderCloud();return false;
+  }finally{
+    cloudSyncing=false;renderCloud();
+  }
+}
+async function cloudResolveConflict(keepMine){
+  if(!cloudConflictRow)return;
+  const row=cloudConflictRow;cloudConflictRow=null;
+  try{
+    if(keepMine){
+      try{
+        const cloudPack=await cloudDecryptPack(row.payload,cloudState.code);
+        localStorage.setItem(CLOUD_BACKUP_KEY,JSON.stringify(
+          {at:Date.now(),reason:"conflict-kept-mine-cloud-copy",pack:cloudPack}));
+      }catch(e){}
+      cloudState.lastCloudUpdatedAt=row.updated_at;
+      cloudState.lastLocalHash="";cloudState.conflict=false;
+      cloudSaveState();
+      await cloudSyncNow(true);
+    }else{
+      cloudState.conflict=false;cloudSaveState();
+      cloudSetStatus("syncing","Syncing…");renderCloud();
+      await cloudDownloadRow(row);
+    }
+  }catch(err){
+    cloudSetStatus("error","Error: "+((err&&err.message)||err));
+  }
+  renderCloud();
+}
+/* debounced auto-upload after saves; pending flag survives app close */
+function cloudQueueUpload(reason){
+  if(!cloudState.code)return;
+  cloudState.pendingUpload=true;cloudSaveState();
+  if(!cloudConfigured()){renderCloud();return}
+  if(!navigator.onLine){
+    cloudSetStatus("offline","Offline — upload queued, will retry.");
+    renderCloud();return;
+  }
+  clearTimeout(cloudQueueTimer);
+  cloudQueueTimer=setTimeout(()=>{cloudSyncNow(false)},6000);
+}
+/* ---- panel UI ---- */
+const CLOUD_PILL={notconfigured:["Not set up yet","warn"],
+  notsetup:["Connected","ok"],linked:["Linked","ok"],
+  syncing:["Syncing…","warn"],synced:["Synced ✓","ok"],
+  offline:["Offline · queued","warn"],error:["Error","bad"],
+  conflict:["Conflict","bad"]};
+function renderCloud(){
+  const pill=$("cloudStatusPill");if(!pill)return;
+  const conf=cloudConfigured(),linked=!!cloudState.code;
+  let kind=cloudStatus.kind;
+  if(!conf&&kind!=="error")kind="notconfigured";
+  const p=CLOUD_PILL[kind]||CLOUD_PILL.notsetup;
+  pill.textContent=p[0];pill.className=p[1];
+  const banner=$("cloudBanner");
+  if(!conf){
+    banner.style.display="block";
+    banner.innerHTML="☁️ <b>Cloud not set up yet.</b> Local saves keep working as normal. Follow the setup steps at the bottom.";
+  }else if(kind==="error"){
+    banner.style.display="block";
+    banner.innerHTML="☁️ <b>Supabase is connected, but sync failed</b> — see the error above. If it says a function could not be found, the one-time setup SQL hasn't been run yet: open <b>🛠️ Supabase setup steps + SQL</b> below, paste the SQL into your Supabase project's <b>SQL Editor</b> and press <b>Run</b>, then tap <b>Sync now</b>. Local saves keep working meanwhile.";
+    const sb=$("cloudSetupBody");if(sb)sb.style.display="block";
+  }else banner.style.display="none";
+  $("cloudStatusMsg").textContent=cloudStatus.msg||"";
+  $("cloudLinkedBox").style.display=linked?"block":"none";
+  $("cloudSetupBox").style.display=linked?"none":"block";
+  if(linked){
+    $("cloudCodeText").textContent=cloudShowCode
+      ?cloudState.code:"EMP-••••-••••-••••-••••-••••";
+    $("cloudShowBtn").textContent=cloudShowCode?"🙈 Hide":"👁 Show";
+    $("cloudUnlinkBtn").textContent=
+      Date.now()-cloudUnlinkArm<3000?"Tap again to unlink":"Unlink";
+  }
+  const dev=$("cloudDeviceInput");
+  if(dev&&document.activeElement!==dev)dev.value=cloudState.device||"";
+  $("cloudLastSync").textContent="Last synced: "+
+    cloudFmtTime(cloudState.lastSyncAt)+
+    (cloudState.pendingUpload?" · upload queued":"");
+  const syncBtn=$("cloudSyncNowBtn");
+  syncBtn.disabled=!conf||!linked||cloudSyncing;
+  syncBtn.textContent=cloudSyncing?"🔄 Syncing…":"🔄 Sync now";
+  const showConflict=!!cloudConflictRow;
+  $("cloudConflictBox").style.display=showConflict?"block":"none";
+  if(showConflict){
+    $("cloudConflictInfo").textContent=
+      "Cloud copy: "+(cloudConflictRow.device||"another device")+" · "+
+      cloudFmtTime(Date.parse(cloudConflictRow.updated_at)||0)+
+      ". This device also changed since the last sync. "+
+      "The copy you don't keep is backed up on this device first.";
+  }
+  const btn=$("cloudBtn");
+  if(btn)btn.title="Cloud sync — "+p[0];
+}
+function openCloudSheet(){
+  renderCloud();
+  $("cloudWrap").classList.add("open");sfx("click");
+  if(cloudConfigured()&&cloudState.code&&cloudState.conflict&&!cloudConflictRow)
+    cloudSyncNow(false);
+}
+function closeCloudSheet(){$("cloudWrap").classList.remove("open")}
+async function cloudCopyText(text,okMsg){
+  try{await navigator.clipboard.writeText(text);toast(okMsg)}
+  catch(e){
+    try{
+      const ta=document.createElement("textarea");
+      ta.value=text;document.body.appendChild(ta);
+      ta.select();document.execCommand("copy");ta.remove();toast(okMsg);
+    }catch(e2){toast("Copy failed — select and copy manually")}
+  }
+}
+async function cloudCreateCode(){
+  cloudState.code=cloudGenerateCode();
+  cloudState.lastSyncAt=0;cloudState.lastCloudUpdatedAt="";
+  cloudState.lastLocalHash="";cloudState.pendingUpload=true;
+  cloudState.conflict=false;cloudConflictRow=null;
+  cloudSaveState();cloudShowCode=true;
+  if(cloudConfigured()){
+    cloudSetStatus("linked","Linked — uploading this device's saves…");
+    renderCloud();await cloudSyncNow(true);
+  }else{
+    cloudSetStatus("notconfigured",
+      "Cloud not set up yet — code saved on this device. "+
+      "Copy it somewhere safe; sync switches on once Supabase is connected.");
+    renderCloud();
+  }
+}
+async function cloudEnterCode(text){
+  const code=cloudNormalizeCode(text);
+  if(!code){
+    cloudSetStatus("error",
+      "That code doesn't look right — check it and try again.");
+    renderCloud();return;
+  }
+  cloudState.code=code;
+  cloudState.lastSyncAt=0;cloudState.lastCloudUpdatedAt="";
+  cloudState.lastLocalHash="";cloudState.conflict=false;
+  cloudConflictRow=null;cloudSaveState();cloudShowCode=false;
+  if(cloudConfigured()){
+    cloudSetStatus("linked","Linked — checking the cloud…");
+    renderCloud();await cloudSyncNow(true);
+  }else{
+    cloudSetStatus("notconfigured",
+      "Cloud not set up yet — code saved on this device; "+
+      "sync switches on once Supabase is connected.");
+    renderCloud();
+  }
+}
+function cloudUnlink(){
+  if(Date.now()-cloudUnlinkArm>3000){
+    cloudUnlinkArm=Date.now();renderCloud();
+    setTimeout(renderCloud,3200);return;
+  }
+  cloudUnlinkArm=0;
+  cloudState.code="";cloudState.lastSyncAt=0;
+  cloudState.lastCloudUpdatedAt="";cloudState.lastLocalHash="";
+  cloudState.pendingUpload=false;cloudState.conflict=false;
+  cloudConflictRow=null;cloudShowCode=false;cloudSaveState();
+  cloudSetStatus(cloudConfigured()?"notsetup":"notconfigured",
+    cloudConfigured()?"Unlinked — local saves untouched."
+      :"Cloud not set up yet — local saves untouched.");
+  renderCloud();
+}
+function cloudInit(){
+  if(!cloudState.device){
+    cloudState.device=cloudDefaultDevice();cloudSaveState();
+  }
+  cloudRestoreCustomMap();
+  const sqlEl=$("cloudSql");if(sqlEl)sqlEl.textContent=CLOUD_SETUP_SQL;
+  $("cloudBtn").onclick=openCloudSheet;
+  $("cloudCloseBtn").onclick=()=>{sfx("click");closeCloudSheet()};
+  $("cloudWrap").addEventListener("click",e=>{
+    if(e.target===$("cloudWrap"))closeCloudSheet()});
+  $("cloudCreateBtn").onclick=()=>{sfx("click");cloudCreateCode()};
+  $("cloudEnterBtn").onclick=()=>{
+    sfx("click");cloudEnterCode($("cloudEnterInput").value)};
+  $("cloudCopyBtn").onclick=()=>{
+    sfx("click");cloudCopyText(cloudState.code,"📋 Sync code copied")};
+  $("cloudShowBtn").onclick=()=>{
+    sfx("click");cloudShowCode=!cloudShowCode;renderCloud()};
+  $("cloudUnlinkBtn").onclick=()=>{sfx("click");cloudUnlink()};
+  $("cloudSyncNowBtn").onclick=()=>{sfx("click");cloudSyncNow(true)};
+  $("cloudKeepMineBtn").onclick=()=>{
+    sfx("click");cloudResolveConflict(true)};
+  $("cloudUseCloudBtn").onclick=()=>{
+    sfx("click");cloudResolveConflict(false)};
+  $("cloudDeviceInput").addEventListener("change",e=>{
+    cloudState.device=String(e.target.value||"").trim().slice(0,40)||
+      cloudDefaultDevice();
+    cloudSaveState();renderCloud();
+  });
+  $("cloudSetupToggleBtn").onclick=()=>{
+    sfx("click");
+    const b=$("cloudSetupBody");
+    b.style.display=b.style.display==="none"?"block":"none";
+  };
+  $("cloudCopySqlBtn").onclick=()=>{
+    sfx("click");cloudCopyText(CLOUD_SETUP_SQL,"📋 Setup SQL copied")};
+  window.addEventListener("online",()=>{
+    if(cloudState.code&&cloudState.pendingUpload)cloudSyncNow(false)});
+  if(!cloudConfigured()){
+    cloudSetStatus("notconfigured",cloudState.code
+      ?"Cloud not set up yet — code saved on this device, local saves keep working."
+      :"Cloud not set up yet — local saves keep working.");
+  }else if(!cloudState.code){
+    cloudSetStatus("notsetup","☁️ Supabase connected — create or enter a sync code to start syncing.");
+  }else{
+    cloudSetStatus("linked","Linked — checking the cloud…");
+    setTimeout(()=>cloudSyncNow(false),800); /* auto-check on menu open */
+  }
+  renderCloud();
+}
+/* ---- self-test (console: await __empiresCloudTest()) ---- */
+async function __empiresCloudTest(){
+  const pass=[],fail=[];
+  const ok=(name,cond)=>{(cond?pass:fail).push(name)};
+  const snap={
+    slots:{},custom:localStorage.getItem(CUSTOM_MAP_KEY),
+    gfx:localStorage.getItem("empires_gfx_v1"),
+    state:localStorage.getItem(CLOUD_STATE_KEY),
+    backup:localStorage.getItem(CLOUD_BACKUP_KEY),
+    pending:pendingCustomMap,gfxObj:Object.assign({},GFX),
+    seedVal:$("seed")?$("seed").value:"",
+    mapStatus:$("customMapStatus")?$("customMapStatus").textContent:""};
+  for(const s of["auto","1","2","3"])
+    snap.slots[s]=localStorage.getItem(SAVE_PREFIX+s);
+  const realFetch=cloudFetch;
+  try{
+    /* code generation + validation */
+    const codes=new Set();let fmtOk=true;
+    for(let i=0;i<100;i++){
+      const c=cloudGenerateCode();codes.add(c);
+      if(!/^EMP(-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}){5}$/.test(c))fmtOk=false;
+      if(cloudNormalizeCode(c.toLowerCase().replace(/-/g," "))!==c)fmtOk=false;
+    }
+    ok("code format+normalize",fmtOk&&codes.size>95);
+    ok("invalid code rejected",
+      cloudNormalizeCode("EMP-XXXX")==""&&
+      cloudNormalizeCode("hello")==""&&
+      cloudNormalizeCode("EMP-IIII-LLLL-OOOO-0000-1111")=="");
+    /* crypto roundtrip, gzip + raw fallback, wrong code */
+    const code=cloudGenerateCode();
+    const pack={v:1,packedAt:1,device:"test",
+      slots:{auto:"MARKER-AUTO",1:"MARKER-1",2:null,3:null},
+      customMap:{seed:42,mapType:"grass",edits:{cells:[[1,3]],roads:[],stamps:[]}},
+      gfx:JSON.stringify({preset:"balanced"})};
+    const enc=await cloudEncryptPack(pack,code);
+    ok("payload has no plaintext",!enc.includes("MARKER"));
+    ok("crypto roundtrip (gzip)",
+      JSON.stringify(await cloudDecryptPack(enc,code))===JSON.stringify(pack));
+    cloudForceNoGzip=true;
+    const encRaw=await cloudEncryptPack(pack,code);
+    cloudForceNoGzip=false;
+    ok("crypto roundtrip (no gzip)",
+      JSON.parse(encRaw).gz===false&&
+      JSON.stringify(await cloudDecryptPack(encRaw,code))===JSON.stringify(pack));
+    let wrongFailed=false;
+    try{await cloudDecryptPack(enc,cloudGenerateCode())}
+    catch(e){wrongFailed=true}
+    ok("wrong code cannot decrypt",wrongFailed);
+    const id=await cloudRowId(code);
+    ok("row id is hash, not code",
+      /^[0-9a-f]{64}$/.test(id)&&!id.includes(code.slice(4,12)));
+    /* pack/unpack preserves slots, autosave, map, settings */
+    localStorage.setItem(SAVE_PREFIX+"auto","SLOT-AUTO");
+    localStorage.setItem(SAVE_PREFIX+"1","SLOT-1");
+    localStorage.removeItem(SAVE_PREFIX+"2");
+    localStorage.setItem(SAVE_PREFIX+"3","SLOT-3");
+    pendingCustomMap=pack.customMap;
+    localStorage.setItem(CUSTOM_MAP_KEY,JSON.stringify(pack.customMap));
+    localStorage.setItem("empires_gfx_v1",pack.gfx);
+    const packed=cloudPackLocal();
+    for(const s of["auto","1","2","3"])localStorage.removeItem(SAVE_PREFIX+s);
+    localStorage.removeItem(CUSTOM_MAP_KEY);pendingCustomMap=null;
+    cloudApplyPack(packed,"self-test");
+    ok("pack/unpack preserves everything",
+      localStorage.getItem(SAVE_PREFIX+"auto")==="SLOT-AUTO"&&
+      localStorage.getItem(SAVE_PREFIX+"1")==="SLOT-1"&&
+      localStorage.getItem(SAVE_PREFIX+"2")===null&&
+      localStorage.getItem(SAVE_PREFIX+"3")==="SLOT-3"&&
+      pendingCustomMap&&pendingCustomMap.seed===42);
+    /* empty-config state: no fake sync */
+    cloudConfigOverride={url:"",key:""};
+    cloudState=Object.assign({},cloudState,{code});
+    const emptyResult=await cloudSyncNow(true);
+    ok("empty config reports not set up",
+      emptyResult===false&&cloudStatus.kind==="notconfigured");
+    /* mock Supabase */
+    const table=new Map();
+    cloudConfigOverride={url:"https://mock.supabase.co",key:"mock-anon"};
+    const mockFetch=async(url,opts)=>{
+      const body=JSON.parse((opts&&opts.body)||"{}");
+      if(String(url).includes("rpc/empires_put_save")){
+        const row={id:body.p_id,payload:body.p_payload,
+          updated_at:body.p_updated_at,device:body.p_device,
+          version:body.p_version};
+        table.set(row.id,row);
+        return{ok:true,status:200,json:async()=>[row],text:async()=>""};
+      }
+      if(String(url).includes("rpc/empires_get_save")){
+        const row=table.get(body.p_id)||null;
+        return{ok:true,status:200,json:async()=>row?[row]:[],text:async()=>""};
+      }
+      return{ok:false,status:404,json:async()=>null,text:async()=>"no route"};
+    };
+    cloudFetch=mockFetch;
+    cloudState={code,device:"TestDevice",lastSyncAt:0,
+      lastCloudUpdatedAt:"",lastLocalHash:"",pendingUpload:false,
+      conflict:false};
+    cloudSaveState();
+    ok("mock upload",await cloudSyncNow(true)&&table.size===1&&
+      cloudStatus.kind==="synced"&&!cloudState.pendingUpload);
+    const stored=[...table.values()][0];
+    ok("cloud row shape",
+      stored.id===id&&stored.version===1&&
+      stored.device==="TestDevice"&&!stored.payload.includes("SLOT-1"));
+    /* new device downloads */
+    for(const s of["auto","1","2","3"])localStorage.removeItem(SAVE_PREFIX+s);
+    localStorage.removeItem(CUSTOM_MAP_KEY);pendingCustomMap=null;
+    cloudState={code,device:"OtherDevice",lastSyncAt:0,
+      lastCloudUpdatedAt:"",lastLocalHash:"",pendingUpload:false,
+      conflict:false};
+    cloudSaveState();
+    ok("mock download to new device",
+      await cloudSyncNow(true)&&
+      localStorage.getItem(SAVE_PREFIX+"1")==="SLOT-1"&&
+      pendingCustomMap&&pendingCustomMap.seed===42);
+    /* conflict: both sides changed */
+    const cloudPack2=cloudPackLocal();
+    cloudPack2.slots["1"]="CLOUD-VERSION";
+    table.set(id,{id,payload:await cloudEncryptPack(cloudPack2,code),
+      updated_at:new Date(Date.now()+60000).toISOString(),
+      device:"OtherDevice",version:1});
+    localStorage.setItem(SAVE_PREFIX+"1","MY-VERSION");
+    const conflictResult=await cloudSyncNow(true);
+    ok("conflict detected",
+      conflictResult===false&&cloudStatus.kind==="conflict"&&!!cloudConflictRow);
+    await cloudResolveConflict(true);
+    const afterKeep=await cloudDecryptPack(table.get(id).payload,code);
+    const backup=JSON.parse(localStorage.getItem(CLOUD_BACKUP_KEY)||"{}");
+    ok("keep mine uploads + backs up cloud copy",
+      afterKeep.slots["1"]==="MY-VERSION"&&
+      backup.pack&&backup.pack.slots["1"]==="CLOUD-VERSION");
+    /* offline queue then retry */
+    localStorage.setItem(SAVE_PREFIX+"1","OFFLINE-VERSION");
+    cloudFetch=async()=>{throw new TypeError("Failed to fetch")};
+    const offResult=await cloudSyncNow(true);
+    ok("offline queues upload",
+      offResult===false&&cloudState.pendingUpload===true&&
+      cloudStatus.kind==="offline");
+    cloudFetch=mockFetch;
+    ok("retry after offline syncs",
+      await cloudSyncNow(true)&&!cloudState.pendingUpload&&
+      (await cloudDecryptPack(table.get(id).payload,code)).slots["1"]===
+        "OFFLINE-VERSION");
+  }catch(err){
+    fail.push("exception: "+((err&&err.message)||err));
+  }finally{
+    cloudFetch=realFetch;cloudConfigOverride=null;cloudForceNoGzip=false;
+    cloudConflictRow=null;
+    for(const s of["auto","1","2","3"]){
+      if(snap.slots[s]===null)localStorage.removeItem(SAVE_PREFIX+s);
+      else localStorage.setItem(SAVE_PREFIX+s,snap.slots[s]);
+    }
+    if(snap.custom===null)localStorage.removeItem(CUSTOM_MAP_KEY);
+    else localStorage.setItem(CUSTOM_MAP_KEY,snap.custom);
+    if(snap.gfx===null)localStorage.removeItem("empires_gfx_v1");
+    else localStorage.setItem("empires_gfx_v1",snap.gfx);
+    if(snap.state===null)localStorage.removeItem(CLOUD_STATE_KEY);
+    else localStorage.setItem(CLOUD_STATE_KEY,snap.state);
+    if(snap.backup===null)localStorage.removeItem(CLOUD_BACKUP_KEY);
+    else localStorage.setItem(CLOUD_BACKUP_KEY,snap.backup);
+    try{cloudState=Object.assign(
+      {code:"",device:"",lastSyncAt:0,lastCloudUpdatedAt:"",
+       lastLocalHash:"",pendingUpload:false,conflict:false},
+      snap.state?JSON.parse(snap.state):{})}catch(e){}
+    pendingCustomMap=snap.pending;
+    Object.assign(GFX,snap.gfxObj);
+    try{applyQuality();syncGfxUI()}catch(e){}
+    try{
+      if($("seed"))$("seed").value=snap.seedVal;
+      if($("customMapStatus"))$("customMapStatus").textContent=snap.mapStatus;
+    }catch(e){}
+    refreshSaveSlots();renderCloud();
+  }
+  return{pass,fail};
 }
 /* ---- custom maps ---- */
 /* Painted terrain carries real elevation, in the editor and in game:
@@ -13819,6 +14657,7 @@ $("editorUseBtn").onclick=()=>{
  $("seed").value=editor.seed;$("mapType").value=editor.mapType;
  $("customMapStatus").textContent="🗺️ Custom map ready — seed "+editor.seed+
    " · "+editor.cells.size+" terrain edits · "+editor.stamps.length+" resources. Press START.";
+ cloudPersistCustomMap();
  closeEditor();drawMapPreview();sfx("horn");
 };
 $("editorShareBtn").onclick=()=>{
@@ -14071,6 +14910,7 @@ $("importMapBtn").onclick=()=>{
      const data=decodeCode(text,"EMPMAP1");
      if(!data.seed||!data.edits)throw new Error("bad map");
      pendingCustomMap=data;
+     cloudPersistCustomMap();
      $("seed").value=data.seed;
      if(data.mapType)$("mapType").value=data.mapType;
      $("customMapStatus").textContent="🗺️ Imported custom map — seed "+data.seed+". Press START.";
@@ -14543,10 +15383,10 @@ $("gfxSheet").addEventListener("click",e=>{
 $("gfxSheet").addEventListener("pointerdown",e=>e.stopPropagation());
 $("gfxMenuBtn").onclick=openGfxSheet;
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){closeGfxSheet();closeVillageSheet()}});
+ if(e.key==="Escape"){closeGfxSheet();closeVillageSheet();closeCloudSheet()}});
 quality.tier=GFX_TIER_CEIL[GFX.preset];
 applyQuality();syncGfxUI();
-loadModels();updateStartBtn();refreshSaveSlots();
+loadModels();updateStartBtn();refreshSaveSlots();cloudInit();
 document.addEventListener("visibilitychange",()=>{
  if(document.hidden&&G&&!G.over&&(role==="solo"||role==="alone")&&G.time>10)
    saveToSlot("auto",true);
