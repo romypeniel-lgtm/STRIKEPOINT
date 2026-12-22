@@ -38,6 +38,12 @@ work, culled off-screen draw/shadow, and a fast governor shedding
 chip-reported dynamic resolution before effects (FPS chip shows FPS, ms,
 tier, res% and draw calls).
 
+Latest update: PC control as secondary support (phone stays primary):
+mouse select/box-select, right-click orders, wheel zoom-to-cursor, edge
+pan toggle, WASD/arrows pan, Q/E rotate and full keyboard hotkeys with
+badges and help, widescreen HUD on desktop; phone touch/landscape and
+mobile graphics/FPS unchanged.
+
 Previous update: Manor Lords village visuals with procedural PBR materials,
 weathering and distance LOD, plus a Graphics settings sheet (menu and HUD,
 saved on device). Optional Life Mode (Off/Light/Full) — people are born,

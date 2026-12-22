@@ -642,6 +642,26 @@ body.short-land .popRow small{display:none}
 body.short-land #joyBase{bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.short-land #ctrlName{bottom:calc(226px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.tpp-on #objective{display:none}
+
+/* ===== PC (secondary): auto-detected fine pointer + wide viewport.
+   Phone/touch layout above is untouched; body.pc only widens the HUD,
+   drops touch clutter in TPP and shows hover/hotkey affordances. ===== */
+#hoverTip{position:absolute;z-index:11;display:none;pointer-events:none;max-width:270px;background:rgba(8,26,23,.94);border:1px solid rgba(201,164,76,.8);border-radius:9px;padding:6px 9px;color:#f3e5bb;font-size:12px;font-weight:700;line-height:1.4;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+#hoverTip small{display:block;color:#c8d4e4;font-weight:600}
+.act .hk{display:none}
+body.pc .act{position:relative}
+body.pc .act .hk{display:block;position:absolute;top:2px;right:3px;background:rgba(0,0,0,.55);border:1px solid rgba(232,193,90,.65);border-radius:4px;color:#ffe9a8;font-size:9px;font-weight:900;padding:0 4px;line-height:1.5}
+body.pc:not(.short-land) #bottombar{height:174px;gap:9px;padding:9px}
+body.pc:not(.short-land) #minimap{width:166px;height:166px}
+body.pc:not(.short-land) #wrapResources{flex-basis:164px}
+body.pc:not(.short-land) #wrapSel{flex:0 1 252px}
+body.pc:not(.short-land) #wrapActions{max-width:min(680px,50vw)}
+body.pc:not(.short-land) #actions{grid-template-columns:repeat(auto-fill,98px)}
+body.pc:not(.short-land) #objective{max-width:min(380px,30%)}
+body.pc .menuWrap{max-width:1320px}
+body.pc #joyBase,body.pc #ctrlBtns{display:none!important}
+body.pc .topBtn:hover,body.pc #hudOpts button:hover{border-color:#e8c15a;color:#ffe9a8}
+body.pc #cv{cursor:default}
 </style></head><body>
 
 <div id="menu">
@@ -747,7 +767,7 @@ body.tpp-on #objective{display:none}
    <b>✨ New:</b> 🏗️ <b>Auto-village + all 15 life improvements</b> · ☁️ <b>Cloud sync</b> (Supabase connected &amp; tested — tap ☁️ Cloud by the save slots and create your sync code) · 🐴 <b>animal texture fix</b> (real coat/mane/eye/hoof colours, winter snow only as dusting) · ❄️ winter trees/terrain de-washed · 🧑‍🤝‍🧑 <b>Life Mode</b> (families, jobs, routines, ageing) · 🏡 <b>all 16 village systems</b> in 3 stages (supply, health, education, crime, army life, disasters, wildlife, trade, diplomacy, maintenance, politics) ·  🎨 <b>PBR visuals + all 14</b> (weathered colour/normal/roughness/AO materials with distance LOD, GI bounce + contact grounding, volumetric clouds &amp; light shafts, terrain micro-detail, grass that bends around feet/horses/carts, leaf translucency, planar water reflections + refraction foam, wet-weather roofs/mud/drips, cloth banners/laundry/sails, detailed faces/hair/hands/armour scratches/cloth weave, foot-planting on slopes, distant villages &amp; church towers, temporal AA + sharpening, HDR sky — honest approximations, quality-gated for FPS/heat) · ⚙️ <b>Graphics settings</b> (menu + ▾ HUD: preset, shadows, reflections, grass, effects, image, detail/LOD, FPS cap — saved on this device, applied instantly) · 🗺️ <b>2.5D map editor</b> (isometric cliffs, water depth, brush footprint, pan/zoom + live 3D preview) · 🎨 <b>all 12 visual upgrades</b> (terrain blending, water foam/reflections, forest leaves, civ/age building detail, unit faces/armour/trails, battle dust/sparks, destruction &amp; forest fire, god rays + night torches, village chickens/laundry, road wear/puddles, tilt-shift + photo mode, painted minimap) · 🏰 <b>Manor Lords village</b> (muted earth palette, timber-frame thatch/shingle houses on stone bases, long irregular burgage plots with sheds &amp; gardens, curved worn roads with grassy centres, farm strips that plough/sow/grow/harvest by season, meadow &amp; forest-floor detail, mill wheels/reeds/wooden bridges, lived-in props, seasonal mud/frost/snow roofs/blossom, morning mist &amp; golden-hour light, lower cinematic camera, varied militia in ranked formations, staged construction) · 🌊 <b>smoother movement</b> (acceleration, weighted turns, gait matched to ground speed) · 💾 <b>Save &amp; resume</b> (3 slots + autosave, export/import codes) · 🗺️ <b>Map Editor</b> with shareable map codes · 🌸☀️🍂❄️ <b>all seasons</b>, rain/storm/snow + 🌅 day/night · ⭐ <b>Hero</b> with War Cry (Castle Age, Town Center/Keep) · 🐴 <b>Trade Carts</b> (Market → Trade Posts) + tribute/diplomacy · 🧱 stronger walls, <b>Stone Gate</b>, tower/keep upgrades · 🔥 <b>Fire Ship</b>, 🏴‍☠️ <b>Boarding Ship</b> (captures ships), 🛠️ <b>Repair Ship</b> · 🚀 <b>120 FPS mode</b> + 🧊 heat saver · 🎵 music, unit voices &amp; richer battle sound.<br>
    <b>🕹️ Control a character:</b> tap <b>🕹️ Control</b> (or zoom into TPP) — <b>left joystick / WASD</b> walks, rides or sails the character yourself, <b>⚔️ button / Space</b> attacks (villagers gather, monks heal, boats fish), <b>🏃 / Shift</b> sprints, <b>◀ ▶</b> switch character, drag to look around.<br>
    <b>🌊 River:</b> every map now has a river line from coast to coast with sandy banks, fish and two wooden bridges — armies cross the bridges, ships sail the river until a bridge blocks them, and the centre Sacred Site sits on its island in the stream.<br>
-   <b>Desktop:</b> left-drag box-select · right-click move / gather / attack · <b>Shift+right-click</b> queue orders · WASD or edge pan · wheel zoom — <b>keep zooming in past max: RTS → 🎥 TPP</b> (zoom stops at TPP; zoom out to return, <b>V</b> or the 🎥 button toggles, drag to look in TPP) · <b>Q/E</b> rotate the 3D camera · <b>A</b> attack-move · <b>P</b> patrol · <b>S</b> stop · <b>Space</b> jump to attack alert · <b>Ctrl+1–9</b> control groups · <b>H</b> Town Center · <b>.</b> idle villager.<br>
+   <b>PC (phone stays primary — PC is fully controllable too):</b> left-click select, left-drag box-select (<b>Shift</b> adds, <b>Ctrl+click</b> / double-click selects same type) · right-click move / gather / attack (<b>Shift+right-click</b> queues) · <b>middle-drag</b> or <b>Alt+drag</b> pans · wheel zooms to cursor — <b>keep zooming in past max: RTS → 🎥 TPP</b> (zoom stops at TPP; zoom out to return, <b>V</b> toggles, drag to look, WASD + Space in TPP) · <b>WASD / arrows</b> pan · edge pan (toggle in ▾ HUD) · <b>Q/E</b> rotate · <b>T</b> attack-move · <b>P</b> patrol · <b>G</b> hold · <b>X</b> stop · <b>B</b> then letter builds (H house, F farm, B barracks…) · <b>T/Y</b> train from a selected building, <b>Y</b> at Town Center advances age · <b>Del</b> delete selection · <b>Space</b> jump to attack alert · <b>Ctrl+1–9</b> set group, <b>1–9</b> recall (double-tap centres) · <b>H</b> Town Center · <b>.</b> idle villager · <b>Esc</b> cancels. Hover anything for its name.<br>
    <b>Phone (landscape):</b> <b>one-finger drag moves around the map</b> (flick to glide) · tap to select, tap ground / enemy / resource to order · <b>hold, then drag</b> to box-select · pinch zoom — <b>keep pinching in past max zoom: RTS → 🎥 TPP</b> (pinch stops at TPP; pinch out to return, 🎥 button toggles, one-finger drag looks around in TPP) · ⟲ ⟳ buttons rotate the 3D camera · drag the minimap to scout, ⤢ opens the full tactical map (ping your ally from there).<br>
    <b>Minimize the HUD:</b> tap <b>▾ Hide</b> above any bottom panel (resources, info, commands, map) to collapse it — tap its labeled tab at the bottom (e.g. <b>⚔ Cmds ▸</b>) to reopen it, and it stays open until you hide it again. <b>▾ HUD</b> (top) sets Full / Compact / Hidden, per-panel on/off and auto-hide commands; <b>U</b> hides everything, <b>M</b> opens the tactical map, tap the objectives to shrink them.<br>
    <b>The map fights back:</b> every seed is rotationally fair — spaced crescent gold/stone, berry patches, deer herds and relics are mirrored and never buried in forest, water or on a Sacred Site. Dirt roads give +18% move speed and run to expansions and the rich far gold, ranged units on high ground hit +25%, river fords and forest groves make real chokepoints, and wolves guard the relics.<br>
@@ -790,6 +810,7 @@ body.tpp-on #objective{display:none}
   </div>
  </div>
  <div id="perfChip">— FPS</div>
+ <div id="hoverTip" aria-hidden="true"></div>
  <div id="photoBar"><button id="photoShotBtn">📸 Capture</button><button id="photoTiltBtn">🌫️ Blur</button><button id="photoCineBtn">🎬 Zoom</button><button id="photoExitBtn">✕ Exit</button></div>
  <div id="alertBox">⚔️ Under attack! <b>◆ tap</b></div>
  <div id="toast"></div>
@@ -831,10 +852,12 @@ body.tpp-on #objective{display:none}
    <button data-hud="photo">📷 Photo mode</button>
    <button data-hud="cinematic">🎬 Cinematic zoom</button>
    <button data-hud="tilt">🌫️ Tilt-shift blur</button></div>
+  <div class="optRow"><span class="optLab">PC mouse</span>
+   <button data-hud="edgepan" title="Pan the camera when the mouse touches a screen edge (PC)">🖱️ Edge pan</button></div>
   <div class="optRow"><span class="optLab">Audio</span>
    <button data-hud="music">🎵 Music</button>
    <button data-hud="voice">🗣️ Voices</button></div>
-  <p>Auto-hide collapses Info + Commands when nothing is selected and reopens them on select. Keys: <b>U</b> hide/show HUD · <b>M</b> tactical map · <b>R</b> hero War Cry.</p>
+  <p>Auto-hide collapses Info + Commands when nothing is selected and reopens them on select. PC keys: <b>WASD/arrows</b> pan · <b>Q/E</b> rotate · <b>T</b> attack-move · <b>P</b> patrol · <b>G</b> hold · <b>X</b> stop · <b>B</b>+letter build · <b>T/Y</b> train · <b>Ctrl+1–9</b> groups · <b>H</b> Town Center · <b>.</b> idle villager · <b>U</b> HUD · <b>M</b> map · <b>Esc</b> cancel.</p>
  </div>
  <button id="hudRestore" title="Show HUD (U)">▴ HUD</button>
  <div id="bigMapWrap"><div id="bigMapCard">
@@ -1120,6 +1143,19 @@ let myOwner=0, role="solo"; // solo | host | guest
 let sel=new Set(), groups={}, cam={x:420,y:420,z:0.85};
 let placing=null, attackMoveArm=false, patrolArm=false, formationMode="box", mouse={x:0,y:0,wx:0,wy:0,down:false};
 let keys={}, soundOn=true, audioCtx=null;
+/* PC = secondary support: fine pointer + hover (mouse/trackpad).
+   Phone touch stays the primary scheme; this only adds mouse/keyboard
+   affordances and a widescreen HUD when a PC browser opens the game. */
+const PC_MQ=matchMedia("(pointer:fine) and (hover:hover)");
+const IS_PC=()=>PC_MQ.matches&&typeof VIEW!=="undefined"&&!VIEW.rot&&VIEW.w>=900&&VIEW.h>500;
+let edgePanOn=true,buildArm=false;
+const BUILD_KEYS={h:"house",f:"farm",m:"mill",l:"lumber",n:"mining",d:"dock",
+ b:"barracks",a:"archery",s:"stable",k:"blacksmith",t:"market",o:"outpost",
+ g:"gate",w:"wall",y:"siege",c:"keep",x:"stonewall",e:"monastery",u:"wonder"};
+try{const pcCfg=JSON.parse(localStorage.getItem("empires_pc_v1")||"null");
+ if(pcCfg&&typeof pcCfg.edgePan==="boolean")edgePanOn=pcCfg.edgePan}catch(e){}
+function savePcCfg(){try{localStorage.setItem("empires_pc_v1",
+ JSON.stringify({edgePan:edgePanOn}))}catch(e){}}
 let perfMode="auto"; /* auto | 120 | heat — 120 FPS mode + heat saver */
 /* ===== Graphics settings: preset + per-effect rows, saved on device,
    applied instantly. The adaptive governor may still step quality down
@@ -6656,6 +6692,7 @@ function resize(){
  document.body.classList.toggle("short-land",VIEW.h<=500);
  document.body.classList.toggle("tiny-land",VIEW.h<=382);
  document.body.classList.toggle("narrow-land",VIEW.w<=760);
+ document.body.classList.toggle("pc",IS_PC());
  const dpr=Math.min(devicePixelRatio||1,qDprCap);
  ov.width=VIEW.w*dpr;ov.height=VIEW.h*dpr;ov.dataset.dpr=dpr;
  if(renderer){renderer.setPixelRatio(dpr);renderer.setSize(VIEW.w,VIEW.h,false)}
@@ -13942,6 +13979,7 @@ function syncHudOpts(){
      :kind==="perf"?(b.dataset.val==="auto"?GFX.preset==="auto":
         GFX.preset===b.dataset.val)
      :kind==="graphics"?false
+     :kind==="edgepan"?edgePanOn
      :kind==="music"?musicOn
      :kind==="voice"?voiceOn
      :kind==="photo"?photoMode
@@ -13999,6 +14037,9 @@ document.querySelectorAll("#hudOpts button[data-hud]").forEach(b=>{
    else if(kind==="objective")$("objective").classList.toggle("collapsed");
    else if(kind==="perf")setPerfMode(b.dataset.val,true);
    else if(kind==="graphics")openGfxSheet();
+   else if(kind==="edgepan"){edgePanOn=!edgePanOn;savePcCfg();
+     toast(edgePanOn?"🖱️ Edge pan on — mouse at screen edge pans the camera"
+       :"🖱️ Edge pan off — WASD / middle-drag still pan")}
    else if(kind==="village")openVillageSheet();
    else if(kind==="life"&&G)sendCmd({a:"lifeCfg",mode:G.life.mode==="off"?"light":G.life.mode==="light"?"full":"off"});
    else if(kind==="alerts"&&G)sendCmd({a:"lifeCfg",alerts:!G.life.alerts});
@@ -14059,7 +14100,7 @@ function wireMapCanvas(canvas,isBig){
  canvas.addEventListener("pointerdown",e=>{
    if(!G)return;
    const w=mapEventWorld(e,canvas);
-   if(e.button===2){orderSelected(w.x,w.y,attackMoveArm,undefined,undefined,{patrol:patrolArm});
+   if(e.button===2){orderSelected(w.x,w.y,attackMoveArm,undefined,undefined,{patrol:patrolArm,queue:e.shiftKey});
      attackMoveArm=false;patrolArm=false;e.preventDefault();return}
    if(isBig&&hud.pingArm){sendMapPing(w.x,w.y);hud.pingArm=false;
      $("bigMapPing").classList.remove("on");return}
@@ -14178,7 +14219,7 @@ function refreshActions(force){
    b.title=name+" — "+sub;b.setAttribute("aria-label",name+". "+sub);
    b.onclick=()=>{sfx("click");fn()};act.appendChild(b);return b};
  if(!ents.length){
-   info.innerHTML="<h3>No selection</h3><p>One-finger drag moves the map · hold + drag box-selects. <b>H</b> Town Center · <b>.</b> idle villager · double-tap a unit to select its type.</p>";
+   info.innerHTML="<h3>No selection</h3><p>"+(IS_PC()?"Left-drag box-selects · right-click orders · WASD/edge pan · wheel zoom · <b>B</b>+letter builds.":"One-finger drag moves the map · hold + drag box-selects.")+" <b>H</b> Town Center · <b>.</b> idle villager · double-tap/click a unit to select its type.</p>";
    btn("🏰","Town Center","H — train villagers",()=>selectTC());
    const idleN=G.ents.filter(e=>e.owner===myOwner&&e.type==="villager"&&e.state==="idle").length;
    btn("🧑‍🌾","Idle Villager"+(idleN?" ×"+idleN:""),". — find worker",()=>selectIdleVillager());
@@ -14269,13 +14310,16 @@ function refreshActions(force){
  if(vills.length){
    const buildMenu=(list)=>list.forEach(type=>{
      const d=BUILDS[type],cost=buildCost(myOwner,type);
-     btn(d.icon,d.name,costStr(cost)+(type==="dock"?" · shoreline: fish + ships":"")+
+     const bb=btn(d.icon,d.name,costStr(cost)+(type==="dock"?" · shoreline: fish + ships":"")+
        (P.age<d.age?" · "+AGES[d.age]:""),
        ()=>{placing={type,icon:d.icon};
          toast(type==="dock"?"⚓ Tap the shoreline — half sand, half water (ghost turns green there)"
            :"Tap ground to place "+d.name+" (right-click / Esc cancels)");
          refreshActions(true)},
        P.age<d.age||!canAfford(myOwner,cost));
+     bb.dataset.build=type;
+     const bk=Object.keys(BUILD_KEYS).find(k=>BUILD_KEYS[k]===type);
+     if(bk)bb.insertAdjacentHTML("beforeend",'<span class="hk">B+'+bk.toUpperCase()+"</span>");
    });
    buildMenu(["house","mill","lumber","mining","farm","dock","barracks","wall"]);
    buildMenu(["shed","garden","well","stall","workshop","bakery","granary","school","healer","lamp","sign"]);
@@ -14283,10 +14327,10 @@ function refreshActions(force){
    buildMenu(["monastery","siege","keep","stonewall","wonder"]);
  }
  if(military.length){
-   btn("⚔️","Attack-Move","A — fight on the way",()=>{attackMoveArm=true;patrolArm=false});
+   btn("⚔️","Attack-Move","T — fight on the way",()=>{attackMoveArm=true;patrolArm=false});
    btn("🔁","Patrol","P — guard a route",()=>{patrolArm=true;attackMoveArm=false});
-   btn("🛡️","Hold Position","Fight, never chase",()=>{sendCmd({a:"hold",ids:military.map(u=>u.id)});toast("🛡️ Holding position")});
-   btn("✋","Stop","S — cancel orders",()=>sendCmd({a:"stop",ids:military.map(u=>u.id)}));
+   btn("🛡️","Hold Position","G — fight, never chase",()=>{sendCmd({a:"hold",ids:military.map(u=>u.id)});toast("🛡️ Holding position")});
+   btn("✋","Stop","X — cancel orders",()=>sendCmd({a:"stop",ids:military.map(u=>u.id)}));
    btn("🏠","Return Home","To Town Center / home shore",()=>{
      const tc=G.ents.find(e=>e.owner===myOwner&&e.type==="tc");
      const dock=G.ents.find(e=>e.owner===myOwner&&e.type==="dock"&&e.built>=1);
@@ -14318,14 +14362,14 @@ function refreshActions(force){
      if(dock){const wp=dockWaterPoint(dock,130);
        sendCmd({a:"order",ids:fishBoats.map(u=>u.id),x:wp.x,y:wp.y})}
      else toast("Build a Fishing Dock on the shoreline first ⚓")});
-   btn("✋","Stop","S — cancel orders",()=>sendCmd({a:"stop",ids:fishBoats.map(u=>u.id)}));
+   btn("✋","Stop","X — cancel orders",()=>sendCmd({a:"stop",ids:fishBoats.map(u=>u.id)}));
  }
  if(transports.length){
    const cargoN=transports.reduce((n,t)=>n+G.ents.filter(u=>u.garrisoned===t.id).length,0);
    btn("🚢","Unload ×"+cargoN,"Onto the nearest shore",()=>{
      for(const t of transports)sendCmd({a:"unload",shipId:t.id});
      setTimeout(()=>refreshActions(true),200)},cargoN===0);
-   btn("✋","Stop","S — cancel orders",()=>sendCmd({a:"stop",ids:transports.map(u=>u.id)}));
+   btn("✋","Stop","X — cancel orders",()=>sendCmd({a:"stop",ids:transports.map(u=>u.id)}));
  }
  if(ents.some(e=>e.type==="monk")){
    btn("⛪","Capture Site","Send Monk to nearest",()=>{
@@ -14357,7 +14401,7 @@ function refreshActions(force){
        if(home)sendCmd({a:"order",ids:[cart.id],x:home.x,y:home.y,targetId:home.id});
      }
      toast("🐴 Trade carts on the road — gold on every return trip")});
-   btn("✋","Stop","S — cancel orders",()=>sendCmd({a:"stop",ids:carts.map(u=>u.id)}));
+   btn("✋","Stop","X — cancel orders",()=>sendCmd({a:"stop",ids:carts.map(u=>u.id)}));
  }
  if(repairShips.length){
    btn("🛠️","Repair Fleet","Find hurt ships/docks",()=>{
@@ -14368,7 +14412,7 @@ function refreshActions(force){
        if(hurt)sendCmd({a:"order",ids:[rs.id],x:hurt.x,y:hurt.y,targetId:hurt.id});
      }
      toast("🛠️ Repair ships heading to the damage")});
-   btn("✋","Stop","S — cancel orders",()=>sendCmd({a:"stop",ids:repairShips.map(u=>u.id)}));
+   btn("✋","Stop","X — cancel orders",()=>sendCmd({a:"stop",ids:repairShips.map(u=>u.id)}));
  }
  const b=ents.find(e=>e.kind==="building");
  if(b&&ents.length===1){
@@ -14382,11 +14426,15 @@ function refreshActions(force){
        const u=UNITS[type],cost=unitCost(myOwner,type);
        const heroAlive=type==="hero"&&G.ents.some(e=>e.owner===myOwner&&!e.dead&&
          (e.type==="hero"||(e.kind==="building"&&e.queue&&e.queue.some(q=>q.type==="hero"))));
-       btn(u.icon,type==="hero"?(HERO_NAMES[P.civ]||u.name):u.name,
+       const tb=btn(u.icon,type==="hero"?(HERO_NAMES[P.civ]||u.name):u.name,
          heroAlive?"⭐ Hero already rides":costStr(cost)+(P.age<u.age?" · "+AGES[u.age]:"")+
          (type==="tradecart"?" · auto trade route":""),
          ()=>{sendCmd({a:"train",buildingId:b.id,unit:type});setTimeout(()=>refreshActions(true),120)},
          P.age<u.age||!canAfford(myOwner,cost)||popUsed(myOwner)>=popCap(myOwner)||heroAlive);
+       tb.dataset.train=type;
+       const ti=document.querySelectorAll("#actions [data-train]").length-1;
+       if(ti===0||ti===1)tb.insertAdjacentHTML("beforeend",
+         '<span class="hk">'+(ti===0?"T":"Y")+"</span>");
      });
      if(b.queue.length)btn("↩️","Cancel Last","Refund queued unit",()=>{sendCmd({a:"cancelQueue",buildingId:b.id});setTimeout(()=>refreshActions(true),120)});
      btn("🚩","Set Rally","Then tap ground",()=>{placing={type:"__rally",buildingId:b.id,icon:"🚩"};toast("Tap ground to set rally point")});
@@ -14397,10 +14445,12 @@ function refreshActions(force){
    if(b.type==="tc"&&b.built>=1){
      if(P.age<3&&!P.ageUp){
        LANDMARKS[civIndex(P.civ)].forEach((lm,i)=>{
-         btn(lm.icon,"Advance: "+lm.name,AGES[P.age+1]+" · "+costStr(AGE_COST[P.age+1])+" · "+lm.desc,
+         const ab=btn(lm.icon,"Advance: "+lm.name,AGES[P.age+1]+" · "+costStr(AGE_COST[P.age+1])+" · "+lm.desc,
            ()=>{placing={type:"landmark",choice:i,icon:lm.icon,name:lm.name};
              toast("Place the "+lm.name+" — villagers will build it");refreshActions(true)},
            !canAfford(myOwner,AGE_COST[P.age+1]));
+         ab.dataset.ageChoice=i;
+         if(i===0)ab.insertAdjacentHTML("beforeend",'<span class="hk">Y</span>');
        });
      }else if(P.ageUp)btn("⏳","Advancing…","Landmark under construction",()=>{},true);
      else btn("👑","Imperial Age","Final age reached",()=>{},true);
@@ -14515,7 +14565,9 @@ cv.addEventListener("pointerdown",e=>{
    orderSelected(w.x,w.y,attackMoveArm,pos.x,pos.y,{patrol:patrolArm,queue:e.shiftKey});
    attackMoveArm=false;patrolArm=false;return;
  }
- if(e.button===1){panDrag={x:pos.x,y:pos.y,cx:cam.x,cy:cam.y};return}
+ if(e.button===1||(e.button===0&&e.altKey)){ /* middle / Alt+left drag pans (PC) */
+   e.preventDefault();panDrag={x:pos.x,y:pos.y,cx:cam.x,cy:cam.y};
+   cv.style.cursor="grabbing";hideHoverTip();return}
  // left / touch
  if(placing){
    if(placing.type==="__rally"){sendCmd({a:"rally",buildingId:placing.buildingId,x:w.x,y:w.y});placing=null;toast("🚩 Rally point set")}
@@ -14535,8 +14587,36 @@ cv.addEventListener("pointerdown",e=>{
  dragBox=startDragBox(pos,e.pointerType!=="mouse",w,false);
 });
 let panDrag=null;
+let hoverAt=0;
+function hideHoverTip(){const t=$("hoverTip");if(t)t.style.display="none"}
+function hoverTip(e,pos){
+ if(e.pointerType!=="mouse"||!G||diveT>0.02){hideHoverTip();return}
+ const now=performance.now();if(now-hoverAt<55)return;hoverAt=now;
+ const w=screenToWorld(pos.x,pos.y),t=pickEnt(w.x,w.y,pos.x,pos.y);
+ const tip=$("hoverTip");
+ cv.style.cursor=placing||attackMoveArm||patrolArm?"crosshair"
+   :t&&t.owner!==myOwner&&t.kind!=="node"&&sel.size?"crosshair"
+   :t?"pointer":"default";
+ if(!t){tip.style.display="none";return}
+ const nm=t.kind==="building"?(t.lmName||BUILDS[t.type].name)
+   :t.type==="fish"?"Fish School":t.kind==="node"
+   ?t.type[0].toUpperCase()+t.type.slice(1):UNITS[t.type].name;
+ const who=t.owner===myOwner?"Yours":t.kind==="node"?"Resource":"Enemy";
+ const stat=t.kind==="node"?Math.floor(t.amount)+" "+t.resType+" left"
+   :"❤️ "+Math.ceil(t.hp)+" / "+Math.round(t.maxhp);
+ const hint=t.owner===myOwner?"Click to select"
+   :sel.size?"Right-click to order":"";
+ tip.innerHTML="<b>"+escHtml(nm)+"</b> · "+who+"<small>"+stat+
+   (hint?" · "+hint:"")+"</small>";
+ tip.style.display="block";
+ tip.style.left=Math.min(pos.x+16,VIEW.w-280)+"px";
+ tip.style.top=Math.max(8,Math.min(pos.y+18,VIEW.h-190))+"px";
+}
+cv.addEventListener("pointerleave",()=>{hideHoverTip();mouse.x=0;mouse.y=0});
 cv.addEventListener("pointermove",e=>{
  const pos=evtPos(e);
+ if(e.pointerType==="mouse"&&!e.buttons)hoverTip(e,pos);
+ else if(e.pointerType==="mouse")hideHoverTip();
  const w=screenToWorld(pos.x,pos.y);mouse.x=pos.x;mouse.y=pos.y;mouse.wx=w.x;mouse.wy=w.y;
  if(pointers.has(e.pointerId))pointers.set(e.pointerId,{x:pos.x,y:pos.y,type:e.pointerType});
  if(pointers.size===2){
@@ -14595,7 +14675,7 @@ cv.addEventListener("pointerup",e=>{
  const pos=evtPos(e);
  const wasPinch=pointers.size===2&&pinchDist>0;
  pointers.delete(e.pointerId);if(pointers.size<2){pinchDist=0;lastMid=null}
- if(panDrag){panDrag=null;return}
+ if(panDrag){panDrag=null;cv.style.cursor="default";return}
  if(wasPinch&&pointers.size===1&&G){
    /* pinch done, one finger still down: keep moving the map with
       it — no need to lift and touch again */
@@ -14627,7 +14707,10 @@ cv.addEventListener("pointerup",e=>{
    });
    const mil=found.filter(u=>u.type!=="villager"&&u.type!=="fishboat"&&u.type!=="transport");
    if(mil.length&&found.length>mil.length&&e.shiftKey===false&&mil.length>=3)found=mil;
-   if(found.length){sel=new Set(found.map(u=>u.id));sfx("select");refreshActions(true)}
+   if(found.length){ /* Shift+drag adds to the current selection (PC) */
+     sel=e.shiftKey?new Set([...sel,...found.map(u=>u.id)])
+       :new Set(found.map(u=>u.id));
+     sfx("select");refreshActions(true)}
    return;
  }
  // tap / click
@@ -14642,31 +14725,57 @@ cv.addEventListener("pointerup",e=>{
  if(box.touch&&haveUnits&&(!target||target.owner!==myOwner)){
    orderSelected(w.x,w.y,false,pos.x,pos.y);return;
  }
- if(target){sel=new Set([target.id]);sfx("select");if(target.kind==="unit"&&target.owner===myOwner)voiceLine(target.type,"select")}
- else if(!box.touch)sel.clear();
+ if(target&&(e.ctrlKey||e.metaKey)&&target.kind==="unit"&&target.owner===myOwner){
+   /* Ctrl+click: every unit of this type on screen (PC) */
+   sel=new Set(G.ents.filter(en=>en.owner===myOwner&&en.type===target.type&&
+     en.kind==="unit").filter(en=>{const p=proj(en.x,en.y,groundZ(en.x,en.y)+16);
+       return p.x>=-40&&p.x<=VIEW.w+40&&p.y>=-40&&p.y<=VIEW.h+40}).map(en=>en.id));
+   toast(sel.size+"× "+UNITS[target.type].name+" selected");sfx("select");
+ }else if(target&&e.shiftKey&&target.owner===myOwner){
+   if(sel.has(target.id))sel.delete(target.id);else sel.add(target.id);
+   sfx("select");
+ }else if(target){sel=new Set([target.id]);sfx("select");if(target.kind==="unit"&&target.owner===myOwner)voiceLine(target.type,"select")}
+ else if(!box.touch&&!e.shiftKey)sel.clear();
  refreshActions(true);
 });
 cv.addEventListener("pointercancel",e=>{pointers.delete(e.pointerId);
  if(pointers.size<2){pinchDist=0;lastMid=null}
  clearHold(dragBox);dragBox=null;panDrag=null;panVel=null});
 cv.addEventListener("wheel",e=>{e.preventDefault();
- const pos=evtPos(e);
+ const pos=evtPos(e);mouse.x=pos.x;mouse.y=pos.y;
  const before=diveT>0?null:screenToWorld(pos.x,pos.y);
- applyZoom(e.deltaY<0?1.12:0.89);
+ /* mouse notch, trackpad scroll and Ctrl+wheel pinch all zoom to cursor */
+ const dy=e.deltaMode===1?e.deltaY*33:e.deltaMode===2?e.deltaY*VIEW.h:e.deltaY;
+ applyZoom(Math.exp(clamp(-dy*(e.ctrlKey?0.01:0.0016),-0.45,0.45)));
  if(before&&diveT<=0){const after=screenToWorld(pos.x,pos.y);
    cam.x+=before.x-after.x;cam.y+=before.y-after.y;clampCam()}
 },{passive:false});
 function clampCam(){cam.x=clamp(cam.x,0,WORLD);cam.y=clamp(cam.y,0,WORLD)}
 $("alertBox").addEventListener("pointerdown",()=>{if(G&&G.alert){exitCamDive();cam.x=G.alert.x;cam.y=G.alert.y;clampCam()}});
 /* minimap + tactical-map pointer handling lives in wireMapCanvas above */
+let groupTap={k:"",t:0};
 addEventListener("keydown",e=>{
+ const tag=(e.target&&e.target.tagName)||"";
+ if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||
+    (e.target&&e.target.isContentEditable))return; /* typing, not orders */
  keys[e.key.toLowerCase()]=true;
  if(!G||$("game").style.display!=="block")return;
  const k=e.key.toLowerCase();
+ if(buildArm&&diveT<0.28&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+   buildArm=false;
+   if(k!=="escape"&&BUILD_KEYS[k]){
+     const b=document.querySelector('#actions [data-build="'+BUILD_KEYS[k]+'"]');
+     if(b&&!b.disabled){b.click();return}
+     toast("🏗️ "+BUILDS[BUILD_KEYS[k]].name+" not available now");return;
+   }
+   if(k!=="escape"){toast("🏗️ Build cancelled");return}
+ }
+ if(e.repeat&&k!=="escape")return; /* held keys pan/rotate via keys[]; commands fire once */
  if(k==="escape"){if(photoMode){setPhotoMode(false);return}
    if($("bigMapWrap").classList.contains("open")){closeBigMap();return}
    if($("hudOpts").classList.contains("open")){$("hudOpts").classList.remove("open");return}
-   placing=null;attackMoveArm=false;patrolArm=false;refreshActions(true)}
+   placing=null;attackMoveArm=false;patrolArm=false;buildArm=false;
+   hideHoverTip();refreshActions(true)}
  if(k==="u"||k==="`"){if(document.body.classList.contains("hud-hidden"))setHudSize(VIEW.h<=500?"compact":"full");
    else setHudSize("hidden");sfx("click")}
  if(k==="m"){if($("bigMapWrap").classList.contains("open"))closeBigMap();else openBigMap()}
@@ -14675,9 +14784,34 @@ addEventListener("keydown",e=>{
  if(k==="c"&&diveT<0.28)enterControl();
  if(diveT>=0.28&&(k===" "||k==="f")){e.preventDefault();ctrlAttack();return}
  if(k===" "){e.preventDefault();if(G.alert){exitCamDive();cam.x=G.alert.x;cam.y=G.alert.y;clampCam()}}
- if(k==="a"&&diveT<0.28&&selectedEnts().some(en=>en.kind==="unit")){attackMoveArm=true;patrolArm=false}
- if(k==="p"&&diveT<0.28&&selectedEnts().some(en=>en.kind==="unit"&&en.type!=="villager")){patrolArm=true;attackMoveArm=false}
- if(k==="s"&&diveT<0.28)sendCmd({a:"stop",ids:selectedEnts().filter(en=>en.kind==="unit").map(en=>en.id)});
+ /* WASD pans the camera in RTS (loop), so commands live on T/P/G/X */
+ if(e.repeat)return; /* held keys pan/rotate; commands fire once */
+ if(k==="t"&&diveT<0.28){
+   const trains=document.querySelectorAll("#actions [data-train]");
+   if(trains.length&&selectedEnts().some(en=>en.kind==="building")){
+     if(!trains[0].disabled)trains[0].click();return}
+   if(selectedEnts().some(en=>en.kind==="unit")){
+     attackMoveArm=true;patrolArm=false;cv.style.cursor="crosshair";
+     toast("⚔️ Attack-move — click / right-click the destination")}}
+ if(k==="y"&&diveT<0.28){
+   const ageBtn=document.querySelector("#actions [data-age-choice='0']");
+   const trains=document.querySelectorAll("#actions [data-train]");
+   if(ageBtn&&!ageBtn.disabled)ageBtn.click();
+   else if(trains[1]&&!trains[1].disabled)trains[1].click()}
+ if(k==="b"&&diveT<0.28&&selectedEnts().some(en=>en.type==="villager")){
+   buildArm=true;
+   toast("🏗️ Build: H house · F farm · M mill · L lumber · N mining · D dock · B barracks · A archery · S stable · K smith · T market · O outpost · G gate · W wall · C keep (Esc cancels)")}
+ if(k==="p"&&diveT<0.28&&selectedEnts().some(en=>en.kind==="unit"&&en.type!=="villager")){
+   patrolArm=true;attackMoveArm=false;cv.style.cursor="crosshair";
+   toast("🔁 Patrol — click / right-click the far point")}
+ if(k==="g"&&diveT<0.28&&selectedEnts().some(en=>en.kind==="unit")){
+   sendCmd({a:"hold",ids:selectedEnts().filter(en=>en.kind==="unit").map(en=>en.id)});
+   toast("🛡️ Holding position")}
+ if(k==="x"&&diveT<0.28)sendCmd({a:"stop",ids:selectedEnts().filter(en=>en.kind==="unit").map(en=>en.id)});
+ if((k==="delete"||k==="backspace")&&diveT<0.28){
+   const ids=selectedEnts().filter(en=>en.owner===myOwner&&en.type!=="tc").map(en=>en.id);
+   if(ids.length){sendCmd({a:"delete",ids});sel.clear();refreshActions(true);
+     toast("🗑️ Deleted selection")}}
  if(k==="h")selectTC();
  if(k==="r"){const hero=selectedEnts().find(e=>e.type==="hero")||
    G.ents.find(e=>e.owner===myOwner&&e.type==="hero"&&!e.dead);
@@ -14685,10 +14819,19 @@ addEventListener("keydown",e=>{
  if(k===".")selectIdleVillager();
  if(/^[1-9]$/.test(k)){
    if(e.ctrlKey||e.metaKey){groups[k]=[...sel];toast("Group "+k+" set ("+sel.size+")");e.preventDefault()}
-   else if(groups[k]){sel=new Set(groups[k].filter(id=>G.byId[id]));refreshActions(true)}
+   else if(groups[k]){sel=new Set(groups[k].filter(id=>G.byId[id]));refreshActions(true);
+     const now=performance.now();
+     if(groupTap.k===k&&now-groupTap.t<420){ /* double-tap: centre on group */
+       const u=selectedEnts()[0];
+       if(u){exitCamDive();panVel=null;cam.x=u.x;cam.y=u.y;clampCam()}}
+     groupTap={k,t:now}}
  }
 });
 addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+addEventListener("blur",()=>{keys={};hideHoverTip()});
+addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){
+ const p=evtPos(e);mouse.x=p.x;mouse.y=p.y}},{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)keys={}});
 /* ================= AUDIO (synthesised) ================= */
 let lastSfx={},noiseBuf=null,ambGain=null,ambStarted=false;
 function ensureAudio(){
@@ -17452,14 +17595,18 @@ function loop(now){
  if(keys["e"]){if(diveT>0)lookYaw+=dt*1.7;else camYawT+=dt*1.7}
  if(diveT<=0.02){
   if(keys["w"]||keys["arrowup"])inF+=1;
-  if((keys["s"]&&!sel.size)||keys["arrowdown"])inF-=1;
-  if((keys["a"]&&!attackMoveArm&&!sel.size)||keys["arrowleft"])inR-=1;
+  if(keys["s"]||keys["arrowdown"])inF-=1;
+  if(keys["a"]||keys["arrowleft"])inR-=1;
   if(keys["d"]||keys["arrowright"])inR+=1;
-  if(mouse.x&&FINE_POINTER.matches){
+  /* PC edge pan: mouse at a screen edge pans (toggle in ▾ HUD, saved).
+     Bottom edge sits just above the command bar so HUD clicks don't pan. */
+  if(edgePanOn&&mouse.x&&FINE_POINTER.matches&&
+     !$("hudOpts").classList.contains("open")&&
+     !$("bigMapWrap").classList.contains("open")){
     if(mouse.x<14)inR-=1;
     if(mouse.x>VIEW.w-14)inR+=1;
     if(mouse.y<14)inF+=1;
-    if(mouse.y>VIEW.h-170&&mouse.y<VIEW.h-150)inF-=1;
+    if(mouse.y>VIEW.h-186&&mouse.y<VIEW.h-166)inF-=1;
   }
  }
  {
