@@ -20,7 +20,25 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: Manor Lords village visuals with procedural PBR materials,
+Latest update: video bug fixes (menu/HUD safe-edge fit, Dark Age Town
+Center hall, sheep/animals clear of buildings and water, minimap terrain,
+short deduped toasts, TPP camera pullback, slower day cycle, early-attack
+fix), seamless ground-anchored two-finger twist/pinch/pan map movement,
+texture/pop-in fixes (models swap in place, no sudden decor vanish),
+all-systems fixes, all 15 Life improvements (visible daily life, families
+in houses, visible jobs, needs, relationships, life events, children
+learning, health care, happiness reasons, village diary, personal quests,
+ageing visuals, schedules, inheritance, direct life control) and an
+autonomous Auto-village: people plan, haul and build/maintain homes,
+workshops, farms, market, school, healer, roads, bridges and defences by
+need while the player builds and orders as mayor/commander, with zoning
+(Auto/No-build/Farms/Homes) and Auto-village ON/OFF. RTS movement stutter
+and Ultra frame-drop passes: interpolated units/camera, staggered sim/HUD
+work, culled off-screen draw/shadow, and a fast governor shedding
+chip-reported dynamic resolution before effects (FPS chip shows FPS, ms,
+tier, res% and draw calls).
+
+Previous update: Manor Lords village visuals with procedural PBR materials,
 weathering and distance LOD, plus a Graphics settings sheet (menu and HUD,
 saved on device). Optional Life Mode (Off/Light/Full) — people are born,
 grow up, form families, work jobs, age, retire and die — and all 16
