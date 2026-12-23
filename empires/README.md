@@ -20,7 +20,15 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: v1.3.1 Build 45 — version number (menu, loading, HUD
+Latest update: v1.6.0 Build 47 — systems queue (smarter fair AI,
+auto-village, life, economy, combat, map/world, performance, controls,
+save/cloud, sound), religion/culture, crime/safety, education, wildlife,
+disasters and naval improvements, Full Life 1-18 with visible church
+marriage/festivals, visible markets and visible hospital/school/market/
+church journeys, ages Dark to Space Age with people and transportation
+advancing with each age. Live visuals/lighting baseline unchanged.
+
+Previous update: v1.3.1 Build 45 — version number (menu, loading, HUD
 chip, Graphics), random fair mirrored starting position per seed,
 ground clearing under buildings/roads/paths/bridges/farms/walls,
 full preload cached in the browser (all 48 models + textures, shaders,
