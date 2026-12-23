@@ -6,6 +6,7 @@
 <!-- Self-contained: no external fonts/CDN/storage. PeerJS + three.js + KayKit CC0 3D models are bundled locally in assets/. -->
 <script src="assets/peerjs.min.js?v=1"></script>
 <script src="assets/three.min.js?v=1"></script>
+
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#0e2a26;color:#e8e0c8;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 button,input,select{font:inherit}button{cursor:pointer}
@@ -662,6 +663,43 @@ body.pc .menuWrap{max-width:1320px}
 body.pc #joyBase,body.pc #ctrlBtns{display:none!important}
 body.pc .topBtn:hover,body.pc #hudOpts button:hover{border-color:#e8c15a;color:#ffe9a8}
 body.pc #cv{cursor:default}
+.verTag{display:inline-block;margin-top:7px;padding:2px 12px;border:1px solid rgba(232,193,90,.55);border-radius:999px;color:#ffe9a8;font-size:12.5px;font-weight:800;letter-spacing:.14em;background:rgba(10,26,20,.55)}
+
+/* ===== Build 43 bug-fix fit pass ===== */
+#toast{top:74px;max-width:min(430px,54%);font-size:11.5px;line-height:1.25;padding:5px 11px;border-radius:10px;font-weight:750}
+body.short-land #toast{top:70px;max-width:min(400px,50%)}
+.pickOpt{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;text-align:center}
+.pickOpt.long{grid-column:1/-1}
+#pickCard{width:min(96%,560px)}
+body.short-land .pickOpt{font-size:12.5px;min-height:38px;padding:7px 8px}
+#gfxCard{width:min(98%,820px);max-height:98%}
+.gfxSeg{min-width:0}
+.gfxSeg button{min-width:0;white-space:normal;line-height:1.1}
+.gfxSeg[data-gfx="preset"]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+body.short-land #gfxCard{padding:7px 10px}
+body.short-land #gfxCard .gfxSub{display:none}
+body.short-land .gfxRow{grid-template-columns:84px minmax(0,1fr);margin-bottom:4px}
+body.short-land .gfxSeg{gap:4px}
+body.short-land .gfxSeg button{min-height:28px;padding:3px 4px;font-size:11px}
+body.short-land #gfxClose{min-height:30px;margin-top:3px}
+body.short-land .menuWrap{gap:4px;padding:4px 8px 5px}
+body.short-land .title h1{font-size:16px}
+body.short-land .panel{padding:5px 7px}
+body.short-land .panel h2{font-size:11.5px;margin-bottom:3px}
+body.short-land .grid{gap:4px 6px}
+body.short-land label.f{font-size:8.5px;gap:1px}
+body.short-land .pickBtn{min-height:27px;font-size:11px;padding:3px 6px}
+body.short-land .mapRow{margin-top:4px!important;gap:5px}
+body.short-land #mapPreview{width:96px;height:50px}
+body.short-land .mapRow>div{gap:4px}
+body.short-land .mapRow .smallBtn{min-height:25px;font-size:9.5px;padding:3px 2px}
+body.short-land .civ{padding:2px 8px}
+body.short-land .civ b.short{font-size:12.5px}
+body.short-land .civ span.short{font-size:9.5px;line-height:1.1}
+body.short-land .modeBtn{min-height:34px;font-size:10.5px}
+body.short-land .saveRow{gap:4px;margin-top:5px}
+body.short-land .saveRow .smallBtn{min-height:28px;font-size:10px}
+body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
 </style></head><body>
 
 <div id="menu">
@@ -716,7 +754,7 @@ body.pc #cv{cursor:default}
 </svg>
 <div class="menuWrap">
  <div class="title"><div class="over">BUILD · GATHER · CONQUER</div><h1>EMPIRES OF THE AGE</h1>
- <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p></div>
+ <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p><div class="verTag" id="verTag">EMPIRES v1.3.1 · BUILD 45</div></div>
 
  <div class="panel civPanel"><h2>1 · Choose your civilization</h2><div class="civs" id="civs"></div></div>
 
@@ -737,7 +775,7 @@ body.pc #cv{cursor:default}
   <button class="smallBtn" id="shareMapBtn" title="Share map code">Share</button>
   <button class="smallBtn" id="importMapBtn" title="Import map code">Import</button>
   <div id="customMapStatus"></div>
-  <p id="netStatus" style="max-width:420px">Preview shows the actual map of this seed, loot included: 🟨 gold ⬜ stone 🫐 berries 🐑 sheep/deer 🐟 fish ✨ relics ⛪ Sacred Sites. Every map is an island in the ocean with a 🌊 river running coast to coast — wooden bridges cross it, fish swim in it, and ships can sail up it from the sea. Build a ⚓ Fishing Dock on the shore or riverbank to fish and launch warships. Every world is rotationally fair — home gold/stone/berries rotate around your Town Center each seed, expansions and one rich far gold are mirrored, wolves guard the relics, and dirt roads (+18% speed) link bases, fords, sites, expansions and the rich gold. Blue = you, red = enemy. Same seed = same map. Every seed also rolls a different enemy personality — rusher, boomer, turtler or balanced — and it scouts before it counter-builds you.</p></div></div>
+  <p id="netStatus" style="max-width:420px">Preview shows the actual map of this seed, loot included: 🟨 gold ⬜ stone 🫐 berries 🐑 sheep/deer 🐟 fish ✨ relics ⛪ Sacred Sites. Every map is an island in the ocean with a 🌊 river running coast to coast — wooden bridges cross it, fish swim in it, and ships can sail up it from the sea. Build a ⚓ Fishing Dock on the shore or riverbank to fish and launch warships. Every world is rotationally fair — home gold/stone/berries rotate around your Town Center each seed, expansions and one rich far gold are mirrored, wolves guard the relics, and dirt roads (+18% speed) link bases, fords, sites, expansions and the rich gold. Blue = you, red = enemy — 🎲 your starting position is rolled randomly from the seed every new game (fair clear ground, guaranteed home resources, enemy mirrored), and the preview marks show where you will spawn. Same seed = same map and same starts. Every seed also rolls a different enemy personality — rusher, boomer, turtler or balanced — and it scouts before it counter-builds you.</p></div></div>
  </div>
 
  <div class="panel playPanel"><h2>3 · Play</h2>
@@ -764,7 +802,7 @@ body.pc #cv{cursor:default}
    <button class="smallBtn" id="cloudBtn" title="Cloud sync (Supabase)">☁️ Cloud</button></div>
   <div class="help" style="margin-top:9px">
    <b>👑 Mayor + commander:</b> you can build anything, order villagers/soldiers, set taxes, advance ages and lead the army anytime — your orders always win. In <b>Full Life / Play Alone</b>, <b>Auto-village</b> is ON: families build their own homes, workshops, farms, bakery, granary, school, healer, market stalls, wells, lamps, fences and gardens, make roads/paths/bridges, clear and plant, haul materials, repair and upgrade by need. Open <b>🏡 Village</b> for Auto-village ON/OFF (OFF = classic RTS, only you build), zoning (Auto / No-build / Farms / Homes at map centre), diary and personal quests. Tap a person for happiness reasons, family tree, Talk/Eat/Work/Sleep and Family-follow in TPP.<br>
-   <b>✨ New:</b> 🏗️ <b>Auto-village + all 15 life improvements</b> · ☁️ <b>Cloud sync</b> (Supabase connected &amp; tested — tap ☁️ Cloud by the save slots and create your sync code) · 🐴 <b>animal texture fix</b> (real coat/mane/eye/hoof colours, winter snow only as dusting) · ❄️ winter trees/terrain de-washed · 🧑‍🤝‍🧑 <b>Life Mode</b> (families, jobs, routines, ageing) · 🏡 <b>all 16 village systems</b> in 3 stages (supply, health, education, crime, army life, disasters, wildlife, trade, diplomacy, maintenance, politics) ·  🎨 <b>PBR visuals + all 14</b> (weathered colour/normal/roughness/AO materials with distance LOD, GI bounce + contact grounding, volumetric clouds &amp; light shafts, terrain micro-detail, grass that bends around feet/horses/carts, leaf translucency, planar water reflections + refraction foam, wet-weather roofs/mud/drips, cloth banners/laundry/sails, detailed faces/hair/hands/armour scratches/cloth weave, foot-planting on slopes, distant villages &amp; church towers, temporal AA + sharpening, HDR sky — honest approximations, quality-gated for FPS/heat) · ⚙️ <b>Graphics settings</b> (menu + ▾ HUD: preset, shadows, reflections, grass, effects, image, detail/LOD, FPS cap — saved on this device, applied instantly) · 🗺️ <b>2.5D map editor</b> (isometric cliffs, water depth, brush footprint, pan/zoom + live 3D preview) · 🎨 <b>all 12 visual upgrades</b> (terrain blending, water foam/reflections, forest leaves, civ/age building detail, unit faces/armour/trails, battle dust/sparks, destruction &amp; forest fire, god rays + night torches, village chickens/laundry, road wear/puddles, tilt-shift + photo mode, painted minimap) · 🏰 <b>Manor Lords village</b> (muted earth palette, timber-frame thatch/shingle houses on stone bases, long irregular burgage plots with sheds &amp; gardens, curved worn roads with grassy centres, farm strips that plough/sow/grow/harvest by season, meadow &amp; forest-floor detail, mill wheels/reeds/wooden bridges, lived-in props, seasonal mud/frost/snow roofs/blossom, morning mist &amp; golden-hour light, lower cinematic camera, varied militia in ranked formations, staged construction) · 🌊 <b>smoother movement</b> (acceleration, weighted turns, gait matched to ground speed) · 💾 <b>Save &amp; resume</b> (3 slots + autosave, export/import codes) · 🗺️ <b>Map Editor</b> with shareable map codes · 🌸☀️🍂❄️ <b>all seasons</b>, rain/storm/snow + 🌅 day/night · ⭐ <b>Hero</b> with War Cry (Castle Age, Town Center/Keep) · 🐴 <b>Trade Carts</b> (Market → Trade Posts) + tribute/diplomacy · 🧱 stronger walls, <b>Stone Gate</b>, tower/keep upgrades · 🔥 <b>Fire Ship</b>, 🏴‍☠️ <b>Boarding Ship</b> (captures ships), 🛠️ <b>Repair Ship</b> · 🚀 <b>120 FPS mode</b> + 🧊 heat saver · 🎵 music, unit voices &amp; richer battle sound.<br>
+   <b>✨ New in Empires v1.3.1 · Build 45:</b> exact live visuals/lighting/terrain/models (Build 44 blur fixed — full resolution restored, no geometry merging), plus 🏷️ <b>version number</b> (menu, loading, HUD chip, Graphics) · 🎲 <b>random starting position</b> (fair, enemy mirrored) · 🪓 <b>ground clearing</b> (buildings/roads/paths/bridges/farms/walls remove trees/rocks/gold/berries/grass/decor under footprint + margin) · ⏳ <b>full preload, cached in your browser</b> (all 48 models + textures, shaders, audio and map load before START enables, with % progress — replay starts from cache) · 🚀 <b>hold-60 governor</b> (sheds only reflection/shadow update rates and invisible-effect draws — never resolution, density, models or lighting in Auto/High/Ultra, so no blur, no washed terrain) · 🏰 <b>spawn on your Town Center</b>, bigger units, idle villagers stand/work naturally instead of clustering around the TC · 🏷️ <b>small Sacred Site labels + small toasts</b>, 🤒 <b>no instant sickness</b> · 🎥 <b>TPP camera rises over buildings</b> · 📱 <b>menu/Graphics fit</b>. · 🏗️ <b>Auto-village + all 15 life improvements</b> · ☁️ <b>Cloud sync</b> (Supabase connected &amp; tested — tap ☁️ Cloud by the save slots and create your sync code) · 🐴 <b>animal texture fix</b> (real coat/mane/eye/hoof colours, winter snow only as dusting) · ❄️ winter trees/terrain de-washed · 🧑‍🤝‍🧑 <b>Life Mode</b> (families, jobs, routines, ageing) · 🏡 <b>all 16 village systems</b> in 3 stages (supply, health, education, crime, army life, disasters, wildlife, trade, diplomacy, maintenance, politics) ·  🎨 <b>PBR visuals + all 14</b> (weathered colour/normal/roughness/AO materials with distance LOD, GI bounce + contact grounding, volumetric clouds &amp; light shafts, terrain micro-detail, grass that bends around feet/horses/carts, leaf translucency, planar water reflections + refraction foam, wet-weather roofs/mud/drips, cloth banners/laundry/sails, detailed faces/hair/hands/armour scratches/cloth weave, foot-planting on slopes, distant villages &amp; church towers, temporal AA + sharpening, HDR sky — honest approximations, quality-gated for FPS/heat) · ⚙️ <b>Graphics settings</b> (menu + ▾ HUD: preset, shadows, reflections, grass, effects, image, detail/LOD, FPS cap — saved on this device, applied instantly) · 🗺️ <b>2.5D map editor</b> (isometric cliffs, water depth, brush footprint, pan/zoom + live 3D preview) · 🎨 <b>all 12 visual upgrades</b> (terrain blending, water foam/reflections, forest leaves, civ/age building detail, unit faces/armour/trails, battle dust/sparks, destruction &amp; forest fire, god rays + night torches, village chickens/laundry, road wear/puddles, tilt-shift + photo mode, painted minimap) · 🏰 <b>Manor Lords village</b> (muted earth palette, timber-frame thatch/shingle houses on stone bases, long irregular burgage plots with sheds &amp; gardens, curved worn roads with grassy centres, farm strips that plough/sow/grow/harvest by season, meadow &amp; forest-floor detail, mill wheels/reeds/wooden bridges, lived-in props, seasonal mud/frost/snow roofs/blossom, morning mist &amp; golden-hour light, lower cinematic camera, varied militia in ranked formations, staged construction) · 🌊 <b>smoother movement</b> (acceleration, weighted turns, gait matched to ground speed) · 💾 <b>Save &amp; resume</b> (3 slots + autosave, export/import codes) · 🗺️ <b>Map Editor</b> with shareable map codes · 🌸☀️🍂❄️ <b>all seasons</b>, rain/storm/snow + 🌅 day/night · ⭐ <b>Hero</b> with War Cry (Castle Age, Town Center/Keep) · 🐴 <b>Trade Carts</b> (Market → Trade Posts) + tribute/diplomacy · 🧱 stronger walls, <b>Stone Gate</b>, tower/keep upgrades · 🔥 <b>Fire Ship</b>, 🏴‍☠️ <b>Boarding Ship</b> (captures ships), 🛠️ <b>Repair Ship</b> · 🚀 <b>120 FPS mode</b> + 🧊 heat saver · 🎵 music, unit voices &amp; richer battle sound.<br>
    <b>🕹️ Control a character:</b> tap <b>🕹️ Control</b> (or zoom into TPP) — <b>left joystick / WASD</b> walks, rides or sails the character yourself, <b>⚔️ button / Space</b> attacks (villagers gather, monks heal, boats fish), <b>🏃 / Shift</b> sprints, <b>◀ ▶</b> switch character, drag to look around.<br>
    <b>🌊 River:</b> every map now has a river line from coast to coast with sandy banks, fish and two wooden bridges — armies cross the bridges, ships sail the river until a bridge blocks them, and the centre Sacred Site sits on its island in the stream.<br>
    <b>PC (phone stays primary — PC is fully controllable too):</b> left-click select, left-drag box-select (<b>Shift</b> adds, <b>Ctrl+click</b> / double-click selects same type) · right-click move / gather / attack (<b>Shift+right-click</b> queues) · <b>middle-drag</b> or <b>Alt+drag</b> pans · wheel zooms to cursor — <b>keep zooming in past max: RTS → 🎥 TPP</b> (zoom stops at TPP; zoom out to return, <b>V</b> toggles, drag to look, WASD + Space in TPP) · <b>WASD / arrows</b> pan · edge pan (toggle in ▾ HUD) · <b>Q/E</b> rotate · <b>T</b> attack-move · <b>P</b> patrol · <b>G</b> hold · <b>X</b> stop · <b>B</b> then letter builds (H house, F farm, B barracks…) · <b>T/Y</b> train from a selected building, <b>Y</b> at Town Center advances age · <b>Del</b> delete selection · <b>Space</b> jump to attack alert · <b>Ctrl+1–9</b> set group, <b>1–9</b> recall (double-tap centres) · <b>H</b> Town Center · <b>.</b> idle villager · <b>Esc</b> cancels. Hover anything for its name.<br>
@@ -912,7 +950,7 @@ body.pc #cv{cursor:default}
 
 <div id="gfxSheet" aria-label="Graphics settings"><div id="gfxCard">
  <h3>🎨 Graphics</h3>
- <p class="gfxSub">Preset sets everything, then tweak any row. Applies instantly and saves on this device. Auto still lowers quality if FPS drops or the phone heats up. <span id="gfxNow"></span></p>
+ <p class="gfxSub">Preset sets everything, then tweak any row. Applies instantly and saves on this device. The governor holds 60 FPS by shedding only reflection/shadow update rates and invisible-effect draws — never resolution, density or lighting in Auto/High/Ultra. START waits for the full preload (models/textures cached in your browser, shaders, audio, map). <span id="gfxNow"></span></p>
  <div class="gfxRow"><span class="gfxLab">Preset</span><div class="gfxSeg" data-gfx="preset">
   <button data-val="auto">⚖️ Auto</button><button data-val="performance">Performance</button><button data-val="balanced">Balanced</button><button data-val="high">High</button><button data-val="ultra">Ultra</button><button data-val="120">🚀 120 FPS</button><button data-val="heat">🧊 Heat saver</button></div></div>
  <div class="gfxRow"><span class="gfxLab">Shadows</span><div class="gfxSeg" data-gfx="shadows">
@@ -1160,6 +1198,20 @@ let perfMode="auto"; /* auto | 120 | heat — 120 FPS mode + heat saver */
 /* ===== Graphics settings: preset + per-effect rows, saved on device,
    applied instantly. The adaptive governor may still step quality down
    for FPS/heat; a preset only sets the best tier it may climb back to. */
+/* ================= VERSION =================
+   Bump rule: EMP_BUILD +1 on EVERY build shipped to Romy (TEST or
+   live), no exceptions. EMP_VERSION: patch +1 for fixes/tuning,
+   minor +1 for new features/modes, major for a relaunch. The menu
+   tag, loading button, HUD perf chip and Graphics sheet all read
+   these two constants — never hard-code a version anywhere else.
+   Build 45 = exact live 60cc543 visuals/lighting/terrain/models
+   plus Romy's picks 1,2,3,4,6,7,8,9 only. No Ghibli, no MAXIMUM
+   look, NO static-geometry merging (Build 44 merging + a resize
+   cache that never sized the renderer made it blurry/pixelated;
+   both removed, live resize restored verbatim). */
+const EMP_VERSION="1.3.1",EMP_BUILD=45,EMP_CHANNEL="TEST";
+const EMP_VER_SHORT="v"+EMP_VERSION.split(".").slice(0,2).join(".")+"·"+EMP_BUILD;
+const EMP_VER_LONG="Empires v"+EMP_VERSION+" · Build "+EMP_BUILD+" · "+EMP_CHANNEL;
 const GFX_PRESETS={
  auto:{shadows:"high",reflections:"high",grass:"high",effects:"high",image:"sharp",detail:"high",fpsCap:"auto"},
  performance:{shadows:"off",reflections:"off",grass:"low",effects:"off",image:"smooth",detail:"low",fpsCap:"60"},
@@ -1232,6 +1284,7 @@ function spawnBuilding(owner,type,x,y,built){
  const e=addEnt({kind:"building",owner,type,x,y,hp:built?bhp:Math.max(40,bhp*0.08),maxhp:bhp,w:d.w,h:d.h,
   built:built?1:0,queue:[],rallyX:x,rallyY:y+d.h/2+40,cool:0,lmName:null,lmIcon:null,lmBonus:null});
  ensureBuildingVillage(e);
+ clearBuildingFootprint(e); /* trees/rocks/decor removed under footprint+margin */
  if(type==="dock"){ /* pier faces the open water; rally + drop-off on the wet side */
    e.waterDir=waterDirAt(x,y);
    const rp=dockWaterPoint(e,120);e.rallyX=rp.x;e.rallyY=rp.y;
@@ -1289,6 +1342,79 @@ function dockWaterPoint(b,extra){
  const p={x:clamp(b.x+Math.cos(a)*d,26,WORLD-26),y:clamp(b.y+Math.sin(a)*d,26,WORLD-26)};
  return isWaterAt(p.x,p.y)?p:nearestWaterPoint(p.x,p.y,340);
 }
+/* ---- ground clearing: nothing overlaps a footprint ----
+   G.cleared marks cells where trees/rocks/gold/berries/grass/
+   decor/undergrowth/micro-detail are removed and never regrow.
+   Every placement path funnels here: player/AI/auto-village/
+   editor buildings via spawnBuilding, roads via applyRoadTiles,
+   bridges/sites/existing saves via clearFootprintsAll at build. */
+function clearRectCells(cx,cy,hw,hh){
+ if(!G)return;
+ if(!G.cleared)G.cleared=new Uint8Array(GRID*GRID);
+ const x0=clamp(Math.floor((cx-hw)/TILE),0,GRID-1),
+       x1=clamp(Math.floor((cx+hw)/TILE),0,GRID-1),
+       y0=clamp(Math.floor((cy-hh)/TILE),0,GRID-1),
+       y1=clamp(Math.floor((cy+hh)/TILE),0,GRID-1);
+ for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++)
+   G.cleared[gy*GRID+gx]=1;
+}
+function killClearedNodes(){
+ if(!G||!G.cleared)return 0;
+ let killed=0;
+ for(const e of G.ents){
+   if(e.kind!=="node"||e.dead)continue;
+   if(!["tree","gold","stone","berry"].includes(e.type))continue;
+   const gx=clamp(Math.floor(e.x/TILE),0,GRID-1),
+         gy=clamp(Math.floor(e.y/TILE),0,GRID-1);
+   let hit=false;
+   for(let dy=-1;dy<=1&&!hit;dy++)for(let dx=-1;dx<=1;dx++){
+     const cx=gx+dx,cy=gy+dy;
+     if(cx<0||cy<0||cx>=GRID||cy>=GRID)continue;
+     if(!G.cleared[cy*GRID+cx])continue;
+     /* node inside the cleared cell expanded by canopy margin */
+     if(Math.abs(e.x-(cx*TILE+20))<TILE/2+26&&
+        Math.abs(e.y-(cy*TILE+20))<TILE/2+26){hit=true;break}
+   }
+   if(hit){e.amount=0;e.dead=true;delete G.byId[e.id];e._gone=true;killed++}
+ }
+ if(killed){
+   G.ents=G.ents.filter(e=>!e._gone);
+   if(typeof rebuildBlocks==="function")rebuildBlocks();
+ }
+ return killed;
+}
+function markClearedChanged(){
+ if(!G)return;
+ G._clearVer=(G._clearVer||0)+1;
+ if(typeof tileBaseCols!=="undefined")tileBaseCols=null;
+}
+function clearBuildingFootprint(e){
+ const margin=["wall","stonewall","gate"].includes(e.type)?20:
+   e.type==="farm"?16:e.type==="dock"?14:30;
+ clearRectCells(e.x,e.y,e.w/2+margin,e.h/2+margin);
+ killClearedNodes();markClearedChanged();
+}
+function clearFootprintsAll(){
+ if(!G)return;
+ G.cleared=new Uint8Array(GRID*GRID);
+ for(const e of G.ents)
+   if(e.kind==="building"&&!e.dead){
+     const margin=["wall","stonewall","gate"].includes(e.type)?20:
+       e.type==="farm"?16:e.type==="dock"?14:30;
+     clearRectCells(e.x,e.y,e.w/2+margin,e.h/2+margin);
+   }
+ if(G.roads)for(let i=0;i<GRID*GRID;i++)
+   if(G.roads[i])G.cleared[i]=1;
+ for(const f of G.fords||[]){ /* bridge deck + banks */
+   const ax=-Math.sin(f.tang),ay=Math.cos(f.tang);
+   const half=(G.riverHalf||46)+86;
+   for(let v=-half;v<=half;v+=30)
+     clearRectCells(f.x+ax*v,f.y+ay*v,48,48);
+ }
+ for(const site of G.sites||[])clearRectCells(site.x,site.y,132,132);
+ killClearedNodes();markClearedChanged();
+}
+const isClearedCell=cell=>!!(G&&G.cleared&&G.cleared[cell]);
 /* point on dry land beside a dock where villagers build / repair it */
 function dockLandPoint(b,off){
  const a=(b.waterDir===undefined?waterDirAt(b.x,b.y):b.waterDir)+Math.PI;
@@ -1344,7 +1470,41 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone){
    const i=gy*GRID+gx,j=(GRID-1-gy)*GRID+(GRID-1-gx);
    if(i<j)G.terrain[j]=G.terrain[i];
  }
- const starts=[{x:430,y:430},{x:WORLD-430,y:WORLD-430}];
+ /* Random starting position, rolled from the seed: every new game
+    spawns somewhere new. Candidates are scored for fairness — clear
+    dry ground (no river/lake/rock/dense forest floor in the home
+    ring), real distance from the centre, the river and the coast —
+    and the enemy start is the exact 180° rotational mirror, so home
+    gold/stone/berries/sheep/woodline and terrain stay identical for
+    both sides. Same seed = same starts (menu preview, multiplayer
+    host-seed sync and save/load all reproduce them). */
+ const pickStart=()=>{
+   let best={x:430,y:430},bestScore=-1e9;
+   for(let i=0;i<260;i++){
+     const x=Math.round((415+rng()*(WORLD-830))/20)*20;
+     const y=Math.round((415+rng()*(WORLD-830))/20)*20;
+     const dc=d2(x,y,WORLD/2,WORLD/2);
+     if(dc<820||dc>1260)continue; /* separation >=1640, not corner-locked */
+     const riverD=Math.abs(y-riverY(x));
+     if(riverD<riverHalf+410)continue; /* never in/near the river */
+     const edge=Math.min(x,y,WORLD-x,WORLD-y);
+     let bad=0;
+     for(const r of[0,150,260])for(let k=0;k<12;k++){
+       const a=k/12*Math.PI*2;
+       const gx=clamp(Math.floor((x+Math.cos(a)*r)/TILE),0,GRID-1);
+       const gy=clamp(Math.floor((y+Math.sin(a)*r)/TILE),0,GRID-1);
+       const t=G.terrain[gy*GRID+gx];
+       if(t===3)bad+=3;else if(t===5)bad+=2;else if(t===2)bad+=0.35;
+     }
+     const score=100-bad*8-Math.abs(dc-1060)/18+
+       Math.min(riverD,720)/35+Math.min(edge,560)/28+rng()*16;
+     if(score>bestScore){bestScore=score;best={x:x,y:y}}
+   }
+   return best;
+ };
+ const _s0=pickStart();
+ const starts=[_s0,{x:WORLD-_s0.x,y:WORLD-_s0.y}];
+ G.starts=starts.map(st=>({x:st.x,y:st.y}));
  const waterAt=(x,y)=>{const gx=clamp(Math.floor(x/TILE),0,GRID-1),gy=clamp(Math.floor(y/TILE),0,GRID-1);return G.terrain[gy*GRID+gx]===3};
  /* ---- map features, all 180° rotationally mirrored so neither side
     gets a better lake, ridge, grove or expansion than the other ---- */
@@ -1560,7 +1720,7 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone){
  /* guaranteed fair home resources: gold toward the front, stone and
     berries on the flanks, sheep behind the Town Center — the whole
     layout rotates a little every seed, mirrored 180° for the enemy */
- const front=Math.PI/4+(rng()-0.5)*0.7;
+ const front=Math.atan2(WORLD/2-starts[0].y,WORLD/2-starts[0].x)+(rng()-0.5)*0.7; /* gold/front toward centre from the rolled start */
  const homeDef=[
   {type:"gold",ang:front+(rng()-0.5)*0.3,dist:248,n:6,amt:900},
   {type:"stone",ang:front+2.05+(rng()-0.5)*0.35,dist:258,n:5,amt:700},
@@ -1596,11 +1756,20 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone){
    const a=front+side*1.65+(rng()-0.5)*0.7,r=300+rng()*55;
    homeTreeOffs.push([Math.cos(a)*r,Math.sin(a)*r])}
  for(const[dx,dy]of homeTreeOffs){
-   const x=starts[0].x+dx,y=starts[0].y+dy,mx=WORLD-x,my=WORLD-y;
-   if(x<40||x>WORLD-40||y<40||y>WORLD-40||waterAt(x,y)||waterAt(mx,my))continue;
-   if(treeNear(x,y)||treeNear(mx,my))continue;
-   spawnNode("tree",x,y,140);spawnNode("tree",mx,my,140);
-   treeAdd(x,y);treeAdd(mx,my);
+/* rolled starts near a corner/coast: rotate + pull in until the
+      woodline tree lands on dry ground — home wood is guaranteed */
+   let placedTree=false;
+   for(const rot of[0,0.5,-0.5,1.0,-1.0,1.6,-1.6])for(const rs of[1,0.88,0.78]){
+     const ca=Math.cos(rot),sa=Math.sin(rot);
+     const x=starts[0].x+(dx*ca-dy*sa)*rs,y=starts[0].y+(dx*sa+dy*ca)*rs;
+     const mx=WORLD-x,my=WORLD-y;
+     if(x<40||x>WORLD-40||y<40||y>WORLD-40||waterAt(x,y)||waterAt(mx,my))continue;
+     if(d2(x,y,starts[0].x,starts[0].y)<268)continue; /* clear of TC ring */
+     if(treeNear(x,y)||treeNear(mx,my))continue;
+     spawnNode("tree",x,y,140);spawnNode("tree",mx,my,140);
+     treeAdd(x,y);treeAdd(mx,my);placedTree=true;break;
+   }
+   void placedTree;
  }
  starts.forEach((st,idx)=>{
    const dir=idx===0?1:-1;
@@ -1664,10 +1833,13 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone){
  starts.forEach((st,idx)=>{
    if(alone&&idx===1)return;
    spawnBuilding(idx,"tc",st.x,st.y,true);
-   for(let i=0;i<6;i++){const a=i/6*Math.PI*2;spawnUnit(idx,"villager",st.x+Math.cos(a)*130,st.y+Math.sin(a)*112)}
-   spawnUnit(idx,"scout",st.x+(idx?-168:168),st.y+(idx?66:-66));
-   if(startAge>=1){spawnBuilding(idx,"barracks",st.x+(idx?-190:190),st.y+(idx?40:-40),true);
-     for(let i=0;i<3;i++)spawnUnit(idx,"spearman",st.x+(idx?-190:190)+(rng()-0.5)*70,st.y+110)}
+   for(let i=0;i<6;i++){const a=i/6*Math.PI*2+0.35+idx*0.5,r=162+(i%3)*28;
+     const v=spawnUnit(idx,"villager",st.x+Math.cos(a)*r,st.y+Math.sin(a)*r*0.88);
+     if(v)v.face=a} /* spread out around the TC, facing outward — no bee swarm */
+   const fx=st.x<WORLD/2?1:-1,fy=st.y<WORLD/2?1:-1;
+   spawnUnit(idx,"scout",st.x+fx*168,st.y+fy*66);
+   if(startAge>=1){spawnBuilding(idx,"barracks",st.x+fx*190,st.y+fy*40,true);
+     for(let i=0;i<3;i++)spawnUnit(idx,"spearman",st.x+fx*190+(rng()-0.5)*70,st.y+fy*110)}
  });
  /* dirt roads (+18% move speed, pathfinding prefers them): bases to
     centre, centre to flank Sacred Sites and the rich gold, and a spur
@@ -1688,7 +1860,9 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone){
      }
    }};
  starts.forEach((st,idx)=>{
-   const fx=idx===0?WORLD*0.28:WORLD*0.72,fy=riverY(fx);
+   const fA={x:WORLD*0.28,y:riverY(WORLD*0.28)},fB={x:WORLD*0.72,y:riverY(WORLD*0.72)};
+   const ford=d2(st.x,st.y,fA.x,fA.y)<d2(st.x,st.y,fB.x,fB.y)?fA:fB;
+   const fx=ford.x,fy=ford.y;
    roadTo(st.x,st.y,fx,fy,150);          /* base -> bridge */
    roadTo(fx,fy,WORLD/2,WORLD/2,-130);   /* bridge -> centre site */
    let best=null,bd=1e18;
@@ -1757,8 +1931,11 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone){
      fishPts.push(p1,{x:WORLD-p1.x,y:WORLD-p1.y});
    };
    /* home-coast fishing for both players, from the first minute */
-   addFishPair(118,430,750); addFishPair(430,118,750);
-   addFishPair(150,760,650); addFishPair(760,150,650);
+   const _hs=starts[0];
+   const _px=_hs.x<WORLD/2?118:WORLD-118,_py=_hs.y<WORLD/2?118:WORLD-118;
+   addFishPair(_px,_hs.y,750); addFishPair(_hs.x,_py,750);
+   addFishPair(_px,clamp(_hs.y+(_hs.y<WORLD/2?340:-340),140,WORLD-140),650);
+   addFishPair(clamp(_hs.x+(_hs.x<WORLD/2?340:-340),140,WORLD-140),_py,650);
    /* around the island: mid-coasts and rich deep corners */
    addFishPair(128,WORLD/2,850); addFishPair(WORLD/2,128,850);
    addFishPair(150,150,1050); addFishPair(WORLD-150,150,1050);
@@ -2143,7 +2320,9 @@ function ensureEco(n){
    health:80+(n.id%20),breedT:20+(n.id%40),migrateT:60+(n.id%90),stock:n.amount||0};
  return n.eco;
 }
+let lastLifeToastAt=0;
 function lifeNotify(msg,icon){
+ if(icon&&msg.startsWith(icon))msg=msg.slice(icon.length).trim(); /* no double icons */
  if(!G||!G.life)return;
  ensureLife2();
  G.life.log.unshift({t:Math.round(G.time),msg});
@@ -2151,7 +2330,8 @@ function lifeNotify(msg,icon){
  G.life.diary.unshift({t:Math.round(G.time),day:Math.floor((G.time+216)/720)+1,
    icon:icon||"🏡",msg});
  if(G.life.diary.length>90)G.life.diary.length=90;
- if(G.life.alerts&&typeof toast==="function")toast((icon||"🏡")+" "+msg);
+ if(G.life.alerts&&typeof toast==="function"&&performance.now()-lastLifeToastAt>3800){
+   lastLifeToastAt=performance.now();toast((icon||"🏡")+" "+msg)}
 }
 function peopleOf(owner){
  return G.ents.filter(e=>e.kind==="unit"&&e.owner===owner&&!e.dead&&e.life);
@@ -2301,8 +2481,22 @@ function nearestBuilding(owner,types,x,y){
  }
  return best;
 }
+/* stable per-person standing slot: the same person returns to the
+   same spot instead of re-rolling a random point around the Town
+   Center every routine tick (the "hanging around like a bee" swarm) */
+function lifeSlot(e,spread){
+ const a=((e.id*137.5)%360)*Math.PI/180;
+ const r=spread*(0.55+((e.id*61)%40)/80);
+ return[Math.cos(a)*r,Math.sin(a)*r*0.72];
+}
 function moveLife(e,x,y,routine){
  if(e.garrisoned||e.state==="direct"||e.direct)return false;
+ /* already there: stand/work naturally, do not churn to a new point */
+ if((e.state==="idle"||e.state==="move")&&d2(e.x,e.y,x,y)<36){
+   e.life.routine=routine||e.life.routine;
+   if(e.state==="move"){e.state="idle";e.path=null}
+   return false;
+ }
  const p=nearestLandPoint(clamp(x,30,WORLD-30),clamp(y,30,WORLD-30),420);
  e.state="move";e.targetId=0;e.gatherNode=0;e.patrol=null;
  e.life.routine=routine||e.life.routine;
@@ -2341,7 +2535,7 @@ function startLifeWork(e){
      e.life.carryVisual=job==="baker"?"bread":job==="smith"?"iron":
        job==="gardener"?"basket":job==="herbalist"?"herbs":
        job==="roadkeeper"?"stone":"tools";
-     moveLife(e,b.x+(lifeRand()-0.5)*54,b.y+b.h/2+26,"work");
+     {const sl=lifeSlot(e,80);moveLife(e,b.x+sl[0],b.y+b.h/2+26+Math.abs(sl[1])*0.35,"work")}
      return true;
    }
  }
@@ -2511,7 +2705,8 @@ function updatePerson(e,dt,near){
    if(home)moveLife(e,home.x+(lifeRand()-0.5)*(spread||44),
      home.y+home.h/2+22+(lifeRand()-0.5)*18,routine);
    else{const tc=nearestBuilding(e.owner,["tc"],e.x,e.y);
-     if(tc)moveLife(e,tc.x+(lifeRand()-0.5)*90,tc.y+tc.h/2+34,routine)}
+     if(tc){const sl=lifeSlot(e,215);
+       moveLife(e,tc.x+sl[0],tc.y+sl[1],routine)}}
  };
  if(want==="sleep"||want==="rest"||want==="home"||want==="sickhome"||want==="quarantine"){
    if(L.stage==="baby"){
@@ -2527,13 +2722,13 @@ function updatePerson(e,dt,near){
  }else if(want==="eat"){
    eatLife(e,dt);
    const table=home||nearestBuilding(e.owner,["bakery","market","tc","mill"],e.x,e.y);
-   if(table)moveLife(e,table.x+(lifeRand()-0.5)*70,table.y+table.h/2+30,"eat");
+   if(table){const sl=lifeSlot(e,120);moveLife(e,table.x+sl[0],table.y+table.h/2+30+Math.abs(sl[1])*0.4,"eat")}
    else{const p=routinePoint(e,"eat");moveLife(e,p.x,p.y,"eat")}
  }else if(want==="social"||want==="play"||want==="advise"||want==="festival"||want==="market"||want==="outside"){
    const place=want==="outside"&&home?home:
      nearestBuilding(e.owner,want==="market"?["stall","market","tc"]:
        ["market","stall","tc","monastery","school"],e.x,e.y);
-   if(place)moveLife(e,place.x+(lifeRand()-0.5)*130,place.y+place.h/2+42,want);
+   if(place){const sl=lifeSlot(e,165);moveLife(e,place.x+sl[0],place.y+place.h/2+42+Math.abs(sl[1])*0.4,want)}
    else goHome(want,90);
    L.happy=clamp(L.happy+(want==="festival"?4:2.5),0,100);
    if(want==="advise")addSkill(e,"advisor",dt*0.4);
@@ -2543,7 +2738,7 @@ function updatePerson(e,dt,near){
    const master=L.apprenticeMasterId?G.byId[L.apprenticeMasterId]:null;
    if(master&&!master.dead&&L.stage==="teen")
      moveLife(e,master.x+30,master.y+22,"learn");
-   else if(school)moveLife(e,school.x+(lifeRand()-0.5)*90,school.y+school.h/2+36,"learn");
+   else if(school){const sl=lifeSlot(e,130);moveLife(e,school.x+sl[0],school.y+school.h/2+36+Math.abs(sl[1])*0.4,"learn")}
    else goHome("learn",70);
    L.education=clamp(L.education+dt*(school&&school.type==="school"?1.25:0.8),0,100);
    addSkill(e,L.apprentice||"learner",dt*0.42);
@@ -2813,18 +3008,18 @@ function stage2Tick(owner,dt){
  /* sickness / plague */
  const sick=people.filter(e=>e.life.illness>0);
  if(v.plague>0)v.plague=Math.max(0,v.plague-dt);
- const plagueRisk=v.sanitation<38&&people.length>14;
+ const plagueRisk=G.time>300&&v.sanitation<38&&people.length>14;
  if(plagueRisk&&v.plague<=0&&lifeRand()<dt*0.0012){
    v.plague=150;
    if(owner===myOwner)lifeNotify("☣️ Plague in the village! Healers & sanitation matter","☣️");
  }
  for(const e of people){
-   const risk=dt*(v.plague>0?0.006:v.sanitation<45?0.0016:0.00045)*
+   const risk=(G.time<180?0:dt*(v.plague>0?0.004:v.sanitation<45?0.00055:0.00016))*
      (e.life.stage==="elder"||e.life.stage==="baby"?1.8:1);
    if(e.life.illness<=0&&lifeRand()<risk){
-     e.life.illness=45+lifeRand()*70;e.life.health=clamp(e.life.health-12,5,100);
+     e.life.illness=18+lifeRand()*38;e.life.health=clamp(e.life.health-6,5,100);
      ensurePerson2(e);if(v.plague>0)e.life.quarantine=true;
-     if(owner===myOwner&&lifeRand()<0.5)lifeNotify("🤒 "+e.life.name+" is sick","🤒");
+     if(owner===myOwner&&e.life.illness>34&&lifeRand()<0.5)lifeNotify(e.life.name+" is sick","🤒");
    }
    if(e.life.illness>0&&healers.length){
      const h=healers.find(x=>d2(x.x,x.y,e.x,e.y)<320);
@@ -3817,7 +4012,9 @@ function applyRoadTiles(tiles,bridgeTiles){
    if(idx<0||idx>=GRID*GRID)continue;
    if(G.terrain[idx]===3&&!(bridgeTiles&&bridgeTiles.includes(idx))&&
       !G.bridges[idx])continue;
-   if(!G.roads[idx]){G.roads[idx]=1;added++}
+   if(!G.roads[idx]){G.roads[idx]=1;added++;
+      if(!G.cleared)G.cleared=new Uint8Array(GRID*GRID);
+      G.cleared[idx]=1}
  }
  for(const idx of bridgeTiles||[]){
    if(idx>=0&&idx<GRID*GRID&&G.terrain[idx]===3)G.bridges[idx]=1;
@@ -3833,6 +4030,7 @@ function applyRoadTiles(tiles,bridgeTiles){
    if(typeof updateGrassAndDecor==="function"&&quality&&quality.tier<3)
      updateGrassAndDecor();
  }
+ killClearedNodes();markClearedChanged();
  return added;
 }
 function planRoad(owner,from,to,label,familyId){
@@ -3884,6 +4082,11 @@ function finishAutoProject(proj){
    }
    if(owner===myOwner)lifeNotify("🪓 Cleared ground for the village","🪓");
  }else if(proj.kind==="plant"){
+   if(isClearedCell(clamp(Math.floor(proj.y/TILE),0,GRID-1)*GRID+
+      clamp(Math.floor(proj.x/TILE),0,GRID-1))){
+     if(owner===myOwner)lifeNotify("Cleared ground stays clear","🌳");
+     return;
+   }
    const tree=spawnNode("tree",proj.x,proj.y,90);
    tree.eco={age:0.1,sex:"f",herdId:0,health:90,breedT:120,migrateT:999,stock:90};
    G.life.stats.planted++;rebuildBlocks();
@@ -4758,7 +4961,7 @@ function placementValid(type,x,y,owner){
      const own=owner===undefined?myOwner:owner;
      if(type==="gate"&&e.owner===own&&(e.type==="wall"||e.type==="stonewall"))continue;
      return false}
-   if(e.kind==="node"&&(e.type==="gold"||e.type==="stone"||e.type==="berry")&&d2(e.x,e.y,x,y)<Math.max(d.w,d.h)/2+16)return false;
+   /* resource nodes under the footprint are cleared on placement */
  }
  return true;
 }
@@ -6476,7 +6679,7 @@ function camHeights(e){const cav=["knight","horseman","scout"].includes(e.type),
  const ele=e.type==="elephant";
  return{anchor:ship?46:ele?64:cav?52:siege?40:e.type==="wolf"?20:32,
         head:ship?58:ele?82:cav?64:siege?48:e.type==="wolf"?25:35,
-        tpp:ship?300:ele?292:cav?232:siege?252:e.type==="wolf"?168:238}}
+        tpp:ship?330:ele?320:cav?272:siege?288:e.type==="wolf"?196:282}}
 function pickFocusUnit(anywhere){
  if(!G)return null;
  const selU=selectedEnts().filter(e=>e.kind==="unit"&&e.hp>0&&!e.garrisoned&&
@@ -6534,8 +6737,8 @@ function applyZoom(f){
      if(ensureFocus())diveT=clamp(excess*0.62,0,DIVE_TPP)}
  }else if(diveT>0){
    diveT+=logF*0.62;
-   if(diveT<0){cam.z=clamp(ZOOM_RTS_MAX*Math.exp(diveT/0.62),0.42,ZOOM_RTS_MAX);diveT=0}
- }else cam.z=clamp(cam.z*f,0.42,ZOOM_RTS_MAX);
+   if(diveT<0){cam.z=clamp(ZOOM_RTS_MAX*Math.exp(diveT/0.62),0.58,ZOOM_RTS_MAX);diveT=0}
+ }else cam.z=clamp(cam.z*f,0.58,ZOOM_RTS_MAX);
  syncCamModeUI();
 }
 function cycleCamMode(){
@@ -6792,8 +6995,8 @@ function updateCam3D(force,frameDtMs){
    const startX=ax,startY=ay,startH=ty;
    const endX=px+WORLD/2,endY=pz+WORLD/2;
    let clear=1;
-   for(let i=2;i<=10;i++){
-     const f=i/10,sx=lerpN(startX,endX,f),sy=lerpN(startY,endY,f);
+    for(let i=2;i<=16;i++){
+      const f=i/16,sx=lerpN(startX,endX,f),sy=lerpN(startY,endY,f);
      const sh=lerpN(startH,py,f);
      let blocked=sh<groundZ(sx,sy)+7;
      if(!blocked&&G){
@@ -6811,13 +7014,13 @@ function updateCam3D(force,frameDtMs){
          }
        }
      }
-     if(blocked){clear=Math.max(0.55,(i-1.35)/10);break}
+     if(blocked){clear=Math.max(0.36,(i-1.35)/16);break}
    }
    if(clear<1){ /* blocked: rise over the obstacle instead of
         shoving the camera into the character's head */
      px=tx+(px-tx)*clear;pz=tz+(pz-tz)*clear;
-     py=Math.max(ty+(py-ty)*clear+(1-clear)*dist*0.55,
-       groundZ(px+WORLD/2,pz+WORLD/2)+10,ty+34);
+      py=Math.max(ty+(py-ty)*clear+(1-clear)*dist*0.78,
+        groundZ(px+WORLD/2,pz+WORLD/2)+16,ty+52);
    }
  }
  if(dive>0.001){ /* never sink under the terrain in TPP */
@@ -6833,7 +7036,7 @@ function updateCam3D(force,frameDtMs){
                tz-Math.cos(effYaw)*Math.cos(pitch)*lookPast);
  camera.updateMatrixWorld();
  const fov=lerpN(46,55,smooth01(dive/DIVE_TPP));
- const near=clamp(dist*0.07,0.4,8);
+ const near=clamp(dist*0.055,1.6,9);
  if(Math.abs(camera.fov-fov)>0.05||Math.abs(camera.near-near)>0.05){
    camera.fov=fov;camera.near=near;camera.updateProjectionMatrix();
  }
@@ -7392,7 +7595,7 @@ const PBR_FRAG_HEAD=[
  ""].join("\n");
 function pbrPatch(m,opts,extraVertex,cacheKey){
  if(!m||!m.isMeshStandardMaterial||m.userData.pbr)return m;
- opts=opts||{};m.userData.pbr=true;
+ opts=opts||{};m.userData.pbr=true;m.userData.pbrOpts=opts;
  const uni={
   uPbrTime:pbrU.uPbrTime,uPbrWet:pbrU.uPbrWet,
   uPbrSunView:pbrU.uPbrSunView,uPbrSunCol:pbrU.uPbrSunCol,
@@ -7476,6 +7679,7 @@ function clothMat(color,mode){
  const m=new THREE.MeshStandardMaterial({color:color,roughness:0.9,
    metalness:0,envMapIntensity:0.4,side:THREE.DoubleSide,
    bumpMap:weaveTex||undefined,bumpScale:0.3});
+ m.userData.cloth=true;
  pbrPatch(m,{wet:0.55,weather:0.35,moss:0,weave:1,trans:0.10},{
   head:"uniform float uClothAmp;",
   uniforms:{uClothAmp:{value:amp},uPbrWind:pbrU.uPbrWind},
@@ -7525,7 +7729,7 @@ let manorPatchInst=null,manorPropInst=null,manorReedInst=null;
 let manorPatchData=[],manorPropData=[],manorReedData=[];
 let bridgeGroups=[]; /* visual bridge damage (sagging/broken planks) */
 let fogRefreshT=0,lastFrameT=nowS();
-const quality={tier:0,name:"Ultra",fps:60,emaMs:16.7,evalT:0,lastChange:0,goodT:0,upgradeWait:10,dyn:1,draws:0,slowFrames:0,evalFrames:0};
+const quality={tier:0,name:"Ultra",fps:60,emaMs:16.7,evalT:0,lastChange:0,goodT:0,upgradeWait:10,dyn:1,shed:0,miss:0,draws:0,slowFrames:0,evalFrames:0};
 let frameNo=0;
 function applyQuality(keepClock){
  if(!keepClock)quality.lastChange=performance.now();
@@ -7537,9 +7741,10 @@ function applyQuality(keepClock){
  /* Graphics > Image: Smooth trades pixels for AA, Sharp keeps them */
  if(GFX.image==="smooth")qDprCap=Math.min(qDprCap,1.25);
  else if(GFX.image==="balanced")qDprCap=Math.min(qDprCap,1.7);
- /* dynamic internal resolution: first, invisible shed (post sharpen
-    hides <=34% pixel cut); chip reports it, never silent */
- qDprCap*=quality.dyn||1;
+ /* Full resolution in Auto/High/Ultra (live look, no blur shed).
+    Dynamic resolution remains only for deliberately lean presets. */
+ if(!["auto","high","ultra"].includes(GFX.preset))qDprCap*=quality.dyn||1;
+ else quality.dyn=1;
  if(sunLight){
    sunLight.castShadow=GFX.shadows!=="off"&&quality.tier<3&&perfMode!=="heat";
    let sm=[2048,2048,1536,1024][quality.tier];
@@ -7571,57 +7776,65 @@ function applyQuality(keepClock){
  resize();
 }
 function governQuality(dt){
- /* Fast, invisible-first governor. Old rule waited ~8s + 3 slow
-    1.2s evals before touching anything, so Ultra visibly dropped
-    frames for ~10s. Now: judge every 0.5s on EMA + share of frames
-    over 25ms; shed dynamic resolution first (1 -> .88 -> .76 -> .66,
-    hidden by the post sharpen, shown on the FPS chip), only then
-    step the quality tier. Recovery reverses in the opposite order
-    after a longer good stretch, so it cannot oscillate. A locked
-    Ultra/High preset keeps its effects; resolution is the trade,
-    and the chip names it. */
+ /* Hold-60 governor (Build 45, on exact live visuals). NEVER touches
+    resolution, density, lighting or quality tier in Auto/High/Ultra
+    — no blur, no washed terrain. Base rates are the live rates
+    (reflections every 2f, shadows every frame at Ultra tier); only
+    when frames are actually missed does it shed update rates the eye
+    cannot see in rippled water / soft shadows:
+      opt1  reflections every 6f,  shadow map every 2f
+      opt2  reflections every 12f, shadow map every 3f
+      opt3  reflections every 24f, shadow map every 4f
+    Invisible/zero-opacity effects skip their draws entirely.
+    No geometry merging: live models/materials render untouched.
+    Predictive: two missed vsyncs shed within ~100ms, before the FPS
+    chip falls. Recovery reverses after a long good stretch. */
  const capMs=gfxCapMs();
  const frameMs=dt*1000;
  if(performance.now()-quality.lastChange>700)
    quality.emaMs=quality.emaMs*0.82+Math.min(frameMs,50)*0.18;
  quality.fps=Math.round(1000/Math.max(quality.emaMs,1));
- if(frameMs>Math.max(25,capMs*1.24)&&frameMs<250)quality.slowFrames++; /* a deliberate 30 FPS cap is not frame drop */
+ const shedStep=()=>{
+   quality.lastChange=performance.now();quality.goodT=0;
+   if((quality.shed||0)<3){quality.shed++;applyQuality(true)}
+   else if(!["auto","high","ultra"].includes(GFX.preset)&&(quality.dyn||1)>0.66){
+     quality.dyn=Math.max(0.66,(quality.dyn||1)-0.1);applyQuality(true);
+   }
+ };
+ {const targetMs=capMs||(typeof vsyncMs!=="undefined"?vsyncMs:16.7);
+  if(frameMs>targetMs*1.4&&frameMs<250)quality.miss=(quality.miss||0)+1;
+  else quality.miss=Math.max(0,(quality.miss||0)-0.34);
+  if(quality.miss>=2&&perfMode!=="heat"&&
+     performance.now()-quality.lastChange>350){
+    quality.miss=0;shedStep();
+  }}
+ if(frameMs>Math.max(25,capMs*1.24)&&frameMs<250)quality.slowFrames++;
  quality.evalFrames++;
  quality.evalT+=Math.min(dt,1.5);
- if(quality.evalT<0.5)return;
+ if(quality.evalT<0.4)return;
  quality.evalT=0;
  const slowShare=quality.evalFrames?quality.slowFrames/quality.evalFrames:0;
  quality.slowFrames=0;quality.evalFrames=0;
  const now=performance.now();
- if(now-quality.lastChange<900)return; /* settle after a change */
- let slowMs=perfMode==="120"?11.5:20.5,fastMs=perfMode==="120"?9.4:17.4;
+ if(now-quality.lastChange<700)return;
+ const hold60=["ultra","high","auto"].includes(GFX.preset);
+ let slowMs=perfMode==="120"?11.5:hold60?17.4:20.5,
+     fastMs=perfMode==="120"?9.4:hold60?16.8:17.4;
  if(capMs){slowMs=Math.max(slowMs,capMs*1.24);fastMs=Math.max(fastMs,capMs*1.05)}
- const slow=quality.emaMs>slowMs||slowShare>0.14;
+ const slow=quality.emaMs>slowMs||slowShare>0.08;
  if(slow)quality.slowStreak=(quality.slowStreak||0)+1;
  else quality.slowStreak=0;
- if(slow&&quality.slowStreak>=2){
-   quality.slowStreak=0;quality.goodT=0;
-   /* locked preset (Ultra/High/...): never tier-downgrade behind
-      the player's back — shed more pixels instead (floor 55%,
-      chip-reported). Only Auto steps tiers freely. */
-   const dynFloor=GFX.preset==="auto"?0.66:0.55;
-   if((quality.dyn||1)>dynFloor){
-     quality.dyn=Math.max(dynFloor,(quality.dyn||1)-0.12);
-     quality.lastChange=now;applyQuality(true);
-   }else if(GFX.preset==="auto"&&quality.tier<3){
-     quality.tier++;quality.lastChange=now;
-     quality.upgradeWait=Math.min(quality.upgradeWait*1.6,60);
-     applyQuality();
-   }
+ if(slow&&quality.slowStreak>=1){
+   quality.slowStreak=0;shedStep();
  }else if(quality.emaMs<fastMs&&slowShare<0.03&&perfMode!=="heat"){
-   quality.goodT+=0.5;
-   if(quality.goodT>=quality.upgradeWait&&now-quality.lastChange>6000){
+   quality.goodT+=0.4;
+   if(quality.goodT>=quality.upgradeWait&&now-quality.lastChange>5000){
      quality.goodT=0;
-     if(quality.tier>GFX_TIER_CEIL[GFX.preset]){
-       quality.tier--;quality.lastChange=now;applyQuality();
-     }else if((quality.dyn||1)<1){
-       quality.dyn=Math.min(1,(quality.dyn||1)+0.12);
+     if((quality.dyn||1)<1){
+       quality.dyn=Math.min(1,(quality.dyn||1)+0.1);
        quality.lastChange=now;applyQuality(true);
+     }else if((quality.shed||0)>0){
+       quality.shed--;quality.lastChange=now;applyQuality(true);
      }
    }
  }else quality.goodT=0;
@@ -7825,8 +8038,9 @@ function tileColorAt(gx,gy,out){
    /* manor field strips: ploughed furrows / crop bands on the flat
       land around each village start, in organic blocks */
    const wx=gx*TILE+20,wy=gy*TILE+20;
-   const dHome=Math.min(Math.hypot(wx-430,wy-430),
-     Math.hypot(wx-(WORLD-430),wy-(WORLD-430)));
+    const _st=G.starts||[{x:430,y:430},{x:WORLD-430,y:WORLD-430}];
+    const dHome=Math.min(Math.hypot(wx-_st[0].x,wy-_st[0].y),
+      Math.hypot(wx-_st[1].x,wy-_st[1].y));
    const block=hash2((gx/9)|0+31,(gy/9)|0+17);
    if(dHome<660&&dHome>205&&block>0.48){
      const strip=Math.sin((wx*0.72+wy*0.69)/24+block*9);
@@ -8340,7 +8554,7 @@ function applyGfxPreset(preset,announce){
  if(!GFX_PRESETS[preset])preset="auto";
  GFX=Object.assign({preset},GFX_PRESETS[preset]);
  perfMode=preset==="120"?"120":preset==="heat"?"heat":"auto";
- quality.tier=GFX_TIER_CEIL[preset];quality.dyn=1;
+ quality.tier=GFX_TIER_CEIL[preset];quality.dyn=1;quality.shed=0;quality.miss=0;
  quality.lastChange=performance.now();quality.goodT=0;
  saveGfx();applyQuality();syncGfxUI();
  if(announce)toast("🎨 Graphics: "+GFX_PRESET_LABEL[preset]+
@@ -8385,6 +8599,10 @@ function updateAmbientLife(t,dt){
    m.position.y=groundZ(gx,gy)+7;
  }
  for(const f of birdFlocks){
+   const flockVis=GFX.effects!=="off"&&
+     d2(f.cx+WORLD/2,f.cz+WORLD/2,cam.x,cam.y)<1750/Math.max(cam.z,0.45)+500;
+   for(const b of f.birds)b.visible=flockVis;
+   if(!flockVis)continue;
    const a=f.ph+t*f.sp*AMB();
    for(const b of f.birds){
      const i=b.userData.off;
@@ -8432,8 +8650,9 @@ function updateAmbientLife(t,dt){
    const dusk=clamp(1-Math.abs(elev)*3.2,0,1)*(elev>-0.25?1:0);
    const strength=sd.night?0:(dusk*0.16+clamp(elev,0,1)*0.035)*
      (weatherAt(G.time)==="clear"?1:0.25);
+   godRayGroup.visible=strength>0.02; /* opacity-0 additive planes still cost draws */
    const cx=cam.x-WORLD/2,cz=cam.y-WORLD/2,cy=groundZ(cam.x,cam.y);
-   godRayGroup.children.forEach((shaft,i)=>{
+   if(godRayGroup.visible)godRayGroup.children.forEach((shaft,i)=>{
      const px=-sd.z,pz=sd.x; /* perpendicular spread */
      shaft.position.set(cx+px*shaft.userData.off-sd.x*260,
        cy+330,cz+pz*shaft.userData.off-sd.z*260);
@@ -8671,7 +8890,7 @@ function pbrRefreshMicro(){
    let i=0;
    for(const d of m.data){
      if(i>=cap)break;
-     if(!G.explored[d.cell])continue;
+     if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
      if(d._h===undefined){d._h=hash2(d.x*1.3,d.y*1.7);d._gy=groundZ(d.x,d.y)}
      if(d._h>f)continue;
      const dim=G.visible[d.cell]?1:0.52;
@@ -8881,12 +9100,13 @@ function waterNearView(){
  return _waterNear;
 }
 function pbrRender(){
- /* Planar reflection re-renders the whole scene: at half rate
-    (30Hz on a 60Hz screen) rippled water cannot show it, and the
-    last texture stays bound between updates. Skipped entirely
-    when no water is anywhere near the view. */
+ /* Planar reflection re-renders the whole scene: live rate is every
+    2 frames; the hold-60 governor stretches this first (opt1-3)
+    before anything visible changes. Skipped when no water is near. */
+ const reflEvery=[2,6,12,24][quality.shed||0]||2;
  const reflOn=waterMesh&&GFX.reflections!=="off"&&perfMode==="auto"&&
-   quality.tier<2&&(frameNo%2===0)&&waterNearView();
+   quality.tier<2&&frameNo-(pbrState.lastRefl||-99)>=reflEvery&&waterNearView();
+ if(reflOn)pbrState.lastRefl=frameNo;
  if(reflOn){
    try{
      const rw=GFX.reflections==="high"?480:288;
@@ -8988,7 +9208,7 @@ function buildWorld(){
  if(rallyGroup){scene.remove(rallyGroup);disposeGroup(rallyGroup);
    if(rallyGroup.userData.lineObj)scene.remove(rallyGroup.userData.lineObj)}
  ghostGroup=null;ghostKey="";rallyGroup=null;
- builtForG=G;tileBaseCols=null;tileFinalCols=null;computeTileColors();
+ builtForG=G;clearFootprintsAll();tileBaseCols=null;tileFinalCols=null;computeTileColors();
  /* --- terrain heightmap mesh (subdivided 3x, smooth heights,
      micro-relief noise, bilinear colours: no tile facets or edges) --- */
  const verts=[],uvs=[],idx=[];
@@ -9403,71 +9623,226 @@ for(const base of["castle","home_A","home_B","windmill","lumbermill","mine",
  for(const col of["blue","red"])
   MODEL_FILES[base+"_"+col]="building_"+base+"_"+col+".gltf";
 const MODELS={tpl:{},anim:{},loaded:0,total:0,ready:false,gen:0};
-function loadModels(){
- if(typeof THREE==="undefined"||!THREE.GLTFLoader){MODELS.ready=true;return}
- const loader=new THREE.GLTFLoader();
- const entries=Object.entries(MODEL_FILES);MODELS.total=entries.length;
- const onModel=(key)=>(g)=>{
-   g.scene.traverse(o=>{
-     if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
-       if(o.geometry){o.geometry.userData.shared=true;
-         smoothModelNormals(o.geometry,key==="horse"||key==="deer"||key==="wolf"||key==="sheep"?0.18:0.42)}
-       if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];
-         for(const mm of ms){
-           const isAnimal=["horse","sheep","deer","wolf"].includes(key);
-           const isTree=key.startsWith("tree");
-           const isChar=["knight","barbarian","mage","rogue","rogue_hooded"].includes(key);
-           mm.roughness=isAnimal?clamp(mm.roughness??0.9,0.82,0.97):clamp(mm.roughness??0.9,0.74,0.97);
-           mm.metalness=isAnimal?0:Math.min(mm.metalness||0,0.08);
-           mm.envMapIntensity=isAnimal?0.30:isTree?0.34:0.48;
-           pbrPatch(mm,isAnimal?{wet:0.28,weather:0.10,moss:0,dust:0,fur:0.9,snow:0.42,gi:0.35}:
-             isTree?{wet:0.35,weather:0.22,moss:0.18,dust:0.03,trans:0.16,snow:0.58,gi:0.5}:
-             {wet:0.65,weather:isChar?0.28:0.5,moss:isChar?0.03:0.42,
-              weave:isChar?0.7:0,scratch:key==="knight"?0.8:0.25,gi:isChar?0.55:0.85});
-           if(mm.color&&!isAnimal&&!isTree){const lum=mm.color.r*0.3+mm.color.g*0.59+mm.color.b*0.11;
-             const desat=isChar?0.05:0.04,pale=isChar?0.02:0.015;
-             mm.color.lerp(new THREE.Color(lum,lum,lum),desat).lerp(new THREE.Color("#f2e6d2"),pale)}
-           if(mm.map)mm.map.anisotropy=MAX_ANISO;
-           if(mm.normalMap)mm.normalMap.anisotropy=MAX_ANISO;
-         }}}
-   });
-   MODELS.tpl[key]=g.scene;
-   if(g.animations&&g.animations.length)MODELS.anim[key]=g.animations;
-   modelDone();
- };
- entries.forEach(([key,file])=>{
-   if(file.endsWith(".glb")){
-     /* GitHub Pages copy: binary models stream as base64 text (.glb.b64) */
-     fetch("assets/models/"+file+".b64").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
-       .then(t=>{const bin=atob(t.trim());const buf=new ArrayBuffer(bin.length);
-         const u8=new Uint8Array(buf);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
-         loader.parse(buf,"assets/models/",onModel(key),()=>modelDone())})
-       .catch(()=>modelDone());
-   }else loader.load("assets/models/"+file,onModel(key),undefined,()=>modelDone());
- });
- setTimeout(()=>{if(!MODELS.ready){MODELS.ready=true;
-   if(typeof updateStartBtn==="function")updateStartBtn()}},60000);
+/* ---------- full preload, cached into the browser (Build 45) ----
+   Everything loads BEFORE START enables: all 48 models with their
+   .bin/texture dependencies, procedural textures + shader warm-up,
+   synthesized audio buffers, and the selected map preview. No
+   forced start, no silent procedural fallback, no mid-game model
+   pop-in or texture swap. Every model file is stored in Cache
+   Storage (empires-assets-v44) and read back from there on replay,
+   so the second launch loads from the browser cache; HTTP cache
+   (force-cache) is the fallback where Cache Storage is unavailable.
+   Failures show a retry instead of starting half-loaded. */
+const PRELOAD={pct:0,stage:"models",failed:[],textures:false,
+ audio:false,map:false,ready:false,running:false,pendingStart:null};
+function preloadPct(){
+ const m=MODELS.total?MODELS.loaded/MODELS.total:0;
+ PRELOAD.pct=Math.min(100,Math.round(m*70+
+   (PRELOAD.textures?12:0)+(PRELOAD.audio?6:0)+(PRELOAD.map?12:0)));
+ return PRELOAD.pct;
 }
-function modelDone(){
- MODELS.loaded++;
- if(MODELS.loaded>=MODELS.total&&!MODELS.ready){
-   MODELS.ready=true;
-   /* Swap procedural fallbacks for real models IN PLACE: terrain,
-      grass, decor and water stay exactly as they are — no vanish/pop.
-      Bumping the generation makes syncEntities rebuild a few meshes
-      per frame instead of every unit/building in a single frame. */
-   MODELS.gen++;ghostKey="";
-   if(G&&terrainMesh){
-     if(nodeInst)for(const k in nodeInst){
-       const im=nodeInst[k];
-       if(im&&im.isInstancedMesh){worldGroup.remove(im);
-         if(im.instanceMatrix)im.instanceMatrix.dispose();
-         if(im.instanceColor)im.instanceColor.dispose()}
-     }
-     buildNodeInstances();updateNodeInstances();
-   }
+function preloadUI(){preloadPct();
+ if(typeof updateStartBtn==="function")try{updateStartBtn()}catch(e){}}
+let _assetCache=null,_assetCacheTried=false;
+async function assetCache(){
+ if(_assetCacheTried)return _assetCache;
+ _assetCacheTried=true;
+ try{if(window.caches)_assetCache=await caches.open("empires-assets-v44")}catch(e){}
+ return _assetCache;
+}
+/* cache-first fetch: Cache Storage, then network (force-cache),
+   storing a copy for next launch */
+async function fetchCached(url){
+ const store=await assetCache();
+ if(store){try{const hit=await store.match(url);if(hit)return hit}catch(e){}}
+ const res=await fetch(url,{cache:"force-cache"});
+ if(!res.ok)throw new Error(res.status+" "+url);
+ if(store)try{await store.put(url,res.clone())}catch(e){}
+ return res;
+}
+async function cacheModelFiles(){
+ const files=new Set();
+ for(const f of Object.values(MODEL_FILES)){
+   files.add(f);
+   if(f.endsWith(".gltf"))files.add(f.replace(/\.gltf$/,".bin"));
+   if(f.endsWith(".glb"))files.add(f+".b64"); /* GitHub Pages: base64 text */
  }
- if(typeof updateStartBtn==="function")updateStartBtn();
+ files.add("hexagons_medieval.png");
+ const list=[...files];let i=0;
+ const worker=async()=>{
+   while(i<list.length){
+     const f=list[i++];
+     try{await fetchCached("assets/models/"+f)}
+     catch(e){/* the model loader below reports the real failure */}
+   }
+ };
+ await Promise.all(Array.from({length:8},worker));
+}
+function processModel(key,g){
+ g.scene.traverse(o=>{
+   if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
+     if(o.geometry){o.geometry.userData.shared=true;
+       smoothModelNormals(o.geometry,key==="horse"||key==="deer"||key==="wolf"||key==="sheep"?0.18:0.42)}
+     if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];
+       for(const mm of ms){
+         const isAnimal=["horse","sheep","deer","wolf"].includes(key);
+         const isTree=key.startsWith("tree");
+         const isChar=["knight","barbarian","mage","rogue","rogue_hooded"].includes(key);
+         mm.roughness=isAnimal?clamp(mm.roughness??0.9,0.82,0.97):clamp(mm.roughness??0.9,0.74,0.97);
+         mm.metalness=isAnimal?0:Math.min(mm.metalness||0,0.08);
+         mm.envMapIntensity=isAnimal?0.30:isTree?0.34:0.48;
+         pbrPatch(mm,isAnimal?{wet:0.28,weather:0.10,moss:0,dust:0,fur:0.9,snow:0.42,gi:0.35}:
+           isTree?{wet:0.35,weather:0.22,moss:0.18,dust:0.03,trans:0.16,snow:0.58,gi:0.5}:
+           {wet:0.65,weather:isChar?0.28:0.5,moss:isChar?0.03:0.42,
+            weave:isChar?0.7:0,scratch:key==="knight"?0.8:0.25,gi:isChar?0.55:0.85});
+         if(mm.color&&!isAnimal&&!isTree){const lum=mm.color.r*0.3+mm.color.g*0.59+mm.color.b*0.11;
+           const desat=isChar?0.05:0.04,pale=isChar?0.02:0.015;
+           mm.color.lerp(new THREE.Color(lum,lum,lum),desat).lerp(new THREE.Color("#f2e6d2"),pale)}
+         if(mm.map)mm.map.anisotropy=MAX_ANISO;
+         if(mm.normalMap)mm.normalMap.anisotropy=MAX_ANISO;
+       }}}
+ });
+ MODELS.tpl[key]=g.scene;
+ if(g.animations&&g.animations.length)MODELS.anim[key]=g.animations;
+}
+function bufToB64(buf){
+ const u8=new Uint8Array(buf);let out="";
+ for(let i=0;i<u8.length;i+=32768)
+   out+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));
+ return btoa(out);
+}
+async function loadModelFile(loader,key,file){
+ if(file.endsWith(".glb")){
+   let buf=null;
+   try{ /* GitHub Pages copy: binary models as base64 text */
+     const t=await(await fetchCached("assets/models/"+file+".b64")).text();
+     const bin=atob(t.trim());buf=new ArrayBuffer(bin.length);
+     const u8=new Uint8Array(buf);
+     for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+   }catch(e){buf=await(await fetchCached("assets/models/"+file)).arrayBuffer()}
+   return new Promise((res,rej)=>loader.parse(buf,"assets/models/",res,rej));
+ }
+ /* .gltf: inline .bin + texture from the browser cache so replay
+    never touches the network for model dependencies */
+ const text=await(await fetchCached("assets/models/"+file)).text();
+ let json=null;try{json=JSON.parse(text)}catch(e){}
+ if(json){
+   for(const b of json.buffers||[]){
+     if(b.uri&&!b.uri.startsWith("data:")){
+       const buf=await(await fetchCached("assets/models/"+b.uri)).arrayBuffer();
+       b.uri="data:application/octet-stream;base64,"+bufToB64(buf);
+     }
+   }
+   for(const im of json.images||[]){
+     if(im.uri&&!im.uri.startsWith("data:")){
+       const buf=await(await fetchCached("assets/models/"+im.uri)).arrayBuffer();
+       im.uri="data:image/png;base64,"+bufToB64(buf);
+     }
+   }
+   return new Promise((res,rej)=>
+     loader.parse(JSON.stringify(json),"assets/models/",res,rej));
+ }
+ return new Promise((res,rej)=>
+   loader.load("assets/models/"+file,res,undefined,rej));
+}
+async function warmTexturesAndShaders(){
+ PRELOAD.stage="textures";preloadUI();
+ ensure3D();
+ if(glFailed||!renderer)throw new Error("WebGL unavailable");
+ const texSet=new Set();
+ const addTex=t=>{if(t&&t.isTexture)texSet.add(t)};
+ [softTex,cloudTex,detailTex,detailNormal,waterTex,waterNormal,
+  farmTex,stoneTex,woodTex,roofTex,plasterTex,thatchTex,
+  weaveTex,foamTex].forEach(addTex);
+ for(const key in MODELS.tpl)MODELS.tpl[key].traverse(o=>{
+   const ms=Array.isArray(o.material)?o.material:[o.material];
+   for(const m of ms)if(m)for(const slot of
+     ["map","normalMap","roughnessMap","metalnessMap","aoMap","bumpMap","emissiveMap"])
+     addTex(m[slot]);
+ });
+ for(const t of texSet)try{renderer.initTexture(t)}catch(e){}
+ /* compile every model material now, not on first sight in game */
+ const keys=Object.keys(MODELS.tpl);
+ for(let i=0;i<keys.length;i+=8){
+   const tmp=new THREE.Scene();
+   for(const k of keys.slice(i,i+8))tmp.add(MODELS.tpl[k]);
+   try{renderer.compile(tmp,camera)}catch(e){}
+   for(const k of keys.slice(i,i+8))tmp.remove(MODELS.tpl[k]);
+   await new Promise(r=>requestAnimationFrame(r));
+ }
+ try{renderer.compile(scene,camera)}catch(e){}
+ PRELOAD.textures=true;preloadUI();
+}
+function prepareAudio(){
+ PRELOAD.stage="audio";preloadUI();
+ try{
+   audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+   if(!noiseBuf){
+     noiseBuf=audioCtx.createBuffer(1,audioCtx.sampleRate,audioCtx.sampleRate);
+     const d=noiseBuf.getChannelData(0);
+     for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+   }
+   PRELOAD.audio=true;
+ }catch(e){PRELOAD.audio=false;throw e}
+ preloadUI();
+}
+async function finishPreload(){
+ if(MODELS.loaded<MODELS.total)return;
+ MODELS.ready=true;MODELS.gen++;ghostKey="";
+ try{
+   if(!PRELOAD.textures)await warmTexturesAndShaders();
+   if(!PRELOAD.audio)prepareAudio();
+ }catch(e){
+   PRELOAD.stage="failed";PRELOAD.failed=["textures/audio"];
+   preloadUI();return;
+ }
+ PRELOAD.stage="map";preloadUI();
+ if(!PRELOAD.map){/* preview generates on menu init; wait for it */
+   const wait=setInterval(()=>{
+     if(PRELOAD.map){clearInterval(wait);finishPreload()}
+   },120);
+   return;
+ }
+ PRELOAD.ready=true;PRELOAD.stage="ready";preloadUI();
+ if(PRELOAD.pendingStart){
+   const p=PRELOAD.pendingStart;PRELOAD.pendingStart=null;
+   beginGame(p.cfg,p.owner);
+ }
+}
+async function loadModels(onlyKeys){
+ if(PRELOAD.running)return;
+ PRELOAD.running=true;PRELOAD.failed=[];PRELOAD.stage="models";
+ const entries=Object.entries(MODEL_FILES)
+   .filter(([k])=>!onlyKeys||onlyKeys.includes(k)&&!MODELS.tpl[k]);
+ MODELS.total=Object.keys(MODEL_FILES).length;
+ preloadUI();
+ if(typeof THREE==="undefined"||!THREE.GLTFLoader){
+   PRELOAD.failed=entries.map(([k])=>k);
+   PRELOAD.stage="failed";PRELOAD.running=false;preloadUI();return;
+ }
+ await cacheModelFiles();
+ const loader=new THREE.GLTFLoader();
+ let idx=0;
+ const worker=async()=>{
+   while(idx<entries.length){
+     const [key,file]=entries[idx++];
+     try{
+       const g=await loadModelFile(loader,key,file);
+       processModel(key,g);MODELS.loaded++;
+     }catch(e){PRELOAD.failed.push(key)}
+     preloadUI();
+   }
+ };
+ await Promise.all(Array.from({length:6},worker));
+ PRELOAD.running=false;
+ if(PRELOAD.failed.length){PRELOAD.stage="failed";preloadUI();return}
+ await finishPreload();
+}
+function retryPreload(){
+ if(PRELOAD.running)return;
+ if(PRELOAD.failed.length&&PRELOAD.failed[0]!=="textures/audio")
+   loadModels(PRELOAD.failed.slice());
+ else{PRELOAD.failed=[];finishPreload()}
 }
 function tplMesh(key){
  const t=MODELS.tpl[key];if(!t)return null;
@@ -9627,7 +10002,7 @@ function buildModelUnit(e){
  const ls=lifeScale(e);
  const hScale=(0.93+lookRand(e,2)*0.15)*ls;          /* height + life stage */
  const wScale=(0.90+lookRand(e,3)*0.24)*(e.life&&e.life.pregnantT>0?1.10:1);
- wrap.scale.set(conf[1]*wScale,conf[1]*hScale,conf[1]*wScale);
+ wrap.scale.set(conf[1]*1.13*wScale,conf[1]*1.13*hScale,conf[1]*1.13*wScale); /* bigger units (pick 7) */
  wrap.add(m);
  const team=TEAM[e.owner]||"#888";
  const hair=e.life&&e.life.age>=58?"#c9c9c4":
@@ -9953,7 +10328,7 @@ function animModelUnit(e,p,dt,blend,spd){
  const swingNow=e.state==="attack"&&!ranged
    ?Math.sin(clamp(1-(e.cool||0)/1.15,0,1)*Math.PI):0;
  if(p.trail){
-   p.trail.material.opacity=quality.tier<3?swingNow*0.42:0;
+   p.trail.material.opacity=quality.tier<3?swingNow*0.42:0;p.trail.visible=p.trail.material.opacity>0.01;
    p.trail.rotation.z=0.5-swingNow*1.5;
    p.trail.scale.y=0.7+swingNow*0.7;
  }
@@ -10169,6 +10544,7 @@ function updateNodeInstances(){
    const gx=clamp(Math.floor(e.x/TILE),0,GRID-1),gy=clamp(Math.floor(e.y/TILE),0,GRID-1);
    const cell=gy*GRID+gx;
    if(!G.explored[cell])continue;
+   if(isClearedCell(cell)&&["tree","gold","stone","berry"].includes(e.type))continue;
    const dim=G.visible[cell]?1:0.52;
    const x=e.x-WORLD/2,z=e.y-WORLD/2,y=groundZ(e.x,e.y);
    const seed=e.seed||0;
@@ -10317,13 +10693,13 @@ function buildGrassAndDecor(){
    for(let j=0;j<n;j++){
      if(hash2(gx*7+j,gy*11)<0.30)continue;
      const x=gx*TILE+5+hash2(gx+j*3,gy)*30,y=gy*TILE+5+hash2(gx,gy+j*5)*30;
-     if(Math.min(d2(x,y,430,430),d2(x,y,WORLD-430,WORLD-430))<300)continue;
+     if(G.starts&&Math.min(d2(x,y,G.starts[0].x,G.starts[0].y),d2(x,y,G.starts[1].x,G.starts[1].y))<300)continue;
    grassData.push({x,y,cell:i,s:0.45+hash2(gx*3,gy+j)*0.5,
        dry:t===1||t===4||t===5,flower:hash2(gx*13,gy*17+j)>0.76});
    }
    if(hash2(gx*19,gy*23)>0.92&&t!==3){
      const x=gx*TILE+20,y=gy*TILE+20;
-     if(Math.min(d2(x,y,430,430),d2(x,y,WORLD-430,WORLD-430))<320)continue;
+     if(G.starts&&Math.min(d2(x,y,G.starts[0].x,G.starts[0].y),d2(x,y,G.starts[1].x,G.starts[1].y))<320)continue;
      decorData.push({x,y,cell:i,s:0.42+hash2(gx,gy*3)*0.65,rock:hash2(gx*3,gy)>0.45});
    }
  }
@@ -10368,7 +10744,7 @@ function updateGrassAndDecor(){
    let i=0;
    const gFrac=gfxGrassFrac();
    for(const g of grassData){
-     if(!G.explored[g.cell])continue;
+     if(!G.explored[g.cell]||isClearedCell(g.cell))continue;
      if(g._h===undefined){g._h=hash2(g.x*1.7,g.y*2.3);g._ry=hash2(g.x,g.y)*3;
        g._gy=groundZ(g.x,g.y)-1;g._sh=0.8+hash2(g.y,g.x)*0.45;
        g._fl=hash2(g.x*3,g.y*5)}
@@ -10387,7 +10763,7 @@ function updateGrassAndDecor(){
  if(decorInst){
    let i=0;
    for(const d of decorData){
-     if(!G.explored[d.cell])continue;
+     if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
      if(d._gy===undefined){d._gy=groundZ(d.x,d.y)+3*d.s;d._ry=hash2(d.x,d.y)*3;
        d._sh=0.8+hash2(d.x,d.y)*0.4}
      const dim=G.visible[d.cell]?1:0.5;
@@ -10400,7 +10776,7 @@ function updateGrassAndDecor(){
  if(undergrowthInst){
    let i=0;const uSeason=seasonAt(G.time);
    for(const d of undergrowthData){
-     if(!G.explored[d.cell])continue;
+     if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
      if(d._h===undefined){d._h=hash2(d.x*1.9,d.y*2.1);d._gy=groundZ(d.x,d.y)-1;
        d._ry=hash2(d.x,d.y)*3}
      if(d._h>gfxGrassFrac())continue;
@@ -10419,7 +10795,7 @@ function updateGrassAndDecor(){
    let i=0;
    const wet=weatherAt(G.time)==="rain"||weatherAt(G.time)==="storm";
    for(const d of roadWearData){
-     if(!G.explored[d.cell])continue;
+     if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
      const dim=G.visible[d.cell]?1:0.5;
      setInst(roadWearInst,i,d.x-WORLD/2,groundZ(d.x,d.y)+0.7,d.y-WORLD/2,
        d.ry!==undefined?d.ry:hash2(d.x,d.y)*3,d.s,1,0,d.s*(d.sz||0.62));
@@ -10508,7 +10884,7 @@ function updateManorGround(){
  const wet=weatherAt(G.time)==="rain"||weatherAt(G.time)==="storm";
  let i=0;
  for(const d of manorPatchData){
-   if(!G.explored[d.cell])continue;
+   if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
    const dim=G.visible[d.cell]?1:0.5;
    const y=d.kind==="lily"?WATER_Y+1.2:groundZ(d.x,d.y)+0.55;
    setInst(manorPatchInst,i,d.x-WORLD/2,y,d.y-WORLD/2,d.seed*3,d.s,1,0,d.s*0.72);
@@ -10527,7 +10903,7 @@ function updateManorGround(){
  if(manorPatchInst.instanceColor)manorPatchInst.instanceColor.needsUpdate=true;
  i=0;
  for(const d of manorPropData){
-   if(!G.explored[d.cell])continue;
+   if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
    const dim=G.visible[d.cell]?1:0.5;
    const sy=d.kind==="stump"?d.s*0.45:d.kind==="deadwood"?d.s*0.34:d.s*0.72;
    const sz=d.kind==="deadwood"?d.s*2.3:d.s;
@@ -10547,7 +10923,7 @@ function updateManorGround(){
  if(manorPropInst.instanceColor)manorPropInst.instanceColor.needsUpdate=true;
  i=0;
  for(const d of manorReedData){
-   if(!G.explored[d.cell])continue;
+   if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
    const dim=G.visible[d.cell]?1:0.5;
    const baseY=Math.max(groundZ(d.x,d.y),WATER_Y-2);
    setInst(manorReedInst,i,d.x-WORLD/2,baseY-1,d.y-WORLD/2,d.seed*3,
@@ -10560,10 +10936,10 @@ function updateManorGround(){
  if(manorReedInst.instanceColor)manorReedInst.instanceColor.needsUpdate=true;
 }
 let fogJob=null,fogSeenHash=-1,fogSeenSeason="",fogSeenWeather="",
-    fogSeenGrass=-1,fogLastCycle=0;
+    fogSeenGrass=-1,fogLastCycle=0,fogSeenClear=-1;
 function refreshFog3D(full){
  if(full){fogJob=null;
-   fogSeenHash=G?G.fogHash:-1;fogLastCycle=performance.now();
+   fogSeenHash=G?G.fogHash:-1;fogSeenClear=G?(G._clearVer||0):-1;fogLastCycle=performance.now();
    if(G){fogSeenSeason=seasonAt(G.time);fogSeenWeather=weatherAt(G.time);
      fogSeenGrass=gfxGrassFrac()}
    try{pbrRefreshMicro()}catch(e){}
@@ -10581,9 +10957,9 @@ function refreshFog3D(full){
        weather=weatherAt(G.time),gf=gfxGrassFrac();
  if(G.fogHash===fogSeenHash&&season===fogSeenSeason&&
     weather===fogSeenWeather&&Math.abs(gf-fogSeenGrass)<0.001&&
-    now-fogLastCycle<4000)return;
+    (G._clearVer||0)===fogSeenClear&&now-fogLastCycle<4000)return;
  fogSeenHash=G.fogHash;fogSeenSeason=season;fogSeenWeather=weather;
- fogSeenGrass=gf;fogLastCycle=now;
+ fogSeenGrass=gf;fogSeenClear=G._clearVer||0;fogLastCycle=now;
  fogJob=0; /* chunked: one slice per frame, no periodic spike */
 }
 function pumpFogJob(){
@@ -12853,8 +13229,9 @@ function animUnit(e,rec,t,dt){
        :0.35+swing*1.95;                       /* draw, then loose / melee arc */
    else if(chop)h.armR.rotation.z=0.55+chop*0.95;
    else h.armR.rotation.z=walk*0.55;
-   if(h.trail)h.trail.material.opacity=
+   if(h.trail){h.trail.material.opacity=
      e.state==="attack"&&!ranged?swing*0.34:0;
+     h.trail.visible=h.trail.material.opacity>0.01}
    h.body.position.y=Math.abs(Math.cos(phase))*2.3*blend
      +Math.sin(t*2.1+e.id)*0.5*AMB()*(1-blend);
    h.body.position.x=e.state==="attack"&&!ranged?swing*4.4:chop?Math.max(chop,0)*2.2:0;
@@ -12919,7 +13296,7 @@ function animUnit(e,rec,t,dt){
      const r=p.rider;
      r.body.position.y=blend*Math.abs(Math.sin(ph+0.4))*2.2+Math.sin(t*2+e.id)*0.4*AMB()*(1-blend);
      r.body.rotation.z=charging?-0.24:e.state==="attack"?-swing*0.16:-0.04;
-     if(r.trail)r.trail.material.opacity=e.state==="attack"?swing*0.3:0;
+     if(r.trail)r.trail.material.opacity=e.state==="attack"?swing*0.3:0;r.trail.visible=r.trail.material.opacity>0.01;
      r.armL.rotation.z=0.52;
      r.armR.rotation.z=e.type==="knight"
        ?(moving||e.state==="attack"?1.3:0.55)+swing*0.35
@@ -13189,7 +13566,7 @@ function syncGhost(t){
      new THREE.MeshBasicMaterial({color:0x5adc5a,transparent:true,opacity:0.28,
        depthWrite:false,side:THREE.DoubleSide}),0,2.4,0,{rx:-Math.PI/2,cast:false});
    ghostFoot.material.userData.cloned=true;ghostFoot.renderOrder=4;
-   ghostFoot.scale.set(d.w+14,d.h+14,1);
+   ghostFoot.scale.set(d.w+60,d.h+60,1); /* preview = footprint + clearing margin */
    ghostGrid=new THREE.GridHelper(620,16,0xffe9a8,0xffe9a8);
    ghostGrid.material.transparent=true;ghostGrid.material.opacity=0.14;
    ghostGrid.material.depthWrite=false;ghostGrid.position.y=1.6;
@@ -13441,12 +13818,16 @@ function drawOverlay(t){
    octx.fillStyle=c;octx.fillRect(x-w/2+0.7,y+0.7,(w-1.4)*clamp(frac,0,1),4);
  };
  for(const site of G.sites||[]){
-   const p=projInto(site.x,site.y,groundZ(site.x,site.y)+118,_ovP);
-   if(!onScr(p))continue;
-   octx.font="700 13px Georgia,serif";octx.textAlign="center";
-   octx.fillStyle="rgba(8,13,22,.78)";octx.fillRect(p.x-52,p.y-14,104,21);
+   const sgx=clamp(Math.floor(site.x/TILE),0,GRID-1),sgy=clamp(Math.floor(site.y/TILE),0,GRID-1);
+   if(site.owner<0&&!G.explored[sgy*GRID+sgx])continue; /* no label through fog */
+   const p=projInto(site.x,site.y,groundZ(site.x,site.y)+104,_ovP);
+   if(p.behind||p.x<-40||p.x>VIEW.w+40||p.y<-30||p.y>VIEW.h+30)continue;
+   const lx=clamp(p.x,44,VIEW.w-44),ly=clamp(p.y,58,VIEW.h-64);
+   octx.font="700 10.5px Georgia,serif";octx.textAlign="center";
+   octx.fillStyle="rgba(8,13,22,.72)";
+   octx.beginPath();octx.roundRect(lx-39,ly-11,78,16,8);octx.fill();
    octx.fillStyle=site.owner>=0?TEAM[site.owner]:"#f3e5bb";
-   octx.fillText("Sacred Site",p.x,p.y+1);
+   octx.fillText("⛪ Sacred Site",lx,ly+1);
  }
  const cullD=1450/Math.max(cam.z,0.45);
  for(const e of G.ents){
@@ -13623,8 +14004,9 @@ function draw(){
    if(cl.position.x>2900)cl.position.x=-2900;
  }
  frameNo++;
- renderer.shadowMap.needsUpdate=GFX.shadows!=="off"&&
-   (quality.tier===0||frameNo%2===0);
+ {const shEvery=(quality.shed||0)>=3?4:(quality.shed||0)===2?3:
+    (quality.shed||0)===1?2:quality.tier===0?1:2;
+  renderer.shadowMap.needsUpdate=GFX.shadows!=="off"&&frameNo%shEvery===0;}
  quality.draws=renderer.info.render.calls;renderer.info.reset();
  pbrRender();
  drawOverlay(t);
@@ -13787,7 +14169,7 @@ function drawMapTo(c,S,large){
    c.beginPath();c.arc(p.x,p.y,(large?8:5.6)*k,0,7);c.fill();
    c.strokeStyle="#fff";c.lineWidth=1.6*k;c.stroke();
    if(large){c.fillStyle="#241a02";c.font="900 "+Math.round(11*k)+"px Georgia,serif";
-     c.textAlign="center";c.textBaseline="middle";c.fillText("⛪",p.x,p.y)}}
+     c.textAlign="center";c.textBaseline="middle";c.fillText("⛪",clamp(p.x,14*k,S-14*k),clamp(p.y,14*k,S-14*k))}}
  /* buildings + units */
  for(const e of G.ents){
    if(e.kind==="node"||e.dead||e.garrisoned)continue;
@@ -13835,7 +14217,7 @@ function drawMapTo(c,S,large){
  c.strokeStyle="#c9a44c";c.lineWidth=3*k;c.stroke();
  c.strokeStyle="rgba(0,0,0,.55)";c.lineWidth=1.2*k;c.stroke();
  c.fillStyle="#f0d47c";c.font="800 "+Math.round((large?19:16)*k)+"px Georgia,serif";
- c.textAlign="center";c.textBaseline="alphabetic";c.fillText("N",dN.x,dN.y+21*k);
+ c.textAlign="center";c.textBaseline="alphabetic";c.fillText("N",dN.x,dN.y+30*k);
 }
 function drawMinimap(){const m=$("minimap");drawMapTo(m.getContext("2d"),m.width,false)}
 function drawBigMap(){const m=$("bigMap");drawMapTo(m.getContext("2d"),m.width,true)}
@@ -14172,8 +14554,8 @@ function refreshHUD(){
  if(_hudCache.age!==ageHtml){_hudCache.age=ageHtml;$("ageLabel").innerHTML=ageHtml}
  const envSeason=seasonAt(G.time),envWeather=weatherAt(G.time);
  const clockH=Math.floor(dayPhaseAt(G.time)*24),clockM=Math.floor((dayPhaseAt(G.time)*24%1)*60);
- setText("perfChip",quality.fps+" FPS · "+quality.emaMs.toFixed(1)+"ms · "+quality.name+
-   ((quality.dyn||1)<1?" · "+Math.round(quality.dyn*100)+"% res":"")+
+ setText("perfChip",EMP_VER_SHORT+" · "+quality.fps+" FPS · "+quality.emaMs.toFixed(1)+"ms · "+quality.name+
+   ((quality.dyn||1)<1?" · "+Math.round(quality.dyn*100)+"% res":"")+((quality.shed||0)>0?" · opt"+quality.shed:"")+
    (quality.draws?" · "+quality.draws+" draws":"")+
    (perfMode==="120"?" 🚀":perfMode==="heat"?" 🧊":"")+
    " · "+SEASON_ICON[envSeason]+WEATHER_ICON[envWeather]+
@@ -15108,6 +15490,7 @@ function serializeGame(){
    if(G.bridges[i])lifeWorld.bridges.push(i);
  }
  return{v:1,savedAt:Date.now(),seed:G.seed,mapType:G.mapType,difficulty:G.difficulty,
+  starts:G.starts||null,
   lifeWorld,
   alone:G.alone,time:r1(G.time),env:G.env,ceasefireUntil:r1(G.ceasefireUntil||0),
   customMap:G.customMap||null,players:G.players,sites:G.sites,sacredHold:G.sacredHold,
@@ -15135,11 +15518,13 @@ function readSlot(slot){
    return raw?JSON.parse(raw):null}catch(e){return null}
 }
 function loadSaveData(data){
+ if(!PRELOAD.ready)throw new Error("still loading ("+preloadPct()+"%) — wait for 100%");
  if(!data||data.v!==1||!data.ents)throw new Error("not a valid save");
  playMode=data.alone?"alone":"solo";
  role=data.alone?"alone":"solo";soloAI=role==="solo";myOwner=0;
  chosenCiv=data.civs[0];
  genMap(data.seed,data.mapType,data.civs,0,data.difficulty,data.alone);
+ if(Array.isArray(data.starts)&&data.starts.length===2)G.starts=data.starts;
  if(data.customMap)applyCustomMap(data.customMap);
  G.time=data.time||0;G.env=data.env||defaultEnv();
  G.ceasefireUntil=data.ceasefireUntil||0;G.customMap=data.customMap||null;
@@ -15216,7 +15601,7 @@ function loadSaveData(data){
    }else if(u.state==="direct"||u.state==="garrisoned"&&!u.garrisoned)u.state="idle";
  }
  sel.clear();placing=null;groups={};lastActionKey="";
- cam.x=data.cam?data.cam.x:430;cam.y=data.cam?data.cam.y:430;
+ cam.x=data.cam?data.cam.x:(G.starts?G.starts[0].x:430);cam.y=data.cam?data.cam.y:(G.starts?G.starts[0].y:430);
  camR.x=cam.x;camR.y=cam.y;keyPanVel.x=0;keyPanVel.y=0;
  cam.z=data.cam?data.cam.z:1.1;camYaw=camYawT=Math.PI/4;
  dive=diveT=0;camFocusId=0;panVel=null;dragBox=null;
@@ -16021,7 +16406,7 @@ function applyCustomMap(edits){
  }
  for(const idx of roads)if(isFinite(idx)&&idx>=0&&idx<GRID*GRID&&G.terrain[idx]!==3)G.roads[idx]=1;
  /* bases always dry and clear */
- for(const st of[{x:430,y:430},{x:WORLD-430,y:WORLD-430}]){
+ for(const st of(G.starts||[{x:430,y:430},{x:WORLD-430,y:WORLD-430}])){
    for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
      const x=gx*TILE+20,y=gy*TILE+20;
      if(d2(x,y,st.x,st.y)<215&&G.terrain[gy*GRID+gx]===3){
@@ -16041,7 +16426,7 @@ function applyCustomMap(edits){
    const[type,x,y]=stamp;
    if(!amounts[type]||!isFinite(x)||!isFinite(y)||
       x<20||y<20||x>WORLD-20||y>WORLD-20||isWaterAt(x,y))continue;
-   if(d2(x,y,430,430)<190||d2(x,y,WORLD-430,WORLD-430)<190)continue;
+   if((G.starts||[]).some(st=>d2(x,y,st.x,st.y)<190))continue;
    spawnNode(type,x,y,amounts[type]);
  }
  G.customMap=edits;
@@ -16118,6 +16503,7 @@ function openEditor(){
  editor.baseRoads=Uint8Array.from(G.roads||[]);
  editor.baseBridges=Uint8Array.from(G.bridges||[]);
  editor.sites=(G.sites||[]).map(s=>({x:s.x,y:s.y}));
+ editor.starts=(G.starts||[]).map(st=>({x:st.x,y:st.y}));
  editor.baseEnts=G.ents.filter(e=>
    (e.kind==="node"&&["tree","gold","stone","berry","sheep","deer","relic","fish"].includes(e.type))||
    e.kind==="building").map(e=>({kind:e.kind,type:e.type,owner:e.owner,
@@ -16604,7 +16990,7 @@ function drawEditor(){
    }
  }
  /* protected base rings + north label */
- for(const[fx,fy,col]of[[430,430,"#2b5fc7"],[WORLD-430,WORLD-430,"#c7332b"]]){
+ for(const[fx,fy,col]of(editor.starts&&editor.starts.length===2?[[editor.starts[0].x,editor.starts[0].y,"#2b5fc7"],[editor.starts[1].x,editor.starts[1].y,"#c7332b"]]:[[430,430,"#2b5fc7"],[WORLD-430,WORLD-430,"#c7332b"]])){
    const gx=clamp(Math.floor(fx/TILE),0,GRID-1),
          gy=clamp(Math.floor(fy/TILE),0,GRID-1);
    const p=editorProject(fx,fy,editorHeightAt(gx,gy));
@@ -16634,7 +17020,7 @@ function editorPaintAt(gx,gy){
      const x=cx+dx,y=cy+dy;
      if(x<0||y<0||x>=GRID||y>=GRID)continue;
      const i=y*GRID+x,wx=x*TILE+20,wy=y*TILE+20;
-     if(d2(wx,wy,430,430)<175||d2(wx,wy,WORLD-430,WORLD-430)<175)continue;
+     if((editor.starts||[]).some(st=>d2(wx,wy,st.x,st.y)<175))continue;
      if(tool[2]===-2){editor.cells.delete(i);editor.roads.delete(i);
        editor.stamps=editor.stamps.filter(st=>d2(st[1],st[2],wx,wy)>34)}
      else if(tool[2]===-1)editor.roads.add(i);
@@ -17043,7 +17429,7 @@ document.querySelectorAll(".pickBtn[data-options]").forEach(el=>{
   box.className=opts.length<=2?"one":"";
   opts.forEach(o=>{
    const b=document.createElement("button");b.type="button";
-   b.className="pickOpt"+(o[0]===el.dataset.value?" sel":"");
+   b.className="pickOpt"+(o[0]===el.dataset.value?" sel":"")+(((o[2]||o[1])||"").length>30?" long":"");
    b.textContent=(o[0]===el.dataset.value?"✓ ":"")+ (o[2]||o[1]);
    b.onclick=()=>{el.value=o[0];closePicker();sfx("click");
      el.dispatchEvent(new Event("change",{bubbles:true}))};
@@ -17132,8 +17518,9 @@ function drawMapPreview(){
  for(const site of G.sites){const p=mp(site.x,site.y);
    c.fillStyle="#ffe9a8";c.beginPath();c.arc(p.x,p.y,5.4,0,7);c.fill();
    c.strokeStyle="#8a6d1f";c.lineWidth=1.6;c.stroke()}
- const startMarks=playMode==="alone"?[[430,430,"#2b5fc7"]]
-   :[[430,430,"#2b5fc7"],[WORLD-430,WORLD-430,"#c7332b"]];
+ const _ps=G.starts||[{x:430,y:430},{x:WORLD-430,y:WORLD-430}];
+ const startMarks=playMode==="alone"?[[_ps[0].x,_ps[0].y,"#2b5fc7"]]
+   :[[_ps[0].x,_ps[0].y,"#2b5fc7"],[_ps[1].x,_ps[1].y,"#c7332b"]];
  for(const[fx,fy,col]of startMarks){
    const p=mp(fx,fy);c.fillStyle=col;c.fillRect(p.x-7,p.y-7,14,14);
    c.strokeStyle="#fff";c.lineWidth=2;c.strokeRect(p.x-7,p.y-7,14,14);
@@ -17141,11 +17528,12 @@ function drawMapPreview(){
  c.restore();
  c.beginPath();c.moveTo(dN.x,dN.y);c.lineTo(dE.x,dE.y);c.lineTo(dS.x,dS.y);c.lineTo(dW.x,dW.y);c.closePath();
  c.strokeStyle="rgba(201,164,76,.8)";c.lineWidth=2;c.stroke();
- G=keepG;myOwner=keepOwner;rng=Math.random; /* preview must not leak into the match */
+ G=keepG;myOwner=keepOwner;
+ PRELOAD.map=true;preloadUI();rng=Math.random; /* preview must not leak into the match */
 }
 let previewT=null;
-$("seed").addEventListener("input",()=>{clearTimeout(previewT);previewT=setTimeout(drawMapPreview,160)});
-$("mapType").addEventListener("change",drawMapPreview);
+$("seed").addEventListener("input",()=>{PRELOAD.map=false;preloadUI();clearTimeout(previewT);previewT=setTimeout(drawMapPreview,160)});
+$("mapType").addEventListener("change",()=>{PRELOAD.map=false;drawMapPreview()});
 if(!$("seed").value)$("seed").value=randomSeed();
 drawMapPreview();
 document.querySelectorAll(".modeBtn").forEach(b=>b.onclick=()=>{
@@ -17158,7 +17546,7 @@ document.querySelectorAll(".modeBtn").forEach(b=>b.onclick=()=>{
  $("roomBox").style.display=(playMode==="solo"||playMode==="alone")?"none":"flex";
  $("difficulty").disabled=playMode==="alone";
  if(playMode==="alone")$("netStatus").textContent="🌿 Play Alone: no enemy, no wolves, no win/lose pressure — the whole map and all its loot (gold, stone, berries, deer, relics, Sacred Sites) is yours to build and explore at your own pace. Preview dots: 🟨 gold ⬜ stone 🫐 berries 🐑 sheep/deer ✨ relics ⛪ Sacred Sites. Enemy AI setting does not apply.";
- else $("netStatus").textContent="Preview shows the actual map of this seed, loot included: 🟨 gold ⬜ stone 🫐 berries 🐑 sheep/deer ✨ relics ⛪ Sacred Sites. Every world is rotationally fair — home gold/stone/berries rotate around your Town Center each seed, expansions and one rich far gold are mirrored, wolves guard the relics, and dirt roads (+18% speed) link bases, fords, sites, expansions and the rich gold. Blue = you, red = enemy. Same seed = same map. Every seed also rolls a different enemy personality — rusher, boomer, turtler or balanced — and it scouts before it counter-builds you.";
+ else $("netStatus").textContent="Preview shows the actual map of this seed, loot included: 🟨 gold ⬜ stone 🫐 berries 🐑 sheep/deer ✨ relics ⛪ Sacred Sites. Every world is rotationally fair — home gold/stone/berries rotate around your Town Center each seed, expansions and one rich far gold are mirrored, wolves guard the relics, and dirt roads (+18% speed) link bases, fords, sites, expansions and the rich gold. Blue = you, red = enemy — 🎲 starting position rolled randomly from the seed (fair, mirrored enemy), preview marks show the spawn. Same seed = same map and starts. Every seed also rolls a different enemy personality — rusher, boomer, turtler or balanced — and it scouts before it counter-builds you.";
  drawMapPreview();
  $("joinCode").style.display=playMode==="join"?"block":"none";
  $("connectBtn").style.display=playMode==="join"?"block":"none";
@@ -17169,9 +17557,17 @@ document.querySelectorAll(".modeBtn").forEach(b=>b.onclick=()=>{
 });
 function updateStartBtn(){
  const b=$("startBtn");
- if(!MODELS.ready&&playMode!=="join"){
-   b.disabled=true;
-   b.textContent="⏳ LOADING MODELS "+MODELS.loaded+"/"+MODELS.total+"…";
+ if(!PRELOAD.ready){
+   if(PRELOAD.failed.length&&!PRELOAD.running){
+     b.disabled=false;
+     b.textContent="↻ RETRY LOADING — "+PRELOAD.failed.length+
+       " item(s) failed · "+preloadPct()+"% · "+EMP_VER_LONG;
+   }else{
+     b.disabled=true;
+     b.textContent="⏳ LOADING "+preloadPct()+"% · models "+
+       MODELS.loaded+"/"+(MODELS.total||48)+" · "+PRELOAD.stage+
+       " · "+EMP_VER_LONG;
+   }
  }else if(playMode==="host"&&!net.guestReady){b.disabled=true;b.textContent="⏳ WAITING FOR PLAYER 2…"}
  else if(playMode==="join"&&!net.connected){b.disabled=true;b.textContent="⏳ CONNECT FIRST, THEN WAIT FOR HOST"}
  else if(playMode==="join"){b.disabled=true;b.textContent="⏳ CONNECTED — HOST WILL START"}
@@ -17431,6 +17827,7 @@ $("menuBtn").onclick=()=>{
 };
 $("againBtn").onclick=()=>location.reload();
 $("startBtn").onclick=async()=>{
+ if(!PRELOAD.ready){retryPreload();return}
  goFullscreen(); /* inside the tap gesture, before map generation */
  const seed=parseInt($("seed").value,10)||randomSeed();
  $("seed").value=seed;
@@ -17452,6 +17849,11 @@ $("startBtn").onclick=async()=>{
  }
 };
 function beginGame(cfg,owner){
+ if(!PRELOAD.ready){
+   PRELOAD.pendingStart={cfg,owner};
+   toast("⏳ Loading everything first — "+preloadPct()+"%");
+   return;
+ }
  myOwner=owner;
  role=cfg.alone?"alone":playMode==="solo"?"solo":owner===0?"host":"guest";
  soloAI=role==="solo";
@@ -17467,7 +17869,20 @@ function beginGame(cfg,owner){
  rebuildBlocks();
  sel.clear();placing=null;attackMoveArm=false;patrolArm=false;groups={};lastActionKey="";
  const tc=G.ents.find(e=>e.owner===myOwner&&e.type==="tc");
- cam.x=tc.x;cam.y=tc.y;camR.x=cam.x;camR.y=cam.y;keyPanVel.x=0;keyPanVel.y=0;
+ /* open on the Town Center, nudged toward home gold/berries/sheep so
+    TC + starting resources share the first frame */
+ {let rx=0,ry=0,rn=0;
+  for(const e of G.ents){
+    if(e.kind!=="node"||!["gold","stone","berry","sheep"].includes(e.type))continue;
+    const dd=d2(e.x,e.y,tc.x,tc.y);
+    if(dd>170&&dd<560){rx+=e.x;ry+=e.y;rn++}
+  }
+  if(rn){const ox=rx/rn-tc.x,oy=ry/rn-tc.y,ol=Math.hypot(ox,oy)||1;
+    const pull=Math.min(85,ol*0.28);
+    cam.x=tc.x+ox/ol*pull;cam.y=tc.y+oy/ol*pull}
+  else{cam.x=tc.x;cam.y=tc.y}}
+ camR.x=cam.x;camR.y=cam.y;keyPanVel.x=0;keyPanVel.y=0;
+ sel=new Set([tc.id]);
  camYaw=camYawT=Math.PI/4;panVel=null;dragBox=null;
  dive=diveT=0;camFocusId=0;lookPitchOff=0;camModeBucket="rts";
  ctrl.joyX=ctrl.joyY=0;ctrl.joyId=null;ctrl.sprintBtn=false;
@@ -17476,7 +17891,9 @@ function beginGame(cfg,owner){
  document.body.classList.add("playing");
  resize(); /* portrait viewport -> forced landscape right now, not after fullscreen settles */
  resetHudForGame(); /* phone: compact bar + auto-hide commands; desktop: full */
- cam.z=VIEW.w<900?1.12:1.22;
+ /* first frame builds the world on the live path (models/textures/
+    shaders already preloaded, so no pop-in); camera opens on the TC */
+ cam.z=VIEW.w<900?1.30:1.34;
  $("endScreen").style.display="none";
  goFullscreen();
  const persNote=role==="alone"?" · 🌿 Play Alone — no enemy, build & explore freely":
@@ -17497,7 +17914,7 @@ function syncGfxUI(){
  if(btn)btn.textContent="🎨 "+({auto:"Auto",performance:"Perf.",balanced:"Balanced",
    high:"High",ultra:"Ultra","120":"120 FPS",heat:"Heat saver"}[GFX.preset]);
  const now=$("gfxNow");
- if(now)now.textContent="Now: "+quality.name+" tier · "+quality.fps+" FPS.";
+ if(now)now.textContent="Now: "+quality.name+" tier · "+quality.fps+" FPS · "+EMP_VER_LONG+".";
 }
 function openGfxSheet(){syncGfxUI();$("gfxSheet").classList.add("open");sfx("click")}
 function closeGfxSheet(){$("gfxSheet").classList.remove("open")}
@@ -17518,7 +17935,7 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){closeGfxSheet();closeVillageSheet();closeCloudSheet()}});
 quality.tier=GFX_TIER_CEIL[GFX.preset];
 applyQuality();syncGfxUI();
-loadModels();updateStartBtn();refreshSaveSlots();cloudInit();
+ensure3D();loadModels();updateStartBtn();refreshSaveSlots();cloudInit();
 document.addEventListener("visibilitychange",()=>{
  if(document.hidden&&G&&!G.over&&(role==="solo"||role==="alone")&&G.time>10)
    saveToSlot("auto",true);

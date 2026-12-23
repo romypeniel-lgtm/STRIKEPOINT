@@ -20,7 +20,19 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: video bug fixes (menu/HUD safe-edge fit, Dark Age Town
+Latest update: v1.3.1 Build 45 — version number (menu, loading, HUD
+chip, Graphics), random fair mirrored starting position per seed,
+ground clearing under buildings/roads/paths/bridges/farms/walls,
+full preload cached in the browser (all 48 models + textures, shaders,
+audio and map load with % progress before START enables; replay from
+cache), hold-60 governor shedding only reflection/shadow update rates
+and invisible-effect draws (never resolution/density/lighting in
+Auto/High/Ultra), spawn on the Town Center with bigger units and idle
+villagers standing/working naturally, small Sacred Site labels and
+toasts, no instant sickness, TPP camera rising over buildings, and
+menu/Graphics fit. Live visuals/lighting/terrain/models unchanged.
+
+Previous update: video bug fixes (menu/HUD safe-edge fit, Dark Age Town
 Center hall, sheep/animals clear of buildings and water, minimap terrain,
 short deduped toasts, TPP camera pullback, slower day cycle, early-attack
 fix), seamless ground-anchored two-finger twist/pinch/pan map movement,
@@ -73,5 +85,5 @@ stream separately from `assets/` (PeerJS, three.js) so the page itself stays
 small and assets cache between visits. Real 3D models (KayKit/Quaternius
 CC0, see CREDITS.txt) stream from `assets/models/` — buildings/trees as
 self-contained .gltf, characters/animals/cannons as base64 .glb.b64 decoded
-in the browser. The start button waits for them (progress shown, 48 models);
-procedural models are only a fallback if a file fails to load.
+in the browser. Everything preloads before START enables (% progress, 48/48 models,
+cached in the browser for replay); failures show a retry.
