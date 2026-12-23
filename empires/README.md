@@ -20,7 +20,23 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: v1.13.0 Build 56 — age faster, all 7: Age speed
+Latest update: v1.15.0 Build 58 — master town plan and no building
+in water: 14 named streets, junctions, blocks and plot frontages
+planned from the Town Center first, then buildings fill district
+plots in expansion rings (arena/parks/civic/market centre, homes in
+neighbourhood blocks, farms in field rows, industry on the edge,
+defence facing out), fronts and gates aligned to streets, no random
+scatter. Whole plot, boundary, garden/decorations, gate apron and
+shore buffer must be dry and above water for player ghost,
+auto-village, AI and facilities; only docks sit on the shoreline
+and footbridges span bank to bank; lanes never run through water or
+plots; bad existing buildings relocate onto planned dry plots on
+load. Foundation terraces stop floating/clipping on slopes, and the
+ghost snaps to planned plots with clear invalid reasons. Includes
+Build 57 buildings 1-10. Quality locked, no visual/adaptive
+lowering.
+
+Previous update: v1.13.0 Build 56 — age faster, all 7: Age speed
 setting Normal / Fast x1.8 / Very Fast x3.2 (menu, HUD and Village;
 host-set in multiplayer), Age Points earned from research/education,
 population/facilities and celebrations/trade, Mayor decree spending
