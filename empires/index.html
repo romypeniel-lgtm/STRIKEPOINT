@@ -321,8 +321,8 @@ body.short-land .vGrid{grid-template-columns:repeat(3,1fr);gap:6px}
 body.short-land .vBox{font-size:11px;padding:7px;line-height:1.35}
 body.short-land .vBtns{margin-top:7px}
 body.short-land .vBtns button{min-height:32px;padding:6px 8px;font-size:12px}
-.lifeRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,0.85fr) minmax(0,0.92fr) minmax(0,0.95fr) minmax(0,0.82fr);gap:6px;margin-bottom:7px}
-@media(max-width:900px){.lifeRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,0.9fr)}.lifeRow label{grid-column:span 1}}
+.lifeRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,0.85fr) minmax(0,0.92fr) minmax(0,0.95fr) minmax(0,0.82fr) minmax(0,0.82fr);gap:6px;margin-bottom:7px}
+@media(max-width:900px){.lifeRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,0.9fr) minmax(0,0.9fr)}.lifeRow label{grid-column:span 1}}
 #speedBtn{min-width:62px;font-variant-numeric:tabular-nums}
 .lifeRow label{font-size:10px;font-weight:800;color:#f3d98b;min-width:0}.lifeRow select{width:100%;min-width:0}
 #ctrlPad{position:absolute;inset:0;z-index:9;display:none;pointer-events:none}
@@ -740,6 +740,20 @@ body.short-land #actions{grid-template-columns:repeat(auto-fill,minmax(64px,1fr)
 body.short-land .act{min-height:46px;padding:4px 3px}
 body.short-land .act b{font-size:10px}
 .minBtn{min-width:58px}
+/* ===== Build 56: 7th Play setting (Age speed) fits one screen ===== */
+@media(max-width:900px){
+ .lifeRow label{font-size:9px;overflow-wrap:normal}
+ .lifeRow .pickBtn{font-size:11.5px;padding:7px 6px;overflow-wrap:normal}
+}
+body.short-land .lifeRow{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:5px}
+body.short-land .lifeRow label{font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.short-land .lifeRow .pickBtn{min-height:24px;font-size:9.5px;padding:2px 3px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.short-land .modes{gap:4px}
+body.short-land .modeBtn{min-height:30px}
+body.short-land #roomBox{margin-top:5px;padding:5px 7px;gap:4px}
+body.short-land #peerStatus{font-size:9.5px;line-height:1.25}
+body.short-land .saveRow{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+body.short-land .saveRow .smallBtn{min-height:26px;font-size:9.5px;padding:3px 2px}
 </style></head><body>
 
 <div id="menu">
@@ -794,7 +808,7 @@ body.short-land .act b{font-size:10px}
 </svg>
 <div class="menuWrap">
  <div class="title"><div class="over">BUILD · GATHER · CONQUER</div><h1>EMPIRES OF THE AGE</h1>
- <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p><div class="verTag" id="verTag">EMPIRES v1.12.0 · BUILD 55</div></div>
+ <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p><div class="verTag" id="verTag">EMPIRES v1.13.0 · BUILD 56</div></div>
 
  <div class="panel civPanel"><h2>1 · Choose your civilization</h2><div class="civs" id="civs"></div></div>
 
@@ -820,12 +834,13 @@ body.short-land .act b{font-size:10px}
 
  <div class="panel playPanel"><h2>3 · Play</h2>
   <div class="lifeRow">
-   <label>Life Mode<button type="button" class="pickBtn" id="lifeMode" data-title="Life Mode" data-value="light" data-options='[["off","Off","Off — classic RTS"],["light","Light","Light — names, jobs, routines"],["full","Full life","Full life — families & generations"]]'>Light</button></label>
-   <label>Village systems<button type="button" class="pickBtn" id="villageMode" data-title="Village systems" data-value="core" data-options='[["off","Off","Off"],["core","Stage 1","Stage 1 — village core"],["people","Stage 1+2","Stage 1+2 — people"],["full","All 16","All 16 — core + people + world"]]'>Stage 1</button></label>
-   <label>Peace Mode<button type="button" class="pickBtn" id="peaceMode" data-title="Peace Mode" data-value="off" data-options='[["off","⚔️ Off","⚔️ Off — normal battles"],["on","🕊️ Peace","🕊️ Peace — every village peaceful, no battles"]]'>⚔️ Off</button></label>
+   <label>Life<button type="button" class="pickBtn" id="lifeMode" data-title="Life Mode" data-value="light" data-options='[["off","Off","Off — classic RTS"],["light","Light","Light — names, jobs, routines"],["full","Full life","Full life — families & generations"]]'>Light</button></label>
+   <label>Village<button type="button" class="pickBtn" id="villageMode" data-title="Village systems" data-value="core" data-options='[["off","Off","Off"],["core","Stage 1","Stage 1 — village core"],["people","Stage 1+2","Stage 1+2 — people"],["full","All 16","All 16 — core + people + world"]]'>Stage 1</button></label>
+   <label>Peace<button type="button" class="pickBtn" id="peaceMode" data-title="Peace Mode" data-value="off" data-options='[["off","⚔️ Off","⚔️ Off — normal battles"],["on","🕊️ Peace","🕊️ Peace — every village peaceful, no battles"]]'>⚔️ Off</button></label>
    <label>Wolves<button type="button" class="pickBtn" id="wolfMode" data-title="Wolves in Peace Mode" data-value="peaceful" data-options='[["peaceful","🐺 Calm","🐺 Peaceful wolves — they never attack people"],["wild","🐺 Wild","🐺 Wild wolves — wildlife danger stays"]]'>🐺 Calm</button></label>
-   <label>Notifications<button type="button" class="pickBtn" id="notifyMode" data-title="Notifications" data-value="all" data-options='[["all","🔔 All","🔔 All notifications"],["important","🔕 Important","🔕 Important only"],["muted","🔇 Muted","🔇 Muted — no pills, toasts or alert sounds"]]'>🔔 All</button></label>
-    <label>Game speed<button type="button" class="pickBtn" id="speedMode" data-title="Game speed" data-value="1" data-options='[["1","▶ 1×","▶ 1× — normal"],["2","⏩ 2×","⏩ 2× — family & village twice as fast"],["4","⏩ 4×","⏩ 4× — generations fly"],["8","⏩ 8×","⏩ 8× — fast-forward"],["16","⏩ 16×","⏩ 16× — maximum fast-forward, generations in minutes"]]'>▶ 1×</button></label>
+   <label>Alerts<button type="button" class="pickBtn" id="notifyMode" data-title="Notifications" data-value="all" data-options='[["all","🔔 All","🔔 All notifications"],["important","🔕 Important","🔕 Important only"],["muted","🔇 Muted","🔇 Muted — no pills, toasts or alert sounds"]]'>🔔 All</button></label>
+    <label>Speed<button type="button" class="pickBtn" id="speedMode" data-title="Game speed" data-value="1" data-options='[["1","▶ 1×","▶ 1× — normal"],["2","⏩ 2×","⏩ 2× — family & village twice as fast"],["4","⏩ 4×","⏩ 4× — generations fly"],["8","⏩ 8×","⏩ 8× — fast-forward"],["16","⏩ 16×","⏩ 16× — generations in minutes"],["32","⏩ 32×","⏩ 32× — maximum fast-forward, ages fly"]]'>▶ 1×</button></label>
+   <label>Age<button type="button" class="pickBtn" id="ageSpeedMode" data-title="Age speed" data-value="normal" data-options='[["normal","🏛️ 1×","🏛️ Normal — Age Points at the standard rate"],["fast","⏩ 1.8×","⏩ Fast — Age Points ×1.8, landmarks rise faster"],["veryfast","🚀 3.2×","🚀 Very Fast — Age Points ×3.2, landmarks rise much faster"]]'>🏛️ 1×</button></label>
   </div>
   <div class="modes">
    <button class="modeBtn sel" data-mode="solo">Solo vs AI</button>
@@ -846,7 +861,8 @@ body.short-land .act b{font-size:10px}
    <button class="smallBtn" id="cloudBtn" title="Cloud sync (Supabase)">☁️ Cloud</button></div>
   <div class="help" style="margin-top:9px">
    <b>👑 Mayor + commander:</b> you can build anything, order villagers/soldiers, set taxes, advance ages and lead the army anytime — your orders always win. In <b>Full Life / Play Alone</b>, <b>Auto-village</b> is ON: families build their own homes, workshops, farms, bakery, granary, school, healer, market stalls, wells, lamps, fences and gardens, make roads/paths/bridges, clear and plant, haul materials, repair and upgrade by need. Open <b>🏡 Village</b> for Auto-village ON/OFF (OFF = classic RTS, only you build), zoning (Auto / No-build / Farms / Homes at map centre), diary and personal quests. Tap a person for happiness reasons, family tree, Talk/Eat/Work/Sleep and Family-follow in TPP.<br>
-   <b>✨ New in Empires v1.12.0 · Build 55 — living minds &amp; complete villages:</b> 🧠 <b>simulated consciousness for every character</b> — personality, emotions, memories, goals, relationships, decisions, personal diary and current thoughts (tap a person) · ❤️ <b>life all-12</b> needs/health/education/jobs/housing/family/community/culture/economy/transport/environment/life story, with thirst, hygiene, clothing, comfort, doctor recovery, promotion, unemployment, rent/own, pollution and achievements · 🏛️ <b>every village/city works toward all facilities</b> for its age and population, clustered in organised districts · 🎨 characters <b>improve and decorate their own buildings</b> randomly and for celebrations · 🎄 <b>Christmas, New Year and the full civilization celebration calendar</b> with visible decorations · 🗺️ placement keeps organised random streets, spacing, lane-facing gates, boundaries and no overlap/water/roads; player ghost shows valid/invalid reason with <b>rotate + snap</b> controls · 🔔 <b>Notifications: All / Important only / Muted</b> in menu + ▾ HUD, saved with the game. <b>Quality locked — no visual/adaptive lowering. Lanes, junctions, Peace Mode and male–female marriage only kept.</b><br>
+   <b>✨ New in Empires v1.13.0 · Build 56 (TEST) — age faster, all 7:</b> 🏛️ <b>Age Points bar</b> under your age (top) and in 🏡 Village — points fill toward the next age; fuller bar = landmark up to <b>−65% cost</b> and villagers raise it faster (base age cost unchanged) · 1️⃣ <b>Age speed setting</b> Normal / Fast (×1.8) / Very Fast (×3.2) in menu, ▾ HUD and Village (host sets it in multiplayer) · 2️⃣ <b>research &amp; education</b> earn points (techs, school/university/lab, literacy, Fund school) · 3️⃣ <b>population &amp; facilities</b> earn points (more people, complete facilities, new civic buildings) · 4️⃣ <b>celebrations &amp; trade</b> earn points (festivals, Christmas &amp; calendar celebrations, every trade trip, market deals) · 5️⃣ <b>👑 Mayor decree</b> at the Town Center / Village — spend treasury gold for a chunk of the bar · 6️⃣ <b>⏩ 32× game speed</b> (menu, ▾ HUD, speed button cycle, [ ] keys; host-synced, saved) · 7️⃣ <b>⏭️ Skip age</b> in Play Alone / Peace Mode — free instant landmark from the Town Center or Village. Auto-village and the AI earn Age Points too. <b>Quality locked — no visual/adaptive lowering.</b><br>
+   <b>Build 55 (TEST) — living minds &amp; complete villages:</b> 🧠 <b>simulated consciousness for every character</b> — personality, emotions, memories, goals, relationships, decisions, personal diary and current thoughts (tap a person) · ❤️ <b>life all-12</b> needs/health/education/jobs/housing/family/community/culture/economy/transport/environment/life story, with thirst, hygiene, clothing, comfort, doctor recovery, promotion, unemployment, rent/own, pollution and achievements · 🏛️ <b>every village/city works toward all facilities</b> for its age and population, clustered in organised districts · 🎨 characters <b>improve and decorate their own buildings</b> randomly and for celebrations · 🎄 <b>Christmas, New Year and the full civilization celebration calendar</b> with visible decorations · 🗺️ placement keeps organised random streets, spacing, lane-facing gates, boundaries and no overlap/water/roads; player ghost shows valid/invalid reason with <b>rotate + snap</b> controls · 🔔 <b>Notifications: All / Important only / Muted</b> in menu + ▾ HUD, saved with the game. <b>Quality locked — no visual/adaptive lowering. Lanes, junctions, Peace Mode and male–female marriage only kept.</b><br>
    <b>Build 54 (TEST) — crash &amp; locked-quality fix:</b> 🔒 <b>quality is locked</b> — the adaptive governor is gone: no tier, resolution or update-rate shedding ever, visuals stay exactly at your chosen preset (Build 52 governor reverted) · 🥚 giant dark oval overlay fixed (FPS chip stretched across the screen) · 🧭 panels, landmarks pill and Hide tabs fit and read fully · 🗺️ brighter minimap · 🪙 gold rocks read as rock with gold flecks, not a yellow blob · 🏰 Town Center plot widened so the fence clears the roof, people use the gate instead of clipping fences · 🧠 crash/memory pass: GPU buffers/materials disposed on rebuild, road dressing coalesced, lane routing backs off instead of re-routing every tick. <b>Lanes, boundaries &amp; junctions from Build 53 kept.</b><br>
    <b>Build 53 (TEST) — lanes, boundaries &amp; junctions:</b> 🛣️ a clear lane-width gap around every building plot · 🚧 fences, hedges &amp; stone curbs with gate arches and driveway aprons, gardens contained inside their own boundary · 🔀 lanes run from each front gate around plots (never through fences) and join at proper junctions with aprons, signposts &amp; lamps — roundabouts from the Industrial Age · 🏛️ lanes connect Town Center, arena, church, market, hospital, school and homes, civic buildings first · 🕰️ road surfaces evolve with your age: dirt lanes → cobble → paved streets with curbs &amp; centre lines → asphalt → smart glow lanes · 🚶 people walk the lanes instead of cutting through gardens. <b>All Build 52 fixes + Peace Mode kept.</b><br>
    <b>Build 52 (TEST) — 30-bug fix:</b> ⚡ tighter entity culling (its governor was reverted in Build 54 — quality locked, no adaptive lowering) · 🌤️ explored land no longer near-black, softer shadows/cloud pools · 🌊 no trees/grass triangles in water, clean shorelines · 🏘️ plots keep real gaps, people/animals pushed out of buildings/fences · ❤️ health bars only when selected or truly damaged, smaller · 🔔 tiny side notifications, deduped, readable queue, calmer at 16× · 🧭 HUD chip no longer covers buttons, one small Hide tab per panel, Peace commands icon, resource/idle labels clear · 🚀 auto-village advances ages on its own, resources balance toward the next age (stone included), ageing/population steadier at 16×, spouses never share a first name · 🏟️ roads reach Town Center + arena, arena ring/flags read clearly, Town Center is a hall (not a barrel), seasons blend gradually, people sized to houses, small grounded icons, small Sacred Site/relic/venue labels, decluttered minimap with a clear camera box. <b>Peace Mode + all Build 51 systems kept.</b><br>
@@ -890,7 +906,7 @@ body.short-land .act b{font-size:10px}
    <span id="ageLabel">Dark Age</span>
    <button class="topBtn" id="homeBtn" title="Jump to Town Center (H)">⌂</button>
    <button class="topBtn" id="peaceBtn" title="Peace Mode — every village peaceful, no battles (host sets it in multiplayer)">🕊️ Peace</button>
-   <button class="topBtn" id="speedBtn" title="Game speed — tap to cycle 1× → 2× → 4× → 8× → 16× → pause (▾ HUD for exact speed; host sets it in multiplayer)">▶ 1×</button>
+   <button class="topBtn" id="speedBtn" title="Game speed — tap to cycle 1× → 2× → 4× → 8× → 16× → 32× → pause (▾ HUD for exact speed; host sets it in multiplayer)">▶ 1×</button>
    <button class="topBtn" id="hudBtn" title="HUD size &amp; minimize options (U)">▾ HUD</button>
    <button class="topBtn" id="camBtn" title="Camera: RTS → TPP (V) — zoom stops at TPP">🎥 RTS</button>
    <button class="topBtn" id="ctrlBtn" title="Control a character directly — joystick + attack (TPP)">🕹️ Ctrl</button>
@@ -925,7 +941,12 @@ body.short-land .act b{font-size:10px}
    <button data-hud="speed" data-val="2">⏩ 2×</button>
    <button data-hud="speed" data-val="4">⏩ 4×</button>
    <button data-hud="speed" data-val="8">⏩ 8×</button>
-   <button data-hud="speed" data-val="16">⏩ 16×</button></div>
+   <button data-hud="speed" data-val="16">⏩ 16×</button>
+   <button data-hud="speed" data-val="32">⏩ 32×</button></div>
+  <div class="optRow"><span class="optLab">Age speed — Age Points &amp; landmark building</span>
+   <button data-hud="agespeed" data-val="normal">🏛️ Normal</button>
+   <button data-hud="agespeed" data-val="fast">⏩ Fast</button>
+   <button data-hud="agespeed" data-val="veryfast">🚀 Very Fast</button></div>
   <div class="optRow"><span class="optLab">Peace Mode — no battles, every village peaceful</span>
    <button data-hud="peace" data-val="on">🕊️ Peace ON</button>
    <button data-hud="peace" data-val="off">⚔️ Peace OFF</button>
@@ -1441,7 +1462,7 @@ let perfMode="auto"; /* auto | 120 | heat — 120 FPS mode + heat saver */
    look, NO static-geometry merging (Build 44 merging + a resize
    cache that never sized the renderer made it blurry/pixelated;
    both removed, live resize restored verbatim). */
-const EMP_VERSION="1.12.0",EMP_BUILD=55,EMP_CHANNEL="LIVE";
+const EMP_VERSION="1.13.0",EMP_BUILD=56,EMP_CHANNEL="LIVE";
 /* ===== Game speed (Build 48): pause / 1x / 2x / 4x / 8x =====
    One multiplier for the whole simulation — life/family, economy,
    AI, combat, building, training — because simulate(dt) is the
@@ -1454,15 +1475,18 @@ const EMP_VERSION="1.12.0",EMP_BUILD=55,EMP_CHANNEL="LIVE";
    Life/AI/fog decision intervals widen above 2x by speed/2, so
    their real-time cost stays flat while their dt grows to match
    the sim time covered. Camera, HUD and audio stay real-time. */
-const SPEED_OPTS=[0,1,2,4,8,16];
+const SPEED_OPTS=[0,1,2,4,8,16,32];
 function normSpeed(v){v=Number(v);return SPEED_OPTS.includes(v)?v:1}
 function speedStep(speed,perf120){
  const base=perf120?1/60:1/30;
  return base*Math.min(Math.max(speed,1),2);
 }
 function speedMaxSteps(speed,perf120){
- const cap=speed<=2?3:speed<=4?4:6;
- return perf120?cap+2:cap; /* 120-mode steps are half-size */
+ /* 32x: 8 capped steps of 1/15s = a true 32 sim-seconds per real
+    second at 60fps (16 half-size steps in 120 mode) — no visual
+    or quality lowering, the sim simply runs more capped steps */
+ const cap=speed<=2?3:speed<=4?4:speed<=16?6:8;
+ return perf120?(speed>=32?16:cap+2):cap;
 }
 function speedTickScale(speed){return speed<=2?1:speed/2}
 function speedLabel(speed){
@@ -1475,7 +1499,7 @@ function syncSpeedUI(){
   btn.classList.toggle("on",gameSpeed!==1);
   btn.title=role==="guest"
    ?"Game speed "+speedLabel(gameSpeed)+" — the host sets it in multiplayer"
-   :"Game speed — tap to cycle 1× → 2× → 4× → 8× → 16× → pause (▾ HUD for exact speed; [ ] and 0 on PC)"}
+   :"Game speed — tap to cycle 1× → 2× → 4× → 8× → 16× → 32× → pause (▾ HUD for exact speed; [ ] and 0 on PC)"}
  document.querySelectorAll('#hudOpts button[data-hud="speed"]').forEach(b=>
   b.classList.toggle("on",Number(b.dataset.val)===gameSpeed));
  const pick=$("speedMode");
@@ -2233,6 +2257,70 @@ const B55={
    ok:"Valid — gate faces the lane"}[code]||"Cannot build there"}
 };
 /*B55-HELPERS-END*/
+/*B56-HELPERS-START*/
+/* Build 56 (TEST): age faster, all 7 — (1) Age speed setting
+   Normal/Fast/Very Fast, (2) research & education, (3) population
+   & facilities, (4) celebrations & trade, (5) mayor decree paid
+   from the treasury, (6) 32x game speed, (7) skip-age in Play
+   Alone / Peace. One Age Points bar per village: points earned
+   from 2-5 (multiplied by 1) fill the bar toward the next age;
+   the fuller the bar, the cheaper the landmark (up to -65%) and
+   the faster villagers raise it. Base AGE_COST is unchanged.
+   Pure helpers, harness-tested. No visual/adaptive lowering. */
+const B56={
+ MODES:["normal","fast","veryfast"],
+ normMode(v){return B56.MODES.includes(v)?v:"normal"},
+ mult(mode){return{normal:1,fast:1.8,veryfast:3.2}[B56.normMode(mode)]},
+ label(mode){return{normal:"🏛️ Normal",fast:"⏩ Fast",
+  veryfast:"🚀 Very Fast"}[B56.normMode(mode)]},
+ nextMode(mode){const i=B56.MODES.indexOf(B56.normMode(mode));
+  return B56.MODES[(i+1)%B56.MODES.length]},
+ /* Age Points needed to fill the bar for targetAge (1..9) */
+ need(targetAge){targetAge=Math.max(1,Math.min(9,targetAge||1));
+  return 100+targetAge*55},
+ frac(pts,targetAge){
+  return clamp((pts||0)/B56.need(targetAge),0,1)},
+ /* full bar = landmark costs 65% less; base cost never changes */
+ discount(pts,targetAge){return 0.65*B56.frac(pts,targetAge)},
+ effCost(base,pts,targetAge){
+  const k=1-B56.discount(pts,targetAge),out={};
+  for(const r in (base||{}))out[r]=Math.max(1,Math.ceil(base[r]*k));
+  return out},
+ /* passive Age Points per sim-second, before the Age-speed
+    multiplier, split by source so the UI can show the breakdown */
+ rate(o){
+  o=o||{};
+  const edu=clamp(o.education||0,0,100)/100*0.13+
+   clamp(o.literacy||0,0,100)/100*0.05+
+   Math.min(o.learnBuildings||0,4)*0.012;
+  const pop=Math.min(o.pop||0,90)/90*0.10+
+   clamp(o.facilityScore||0,0,100)/100*0.12;
+  const celebrate=o.celebrating?0.22:0;
+  const trade=Math.min(o.tradeBuildings||0,5)*0.008;
+  return{edu,pop,celebrate,trade,total:edu+pop+celebrate+trade}},
+ /* one-off Age Point bursts (before the Age-speed multiplier) */
+ burst(kind,amount){
+  if(kind==="tech")return 14;
+  if(kind==="festival")return 12;
+  if(kind==="celebration")return 16;
+  if(kind==="school")return 8;
+  if(kind==="trade")return Math.min(6,2+(amount||0)/18);
+  if(kind==="market")return 1.5;
+  if(kind==="facility")return 3;
+  return 0},
+ /* mayor decree: treasury gold -> a chunk of the bar, on cooldown */
+ decree(targetAge){
+  return{treasury:50+Math.max(1,targetAge||1)*35,
+   pts:Math.round(B56.need(targetAge)*0.20),cd:120}},
+ /* skip-age is a sandbox/peace tool only */
+ skipAllowed(alone,peace){return!!(alone||peace)},
+ /* landmark construction multiplier: fuller bar + faster setting */
+ buildMult(mode,frac){
+  return Math.min(3,1+clamp(frac||0,0,1)*0.9+(B56.mult(mode)-1)*0.35)},
+ roman(age){return["I","II","III","IV","V","VI","VII","VIII",
+  "IX","X"][clamp(age||0,0,9)]}
+};
+/*B56-HELPERS-END*/
 let notifyModePref=null;
 function notifyMode(){
  if(notifyModePref)return notifyModePref;
@@ -3548,8 +3636,10 @@ function lifeCfgFromMenu(){
  const lm=typeof document!=="undefined"&&document.getElementById("lifeMode");
  const vm=typeof document!=="undefined"&&document.getElementById("villageMode");
  const nm=typeof document!=="undefined"&&document.getElementById("notifyMode");
+ const am=typeof document!=="undefined"&&document.getElementById("ageSpeedMode");
  return{mode:lm&&lm.dataset.value?lm.dataset.value:"full",
         village:vm&&vm.dataset.value?vm.dataset.value:"full",
+        ageSpeed:B56.normMode(am&&am.dataset.value?am.dataset.value:"normal"),
         notifyMode:B55.normNotifyMode(nm&&nm.dataset.value?nm.dataset.value:"all")};
 }
 function villageStage(){ /* 0 off,1 core,2 people,3 world */
@@ -3567,7 +3657,7 @@ function lifeRand(){
 function lifePick(arr){return arr[Math.floor(lifeRand()*arr.length)%arr.length]}
 function defaultLifeState(){
  const cfg=lifeCfgFromMenu();
- return{mode:cfg.mode,village:cfg.village,notifyMode:cfg.notifyMode,alerts:cfg.notifyMode!=="muted",
+ return{mode:cfg.mode,village:cfg.village,ageSpeed:cfg.ageSpeed,notifyMode:cfg.notifyMode,alerts:cfg.notifyMode!=="muted",
   rngState:((G?G.seed:12345)^0x9e3779b9)>>>0,
   nextFamily:1,nextPerson:1,tick:0,slice:0,dayT:0,eventT:55,seasonSeen:"",
   prices:{food:70,wood:64,stone:82,gold:100},priceT:0,
@@ -3600,6 +3690,9 @@ function defaultVillage(){
   promotions:0,doctorVisits:0,rentsPaid:0,pensionsPaid:0,
   celebrationName:"",celebrationIcon:"",celebrationDecor:"",
   celebrationUntil:0,decorT:0,improveT:0,facilityT:0,roadScore:65,
+  /* Build 56 age faster: Age Points bar + source breakdown */
+  agePts:0,agePtsTotal:0,decreeCd:0,ageMileAge:-1,ageMileHalf:false,
+  ageMileFull:false,ageSrc:{edu:0,pop:0,celebrate:0,trade:0,decree:0},
   pop:{founders:0,arrived:0,births:0,left:0,refugees:0,travellers:0,
     migrants:0,registered:0,waiting:0,nextT:110,lastArrival:"",
     foundingDone:false,originNote:""}};
@@ -3622,7 +3715,8 @@ function ensureVillage(o){
    "volunteers","businesses","shopIncome","arenaCrowd","fireCalls",
    "pollution","facilityScore","facilityHave","facilityWant",
    "unemployed","promotions","doctorVisits","rentsPaid","pensionsPaid",
-   "celebrationUntil","decorT","improveT","facilityT","roadScore"])
+   "celebrationUntil","decorT","improveT","facilityT","roadScore",
+   "agePts","agePtsTotal","decreeCd","ageMileAge"])
   if(!isFinite(v[k]))v[k]=dv[k];
  if(!v.pop||typeof v.pop!=="object")v.pop=dv.pop;
  for(const k in dv.pop)if(v.pop[k]===undefined)v.pop[k]=dv.pop[k];
@@ -3634,7 +3728,187 @@ function ensureVillage(o){
  if(v.celebrationName===undefined)v.celebrationName="";
  if(v.celebrationIcon===undefined)v.celebrationIcon="";
  if(v.celebrationDecor===undefined)v.celebrationDecor="";
+ if(!v.ageSrc||typeof v.ageSrc!=="object")
+  v.ageSrc={edu:0,pop:0,celebrate:0,trade:0,decree:0};
+ for(const k of["edu","pop","celebrate","trade","decree"])
+  if(!isFinite(v.ageSrc[k]))v.ageSrc[k]=0;
  return v;
+}
+/* ===== Age faster (Build 56): Age Points runtime =====
+   Points live on the village (saved + snapshot-synced for free);
+   the Age-speed setting lives on G.life (host sets it, like game
+   speed and Peace). Passive points tick in simulate() so they
+   work in classic RTS too, not only Life Mode. */
+function ageSpeedMode(){
+ if(typeof G!=="undefined"&&G&&G.life&&G.life.ageSpeed)
+  return B56.normMode(G.life.ageSpeed);
+ const el=typeof document!=="undefined"&&document.getElementById("ageSpeedMode");
+ return B56.normMode(el&&el.dataset.value?el.dataset.value:"normal");
+}
+function syncAgeSpeedUI(){
+ const mode=ageSpeedMode();
+ document.querySelectorAll('#hudOpts button[data-hud="agespeed"]').forEach(b=>
+  b.classList.toggle("on",b.dataset.val===mode));
+ const pick=typeof document!=="undefined"&&document.getElementById("ageSpeedMode");
+ if(pick&&pick.value!==mode)pick.value=mode;
+}
+function setAgeSpeedMode(mode){
+ mode=B56.normMode(mode);
+ if(role==="guest"){
+  toast("🏛️ Age speed is "+B56.label(ageSpeedMode())+" — the host sets it in multiplayer");
+  syncAgeSpeedUI();return false;
+ }
+ if(G)sendCmd({a:"ageSpeed",mode});
+ else{const pick=$("ageSpeedMode");if(pick)pick.value=mode}
+ syncAgeSpeedUI();
+ return true;
+}
+function ageProgress(owner){
+ const P=G.players[owner],v=ensureVillage(owner);
+ const target=Math.min(MAX_AGE,P.age+1);
+ const pts=P.age>=MAX_AGE?0:Math.min(v.agePts||0,B56.need(target));
+ return{P,v,target,pts,need:B56.need(target),
+  frac:P.age>=MAX_AGE?1:B56.frac(pts,target),
+  discount:P.age>=MAX_AGE?0:B56.discount(pts,target),
+  base:P.age<MAX_AGE?AGE_COST[target]:null,
+  eff:P.age<MAX_AGE?B56.effCost(AGE_COST[target],pts,target):null,
+  mode:ageSpeedMode()};
+}
+function effAgeCost(owner){
+ const P=G.players[owner];
+ if(P.age>=MAX_AGE)return null;
+ return B56.effCost(AGE_COST[P.age+1],
+  ensureVillage(owner).agePts||0,P.age+1);
+}
+function addAgePts(owner,amount,src){
+ if(!G||role==="guest"||!(amount>0))return 0;
+ const P=G.players[owner];
+ if(!P||P.age>=MAX_AGE||P.ageUp)return 0;
+ const v=ensureVillage(owner),target=P.age+1,need=B56.need(target);
+ if(v.ageMileAge!==P.age){v.ageMileAge=P.age;
+  v.ageMileHalf=false;v.ageMileFull=false}
+ const gain=amount*B56.mult(ageSpeedMode());
+ const before=v.agePts||0;
+ v.agePts=Math.min(need,before+gain);
+ const added=v.agePts-before;
+ if(added>0){
+  v.agePtsTotal=(v.agePtsTotal||0)+added;
+  if(src&&v.ageSrc[src]!==undefined)v.ageSrc[src]+=added;
+  if(owner===myOwner){
+   const f=v.agePts/need;
+   if(f>=1&&!v.ageMileFull){v.ageMileFull=true;
+    lifeNotify("🏛️ Age Points full — "+AGES[target]+
+     " landmark −65% cost, rises fastest. Select the Town Center to advance","🏛️")}
+   else if(f>=0.5&&!v.ageMileHalf){v.ageMileHalf=true;
+    lifeNotify("🏛️ Age Points half full toward the "+AGES[target]+
+     " — landmark −"+Math.round(B56.discount(v.agePts,target)*100)+
+     "% cost so far","🏛️")}
+  }
+ }
+ return added;
+}
+function resetAgePts(owner){
+ const v=ensureVillage(owner);
+ v.agePts=0;v.ageSrc={edu:0,pop:0,celebrate:0,trade:0,decree:0};
+ v.ageMileAge=-1;v.ageMileHalf=false;v.ageMileFull=false;
+}
+/* passive points: education/research, population/facilities,
+   celebrations, trade buildings — one entity pass per 0.5 sim-sec */
+function ageTick(dt){
+ if(!G||G.over||role==="guest")return;
+ G._ageT=(G._ageT||0)+dt;
+ if(G._ageT<0.5)return;
+ const step=G._ageT;G._ageT=0;
+ const cnt=[{pop:0,learn:0,trade:0},{pop:0,learn:0,trade:0}];
+ for(const e of G.ents){
+  if(e.dead||e.owner<0||e.owner>1)continue;
+  if(e.kind==="unit"){if(isHumanType(e.type))cnt[e.owner].pop++}
+  else if(e.kind==="building"&&e.built>=1){
+   if(["school","university","lab","monastery"].includes(e.type))
+    cnt[e.owner].learn++;
+   if(["market","tradepost","guildhall","station","dock",
+       "airfield","spaceport"].includes(e.type))cnt[e.owner].trade++;
+  }
+ }
+ for(let o=0;o<2;o++){
+  if(G.alone&&o===1)continue;
+  const P=G.players[o];
+  if(!P||P.age>=MAX_AGE)continue;
+  const v=ensureVillage(o);
+  if(v.decreeCd>0)v.decreeCd=Math.max(0,v.decreeCd-step);
+  if(P.ageUp)continue;
+  const r=B56.rate({education:v.education,literacy:v.literacy,
+   learnBuildings:cnt[o].learn,pop:cnt[o].pop,
+   facilityScore:v.facilityScore,
+   celebrating:v.festivalT>0||v.celebration>0||
+    (v.celebrationUntil||0)>G.time,
+   tradeBuildings:cnt[o].trade});
+  addAgePts(o,r.edu*step,"edu");
+  addAgePts(o,r.pop*step,"pop");
+  addAgePts(o,r.celebrate*step,"celebrate");
+  addAgePts(o,r.trade*step,"trade");
+ }
+}
+function decreeAge(owner){
+ const P=G.players[owner],v=ensureVillage(owner);
+ if(P.age>=MAX_AGE||P.ageUp){
+  if(owner===myOwner)toast("👑 No decree needed — "+
+   (P.age>=MAX_AGE?"final age reached":"landmark already rising"));
+  return false}
+ const d=B56.decree(P.age+1);
+ if((v.agePts||0)>=B56.need(P.age+1)){
+  if(owner===myOwner)toast("👑 Age Points already full — advance at the Town Center");
+  return false}
+ if(v.decreeCd>0){
+  if(owner===myOwner)toast("👑 Next mayor decree in "+
+   Math.ceil(v.decreeCd)+"s");
+  return false}
+ if(v.treasury<d.treasury){
+  if(owner===myOwner)toast("👑 Mayor decree needs "+d.treasury+
+   " treasury gold — you have "+Math.floor(v.treasury)+
+   " (taxes fill the treasury)");
+  return false}
+ v.treasury-=d.treasury;v.decreeCd=d.cd;
+ const added=addAgePts(owner,d.pts,"decree");
+ if(owner===myOwner)lifeNotify("👑 Mayor decree: −"+d.treasury+
+  " treasury → +"+Math.round(added)+" Age Points toward the "+
+  AGES[P.age+1],"👑");
+ return true;
+}
+function skipAge(owner){
+ const P=G.players[owner];
+ if(!B56.skipAllowed(G.alone,peaceOn())){
+  if(owner===myOwner)toast("⏭️ Skip age works in Play Alone / Peace Mode only");
+  return false}
+ if(P.age>=MAX_AGE){
+  if(owner===myOwner)toast("🚀 Space Age — final age reached");
+  return false}
+ const target=P.age+1;
+ resetAgePts(owner);
+ if(P.ageUp){
+  const b=G.byId[P.ageUp];
+  if(b&&!b.dead){b.built=1;b.hp=b.maxhp;onBuildingComplete(b);
+   return true}
+  P.ageUp=null;
+ }
+ const lm=landmarkOptions(P.civ,target)[0];
+ const tc=nearestBuilding(owner,["tc"],WORLD/2,WORLD/2);
+ const spot=tc?(findBuildSpot(owner,"landmark",tc)||
+  findAutoSpot(owner,"landmark",tc,{ring:420,minR:190})):null;
+ if(spot){
+  const b=spawnBuilding(owner,"landmark",spot.x,spot.y,true);
+  b.lmName=lm.name;b.lmIcon=lm.icon;b.lmBonus=lm.bonus;
+  b.ageTarget=target;rebuildBlocks();
+  onBuildingComplete(b);
+ }else{
+  P.age=target;P.landmarks.push(lm.name);
+  if(owner===myOwner){showAgeBanner(AGES[P.age],
+   lm.name+" — age skipped, new units & buildings unlocked!");
+   sfx("horn")}
+ }
+ if(owner===myOwner)lifeNotify("⏭️ Skipped to the "+AGES[target]+
+  " ("+(G.alone?"Play Alone":"Peace Mode")+")","⏭️");
+ return true;
 }
 /*B47-HELPERS-START*/
 /* Build 47 systems queue (4,5,7,8,9,10): pure math, harness-tested.
@@ -7251,7 +7525,30 @@ function renderVillageSheet(){
  const districtTxt=Object.entries(districts).map(([d,n])=>d+" "+n).join(" · ")||"—";
  const zoneTxt=["allow","forbid","farm","homes"].map(k=>
    k+" "+G.life.autoZones[k].length).join(" · ");
+ const ap=ageProgress(myOwner),dec=B56.decree(ap.target);
+ const src=ap.v.ageSrc||{};
  $("villageGrid").innerHTML=
+  '<div class="vBox"><b>🏛️ Age progress — '+AGES[G.players[myOwner].age]+
+   (G.players[myOwner].age>=MAX_AGE?" (final)":" → "+AGES[ap.target])+'</b><br>'+
+   (G.players[myOwner].age>=MAX_AGE?"🚀 Space Age reached — to the stars!":
+    G.players[myOwner].ageUp?"⏳ Landmark rising — select the Town Center to watch it":
+    "Age Points <b>"+Math.floor(ap.pts)+"/"+ap.need+"</b> ("+
+    Math.round(ap.frac*100)+"%) · landmark <b>"+costStr(ap.eff)+"</b>"+
+    (ap.discount>0.005?" (base "+costStr(ap.base)+", −"+
+      Math.round(ap.discount*100)+"%)":"")+
+    "<br>📚 Research/education "+Math.round(src.edu||0)+
+    " · 👥 Population/facilities "+Math.round(src.pop||0)+
+    "<br>🎉 Celebrations "+Math.round(src.celebrate||0)+
+    " · 🐴 Trade "+Math.round(src.trade||0)+
+    " · 👑 Decrees "+Math.round(src.decree||0)+
+    "<br>Age speed <b>"+B56.label(ap.mode)+"</b> (×"+
+    B56.mult(ap.mode)+" points) · 👑 Decree −"+dec.treasury+
+    " treasury (have "+Math.floor(ap.v.treasury)+") → +"+
+    Math.round(dec.pts*B56.mult(ap.mode))+" pts"+
+    (ap.v.decreeCd>0?" · ready in "+Math.ceil(ap.v.decreeCd)+"s":"")+
+    (B56.skipAllowed(G.alone,peaceOn())?
+     "<br>⏭️ Skip age available ("+(G.alone?"Play Alone":"Peace Mode")+")":""))+
+   "</div>"+
   '<div class="vBox"><b>🧑 People '+s.people+'</b><br>👶'+s.byStage.baby+" 🧒"+s.byStage.child+
    " 🧑"+s.byStage.teen+" 👨"+s.byStage.adult+" 👴"+s.byStage.elder+
    "<br>Families "+s.families+" · 🤰"+s.pregnant+" · 🤒"+s.sick+
@@ -7432,7 +7729,10 @@ function renderVillageSheet(){
    "</div>"+
   '<div class="vBox"><b>📖 Village diary</b><br>'+logTxt+"</div>";
  /* cache control buttons: rebuild only when labels/state actually change */
- const sig=[G.life.mode,G.life.village,notifyMode(),v.taxRate,v.dispute?1:0,
+ const sig=[G.life.mode,G.life.village,notifyMode(),ageSpeedMode(),
+   G.players[myOwner].age,G.players[myOwner].ageUp?1:0,
+   Math.floor((v.agePts||0)/10),Math.floor(v.treasury/25),
+   v.decreeCd>0?1:0,peaceOn()?1:0,G.alone?1:0,v.taxRate,v.dispute?1:0,
    seasonAt(G.time),v.watchT>0?1:0,v.scholarT>0?1:0,
    autoVillageOn(myOwner)?1:0,
    G.life.autoZones.allow.length,G.life.autoZones.forbid.length,
@@ -7451,6 +7751,19 @@ function renderVillageSheet(){
    mk("🧑 Life: "+G.life.mode,()=>sendCmd({a:"lifeCfg",mode:G.life.mode==="off"?"light":G.life.mode==="light"?"full":"off"}));
    mk("🏡 Village: "+G.life.village,()=>sendCmd({a:"lifeCfg",village:G.life.village==="off"?"core":G.life.village==="core"?"people":G.life.village==="people"?"full":"off"}));
    mk(B55.notifyLabel(notifyMode())+" notifications",()=>{const order=["all","important","muted"];setNotifyMode(order[(order.indexOf(notifyMode())+1)%3])},notifyMode()!=="muted");
+   mk("🏛️ Age speed: "+B56.label(ageSpeedMode()),
+     ()=>setAgeSpeedMode(B56.nextMode(ageSpeedMode())),
+     ageSpeedMode()!=="normal");
+   {const ap2=ageProgress(myOwner),d2=B56.decree(ap2.target);
+    if(G.players[myOwner].age<MAX_AGE&&!G.players[myOwner].ageUp)
+     mk("👑 Mayor decree −"+d2.treasury+" treasury → +"+
+       Math.round(d2.pts*B56.mult(ap2.mode))+" Age Points",
+       ()=>sendCmd({a:"ageDecree"}));
+    if(B56.skipAllowed(G.alone,peaceOn())&&
+       G.players[myOwner].age<MAX_AGE)
+     mk("⏭️ Skip to "+AGES[G.players[myOwner].age+1]+
+       " ("+(G.alone?"Play Alone":"Peace")+")",
+       ()=>sendCmd({a:"ageSkip"}));}
    mk("🏦 Tax ×"+v.taxRate.toFixed(2),()=>sendCmd({a:"villageAction",kind:"tax"}));
    {const fp=B47.festivalPlan(seasonAt(G.time),v.influence);
     mk("🎉 "+fp.name+" "+fp.cost+"🍞",()=>sendCmd({a:"villageAction",kind:"festival"}))}
@@ -7498,6 +7811,7 @@ function ensureLife2(){
  const L=G.life;
  L.notifyMode=B55.normNotifyMode(L.notifyMode,L.alerts);
  L.alerts=L.notifyMode!=="muted";
+ L.ageSpeed=B56.normMode(L.ageSpeed);
  if(!Array.isArray(L.diary))L.diary=[];
  if(!Array.isArray(L.personalQuests))L.personalQuests=[];
  if(!Array.isArray(L.projects))L.projects=[];
@@ -9134,12 +9448,15 @@ function autoPlanner(owner){
     population and buildings are ready the village builds the
     next landmark itself (player can still advance manually) */
  if(P.age<MAX_AGE&&!P.ageUp&&basicsDone){
-   const cost=AGE_COST[P.age+1];
+   const cost=effAgeCost(owner);
    const bCount=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&
      b.built>=1&&!b.dead).length;
    if(B52.ageReady({age:P.age,maxAge:MAX_AGE,ageUp:P.ageUp,
        canAfford:canAfford(owner,cost),pop:people.length,
-       buildings:bCount,food:P.res.food,costFood:cost.food||0})){
+       buildings:bCount,food:P.res.food,costFood:cost.food||0})||
+      /* a full Age Points bar is reason enough on its own */
+      (canAfford(owner,cost)&&
+       B56.frac(v.agePts||0,P.age+1)>=1)){
      const spot=findBuildSpot(owner,"landmark",tc)||
        findAutoSpot(owner,"landmark",tc,{ring:420,minR:190});
      if(spot){
@@ -10001,6 +10318,7 @@ function celebrationTick(owner,dt){
    ": "+due.food+", "+due.decor+
    " · people decorate their own buildings"+
    (started?" · gathering now, tap 📍 Watch":" · queued"),due.icon);
+ addAgePts(owner,B56.burst("celebration"),"celebrate");
  v.culture=clamp(v.culture+4,0,100);
  v.happiness=clamp(v.happiness+3,0,100);
  v.eventsScore=clamp((v.eventsScore||30)+5,0,100);
@@ -10314,6 +10632,17 @@ function autoProjectSummary(owner){
 
 function execLifeCmd(owner,cmd){
  ensureLife2();
+ if(cmd.a==="ageSpeed"){
+  if(owner!==0)return true; /* host sets it for both players */
+  G.life.ageSpeed=B56.normMode(cmd.mode);
+  if(owner===myOwner)toast("🏛️ Age speed "+B56.label(G.life.ageSpeed)+
+   " — Age Points ×"+B56.mult(G.life.ageSpeed)+
+   ", landmarks rise faster");
+  syncAgeSpeedUI();
+  return true;
+ }
+ if(cmd.a==="ageDecree"){decreeAge(owner);return true}
+ if(cmd.a==="ageSkip"){skipAge(owner);return true}
  if(cmd.a==="autoCfg"){
    G.life.autoBuild=!!cmd.on;
    if(owner===myOwner)toast(cmd.on?
@@ -10478,7 +10807,8 @@ function execLifeCmd(owner,cmd){
        v.influence=clamp(v.influence+plan.influence,0,100);
        if(G.life&&G.life.stats)G.life.stats.festivals=(G.life.stats.festivals||0)+1;
        for(const e of peopleOf(owner))e.life.happy=clamp(e.life.happy+8,0,100);
-       if(owner===myOwner)lifeNotify("🎉 "+plan.name+"! Food shared, music in the market · culture & influence up","🎉");
+       addAgePts(owner,B56.burst("festival"),"celebrate");
+       if(owner===myOwner)lifeNotify("🎉 "+plan.name+"! Food shared, music in the market · culture, influence & Age Points up","🎉");
        startGathering("festival",owner,[],
          P.age>=6?B47.eraLife(P.age).festival:plan.name);
      }else if(owner===myOwner)toast(plan.name+" needs "+plan.cost+" food 🍞");
@@ -10487,7 +10817,8 @@ function execLifeCmd(owner,cmd){
        for(const e of peopleOf(owner))
          if(e.life.stage==="child"||e.life.stage==="teen")
            e.life.education=clamp(e.life.education+2,0,100);
-       if(owner===myOwner)lifeNotify("📚 School funded — books, a teacher, faster learning","📚");
+       addAgePts(owner,B56.burst("school"),"edu");
+       if(owner===myOwner)lifeNotify("📚 School funded — books, a teacher, faster learning · +Age Points","📚");
      }else if(owner===myOwner)toast("Funding the school needs 30 gold 🪙");
    }else if(cmd.kind==="watch"){
      if(P.res.gold>=30){P.res.gold-=30;v.watchT=200;
@@ -10797,7 +11128,7 @@ function execCmd(owner,cmd){
  }
  else if(cmd.a==="ageup"){
    if(P.age>=MAX_AGE||P.ageUp)return;
-   const cost=AGE_COST[P.age+1];if(!canAfford(owner,cost))return;
+   const cost=effAgeCost(owner);if(!canAfford(owner,cost))return;
    const lmRot=(cmd.rot===undefined||cmd.rot===null)?undefined:
      B55.snapRot(cmd.rot);
    if(!placementValid("landmark",cmd.x,cmd.y,owner,lmRot))return;
@@ -10806,6 +11137,9 @@ function execCmd(owner,cmd){
    const b=spawnBuilding(owner,"landmark",cmd.x,cmd.y,false,lmRot);
    b.lmName=lm.name;b.lmIcon=lm.icon;b.lmBonus=lm.bonus;
    b.ageTarget=P.age+1;rebuildBlocks();
+   b.agePtsSpent=ensureVillage(owner).agePts||0;
+   b.ageFrac=B56.frac(b.agePtsSpent,P.age+1);
+   resetAgePts(owner);
    P.ageUp=b.id;
    const vills=cmd.ids.map(id=>G.byId[id]).filter(u=>u&&u.type==="villager"&&u.owner===owner);
    const near=vills.length?vills:G.ents.filter(e=>e.kind==="unit"&&e.owner===owner&&e.type==="villager").slice(0,3);
@@ -10826,7 +11160,8 @@ function execCmd(owner,cmd){
    if(t.id==="fortified")for(const e of G.ents)
      if(e.kind==="building"&&e.owner===owner&&["wall","stonewall","gate","outpost","keep"].includes(e.type)){
        e.maxhp=Math.round(e.maxhp*1.6);e.hp=Math.round(e.hp*1.6)}
-   if(owner===myOwner){toast(t.icon+" "+t.name+" researched");sfx("tech")}
+   addAgePts(owner,B56.burst("tech"),"edu");
+   if(owner===myOwner){toast(t.icon+" "+t.name+" researched · +Age Points");sfx("tech")}
  }
  else if(cmd.a==="market"){
    if(!G.ents.some(e=>e.kind==="building"&&e.owner===owner&&e.type==="market"&&e.built>=1))return;
@@ -10835,6 +11170,7 @@ function execCmd(owner,cmd){
      P.res.gold+=Math.round((prices[cmd.sell]||70)*0.85)}
    if(cmd.buy&&P.res.gold>=100&&cmd.buy!=="gold"){P.res.gold-=100;
      P.res[cmd.buy]+=Math.round(7000/(prices[cmd.buy]||100)*0.85)}
+   if(cmd.sell||cmd.buy)addAgePts(owner,B56.burst("market"),"trade");
  }
  else if(cmd.a==="garrison"){
    const b=G.ents.filter(e=>e.kind==="building"&&e.owner===owner&&e.built>=1&&
@@ -11391,6 +11727,7 @@ function simulate(dt){
    G._tcList=G._bldList.filter(e=>e.type==="tc");
    G._nodeList=G.ents.filter(e=>e.kind==="node"&&!e.dead)}
  villageTick(dt);
+ ageTick(dt);
  peaceTick(dt);if(G.over)return;
  buildUnitGrid();
  for(const e of G.ents)if(e.kind==="building")e._garr=0;
@@ -11793,6 +12130,7 @@ function simulate(dt){
         }else{
           const amt=u.tradeGold||20;
           P.res.gold+=amt;P.gathered+=amt;
+          addAgePts(u.owner,B56.burst("trade",amt),"trade");
           if(u.owner===myOwner){
             G.effects.push({kind:"float",x:dest.x+(rng()-0.5)*40,y:dest.y-dest.h/2,
               t:0,life:1.5,c:"#ffd75e",vx:0,vy:0,s:0,txt:"+"+amt+" 🪙"});
@@ -11833,7 +12171,9 @@ function simulate(dt){
           if(auto&&b.built>=cap-0.001&&materialFraction(auto)<1){
             u.state="tohaul";u.life.haulPhase="source";break;
           }
-          const rate=dt/38; // ~38s solo, faster with more villagers
+          let rate=dt/38; // ~38s solo, faster with more villagers
+          if(b.type==="landmark"&&b.ageTarget!==undefined)
+           rate*=B56.buildMult(ageSpeedMode(),b.ageFrac||0);
           b.built=Math.min(cap,b.built+rate);b.hp=Math.min(b.maxhp,b.hp+b.maxhp*rate);
           if(rng()<dt*3)G.effects.push({x:b.x+(rng()-0.5)*b.w*0.7,y:b.y+(rng()-0.5)*b.h*0.5,vx:0,vy:-18,t:0,life:0.6,c:"#d8c9a0",s:3});
           if(b.built>=1){onBuildingComplete(b);u.state="idle";
@@ -11892,7 +12232,10 @@ function simulate(dt){
        for(const u of G.ents)if(u.garrisoned===e.id){u.garrisoned=0;u.state="idle";u.x=e.x+(rng()-0.5)*90;u.y=e.y+e.h/2+34}
        rebuildBlocks();
        const P=G.players[e.owner];
-       if(P&&P.ageUp===e.id){P.ageUp=null;if(e.owner===myOwner)toast("⚠️ Landmark destroyed — age-up cancelled!")}
+       if(P&&P.ageUp===e.id){P.ageUp=null;
+        if(e.agePtsSpent)addAgePts(e.owner,
+         e.agePtsSpent*0.5/B56.mult(ageSpeedMode()),"decree");
+        if(e.owner===myOwner)toast("⚠️ Landmark destroyed — age-up cancelled, half the Age Points returned!")}
        checkWin();
      }
      sel.delete(e.id);
@@ -12113,6 +12456,11 @@ function onBuildingComplete(b){
      "and community grow from here","🏰");
    if(autoVillageOn(b.owner)){G.life.autoT=0;connectRoads(b.owner)}
  }
+ if(["school","university","lab","hospital","market","guildhall",
+     "station","townhall","community","theatre","arena","dock",
+     "airfield","spaceport","monastery","bakery","granary"]
+     .includes(b.type))
+   addAgePts(b.owner,B56.burst("facility"),"pop");
  if(b.type==="arena"&&b.owner===myOwner)
    lifeNotify("🏟️ Gathering Arena open in "+
      neighbourhoodOf(b)+" — festivals, sports & celebrations here","🏟️");
@@ -12583,7 +12931,7 @@ function aiTick(){
  }
  /* ---- age up: save for it, pick the landmark that fits the plan ---- */
  if(P.age<MAX_AGE&&!P.ageUp){
-   const cost=AGE_COST[P.age+1];
+   const cost=effAgeCost(o);
    const minVills=(pers.id==="rusher"?13:pers.id==="boomer"?20:16)+P.age*2;
    const ready=canAfford(o,cost)&&!underPressure&&
      (totalVills>=minVills||G.time>420*(P.age+1)||
@@ -16175,12 +16523,13 @@ function bufToB64(buf){
 async function loadModelFile(loader,key,file){
  if(file.endsWith(".glb")){
    let buf=null;
-   try{ /* GitHub Pages copy: binary models as base64 text */
+   try{buf=await(await fetchCached("assets/models/"+file)).arrayBuffer()}
+   catch(e){ /* GitHub Pages copy: binary models as base64 text */
      const t=await(await fetchCached("assets/models/"+file+".b64")).text();
      const bin=atob(t.trim());buf=new ArrayBuffer(bin.length);
      const u8=new Uint8Array(buf);
      for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
-   }catch(e){buf=await(await fetchCached("assets/models/"+file)).arrayBuffer()}
+   }
    return new Promise((res,rej)=>loader.parse(buf,"assets/models/",res,rej));
  }
  /* .gltf: inline .bin + texture from the browser cache so replay
@@ -21937,6 +22286,7 @@ function syncHudOpts(){
      :kind==="cinematic"?cinematicT>0
      :kind==="life"?!!(G&&G.life&&G.life.mode!=="off")
      :kind==="village"?!!(G&&G.life&&G.life.village!=="off")
+     :kind==="agespeed"?b.dataset.val===ageSpeedMode()
      :kind==="notify"?b.dataset.val===notifyMode()
      :kind==="peace"?(b.dataset.val==="on")===peaceOn()
      :kind==="wolves"?(b.dataset.val==="wild")===!!(G&&G.peace&&G.peace.wolves==="wild")
@@ -21968,7 +22318,7 @@ function resetHudForGame(){
  const phone=VIEW.h<=500;
  hud.autoHide=phone;
  setHudSize(phone?"compact":"full");
- syncHudOpts();syncSpeedUI();syncPeaceUI();
+ syncHudOpts();syncSpeedUI();syncPeaceUI();syncAgeSpeedUI();
 }
 document.querySelectorAll(".minBtn").forEach(btn=>{
  btn.onclick=e=>{e.stopPropagation();sfx("click");
@@ -21983,12 +22333,13 @@ $("hudBtn").onclick=e=>{e.stopPropagation();sfx("click");
 $("peaceBtn").onclick=e=>{e.stopPropagation();sfx("click");
  if(G)setPeaceMode(!peaceOn())};
 $("speedBtn").onclick=e=>{e.stopPropagation();sfx("click");
- const order=[1,2,4,8,16,0];
+ const order=[1,2,4,8,16,32,0];
  setGameSpeed(order[(order.indexOf(gameSpeed)+1)%order.length])};
 $("hudOpts").addEventListener("pointerdown",e=>e.stopPropagation());
 document.querySelectorAll("#hudOpts button[data-hud]").forEach(b=>{
  b.onclick=()=>{sfx("click");const kind=b.dataset.hud;
    if(kind==="speed")setGameSpeed(Number(b.dataset.val));
+   else if(kind==="agespeed")setAgeSpeedMode(b.dataset.val);
    else if(kind==="peace"&&G)setPeaceMode(b.dataset.val==="on");
    else if(kind==="wolves"&&G)setPeaceMode(peaceOn(),b.dataset.val);
    else if(kind==="size")setHudSize(b.dataset.val);
@@ -22174,9 +22525,23 @@ function refreshHUD(){
  setText("rPop",pu+"/"+pc);$("rPop").style.color=pu>=pc?"#ff8a7a":"";
  setText("rTime",fmtTime(G.time));
  const lmB=P.ageUp?G.byId[P.ageUp]:null;
- const ageHtml=["I","II","III","IV"][P.age]+"<small>"+AGES[P.age]+
-   (P.ageUp?" · "+Math.round((lmB?lmB.built:0)*100)+"%":"")+"</small>"+
-   (P.ageUp?'<span class="ageProg"><i style="width:'+Math.round((lmB?lmB.built:0)*100)+'%"></i></span>':"");
+ const ap=ageProgress(myOwner);
+ const agePct=P.ageUp?Math.round((lmB?lmB.built:0)*100)
+   :Math.round(ap.frac*100);
+ const ageHtml=B56.roman(P.age)+"<small>"+AGES[P.age]+
+   (P.age>=MAX_AGE?" · final age"
+    :P.ageUp?" · 🏛️ "+AGES[ap.target]+" "+agePct+"%"
+    :" · 🏛️ "+AGES[ap.target].replace(" Age","")+" "+agePct+"%"+
+     (ap.discount>0.005?" · −"+Math.round(ap.discount*100)+"% cost":""))+
+   "</small>"+
+   (P.age<MAX_AGE?'<span class="ageProg"><i style="width:'+agePct+'%"></i></span>':"");
+ const ageTitle=P.age>=MAX_AGE?"Space Age — final age reached":
+   P.ageUp?"Landmark rising toward the "+AGES[ap.target]+" — "+agePct+"% built":
+   "Age Points "+Math.floor(ap.pts)+"/"+ap.need+" toward the "+AGES[ap.target]+
+   " · landmark now "+costStr(ap.eff)+" (base "+costStr(ap.base)+
+   ", −"+Math.round(ap.discount*100)+"%) · Age speed "+B56.label(ap.mode)+
+   " · earn points: 📚 research/education · 👥 population/facilities · 🎉 celebrations · 🐴 trade · 👑 mayor decree (Town Center)";
+ if($("ageLabel").title!==ageTitle)$("ageLabel").title=ageTitle;
  if(_hudCache.age!==ageHtml){_hudCache.age=ageHtml;$("ageLabel").innerHTML=ageHtml}
  const envSeason=seasonAt(G.time),envWeather=weatherAt(G.time);
  const clockH=Math.floor(dayPhaseAt(G.time)*24),clockM=Math.floor((dayPhaseAt(G.time)*24%1)*60);
@@ -22207,6 +22572,7 @@ function refreshHUD(){
     '<span class="sub">👥 '+pr.pop+"/"+g.pop+" · 🪙 econ "+
     Math.round(pr.econ/100)/10+"k/"+(g.econ/1000)+"k · 🚀 "+
     AGES[pr.age].replace(" Age","")+
+    (pr.age<MAX_AGE?" · 🏛️ "+Math.round(ageProgress(myOwner).frac*100)+"%":"")+
     (pr.wonder?" · 🌟 Wonder "+fmtTime(pr.wonderLeft||0):"")+
     (G.alone?" · endless":"")+"</span>";
  }else if(G.alone){
@@ -22230,7 +22596,11 @@ function refreshActions(force){
  applyAutoHide(ents.length>0);
  const key=ents.map(e=>e.id+":"+(e.queue?e.queue.length+":"+(e.queue[0]?Math.floor((1-e.queue[0].t/e.queue[0].total)*8):0):0)+":"+Math.round(e.hp)).join(",")+"|"+P.age+"|"+
    G.ents.filter(e=>e.owner===myOwner&&e.type==="villager"&&e.state==="idle").length+"|"+
-   Math.floor(P.res.food/25)+","+Math.floor(P.res.wood/25)+","+Math.floor(P.res.gold/25)+","+Math.floor(P.res.stone/25)+"|"+(placing?placing.type:"")+
+   Math.floor(P.res.food/25)+","+Math.floor(P.res.wood/25)+","+Math.floor(P.res.gold/25)+","+Math.floor(P.res.stone/25)+"|"+
+   Math.floor((ensureVillage(myOwner).agePts||0)/4)+","+
+   Math.floor(ensureVillage(myOwner).treasury/10)+","+
+   Math.ceil(ensureVillage(myOwner).decreeCd||0)+","+
+   (Date.now()-(window._skipArm||0)<3500?1:0)+"|"+(placing?placing.type:"")+
    "|"+Math.floor(G.time/2)+"|"+(G.ceasefireUntil&&G.time<G.ceasefireUntil?1:0);
  if(key===lastActionKey&&!force)return;lastActionKey=key;
  const info=$("selInfo"),act=$("actions");act.innerHTML="";
@@ -22513,16 +22883,47 @@ function refreshActions(force){
    if(garrN)btn("🚪","Ungarrison ×"+garrN,"Send units out",()=>{
      sendCmd({a:"eject",buildingId:b.id});setTimeout(()=>refreshActions(true),150)});
    if(b.type==="tc"&&b.built>=1){
+     const ap=ageProgress(myOwner),vv=ap.v;
      if(P.age<MAX_AGE&&!P.ageUp){
        landmarkOptions(P.civ,P.age+1).forEach((lm,i)=>{
-         const ab=btn(lm.icon,"Advance: "+lm.name,AGES[P.age+1]+" · "+costStr(AGE_COST[P.age+1])+" · "+lm.desc,
+         const ab=btn(lm.icon,"Advance: "+lm.name,
+           AGES[P.age+1]+" · "+costStr(ap.eff)+
+           (ap.discount>0.005?" (was "+costStr(ap.base)+", −"+
+             Math.round(ap.discount*100)+"% Age Points)":"")+
+           " · "+lm.desc,
            ()=>{beginPlacing({type:"landmark",choice:i,icon:lm.icon,name:lm.name});
              toast("Place the "+lm.name+" · ↺↻ rotate · 🧲 snap — villagers will build it");refreshActions(true)},
-           !canAfford(myOwner,AGE_COST[P.age+1]));
+           !canAfford(myOwner,ap.eff));
          ab.dataset.ageChoice=i;
          if(i===0)ab.insertAdjacentHTML("beforeend",'<span class="hk">Y</span>');
        });
-     }else if(P.ageUp)btn("⏳","Advancing…","Landmark under construction",()=>{},true);
+       const dec=B56.decree(P.age+1);
+       btn("👑","Mayor Decree",
+         "−"+dec.treasury+" treasury (have "+Math.floor(vv.treasury)+
+         ") → +"+Math.round(dec.pts*B56.mult(ap.mode))+
+         " Age Points ("+Math.floor(ap.pts)+"/"+ap.need+")"+
+         (vv.decreeCd>0?" · ready in "+Math.ceil(vv.decreeCd)+"s":""),
+         ()=>{sendCmd({a:"ageDecree"});
+           setTimeout(()=>refreshActions(true),150)},
+         vv.treasury<dec.treasury||vv.decreeCd>0||ap.frac>=1);
+       if(B56.skipAllowed(G.alone,peaceOn())){
+         const armed=Date.now()-(window._skipArm||0)<3500;
+         btn("⏭️",armed?"Tap again: skip age":"Skip to "+AGES[P.age+1],
+           (G.alone?"Play Alone":"Peace Mode")+" · free, instant landmark",
+           ()=>{if(Date.now()-(window._skipArm||0)<3500){
+              window._skipArm=0;sendCmd({a:"ageSkip"});
+            }else{window._skipArm=Date.now();
+              toast("⏭️ Tap Skip again to jump to the "+AGES[P.age+1])}
+            setTimeout(()=>refreshActions(true),150)});
+       }
+     }else if(P.ageUp){
+       btn("⏳","Advancing…","Landmark under construction",()=>{},true);
+       if(B56.skipAllowed(G.alone,peaceOn()))
+         btn("⏭️","Finish landmark now",
+           (G.alone?"Play Alone":"Peace Mode")+" · complete the age instantly",
+           ()=>{sendCmd({a:"ageSkip"});
+             setTimeout(()=>refreshActions(true),150)});
+     }
      else btn("🚀","Space Age","Final age reached — to the stars!",()=>{},true);
    }
    if(b.type==="blacksmith"&&b.built>=1){
@@ -23214,7 +23615,7 @@ function serializeGame(){
      hp:r1(e.hp),maxhp:r1(e.maxhp),state:e.state,face:r1(e.face||0)};
    for(const k of["built","w","h","amount","maxAmount","resType","r","seed","carry",
      "carryType","gatherNode","targetId","tx","ty","stance","rallyX","rallyY","rallySet",
-     "lmName","lmIcon","lmBonus","ageTarget","garrisoned","relic","relics","waterDir",
+     "lmName","lmIcon","lmBonus","ageTarget","agePtsSpent","ageFrac","garrisoned","relic","relics","waterDir",
      "tradeHome","tradeDest","tradePhase","tradeGold","abilityCd",
      "arrivalVehicle","arrivalGroup","foundingSite","_leaving"])
      if(e[k]!==undefined&&e[k]!==null&&e[k]!==0)o[k]=typeof e[k]==="number"?r1(e[k]):e[k];
@@ -23286,6 +23687,7 @@ function loadSaveData(data){
  if(data.life)G.life=data.life;
  ensureLife2();
  setNotifyMode(G.life.notifyMode,{quiet:true}); /* persisted in save */
+ syncAgeSpeedUI(); /* Age speed + Age Points persisted in save */
  if(data.lifeWorld){
    if(Array.isArray(data.lifeWorld.bridges)){
      G.bridges.fill(0);
@@ -25674,7 +26076,7 @@ $("startBtn").onclick=async()=>{
         dayNight:$("dayNightMode").value==="cycle"},
    customMap:pendingCustomMap&&pendingCustomMap.seed===seed&&
      pendingCustomMap.mapType===$("mapType").value?pendingCustomMap.edits:null,
-   lifeMode:$("lifeMode").value,villageMode:$("villageMode").value,notifyMode:$("notifyMode").value,
+   lifeMode:$("lifeMode").value,villageMode:$("villageMode").value,notifyMode:$("notifyMode").value,ageSpeed:$("ageSpeedMode").value,
    speed:parseInt($("speedMode").value,10)||1,peace:peaceCfgFromMenu(),
    civs:[chosenCiv,net.guestCiv||CIVS[(Math.random()*CIVS.length)|0].id]};
  applyGfxPreset(GFX.preset,false);
@@ -25702,12 +26104,14 @@ function beginGame(cfg,owner){
  if(peaceOn()){clearHostileOrders();
   if(G.life&&G.life.diplomacy){G.life.diplomacy.relation=
    Math.max(G.life.diplomacy.relation,45);G.life.diplomacy.alliance=true}}
+ if(cfg.ageSpeed)G.life.ageSpeed=B56.normMode(cfg.ageSpeed);
  if(cfg.lifeMode||cfg.villageMode){
    G.life.mode=cfg.lifeMode||G.life.mode;
    G.life.village=cfg.villageMode||G.life.village;
    if(G.life.mode!=="off"&&!G.life.initialized)initLifeForMap();
  }
  /* notifications are each player's own choice, even in multiplayer */
+ syncAgeSpeedUI();
  setNotifyMode(owner===1?($("notifyMode")?$("notifyMode").value:"all"):
    (cfg.notifyMode||($("notifyMode")?$("notifyMode").value:"all")),
    {quiet:true});

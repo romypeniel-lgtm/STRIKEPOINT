@@ -20,7 +20,17 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: v1.12.0 Build 55 — living minds and complete
+Latest update: v1.13.0 Build 56 — age faster, all 7: Age speed
+setting Normal / Fast x1.8 / Very Fast x3.2 (menu, HUD and Village;
+host-set in multiplayer), Age Points earned from research/education,
+population/facilities and celebrations/trade, Mayor decree spending
+treasury gold, 32x game speed, and Skip age in Play Alone/Peace.
+The Age Points bar shows points, landmark cost vs base (up to -65%)
+and source breakdown; a fuller bar also raises the landmark faster.
+Base age cost unchanged; auto-village/AI earn points too. No
+visual/adaptive lowering.
+
+Previous update: v1.12.0 Build 55 — living minds and complete
 villages: life all-12 (needs, health, education, jobs, housing,
 family, community, culture, economy, transport, environment, life
 story), simulated consciousness for every character (personality,
