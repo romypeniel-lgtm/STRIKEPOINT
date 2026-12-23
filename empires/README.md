@@ -20,7 +20,23 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: v1.6.0 Build 47 — systems queue (smarter fair AI,
+Latest update: v1.8.0 Build 49 — full family system 1-10 (family
+tree/dynasty, courtship and marriage choice, visible pregnancy/birth/
+naming/baby care, children through school/friends/apprenticeship/first
+job, inheritance of home/wealth/tools/family business, homes with
+rooms/garden/farmhouse/orchard/comfort, birthdays/reunions/
+anniversaries/funerals, love/arguments/grief/support, dynasty
+reputation, direct Celebrate/Reunion/Visit-family controls), visible
+weddings/parties/events with a gold event card, Watch camera jump,
+minimap ring and guests gathering/dancing, and organised city layout:
+bordered plots with fence/hedge/stone curb and front gate, gardens/
+farmhouse yards/orchards, districts in streets around the Town Center,
+and roads/paths connecting buildings mainly to the Town Center
+(church/market/hospital/school first). Build 48 game speed
+(pause/1x/2x/4x/8x) included. Live visuals/lighting baseline
+unchanged apart from plot decor in the same palette.
+
+Previous update: v1.6.0 Build 47 — systems queue (smarter fair AI,
 auto-village, life, economy, combat, map/world, performance, controls,
 save/cloud, sound), religion/culture, crime/safety, education, wildlife,
 disasters and naval improvements, Full Life 1-18 with visible church

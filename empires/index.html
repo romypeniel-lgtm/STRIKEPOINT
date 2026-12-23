@@ -248,6 +248,12 @@ body.hud-hidden #hudRestore{display:block}
 #startBtn{animation:startPulse 2.2s ease-in-out infinite}
 .title h1{animation:titleGlow 3.6s ease-in-out infinite}
 #toast{animation:toastIn .28s ease-out}
+#eventCard{position:absolute;top:112px;left:50%;transform:translateX(-50%);z-index:8;display:none;align-items:center;gap:9px;max-width:min(560px,86%);background:rgba(10,34,30,.94);border:1.5px solid #e8c15a;color:#fff7dd;border-radius:14px;padding:8px 13px;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#eventCard .evIcon{font-size:25px;line-height:1}
+#eventCard b{display:block;font-size:14.5px;color:#ffe9a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#eventCard span{display:block;font-size:12px;color:#d8e6cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#eventCard .evWatch{flex:none;background:#e8c15a;color:#241a02;font-weight:900;border-radius:999px;padding:6px 10px;font-size:12.5px}
+@media(max-height:500px){#eventCard{top:96px;padding:6px 10px}#eventCard .evIcon{font-size:20px}#eventCard b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#startBtn,.title h1,#toast{animation:none}}
 #ageBanner{position:absolute;top:22%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:8;display:none;pointer-events:none;text-shadow:0 3px 18px #000}
 #ageBanner h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,6vw,58px);margin:0;color:#ffe9a8}#ageBanner p{color:#fff;font-weight:700;margin:4px 0}
@@ -298,7 +304,8 @@ body.short-land .vGrid{grid-template-columns:repeat(3,1fr);gap:6px}
 body.short-land .vBox{font-size:11px;padding:7px;line-height:1.35}
 body.short-land .vBtns{margin-top:7px}
 body.short-land .vBtns button{min-height:32px;padding:6px 8px;font-size:12px}
-.lifeRow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px}
+.lifeRow{display:grid;grid-template-columns:1fr 1fr 0.72fr;gap:6px;margin-bottom:7px}
+#speedBtn{min-width:62px;font-variant-numeric:tabular-nums}
 .lifeRow label{font-size:10px;font-weight:800;color:#f3d98b}
 #ctrlPad{position:absolute;inset:0;z-index:9;display:none;pointer-events:none}
 #ctrlPad.on{display:block}
@@ -753,7 +760,7 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
 </svg>
 <div class="menuWrap">
  <div class="title"><div class="over">BUILD · GATHER · CONQUER</div><h1>EMPIRES OF THE AGE</h1>
- <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p><div class="verTag" id="verTag">EMPIRES v1.6.0 · BUILD 47</div></div>
+ <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p><div class="verTag" id="verTag">EMPIRES v1.8.0 · BUILD 49</div></div>
 
  <div class="panel civPanel"><h2>1 · Choose your civilization</h2><div class="civs" id="civs"></div></div>
 
@@ -781,6 +788,7 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
   <div class="lifeRow">
    <label>Life Mode<button type="button" class="pickBtn" id="lifeMode" data-title="Life Mode" data-value="light" data-options='[["off","Off","Off — classic RTS"],["light","Light","Light — names, jobs, routines"],["full","Full life","Full life — families & generations"]]'>Light</button></label>
    <label>Village systems<button type="button" class="pickBtn" id="villageMode" data-title="Village systems" data-value="core" data-options='[["off","Off","Off"],["core","Stage 1","Stage 1 — village core"],["people","Stage 1+2","Stage 1+2 — people"],["full","All 16","All 16 — core + people + world"]]'>Stage 1</button></label>
+   <label>Game speed<button type="button" class="pickBtn" id="speedMode" data-title="Game speed" data-value="1" data-options='[["1","▶ 1×","▶ 1× — normal"],["2","⏩ 2×","⏩ 2× — family & village twice as fast"],["4","⏩ 4×","⏩ 4× — generations fly"],["8","⏩ 8×","⏩ 8× — maximum fast-forward"]]'>▶ 1×</button></label>
   </div>
   <div class="modes">
    <button class="modeBtn sel" data-mode="solo">Solo vs AI</button>
@@ -801,7 +809,9 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
    <button class="smallBtn" id="cloudBtn" title="Cloud sync (Supabase)">☁️ Cloud</button></div>
   <div class="help" style="margin-top:9px">
    <b>👑 Mayor + commander:</b> you can build anything, order villagers/soldiers, set taxes, advance ages and lead the army anytime — your orders always win. In <b>Full Life / Play Alone</b>, <b>Auto-village</b> is ON: families build their own homes, workshops, farms, bakery, granary, school, healer, market stalls, wells, lamps, fences and gardens, make roads/paths/bridges, clear and plant, haul materials, repair and upgrade by need. Open <b>🏡 Village</b> for Auto-village ON/OFF (OFF = classic RTS, only you build), zoning (Auto / No-build / Farms / Homes at map centre), diary and personal quests. Tap a person for happiness reasons, family tree, Talk/Eat/Work/Sleep and Family-follow in TPP.<br>
-   <b>✨ New in Empires v1.6.0 · Build 47:</b> 🚀 <b>ages Dark → Space</b> — Renaissance, Industrial, Modern, Atomic, Information &amp; Space Age, each with 2 landmarks, new buildings (guild hall, factory, station, hospital, apartments, airfield, lab, power plant, university, data centre, spaceport, orbital relay), units (musketeers, riflemen, tanks, fighters, helicopters, drones, robots, astronauts, hover tanks, rockets, starships), techs (printing → fusion) and era economy · 👥 <b>people advance</b> — clothes, job titles (farmer → hydroponics tech), homes, schools, hospitals, markets &amp; festivals evolve; auto-village rebuilds/upgrades into the new era · 🚌 <b>transport advances</b> — walking/horse/cart → carriage → train/tram → cars/buses → planes/helicopters → rockets/spacecraft, with roads/rail/airport/spaceport, visible travellers and faster trade · 🧑 <b>Full Life 1–18</b> families, routines, jobs, needs, relationships, life events, children, ageing, diary/quests, direct control, housing, social life, gatherings, markets, journeys, ages, people, transport · <b>Build 46 visuals/lighting untouched</b> — ⛪ <b>religion/culture</b> seasonal festivals (Spring/Summer Fair/Harvest/Winter Feast), culture &amp; influence from monastery/school/Wonder/Sacred Sites/relics · 🛡️ <b>crime/safety</b> smarter thieves, guards catch by distance, restitution, prison capacity &amp; longer repeat sentences, <b>Fund watch</b> · 📚 <b>education</b> teacher ratios, literacy, masters, graduations, educated villages research cheaper, <b>Fund school</b> · 🦌 <b>wildlife</b> herd caps, seasonal breeding, over-hunted herds recover, wolves thin herds without wiping them · 🌪️ <b>disasters</b> 20s warning, earthquake added, wells/guards/stone/food mitigate, recovery after · ⚓ <b>naval</b> ports earn sea-trade gold (market bonus, warship escort stops pirates), port repair, weakened ships surrender faster to boarding · 💒 <b>visible gatherings</b> church marriage with priest/guests/bells/confetti, festival dancing/food/fireworks, funerals at the graveyard, birth blessings, harvest feast, market day, tavern evening, processions — people walk there, celebrate, walk home (🏡 Village buttons too) · 🧺 <b>visible market life</b> vendors at stalls with price signs &amp; goods, shoppers browsing/buying, carts unloading, children playing, musicians · 🚶 <b>life journeys</b> sick/injured walk or are carried to the healer, pregnant checkups, children to school, workers to jobs, worshippers to church, mourners to graveyard, travellers to inn &amp; port.<br>
+   <b>✨ New in Empires v1.8.0 · Build 49:</b> 👨‍👩‍👧 <b>full family system 1–10</b> — family tree with grandparents/siblings/dynasty, courtship &amp; marriage choice (tap a person → 💍 Propose), visible pregnancy/birth naming &amp; baby care, children growing through school/friends/apprenticeship/first job/graduation, inheritance of home/wealth/tools/family business with a will gathering, family homes with rooms/garden/farmhouse/orchard/comfort, birthdays/reunions/anniversaries/funerals, love/arguments/grief/support, family name/reputation/dynasty, direct control Talk/Eat/Work/Sleep/Follow/<b>Celebrate/Reunion/Visit family</b> · 🎉 <b>weddings, parties &amp; events are visible</b> — a gold event card at the top (tap <b>📍 Watch</b> to jump the camera there), gold ring + icon on the minimap, label over the venue, guests walk there, dance, confetti/fireworks/music, then walk home · 🏡 <b>organised layout</b> — every building sits in its own bordered plot (fence, hedge or stone curb with a front gate), houses get a garden, farmhouse yard or orchard, farms get a farmhouse, church/school/hospital get gardens/yards, market &amp; Town Center get a paved square; districts grow in streets around the Town Center (Homes, Farms, Market, Faith, Craft, Defence, Harbour) and <b>roads/paths connect buildings mainly to the Town Center</b>, with church/market/hospital/school connected first; auto-village and your own placement respect plots and roads (ghost stays red on a road or inside another plot), and trees/decor are cleared from the whole plot. <b>Build 48 speed control kept; Build 47 visuals/lighting/models untouched</b> (only plot borders/gardens in the same palette).<br>
+   <b>Build 48 (TEST):</b> ⏩ <b>game speed — pause / 1× / 2× / 4× / 8×</b> tap the <b>▶ 1×</b> button at the top (cycles 1→2→4→8→⏸), pick exact speed in <b>▾ HUD → Game speed</b>, set starting speed in the menu, or PC keys <b>[ ]</b> slower/faster and <b>0</b> pause/resume — families, ageing, routines, economy, AI, combat and building all run at that speed (camera stays normal); in multiplayer the <b>host</b> sets it and both screens sync; your speed is kept in saves. <b>Build 47 visuals/lighting untouched.</b><br>
+   <b>Build 47 (TEST):</b> 🚀 <b>ages Dark → Space</b> — Renaissance, Industrial, Modern, Atomic, Information &amp; Space Age, each with 2 landmarks, new buildings (guild hall, factory, station, hospital, apartments, airfield, lab, power plant, university, data centre, spaceport, orbital relay), units (musketeers, riflemen, tanks, fighters, helicopters, drones, robots, astronauts, hover tanks, rockets, starships), techs (printing → fusion) and era economy · 👥 <b>people advance</b> — clothes, job titles (farmer → hydroponics tech), homes, schools, hospitals, markets &amp; festivals evolve; auto-village rebuilds/upgrades into the new era · 🚌 <b>transport advances</b> — walking/horse/cart → carriage → train/tram → cars/buses → planes/helicopters → rockets/spacecraft, with roads/rail/airport/spaceport, visible travellers and faster trade · 🧑 <b>Full Life 1–18</b> families, routines, jobs, needs, relationships, life events, children, ageing, diary/quests, direct control, housing, social life, gatherings, markets, journeys, ages, people, transport · <b>Build 46 visuals/lighting untouched</b> — ⛪ <b>religion/culture</b> seasonal festivals (Spring/Summer Fair/Harvest/Winter Feast), culture &amp; influence from monastery/school/Wonder/Sacred Sites/relics · 🛡️ <b>crime/safety</b> smarter thieves, guards catch by distance, restitution, prison capacity &amp; longer repeat sentences, <b>Fund watch</b> · 📚 <b>education</b> teacher ratios, literacy, masters, graduations, educated villages research cheaper, <b>Fund school</b> · 🦌 <b>wildlife</b> herd caps, seasonal breeding, over-hunted herds recover, wolves thin herds without wiping them · 🌪️ <b>disasters</b> 20s warning, earthquake added, wells/guards/stone/food mitigate, recovery after · ⚓ <b>naval</b> ports earn sea-trade gold (market bonus, warship escort stops pirates), port repair, weakened ships surrender faster to boarding · 💒 <b>visible gatherings</b> church marriage with priest/guests/bells/confetti, festival dancing/food/fireworks, funerals at the graveyard, birth blessings, harvest feast, market day, tavern evening, processions — people walk there, celebrate, walk home (🏡 Village buttons too) · 🧺 <b>visible market life</b> vendors at stalls with price signs &amp; goods, shoppers browsing/buying, carts unloading, children playing, musicians · 🚶 <b>life journeys</b> sick/injured walk or are carried to the healer, pregnant checkups, children to school, workers to jobs, worshippers to church, mourners to graveyard, travellers to inn &amp; port.<br>
    <b>Build 46 (TEST):</b> systems queue 2–12, <b>live Build 45 visuals/lighting untouched</b> — 🤖 <b>smarter AI</b> (scouts your base before attacking, counter-unit armies, flanks/raids/retreats, fair difficulty with no free resources) · 🏡 <b>auto-village</b> unsticks itself and builds basics before decor · ❤️ <b>life</b> hunger/health fixed (no more mass starvation) · 🪙 <b>economy</b> no free resources, market prices always live · ⚔️ <b>combat</b> counters verified, siege targets buildings · 🗺️ <b>maps</b> validated 50/50, wolves stay away from your Town Center · 🚀 <b>performance</b> less stutter/GC · 🎮 <b>controls</b> . cycles idle villagers, <b>J</b> all army, <b>,</b> idle military · 💾 <b>save</b> keeps AI intel, ☁️ cloud self-test 16/16 · 🔊 <b>sound/music/voice settings remembered</b>.<br>
    <b>Build 45:</b> exact live visuals/lighting/terrain/models (Build 44 blur fixed — full resolution restored, no geometry merging), plus 🏷️ <b>version number</b> (menu, loading, HUD chip, Graphics) · 🎲 <b>random starting position</b> (fair, enemy mirrored) · 🪓 <b>ground clearing</b> (buildings/roads/paths/bridges/farms/walls remove trees/rocks/gold/berries/grass/decor under footprint + margin) · ⏳ <b>full preload, cached in your browser</b> (all 48 models + textures, shaders, audio and map load before START enables, with % progress — replay starts from cache) · 🚀 <b>hold-60 governor</b> (sheds only reflection/shadow update rates and invisible-effect draws — never resolution, density, models or lighting in Auto/High/Ultra, so no blur, no washed terrain) · 🏰 <b>spawn on your Town Center</b>, bigger units, idle villagers stand/work naturally instead of clustering around the TC · 🏷️ <b>small Sacred Site labels + small toasts</b>, 🤒 <b>no instant sickness</b> · 🎥 <b>TPP camera rises over buildings</b> · 📱 <b>menu/Graphics fit</b>. · 🏗️ <b>Auto-village + all 15 life improvements</b> · ☁️ <b>Cloud sync</b> (Supabase connected &amp; tested — tap ☁️ Cloud by the save slots and create your sync code) · 🐴 <b>animal texture fix</b> (real coat/mane/eye/hoof colours, winter snow only as dusting) · ❄️ winter trees/terrain de-washed · 🧑‍🤝‍🧑 <b>Life Mode</b> (families, jobs, routines, ageing) · 🏡 <b>all 16 village systems</b> in 3 stages (supply, health, education, crime, army life, disasters, wildlife, trade, diplomacy, maintenance, politics) ·  🎨 <b>PBR visuals + all 14</b> (weathered colour/normal/roughness/AO materials with distance LOD, GI bounce + contact grounding, volumetric clouds &amp; light shafts, terrain micro-detail, grass that bends around feet/horses/carts, leaf translucency, planar water reflections + refraction foam, wet-weather roofs/mud/drips, cloth banners/laundry/sails, detailed faces/hair/hands/armour scratches/cloth weave, foot-planting on slopes, distant villages &amp; church towers, temporal AA + sharpening, HDR sky — honest approximations, quality-gated for FPS/heat) · ⚙️ <b>Graphics settings</b> (menu + ▾ HUD: preset, shadows, reflections, grass, effects, image, detail/LOD, FPS cap — saved on this device, applied instantly) · 🗺️ <b>2.5D map editor</b> (isometric cliffs, water depth, brush footprint, pan/zoom + live 3D preview) · 🎨 <b>all 12 visual upgrades</b> (terrain blending, water foam/reflections, forest leaves, civ/age building detail, unit faces/armour/trails, battle dust/sparks, destruction &amp; forest fire, god rays + night torches, village chickens/laundry, road wear/puddles, tilt-shift + photo mode, painted minimap) · 🏰 <b>Manor Lords village</b> (muted earth palette, timber-frame thatch/shingle houses on stone bases, long irregular burgage plots with sheds &amp; gardens, curved worn roads with grassy centres, farm strips that plough/sow/grow/harvest by season, meadow &amp; forest-floor detail, mill wheels/reeds/wooden bridges, lived-in props, seasonal mud/frost/snow roofs/blossom, morning mist &amp; golden-hour light, lower cinematic camera, varied militia in ranked formations, staged construction) · 🌊 <b>smoother movement</b> (acceleration, weighted turns, gait matched to ground speed) · 💾 <b>Save &amp; resume</b> (3 slots + autosave, export/import codes) · 🗺️ <b>Map Editor</b> with shareable map codes · 🌸☀️🍂❄️ <b>all seasons</b>, rain/storm/snow + 🌅 day/night · ⭐ <b>Hero</b> with War Cry (Castle Age, Town Center/Keep) · 🐴 <b>Trade Carts</b> (Market → Trade Posts) + tribute/diplomacy · 🧱 stronger walls, <b>Stone Gate</b>, tower/keep upgrades · 🔥 <b>Fire Ship</b>, 🏴‍☠️ <b>Boarding Ship</b> (captures ships), 🛠️ <b>Repair Ship</b> · 🚀 <b>120 FPS mode</b> + 🧊 heat saver · 🎵 music, unit voices &amp; richer battle sound.<br>
    <b>🕹️ Control a character:</b> tap <b>🕹️ Control</b> (or zoom into TPP) — <b>left joystick / WASD</b> walks, rides or sails the character yourself, <b>⚔️ button / Space</b> attacks (villagers gather, monks heal, boats fish), <b>🏃 / Shift</b> sprints, <b>◀ ▶</b> switch character, drag to look around.<br>
@@ -836,6 +846,7 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
   <div id="topRight">
    <span id="ageLabel">Dark Age</span>
    <button class="topBtn" id="homeBtn" title="Jump to Town Center (H)">⌂</button>
+   <button class="topBtn" id="speedBtn" title="Game speed — tap to cycle 1× → 2× → 4× → 8× → pause (▾ HUD for exact speed; host sets it in multiplayer)">▶ 1×</button>
    <button class="topBtn" id="hudBtn" title="HUD size &amp; minimize options (U)">▾ HUD</button>
    <button class="topBtn" id="camBtn" title="Camera: RTS → TPP (V) — zoom stops at TPP">🎥 RTS</button>
    <button class="topBtn" id="ctrlBtn" title="Control a character directly — joystick + attack (TPP)">🕹️ Ctrl</button>
@@ -853,9 +864,16 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
  <div id="photoBar"><button id="photoShotBtn">📸 Capture</button><button id="photoTiltBtn">🌫️ Blur</button><button id="photoCineBtn">🎬 Zoom</button><button id="photoExitBtn">✕ Exit</button></div>
  <div id="alertBox">⚔️ Under attack! <b>◆ tap</b></div>
  <div id="toast"></div>
+ <button id="eventCard" type="button" title="Jump camera to this event"><span class="evIcon" id="eventIcon">🎉</span><span style="min-width:0"><b id="eventTitle">Event</b><span id="eventSub"></span></span><span class="evWatch">📍 Watch</span></button>
  <div id="ageBanner"><h2 id="ageBannerT"></h2><p id="ageBannerP"></p></div>
  <div id="hudOpts" aria-label="HUD options">
   <h4>▾ HUD — minimize &amp; size</h4>
+  <div class="optRow"><span class="optLab">Game speed — family, economy, AI &amp; combat</span>
+   <button data-hud="speed" data-val="0" title="Pause (0)">⏸ Pause</button>
+   <button data-hud="speed" data-val="1">▶ 1×</button>
+   <button data-hud="speed" data-val="2">⏩ 2×</button>
+   <button data-hud="speed" data-val="4">⏩ 4×</button>
+   <button data-hud="speed" data-val="8">⏩ 8×</button></div>
   <div class="optRow"><span class="optLab">Graphics</span>
    <button data-hud="graphics">🎨 Graphics settings…</button></div>
   <div class="optRow"><span class="optLab">Bottom bar</span>
@@ -896,7 +914,7 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
   <div class="optRow"><span class="optLab">Audio</span>
    <button data-hud="music">🎵 Music</button>
    <button data-hud="voice">🗣️ Voices</button></div>
-  <p>Auto-hide collapses Info + Commands when nothing is selected and reopens them on select. PC keys: <b>WASD/arrows</b> pan · <b>Q/E</b> rotate · <b>T</b> attack-move · <b>P</b> patrol · <b>G</b> hold · <b>X</b> stop · <b>B</b>+letter build · <b>T/Y</b> train · <b>Ctrl+1–9</b> groups · <b>H</b> Town Center · <b>.</b> idle villager · <b>J</b> all army · <b>,</b> idle military · <b>U</b> HUD · <b>M</b> map · <b>Esc</b> cancel.</p>
+  <p>Auto-hide collapses Info + Commands when nothing is selected and reopens them on select. PC keys: <b>WASD/arrows</b> pan · <b>Q/E</b> rotate · <b>T</b> attack-move · <b>P</b> patrol · <b>G</b> hold · <b>X</b> stop · <b>B</b>+letter build · <b>T/Y</b> train · <b>Ctrl+1–9</b> groups · <b>H</b> Town Center · <b>.</b> idle villager · <b>J</b> all army · <b>,</b> idle military · <b>U</b> HUD · <b>M</b> map · <b>[ ]</b> game speed · <b>0</b> pause/resume · <b>Esc</b> cancel. In multiplayer the host sets the speed for both players.</p>
  </div>
  <button id="hudRestore" title="Show HUD (U)">▴ HUD</button>
  <div id="bigMapWrap"><div id="bigMapCard">
@@ -1303,7 +1321,15 @@ let perfMode="auto"; /* auto | 120 | heat — 120 FPS mode + heat saver */
    minor +1 for new features/modes, major for a relaunch. The menu
    tag, loading button, HUD perf chip and Graphics sheet all read
    these two constants — never hard-code a version anywhere else.
-   Build 47 = queue 4,5,7,8,9,10 (religion/culture, crime,
+   Build 49 = family 1-10 (tree/courtship/pregnancy/children/
+   inheritance/home/events/relationships/dynasty/direct control),
+   visible weddings/parties/events (event card + minimap ring +
+   venue label), organised plots/borders/gardens/farmhouses,
+   district streets + roads mainly to the Town Center, on exact
+   Build 47 visuals (plot decor in the same palette only).
+   Build 48 = game speed pause/1x/2x/4x/8x (HUD + menu + keys,
+   host-synced in multiplayer, kept in saves) on exact Build 47
+   visuals. Build 47 = queue 4,5,7,8,9,10 (religion/culture, crime,
    education, wildlife, disasters, naval) + visible gatherings,
    market life and life journeys, on exact Build 46 visuals.
    Build 46 = queue 2,3,4,5,6,7,9,10,11,12 (AI/auto-village/life/
@@ -1314,7 +1340,70 @@ let perfMode="auto"; /* auto | 120 | heat — 120 FPS mode + heat saver */
    look, NO static-geometry merging (Build 44 merging + a resize
    cache that never sized the renderer made it blurry/pixelated;
    both removed, live resize restored verbatim). */
-const EMP_VERSION="1.6.0",EMP_BUILD=47,EMP_CHANNEL="TEST";
+const EMP_VERSION="1.8.0",EMP_BUILD=49,EMP_CHANNEL="LIVE";
+/* ===== Game speed (Build 48): pause / 1x / 2x / 4x / 8x =====
+   One multiplier for the whole simulation — life/family, economy,
+   AI, combat, building, training — because simulate(dt) is the
+   only clock (G.time). The loop feeds it speed x real seconds.
+   FPS contract: the sim STEP grows with speed (capped at 2x the
+   base step, so dt <= 1/15s and movement/combat stay stable) and
+   steps per frame are capped, so 8x costs ~4x the sim of 1x, not
+   8x; if a phone still falls behind, the accumulator drops the
+   backlog (brief slow-mo) instead of spiralling frame times.
+   Life/AI/fog decision intervals widen above 2x by speed/2, so
+   their real-time cost stays flat while their dt grows to match
+   the sim time covered. Camera, HUD and audio stay real-time. */
+const SPEED_OPTS=[0,1,2,4,8];
+function normSpeed(v){v=Number(v);return SPEED_OPTS.includes(v)?v:1}
+function speedStep(speed,perf120){
+ const base=perf120?1/60:1/30;
+ return base*Math.min(Math.max(speed,1),2);
+}
+function speedMaxSteps(speed,perf120){
+ const cap=speed<=2?3:speed<=4?4:6;
+ return perf120?cap+2:cap; /* 120-mode steps are half-size */
+}
+function speedTickScale(speed){return speed<=2?1:speed/2}
+function speedLabel(speed){
+ return speed===0?"⏸ Paused":speed===1?"▶ 1×":"⏩ "+speed+"×";
+}
+let gameSpeed=1,lastNonZeroSpeed=1;
+function syncSpeedUI(){
+ const btn=$("speedBtn");
+ if(btn){btn.textContent=speedLabel(gameSpeed);
+  btn.classList.toggle("on",gameSpeed!==1);
+  btn.title=role==="guest"
+   ?"Game speed "+speedLabel(gameSpeed)+" — the host sets it in multiplayer"
+   :"Game speed — tap to cycle 1× → 2× → 4× → 8× → pause (▾ HUD for exact speed; [ ] and 0 on PC)"}
+ document.querySelectorAll('#hudOpts button[data-hud="speed"]').forEach(b=>
+  b.classList.toggle("on",Number(b.dataset.val)===gameSpeed));
+ const pick=$("speedMode");
+ if(pick&&gameSpeed>0&&pick.value!==String(gameSpeed))
+  pick.value=String(gameSpeed);
+}
+function setGameSpeed(v,opts){
+ opts=opts||{};v=normSpeed(v);
+ if(role==="guest"&&!opts.fromHost){
+  toast("⏩ Speed is "+speedLabel(gameSpeed)+" — the host sets it in multiplayer");
+  syncSpeedUI();return false;
+ }
+ const changed=v!==gameSpeed;
+ gameSpeed=v;if(v>0)lastNonZeroSpeed=v;
+ acc=0; /* no catch-up burst across a speed change */
+ syncSpeedUI();
+ if(changed&&role==="host"&&!opts.noSend&&net.conn&&net.conn.open){
+  try{net.conn.send({t:"speed",speed:v})}catch(e){}
+ }
+ if(changed&&!opts.quiet)
+  toast(v===0?"⏸ Paused — camera still moves, tap ▶ to resume"
+   :"⏩ Game speed "+speedLabel(v)+" — family, economy & AI run "+v+"×");
+ return true;
+}
+function cycleGameSpeed(dir){
+ const i=SPEED_OPTS.indexOf(gameSpeed);
+ const next=SPEED_OPTS[clamp(i+(dir||1),0,SPEED_OPTS.length-1)];
+ if(next!==gameSpeed)setGameSpeed(next);
+}
 const EMP_VER_SHORT="v"+EMP_VERSION.split(".").slice(0,2).join(".")+"·"+EMP_BUILD;
 const EMP_VER_LONG="Empires v"+EMP_VERSION+" · Build "+EMP_BUILD+" · "+EMP_CHANNEL;
 const GFX_PRESETS={
@@ -1500,9 +1589,16 @@ function markClearedChanged(){
  if(typeof tileBaseCols!=="undefined")tileBaseCols=null;
 }
 function clearBuildingFootprint(e){
- const margin=["wall","stonewall","gate"].includes(e.type)?20:
-   e.type==="farm"?16:e.type==="dock"?14:30;
- clearRectCells(e.x,e.y,e.w/2+margin,e.h/2+margin);
+ /* the whole organised plot is cleared: no trees/rocks/decor
+    inside the border, garden, farmyard or town square */
+ const plot=B49.plotFor(e.type,e.w,e.h,e.id);
+ if(plot.exempt){
+   const margin=e.type==="dock"?14:20;
+   clearRectCells(e.x,e.y,e.w/2+margin,e.h/2+margin);
+ }else if(e.type==="house"){
+   /* front plot + long burgage garden behind the house */
+   clearRectCells(e.x,e.y-34,plot.pw/2+10,(plot.ph+96)/2);
+ }else clearRectCells(e.x,e.y,plot.pw/2+10,plot.ph/2+10);
  killClearedNodes();markClearedChanged();
 }
 function clearFootprintsAll(){
@@ -1510,9 +1606,11 @@ function clearFootprintsAll(){
  G.cleared=new Uint8Array(GRID*GRID);
  for(const e of G.ents)
    if(e.kind==="building"&&!e.dead){
-     const margin=["wall","stonewall","gate"].includes(e.type)?20:
-       e.type==="farm"?16:e.type==="dock"?14:30;
-     clearRectCells(e.x,e.y,e.w/2+margin,e.h/2+margin);
+     const plot=B49.plotFor(e.type,e.w,e.h,e.id);
+     if(plot.exempt)clearRectCells(e.x,e.y,e.w/2+18,e.h/2+18);
+     else if(e.type==="house")
+       clearRectCells(e.x,e.y-34,plot.pw/2+10,(plot.ph+96)/2);
+     else clearRectCells(e.x,e.y,plot.pw/2+10,plot.ph/2+10);
    }
  if(G.roads)for(let i=0;i<GRID*GRID;i++)
    if(G.roads[i])G.cleared[i]=1;
@@ -2516,6 +2614,20 @@ const B47={
       guests:16,dur:80,happy:5,faith:0,culture:3,confetti:false,fireworks:false,music:true,sound:"music"},
     tavern:{icon:"🍺",label:"Tavern evening",venue:["market","stall","tc"],
       guests:12,dur:70,happy:7,faith:0,culture:3,confetti:false,fireworks:false,music:true,sound:"music"},
+    party:{icon:"🎉",label:"Family party",venue:["house","market","stall","tc"],
+      guests:16,dur:85,happy:10,faith:0,culture:4,confetti:true,fireworks:true,music:true,sound:"cheer"},
+    birthday:{icon:"🎂",label:"Birthday party",venue:["house","market","tc"],
+      guests:14,dur:75,happy:10,faith:0,culture:3,confetti:true,fireworks:false,music:true,sound:"cheer"},
+    reunion:{icon:"👨‍👩‍👧",label:"Family reunion",venue:["house","market","tc","monastery"],
+      guests:18,dur:95,happy:10,faith:2,culture:5,confetti:true,fireworks:true,music:true,sound:"cheer"},
+    anniversary:{icon:"💍",label:"Wedding anniversary",venue:["house","monastery","market","tc"],
+      guests:14,dur:80,happy:10,faith:3,culture:4,confetti:true,fireworks:true,music:true,sound:"bell"},
+    proposal:{icon:"💍",label:"Marriage proposal",venue:["monastery","market","tc","house"],
+      guests:12,dur:60,happy:10,faith:3,culture:4,confetti:true,fireworks:false,music:true,sound:"bell"},
+    graduation:{icon:"🎓",label:"Graduation celebration",venue:["university","school","monastery","tc"],
+      guests:14,dur:70,happy:9,faith:1,culture:6,confetti:true,fireworks:true,music:true,sound:"cheer"},
+    will:{icon:"📜",label:"Reading of the will",venue:["tc","monastery","house"],
+      guests:12,dur:60,happy:3,faith:4,culture:3,confetti:false,fireworks:false,music:false,sound:"bell"},
     procession:{icon:"🕯️",label:"Procession to the church",venue:["monastery","school","tc"],
       guests:14,dur:80,happy:4,faith:7,culture:4,confetti:false,fireworks:false,music:true,sound:"bell"}};
    return plans[kind]||plans.festival},
@@ -2660,6 +2772,174 @@ const B47={
    return null}
 };
 /*B47-HELPERS-END*/
+/*B49-HELPERS-START*/
+/* Build 49: family 1-10 + visible events + organised layout.
+   Pure helpers, harness-tested. Visual baseline untouched: plot
+   borders/gardens reuse the existing palette and materials. */
+const B49={
+ DISTRICT:{house:"Homes",shed:"Homes",garden:"Homes",well:"Homes",lamp:"Homes",
+  sign:"Homes",apartment:"Homes",farm:"Farms",mill:"Farms",granary:"Farms",
+  bakery:"Farms",market:"Market",stall:"Market",guildhall:"Market",
+  dock:"Harbour",station:"Harbour",airfield:"Harbour",spaceport:"Harbour",
+  blacksmith:"Craft",workshop:"Craft",lumber:"Craft",mining:"Craft",
+  factory:"Craft",lab:"Craft",powerplant:"Craft",datacenter:"Craft",
+  monastery:"Faith",school:"Faith",healer:"Faith",hospital:"Faith",
+  observatory:"Faith",university:"Faith",barracks:"Defence",archery:"Defence",
+  stable:"Defence",outpost:"Defence",wall:"Defence",gate:"Defence",
+  stonewall:"Defence",keep:"Defence",siege:"Defence",footbridge:"Roads",
+  tc:"Centre",relay:"Centre",landmark:"Centre",wonder:"Centre",
+  tradepost:"Market"},
+ districtOf(type){return B49.DISTRICT[type]||"Village"},
+ PLOT_EXEMPT:["wall","stonewall","gate","dock","footbridge","lamp","sign"],
+ plotFor(type,w,h,id){
+   w=w||64;h=h||56;id=id||0;
+   const district=B49.districtOf(type);
+   if(B49.PLOT_EXEMPT.includes(type))
+     return{pw:w,ph:h,border:"none",kind:"none",district,exempt:true};
+   const pad=type==="tc"||type==="wonder"?66:type==="farm"?38:
+     type==="garden"||type==="shed"?30:44;
+   const pw=w+pad,ph=h+pad-6;
+   const border=["monastery","school","healer","hospital","university",
+     "observatory","apartment"].includes(type)?"hedge":
+     ["tc","market","guildhall","landmark","wonder","keep","outpost",
+      "factory","station","airfield","spaceport","relay","datacenter",
+      "lab","powerplant","blacksmith","workshop","lumber","mining",
+      "siege","granary","bakery","mill"].includes(type)?"stone":"fence";
+   let kind="yard";
+   if(type==="house")kind=["garden","farmhouse","orchard"][Math.abs(id)%3];
+   else if(type==="farm"||type==="mill")kind="farmhouse";
+   else if(type==="garden")kind="garden";
+   else if(type==="monastery")kind="churchyard";
+   else if(type==="school"||type==="university")kind="schoolyard";
+   else if(type==="healer"||type==="hospital")kind="herb garden";
+   else if(type==="tc")kind="town square";
+   else if(type==="market"||type==="stall"||type==="guildhall")kind="plaza";
+   else if(type==="apartment")kind="courtyard";
+   else if(district==="Farms")kind="farmyard";
+   else if(district==="Craft")kind="work yard";
+   else if(district==="Defence")kind="bailey";
+   return{pw,ph,border,kind,district,exempt:false};
+ },
+ /* district streets around the Town Center: [along inward, perp].
+    Market/Faith/Craft line the main street toward the map centre,
+    homes sit on side streets, farms behind, defence facing out. */
+ districtOffsets(district){
+   return{Centre:[[0,0]],
+     Market:[[250,100],[250,-100],[430,0]],
+     Faith:[[210,-270],[40,-360],[390,-230]],
+     Craft:[[230,280],[40,370],[410,240]],
+     Homes:[[-70,310],[-70,-310],[-320,150],[-320,-150],[120,430],[120,-430]],
+     Farms:[[-390,330],[-390,-330],[-560,0],[-180,540],[-180,-540]],
+     Defence:[[460,0],[330,330],[330,-330]],
+     Harbour:[[0,560],[0,-560],[300,480],[300,-480]],
+     Village:[[190,0],[-190,220],[-190,-220]]}[district]||
+     [[190,0],[-190,220],[-190,-220]];
+ },
+ anchorPoints(tc,district,world){
+   world=world||2560;
+   let ix=world/2-tc.x,iy=world/2-tc.y;
+   const len=Math.hypot(ix,iy)||1;ix/=len;iy/=len;
+   const px=-iy,py=ix;
+   return B49.districtOffsets(district).map(([a,b])=>({
+     x:clamp(tc.x+ix*a+px*b,90,world-90),
+     y:clamp(tc.y+iy*a+py*b,90,world-90)}));
+ },
+ /* street-grid alignment: distance to the nearest street line
+    (every 140 along/perp from the TC, in TC-local axes) */
+ gridDist(tc,x,y,world){
+   world=world||2560;
+   let ix=world/2-tc.x,iy=world/2-tc.y;
+   const len=Math.hypot(ix,iy)||1;ix/=len;iy/=len;
+   const dx=x-tc.x,dy=y-tc.y;
+   const u=dx*ix+dy*iy,v=dx*-iy+dy*ix;
+   const m=z=>{const r=((z%140)+140)%140;return Math.min(r,140-r)};
+   return Math.min(m(u),m(v));
+ },
+ layoutScore(o){o=o||{};
+   const road=o.roadDist===undefined?260:o.roadDist;
+   const roadPen=road>900?60:Math.abs(Math.min(road,320)-85)*0.55;
+   return (o.anchorDist||0)*0.55+(o.tcDist||0)*0.12+
+     (o.baseDist||0)*(o.nearBase?0.85:0.18)+roadPen+
+     (o.gridDist||0)*0.35-(o.sameDistrict?45:0);
+ },
+ roadPriority(type){
+   if(type==="tc")return 0;
+   if(["monastery","market","hospital","school","healer","guildhall",
+     "university","observatory"].includes(type))return 1;
+   if(["house","apartment","farm","garden","mill","granary","bakery",
+     "stall"].includes(type))return 2;
+   if(["dock","station","airfield","spaceport"].includes(type))return 3;
+   return 4;
+ },
+ roadLabel(type,name){
+   const civic={monastery:"⛪ Path to the church",market:"🧺 Road to the market",
+     hospital:"🏥 Road to the hospital",school:"📚 Path to the school",
+     healer:"💚 Path to the healer",university:"🎓 Road to the university",
+     guildhall:"🏛️ Road to the guild hall",tc:"🏰 Main street to the Town Center",
+     house:"🏠 Road to a family home",farm:"🌾 Road to the farm",
+     garden:"🥕 Path to a family garden",dock:"⚓ Road to the harbour"};
+   return civic[type]||("🛣️ Road to "+(name||type));
+ },
+ eventPlan(kind){
+   const plans={
+    marriage:{icon:"💒",label:"Wedding",venue:["monastery","school","tc"],guests:16,dur:75},
+    party:{icon:"🎉",label:"Family party",venue:["house","market","tc"],guests:16,dur:85},
+    birthday:{icon:"🎂",label:"Birthday party",venue:["house","market","tc"],guests:14,dur:75},
+    reunion:{icon:"👨‍👩‍👧",label:"Family reunion",venue:["house","market","tc"],guests:18,dur:95},
+    anniversary:{icon:"💍",label:"Wedding anniversary",venue:["house","monastery","tc"],guests:14,dur:80},
+    proposal:{icon:"💍",label:"Marriage proposal",venue:["monastery","market","tc"],guests:12,dur:60},
+    graduation:{icon:"🎓",label:"Graduation",venue:["university","school","tc"],guests:14,dur:70},
+    festival:{icon:"🎉",label:"Festival",venue:["market","tc"],guests:18,dur:95},
+    funeral:{icon:"🕯️",label:"Funeral",venue:["monastery","tc"],guests:12,dur:60},
+    birth:{icon:"👶",label:"Birth blessing",venue:["monastery","healer","tc","house"],guests:10,dur:55},
+    will:{icon:"📜",label:"Reading of the will",venue:["tc","monastery","house"],guests:12,dur:60}};
+   return plans[kind]||plans.party;
+ },
+ matchScore(a,b){a=a||{};b=b||{};
+   let sc=50-Math.abs((a.age||30)-(b.age||30))*1.6;
+   sc+=clamp(a.rel||0,-60,90)*0.45;
+   sc+=((a.happy||55)+(b.happy||55)-110)*0.18;
+   sc+=clamp(((a.wealth||10)+(b.wealth||10))/6,0,14);
+   if(a.sameDistrict)sc+=6;
+   if(a.kin||b.kin)sc-=120; /* never marry close family */
+   return Math.round(clamp(sc,0,130)*10)/10;
+ },
+ rooms(level,features){
+   return 2+clamp(level||0,0,4)*2+
+     ((features||[]).includes("extension")?1:0)+
+     ((features||[]).includes("rooms")?2:0);
+ },
+ comfortScore(o){o=o||{};
+   let sc=34+clamp(o.level||0,0,4)*11+clamp(o.condition||80,0,100)*0.22;
+   const feats=o.features||[];
+   sc+=feats.length*4;
+   if(["garden","orchard","courtyard","herb garden"].includes(o.plotKind))sc+=9;
+   if(o.plotKind==="farmhouse")sc+=7;
+   if(o.roadDist!==undefined&&o.roadDist<130)sc+=8;
+   else if(o.roadDist!==undefined&&o.roadDist>320)sc-=7;
+   sc-=Math.max(0,(o.occupants||0)-6)*3;
+   return Math.round(clamp(sc,0,100));
+ },
+ heirScore(p){p=p||{};
+   let sc=p.rel==="child"?60:p.rel==="partner"?55:p.rel==="parent"?25:10;
+   if(p.stage==="adult")sc+=30;else if(p.stage==="teen")sc+=14;
+   else if(p.stage==="elder")sc+=4;
+   sc+=clamp(p.age||0,0,60)*0.25+clamp(p.wealth||0,0,80)*0.08;
+   if(p.sameHome)sc+=12;
+   return Math.round(sc*10)/10;
+ },
+ birthdayMilestone(age){
+   return[1,2,5,10,13,16,18,21,30,40,50,60,70,80,90]
+     .includes(Math.floor(age||0));
+ },
+ dynastyRep(o){o=o||{};
+   return Math.round(clamp(18+(o.members||0)*2.2+
+     Math.max(0,(o.generations||1)-1)*9+clamp(o.wealth||0,0,400)*0.06+
+     (o.masters||0)*7+(o.businesses||0)*6+(o.comfort||0)*0.18,0,100));
+ }
+};
+/*B49-HELPERS-END*/
+
 function stageForAge(age){return age<2?"baby":age<12?"child":age<18?"teen":age<60?"adult":"elder"}
 function isHumanType(t){return["villager","spearman","maa","archer","longbow","crossbow",
  "handcannon","knight","horseman","scout","monk","hero","samurai","janissary","war_elephant"].includes(t)||
@@ -2687,7 +2967,9 @@ function makeLife(e,age,familyId){
   manualUntil:0,retired:false,veteran:0,morale:62+lifeRand()*24,fatigue:0,
   education:8+lifeRand()*22,apprentice:"",master:false,faith:45+lifeRand()*30,
   crime:0,prisonT:0,guard:e.type==="spearman",desertRisk:0,wealth:6+lifeRand()*24,
-  bornAt:G.time,lastRoutine:"",sleeping:false,rel:{},shift:["early","day","day","night"][pid%4],
+  bornAt:G.time,lastRoutine:"",sleeping:false,rel:{},gen:1,courtId:0,courtT:0,
+  love:0,griefT:0,weddingAt:0,annivCount:0,birthdaySeen:Math.floor(a),
+  businessId:0,milestones:{},supportT:0,careT:0,shift:["early","day","day","night"][pid%4],
   restDay:pid%7,talkT:0,projectId:0,carryVisual:"",quarantine:false,medicine:0,
   apprenticeMasterId:0,tools:"",inheritedJob:"",followFamily:false,moodNote:""};
 }
@@ -2701,7 +2983,11 @@ function ensureBuildingVillage(b){
  if(!b.village)b.village={condition:88+((b.id*37)%12),abandoned:false,occupants:[],
    workers:[],soil:62+((b.id*53)%30),rotation:b.id%3,crop:["wheat","barley","fallow"][b.id%3],
    livestock:b.type==="mill"||b.type==="house"?2:0,stored:0,fireRisk:0,maintenance:0,
-   level:0,features:[],auto:null,district:"",familyId:0,ownerPersonId:0};
+   level:0,features:[],auto:null,district:B49.districtOf(b.type),familyId:0,
+   ownerPersonId:0,plot:B49.plotFor(b.type,b.w,b.h,b.id)};
+ if(!b.village.plot)b.village.plot=B49.plotFor(b.type,b.w,b.h,b.id);
+ if(!b.village.district)b.village.district=B49.districtOf(b.type);
+ if(!Array.isArray(b.village.features))b.village.features=[];
  return b.village;
 }
 function ensureEco(n){
@@ -2797,6 +3083,9 @@ function initLifeForMap(force){
      vills[0].life.familyId=vills[1].life.familyId}
    if(vills.length>=4){vills[2].life.partnerId=vills[3].id;vills[3].life.partnerId=vills[2].id;
      vills[2].life.familyId=vills[3].life.familyId}
+   vills.forEach(e=>{ensurePerson2(e);
+     e.life.gen=e.life.stage==="teen"||e.life.stage==="child"?2:1;
+     if(e.life.partnerId){e.life.weddingAt=0;e.life.love=72}});
    if(vills.length>=5&&vills.length>=2){
      vills[4].life.parents=[vills[0].id,vills[1].id];
      vills[0].life.children.push(vills[4].id);vills[1].life.children.push(vills[4].id);
@@ -3009,6 +3298,10 @@ function updatePerson(e,dt,near){
    }
    if(L.stage==="elder"&&isSoldierType(e.type))retireSoldier(e);
    if(L.stage==="adult"){
+     if(!L.milestones.firstJob){L.milestones.firstJob=1;
+       if(e.owner===myOwner&&lifeFull())lifeNotify("🔨 "+L.name+
+         " starts adult work"+(L.apprentice?" as "+(JOB_LABEL[L.apprentice]||L.apprentice):""),"🔨");
+       floatSign(e.x,e.y-52,"🔨","#ffe9a8")}
      if(L.apprentice)L.job=L.apprentice;
      else if(L.inheritedJob)L.job=L.inheritedJob;
      else if(L.job==="learner"||L.job==="play")L.job="farmer";
@@ -3193,6 +3486,10 @@ function giveBirth(mother){
  baby.life.parents=[mother.id,mother.life.partnerId||0].filter(Boolean);
  baby.life.homeId=home?home.id:mother.life.homeId;
  baby.life.job="none";baby.life.routine="home";
+ baby.life.gen=(mother.life.gen||1)+1;baby.life.birthdaySeen=0;
+ mother.life.careT=180;
+ {const pp=G.byId[mother.life.partnerId];
+  if(pp&&pp.life)pp.life.careT=180}
  ensurePerson2(baby);
  baby.life.inheritedJob=mother.life.job;
  baby.life.tools=mother.life.tools||(mother.life.job+" tools");
@@ -3203,6 +3500,9 @@ function giveBirth(mother){
  if(partner&&partner.life)partner.life.children.push(baby.id);
  G.life.stats.births++;
  if(mother.owner===myOwner)lifeNotify("👶 "+baby.life.name+" born to "+mother.life.name,"👶");
+ showLifeEvent(mother.owner,"👶","Baby "+baby.life.name+" is born",
+   baby.x,baby.y,"Birth blessing — family gathering · tap Watch");
+ updateDynasties(mother.owner);
  startGathering("birth",mother.owner,
    [mother.id,partner?partner.id:0].filter(Boolean),
    "Birth blessing for "+baby.life.name.split(" ")[0]);
@@ -3214,8 +3514,26 @@ function killPerson(e,cause){
  const L=e.life;
  if(L){
    G.life.stats.deaths++;
-   const heirId=L.partnerId||L.children.find(id=>G.byId[id]&&!G.byId[id].dead);
-   const heir=heirId?G.byId[heirId]:null;
+   const heirCands=[];
+   if(L.partnerId&&G.byId[L.partnerId]&&!G.byId[L.partnerId].dead)
+     heirCands.push({e:G.byId[L.partnerId],rel:"partner"});
+   for(const id of L.children||[]){const c=G.byId[id];
+     if(c&&!c.dead&&c.life)heirCands.push({e:c,rel:"child"})}
+   heirCands.sort((a,b)=>B49.heirScore({rel:b.rel,stage:b.e.life.stage,
+     age:b.e.life.age,wealth:b.e.life.wealth,sameHome:b.e.life.homeId===L.homeId})-
+     B49.heirScore({rel:a.rel,stage:a.e.life.stage,age:a.e.life.age,
+     wealth:a.e.life.wealth,sameHome:a.e.life.homeId===L.homeId}));
+   const heir=heirCands.length?heirCands[0].e:null;
+   /* grief + support for close family */
+   for(const m of peopleOf(e.owner)){
+     if(m.id===e.id)continue;
+     const close=m.life.partnerId===e.id||(L.children||[]).includes(m.id)||
+       (m.life.parents||[]).includes(e.id)||m.life.familyId===L.familyId;
+     if(close&&m.life.stage!=="baby"){ensurePerson2(m);
+       m.life.griefT=Math.max(m.life.griefT||0,240);
+       m.life.happy=clamp(m.life.happy-14,0,100);
+       floatSign(m.x,m.y-52,"🕯️","#e8dcc0")}
+   }
    if(heir&&heir.life){
      ensurePerson2(heir);
      heir.life.wealth+=L.wealth;
@@ -3228,6 +3546,15 @@ function killPerson(e,cause){
      const home=homeOf(e);
      if(home&&home.village){home.village.familyId=heir.life.familyId;
        home.village.ownerPersonId=heir.id;home.village.abandoned=false}
+     /* family business passes to the heir too */
+     const biz=L.businessId?G.byId[L.businessId]:
+       G.ents.find(b=>b.kind==="building"&&b.village&&
+         b.village.ownerPersonId===e.id&&!b.dead);
+     if(biz&&biz.village){biz.village.ownerPersonId=heir.id;
+       biz.village.familyId=heir.life.familyId;
+       heir.life.businessId=biz.id;
+       if(e.owner===myOwner)lifeNotify("🏪 "+heir.life.name.split(" ")[0]+
+         " inherits the family "+BUILDS[biz.type].name,"🏪")}
      if(e.owner===myOwner)lifeNotify("🕯️ Funeral for "+L.name+" — "+heir.life.name+
        " inherits home, job & tools","🕯️");
    }else if(e.owner===myOwner)lifeNotify("🕯️ Funeral for "+L.name+" ("+cause+")","🕯️");
@@ -3238,6 +3565,11 @@ function killPerson(e,cause){
     startGathering("funeral",e.owner,
       mourners.slice(0,3).map(x=>x.id),
       "Funeral for "+L.name);
+    if(heir)startGathering("will",e.owner,[heir.id],
+      "Reading of "+L.name.split(" ")[0]+"'s will");
+    showLifeEvent(e.owner,"🕯️","Funeral for "+L.name,e.x,e.y,
+      "Family gathering at the church · tap Watch");
+    updateDynasties(e.owner);
     for(const m of mourners.slice(3,6))
       if(!lifeBusy(m))startJourney(m,"mourner",null,
         "Mourning "+L.name.split(" ")[0]);}
@@ -3247,28 +3579,313 @@ function killPerson(e,cause){
  if(e.hp<=0)e.hp=1; /* damageEnt ignores hp<=0: that made zombies */
  damageEnt(e,1e9,null);
 }
+function surnameOf(e){const n=(e&&e.life?e.life.name:"").split(" ");
+ return n.length>1?n[n.length-1]:"Family"}
+function kinRelated(a,b){
+ if(!a.life||!b.life)return false;
+ const kin=(x,y)=>x.life.partnerId===y.id||
+   (x.life.parents||[]).includes(y.id)||
+   (x.life.children||[]).includes(y.id)||
+   (x.life.parents||[]).some(id=>(y.life.parents||[]).includes(id)&&id>0);
+ return kin(a,b)||kin(b,a);
+}
+function bestMatchFor(e){
+ if(!e||!e.life)return null;
+ ensurePerson2(e);
+ const pool=peopleOf(e.owner).filter(x=>x.id!==e.id&&x.life.stage==="adult"&&
+   !x.life.partnerId&&!x.life.courtId&&x.life.sex!==e.life.sex&&
+   x.life.age<58&&!kinRelated(e,x));
+ let best=null,bs=-1;
+ for(const x of pool){
+   ensurePerson2(x);
+   const sc=B49.matchScore(
+     {age:e.life.age,rel:e.life.rel[x.id]||0,happy:e.life.happy,
+      wealth:e.life.wealth,sameDistrict:homeOf(e)&&homeOf(x)&&
+        districtFor(homeOf(e).type)===districtFor(homeOf(x).type)},
+     {age:x.life.age,happy:x.life.happy,wealth:x.life.wealth});
+   if(sc>bs){bs=sc;best=x}
+ }
+ return best?{e:best,score:bs}:null;
+}
+function startCourtship(a,b,byPlayer){
+ if(!a||!b||!a.life||!b.life||a.life.partnerId||b.life.partnerId)return false;
+ ensurePerson2(a);ensurePerson2(b);
+ a.life.courtId=b.id;b.life.courtId=a.id;
+ a.life.courtT=b.life.courtT=byPlayer?38:58;
+ a.life.love=Math.max(a.life.love||0,55);b.life.love=Math.max(b.life.love||0,55);
+ a.life.rel[b.id]=clamp((a.life.rel[b.id]||0)+24,-100,100);
+ b.life.rel[a.id]=clamp((b.life.rel[a.id]||0)+24,-100,100);
+ const venue=nearestBuilding(a.owner,["monastery","market","tc"],a.x,a.y);
+ if(venue&&!lifeBusy(a)&&!lifeBusy(b)){
+   const f=venueFront(venue);
+   moveLife(a,f.x-20,f.y,"courtship");moveLife(b,f.x+20,f.y,"courtship");
+ }
+ floatSign(a.x,a.y-54,"💕","#ffb8cc");floatSign(b.x,b.y-54,"💕","#ffb8cc");
+ if(a.owner===myOwner)lifeNotify("💕 "+a.life.name.split(" ")[0]+" & "+
+   b.life.name.split(" ")[0]+" are courting — a wedding may follow","💕");
+ showLifeEvent(a.owner,"💍",
+   a.life.name.split(" ")[0]+" & "+b.life.name.split(" ")[0]+" are courting",
+   venue?venue.x:a.x,venue?venue.y:a.y,
+   byPlayer?"Proposal accepted — wedding soon · tap Watch":
+     "They meet at the "+(venue?BUILDS[venue.type].name:"square")+" · tap Watch");
+ if(byPlayer)startGathering("proposal",a.owner,[a.id,b.id],
+   "Proposal: "+a.life.name.split(" ")[0]+" & "+b.life.name.split(" ")[0]);
+ return true;
+}
+function marry(a,b){
+ if(!a||!b||!a.life||!b.life||a.dead||b.dead)return false;
+ ensurePerson2(a);ensurePerson2(b);
+ a.life.partnerId=b.id;b.life.partnerId=a.id;
+ a.life.courtId=b.life.courtId=0;a.life.courtT=b.life.courtT=0;
+ a.life.love=b.life.love=92;
+ a.life.weddingAt=b.life.weddingAt=G.time;
+ a.life.annivCount=b.life.annivCount=0;
+ /* join the larger family's dynasty; surname follows it */
+ const famA=familyMembers(a.owner,a.life.familyId).length;
+ const famB=familyMembers(b.owner,b.life.familyId).length;
+ const keep=famB>famA?b:a,join=keep===a?b:a;
+ join.life.familyId=keep.life.familyId;
+ const first=join.life.name.split(" ")[0];
+ join.life.name=first+" "+surnameOf(keep);
+ /* spouse moves in: best home wins (house over TC, higher level) */
+ const homeScore=h=>!h?-1:(h.type==="house"||h.type==="apartment"?50:10)+
+   ((h.village&&h.village.level)||0)*12;
+ const home=homeScore(homeOf(a))>=homeScore(homeOf(b))?homeOf(a):homeOf(b);
+ if(home){a.life.homeId=b.life.homeId=home.id;
+   ensureBuildingVillage(home);
+   home.village.familyId=a.life.familyId;
+   if(!home.village.ownerPersonId)home.village.ownerPersonId=a.id}
+ else assignHomes(a.owner);
+ a.life.rel[b.id]=95;b.life.rel[a.id]=95;
+ a.life.happy=clamp(a.life.happy+16,0,100);
+ b.life.happy=clamp(b.life.happy+16,0,100);
+ G.life.stats.weddings++;
+ if(a.owner===myOwner)lifeNotify("💍 Wedding: "+a.life.name+" & "+b.life.name+
+   " — ceremony at the church, then a party","💍");
+ startGathering("marriage",a.owner,[a.id,b.id],
+   "Wedding of "+a.life.name.split(" ")[0]+" & "+b.life.name.split(" ")[0]);
+ startGathering("party",a.owner,[a.id,b.id],
+   "Wedding party for "+a.life.name.split(" ")[0]+" & "+
+   b.life.name.split(" ")[0]);
+ const venue=nearestBuilding(a.owner,["monastery","market","tc"],a.x,a.y);
+ showLifeEvent(a.owner,"💒",
+   "Wedding: "+a.life.name.split(" ")[0]+" & "+b.life.name.split(" ")[0],
+   venue?venue.x:a.x,venue?venue.y:a.y,
+   "Guests gathering at the "+(venue?BUILDS[venue.type].name:"square")+
+   " · tap Watch");
+ if(villageStage()>=2)ensureVillage(a.owner).faith=
+   clamp(ensureVillage(a.owner).faith+2,0,100);
+ updateDynasties(a.owner);
+ return true;
+}
 function formPartners(owner,dt){
  if(!lifeFull())return;
- const singles=peopleOf(owner).filter(e=>e.life.stage==="adult"&&!e.life.partnerId&&
-   e.life.age<52&&e.life.happy>38);
- for(let i=0;i<singles.length;i++){
-   const a=singles[i];if(a.life.partnerId)continue;
-   const b=singles.find(x=>x.id!==a.id&&!x.life.partnerId&&x.life.sex!==a.life.sex&&
-     Math.abs(x.life.age-a.life.age)<16);
-   if(b&&lifeRand()<0.012*(dt||0.55)){
-     a.life.partnerId=b.id;b.life.partnerId=a.id;
-     b.life.familyId=a.life.familyId;
-     if(a.life.homeId)b.life.homeId=a.life.homeId;
-     G.life.stats.weddings++;
-     a.life.rel[b.id]=90;b.life.rel[a.id]=90;
-     if(owner===myOwner)lifeNotify("💍 Wedding: "+a.life.name+" & "+b.life.name+
-       " — ceremony at the church, guests gathering","💍");
-     startGathering("marriage",owner,[a.id,b.id],
-       "Marriage of "+a.life.name.split(" ")[0]+" & "+
-       b.life.name.split(" ")[0]);
-     if(villageStage()>=2)ensureVillage(owner).faith=clamp(ensureVillage(owner).faith+2,0,100);
+ const singles=peopleOf(owner).filter(e=>e.life.stage==="adult"&&
+   !e.life.partnerId&&!e.life.courtId&&e.life.age<52&&e.life.happy>38);
+ for(const a of singles){
+   if(a.life.partnerId||a.life.courtId)continue;
+   const m=bestMatchFor(a);
+   if(m&&m.score>=52&&lifeRand()<0.010*(dt||0.55))
+     startCourtship(a,m.e,false);
+ }
+}
+/* ---------- dynasties / family registry (family 1 + 9) ---------- */
+function updateDynasties(owner){
+ if(!G||!lifeOn())return;
+ ensureLife2();
+ if(!G.life.families||typeof G.life.families!=="object")G.life.families={};
+ const people=peopleOf(owner);
+ const byFam={};
+ for(const e of people){
+   ensurePerson2(e);
+   (byFam[e.life.familyId]=byFam[e.life.familyId]||[]).push(e);
+ }
+ for(const fid in byFam){
+   const mem=byFam[fid];
+   const eldest=mem.slice().sort((a,b)=>b.life.age-a.life.age)[0];
+   const homes=mem.map(homeOf).filter(Boolean);
+   const comfort=homes.length?Math.max(...homes.map(h=>
+     homeComfort(h))):0;
+   const businesses=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&
+     !b.dead&&b.village&&b.village.familyId===Number(fid)&&
+     ["workshop","bakery","stall","market","mill","blacksmith","farm",
+      "garden","granary"].includes(b.type)).length;
+   const rec={owner,familyId:Number(fid),name:surnameOf(eldest),
+     members:mem.length,
+     generations:Math.max(...mem.map(e=>e.life.gen||1)),
+     wealth:Math.round(mem.reduce((t,e)=>t+(e.life.wealth||0),0)),
+     masters:mem.filter(e=>e.life.master).length,
+     businesses,comfort,updated:Math.round(G.time)};
+   rec.reputation=B49.dynastyRep(rec);
+   G.life.families[owner+":"+fid]=rec;
+ }
+}
+function dynastyOf(e){
+ if(!e||!e.life)return null;
+ ensureLife2();
+ return (G.life.families||{})[e.owner+":"+e.life.familyId]||null;
+}
+function homeComfort(b){
+ if(!b||!b.village)return 0;
+ ensureBuildingVillage(b);
+ return B49.comfortScore({level:b.village.level||0,
+   condition:b.village.condition,features:b.village.features||[],
+   plotKind:b.village.plot?b.village.plot.kind:"yard",
+   roadDist:roadNear(b.x,b.y,360),
+   occupants:houseResidents(b).length});
+}
+/* ---------- family tick: courtship, birthdays, anniversaries,
+   reunions, grief/support, milestones, home comfort (1-10) --- */
+function familyTick(owner,dt){
+ if(!lifeOn()||!lifeFull())return;
+ ensureLife2();
+ const people=peopleOf(owner);
+ const comfortCache={};
+ for(const e of people){
+   const L=e.life;ensurePerson2(e);
+   /* courtship -> wedding */
+   if(L.courtId&&L.courtT>0){
+     L.courtT-=dt;
+     if(owner===myOwner&&lifeRand()<dt*0.05)
+       floatSign(e.x,e.y-54,"💕","#ffb8cc");
+     if(L.courtT<=0){
+       const other=G.byId[L.courtId];
+       L.courtId=0;
+       if(other&&other.life&&!other.dead&&!other.life.partnerId&&
+          e.id<other.id)marry(e,other);
+       else if(other&&other.life)other.life.courtId=0;
+     }
+   }
+   /* birthdays: milestone years get a visible party */
+   const yr=Math.floor(L.age);
+   if(L.birthdaySeen===undefined)L.birthdaySeen=yr;
+   if(yr>L.birthdaySeen){
+     L.birthdaySeen=yr;
+     L.happy=clamp(L.happy+7,0,100);
+     if(B49.birthdayMilestone(yr)&&L.stage!=="baby"){
+       if(owner===myOwner)lifeNotify("🎂 "+L.name+" turns "+yr+
+         " — birthday party at home","🎂");
+       startGathering("birthday",owner,[e.id],
+         L.name.split(" ")[0]+"'s "+yr+"th birthday");
+       const home=homeOf(e);
+       showLifeEvent(owner,"🎂",L.name+" turns "+yr,
+         home?home.x:e.x,home?home.y:e.y,
+         "Birthday party — family & neighbours gathering · tap Watch");
+       G.life.stats.birthdays=(G.life.stats.birthdays||0)+1;
+     }else if(owner===myOwner&&lifeRand()<0.5)
+       floatSign(e.x,e.y-54,"🎂","#ffd9ec");
+   }
+   /* wedding anniversaries */
+   if(L.partnerId&&L.weddingAt!==undefined&&e.id<L.partnerId){
+     const due=(L.annivCount||0)+1;
+     if(G.time-L.weddingAt>due*420){
+       L.annivCount=due;
+       const partner=G.byId[L.partnerId];
+       if(partner&&partner.life)partner.life.annivCount=due;
+       L.love=clamp((L.love||70)+6,0,100);
+       if(owner===myOwner)lifeNotify("💍 "+L.name.split(" ")[0]+" & "+
+         (partner?partner.life.name.split(" ")[0]:"")+
+         " celebrate their anniversary","💍");
+       startGathering("anniversary",owner,[e.id,L.partnerId],
+         "Anniversary of "+L.name.split(" ")[0]+" & "+
+         (partner?partner.life.name.split(" ")[0]:""));
+       G.life.stats.anniversaries=(G.life.stats.anniversaries||0)+1;
+     }
+   }
+   /* love / arguments / reconciliation */
+   if(L.partnerId){
+     const partner=G.byId[L.partnerId];
+     if(partner&&partner.life){
+       const rel=L.rel[L.partnerId]||60;
+       L.love=clamp((L.love||60)+(rel>55?dt*0.05:-dt*0.09),0,100);
+       if(owner===myOwner&&rel<-25&&lifeRand()<dt*0.004){
+         lifeNotify("😠 "+L.name.split(" ")[0]+" & "+
+           partner.life.name.split(" ")[0]+" argued — they need time together","😠");
+         floatSign(e.x,e.y-54,"😠","#ffb0a0");
+       }
+     }
+   }
+   /* grief fades; family support visits help */
+   if(L.griefT>0){
+     L.griefT=Math.max(0,L.griefT-dt);
+     L.happy=clamp(L.happy-dt*0.012,0,100);
+     L.supportT=(L.supportT||0)-dt;
+     if(L.supportT<=0){
+       L.supportT=55+lifeRand()*40;
+       const supporter=people.find(x=>x.id!==e.id&&!lifeBusy(x)&&
+         x.life.stage==="adult"&&
+         (x.life.familyId===L.familyId||(L.rel[x.id]||0)>35));
+       if(supporter){
+         moveLife(supporter,e.x+34,e.y+24,"support");
+         ensurePerson2(supporter);
+         supporter.life.rel[e.id]=clamp((supporter.life.rel[e.id]||0)+10,-100,100);
+         L.rel[supporter.id]=clamp((L.rel[supporter.id]||0)+10,-100,100);
+         L.happy=clamp(L.happy+6,0,100);
+         floatSign(e.x,e.y-54,"🤝","#ffe9a8");
+         if(owner===myOwner&&lifeRand()<0.5)lifeNotify("🤝 "+
+           supporter.life.name.split(" ")[0]+" visits "+
+           L.name.split(" ")[0]+" to offer support","🤝");
+       }
+     }
+   }
+   /* visible pregnancy + baby care */
+   if(L.pregnantT>0&&owner===myOwner&&lifeRand()<dt*0.045)
+     floatSign(e.x,e.y-56,"🤰","#ffd9ec");
+   if(L.careT>0){
+     L.careT-=dt;
+     const baby=people.find(x=>x.life.stage==="baby"&&
+       (x.life.parents||[]).includes(e.id));
+     if(baby&&d2(e.x,e.y,baby.x,baby.y)>130&&!lifeBusy(e)&&
+        e.state==="idle")
+       moveLife(e,baby.x+30,baby.y+22,"babycare");
+     if(baby&&owner===myOwner&&lifeRand()<dt*0.03)
+       floatSign(baby.x,baby.y-44,"👶","#ffd9ec");
+   }
+   /* graduation milestone */
+   if(!L.milestones.graduated&&L.education>=72&&
+      (L.stage==="teen"||L.stage==="adult")){
+     L.milestones.graduated=1;
+     if(owner===myOwner)lifeNotify("🎓 "+L.name+" graduated — celebration at the school","🎓");
+     startGathering("graduation",owner,[e.id],
+       L.name.split(" ")[0]+"'s graduation");
+     G.life.stats.graduations=(G.life.stats.graduations||0)+1;
+   }
+   /* comfortable homes make people happier */
+   const home=homeOf(e);
+   if(home&&L.stage!=="baby"){
+     if(comfortCache[home.id]===undefined)
+       comfortCache[home.id]=homeComfort(home);
+     const comfort=comfortCache[home.id];
+     if(comfort>=68)L.happy=clamp(L.happy+dt*0.03,0,100);
+     else if(comfort<38)L.happy=clamp(L.happy-dt*0.02,0,100);
    }
  }
+ /* family reunions: the biggest family gathers at the eldest's home */
+ G.life.reunionT=(G.life.reunionT===undefined?260:G.life.reunionT)-dt;
+ if(G.life.reunionT<=0){
+   G.life.reunionT=380+lifeRand()*180;
+   const byFam={};
+   for(const e of people)(byFam[e.life.familyId]=byFam[e.life.familyId]||[]).push(e);
+   const fams=Object.values(byFam).filter(m=>m.length>=4)
+     .sort((a,b)=>b.length-a.length);
+   if(fams.length){
+     const mem=fams[0];
+     const eldest=mem.slice().sort((a,b)=>b.life.age-a.life.age)[0];
+     if(owner===myOwner)lifeNotify("👨‍👩‍👧 The "+surnameOf(eldest)+
+       " family reunion — everyone heads to "+eldest.life.name.split(" ")[0]+
+       "'s home","👨‍👩‍👧");
+     startGathering("reunion",owner,mem.slice(0,4).map(x=>x.id),
+       surnameOf(eldest)+" family reunion");
+     const home=homeOf(eldest);
+     showLifeEvent(owner,"👨‍👩‍👧",surnameOf(eldest)+" family reunion",
+       home?home.x:eldest.x,home?home.y:eldest.y,
+       mem.length+" family members gathering · tap Watch");
+     G.life.stats.reunions=(G.life.stats.reunions||0)+1;
+   }
+ }
+ /* dynasty registry refresh (slow) */
+ G.life.dynastyT=(G.life.dynastyT||0)-dt;
+ if(G.life.dynastyT<=0){G.life.dynastyT=14;updateDynasties(owner)}
 }
 function pregnancyTick(owner,dt){
  if(!lifeFull())return;
@@ -3306,6 +3923,46 @@ function floatSign(x,y,txt,c){
   vx:0,vy:0,s:0,txt});
 }
 function venueFront(b){return{x:b.x,y:b.y+(b.h||60)/2+36}}
+/* ---------- visible events: gold card + minimap ring ----------
+   Weddings/parties/birthdays/reunions/funerals announce themselves
+   with a tappable card (Watch jumps the camera there), a gold ring
+   on the minimap and a label over the venue, so the player can
+   always see and find the celebration. */
+function showLifeEvent(owner,icon,label,x,y,sub){
+ if(!G||!lifeOn())return;
+ ensureLife2();
+ G.life.eventCards[owner]={owner,icon,label,x,y,sub:sub||"",
+   at:G.time,until:G.time+26};
+ if(owner===myOwner&&typeof syncEventCard==="function")syncEventCard();
+}
+function currentLifeEvent(){
+ if(!G||!G.life)return null;
+ ensureLife2();
+ const g=G.life.gathering;
+ if(g&&g.owner===myOwner)
+   return{owner:g.owner,icon:g.icon,label:g.label,x:g.x,y:g.y,
+     sub:g.guests.length+" people gathering · "+Math.ceil(g.t)+
+       "s left · tap Watch",until:G.time+5};
+ const card=G.life.eventCards[myOwner];
+ return card&&G.time<card.until?card:null;
+}
+let _eventCardSig="";
+function syncEventCard(){
+ const el=typeof document!=="undefined"&&document.getElementById("eventCard");
+ if(!el)return;
+ const ev=G&&lifeOn()?currentLifeEvent():null;
+ if(!ev){if(el.style.display!=="none")el.style.display="none";
+   _eventCardSig="";return}
+ const sig=ev.icon+"|"+ev.label+"|"+ev.sub;
+ if(sig!==_eventCardSig){
+   _eventCardSig=sig;
+   $("eventIcon").textContent=ev.icon;
+   $("eventTitle").textContent=ev.label;
+   $("eventSub").textContent=ev.sub||"Tap Watch to jump there";
+ }
+ el.style.display="flex";
+ el.dataset.x=ev.x;el.dataset.y=ev.y;
+}
 /* ---------- gatherings ---------- */
 function startGathering(kind,owner,focusIds,label){
  if(!G||!lifeOn()||villageStage()<2)return false;
@@ -3325,10 +3982,12 @@ function startGathering(kind,owner,focusIds,label){
  if(!venue)return false;
  const front=venueFront(venue);
  const people=peopleOf(owner);
- const priest=["marriage","funeral","birth","procession"].includes(kind)?
+ const priest=["marriage","funeral","birth","procession","proposal","will"].includes(kind)?
    people.find(e=>!lifeBusy(e)&&(e.type==="monk"||
      e.life.job==="priest"||e.life.job==="teacher")):null;
- const childOk=["festival","market","harvest","birth","tavern"].includes(kind);
+ const childOk=["festival","market","harvest","birth","tavern","party",
+   "birthday","reunion","anniversary","graduation","proposal"].includes(kind);
+ const focusFams=new Set(focus.map(e=>e.life.familyId));
  const guests=[];
  const addGuest=(e,role)=>{
    if(!e||guests.some(g=>g.id===e.id))return;
@@ -3339,7 +3998,9 @@ function startGathering(kind,owner,focusIds,label){
    !isSoldierType(e.type)&&
    (["teen","adult","elder"].includes(e.life.stage)||
     (childOk&&e.life.stage==="child")))
-   .sort((a,b)=>d2(a.x,a.y,front.x,front.y)-d2(b.x,b.y,front.x,front.y));
+   .sort((a,b)=>((focusFams.has(b.life.familyId)?1:0)-
+      (focusFams.has(a.life.familyId)?1:0))||
+     d2(a.x,a.y,front.x,front.y)-d2(b.x,b.y,front.x,front.y));
  let musicians=0,children=0;
  for(const e of pool){
    if(guests.length>=plan.guests)break;
@@ -3369,6 +4030,9 @@ function startGathering(kind,owner,focusIds,label){
      (BUILDS[venue.type]?BUILDS[venue.type].name:"square"),plan.icon);
    sfxAt(plan.sound,front.x,front.y);
  }
+ showLifeEvent(owner,plan.icon,g.label,front.x,front.y,
+   guests.length+" people gathering at the "+
+   (BUILDS[venue.type]?BUILDS[venue.type].name:"square")+" · tap Watch");
  G.effects.push({kind:"ring",x:front.x,y:front.y,t:0,life:1.1,
    c:kind==="funeral"?"#c9bda0":"#ffe9a8",vx:0,vy:0,s:0});
  if(plan.confetti)vburst(front.x,front.y-24,16,
@@ -3411,7 +4075,11 @@ function endGathering(g){
  if(G.life.stats)G.life.stats.gatherings=
    (G.life.stats.gatherings||0)+1;
  G.life.gathering=null;
- if(g.owner===myOwner&&["marriage","festival","harvest"].includes(g.kind))
+ if(["party","birthday","reunion","anniversary"].includes(g.kind))
+   G.life.stats.parties=(G.life.stats.parties||0)+1;
+ if(g.kind==="proposal")G.life.stats.proposals=(G.life.stats.proposals||0)+1;
+ if(g.owner===myOwner&&["marriage","festival","harvest","party",
+   "birthday","reunion","anniversary"].includes(g.kind))
    lifeNotify(g.icon+" "+g.label+" finished — everyone heads home",g.icon);
 }
 function gatheringTick(dt){
@@ -3461,7 +4129,8 @@ function gatheringTick(dt){
  /* circle dance / children playing: small shuffle, idle guests only */
  if(g.danceT<=0){
    g.danceT=3.6;
-   if(["festival","harvest","market","marriage","tavern"].includes(g.kind)){
+   if(["festival","harvest","market","marriage","tavern","party",
+     "birthday","reunion","anniversary","graduation"].includes(g.kind)){
      g.danceStep=(g.danceStep||0)+1;
      g.guests.forEach((gst,i)=>{
        if(gst.gone||gst.role==="focus"||gst.role==="priest")return;
@@ -4530,10 +5199,13 @@ function villageTick(dt){
  if(!lifeOn()&&villageStage()===0)return;
  /* While the Village sheet is open, pause the life/village sim (capped
     so it does not burst on close); the RTS itself keeps running. */
- if(villageSheetOpen()){G.life.tick=Math.min(G.life.tick+dt,0.55);return}
+ const tickScale=speedTickScale(gameSpeed);
+ if(villageSheetOpen()){G.life.tick=Math.min(G.life.tick+dt,0.55*tickScale);return}
  G.life.tick+=dt;
- /* LOD: quality/heat widen interval; slice people across ticks */
- const interval=quality&&quality.tier>=3?1.4:quality&&quality.tier>=2?0.9:0.55;
+ /* LOD: quality/heat widen interval; slice people across ticks.
+    Game speed >2x widens it too (dt per tick grows to match), so
+    family/life advances 4x/8x without 4x/8x the real-time cost. */
+ const interval=(quality&&quality.tier>=3?1.4:quality&&quality.tier>=2?0.9:0.55)*tickScale;
  if(G.life.tick<interval)return;
  const step=G.life.tick;G.life.tick=0;
  const season=seasonAt(G.time);
@@ -4555,6 +5227,7 @@ function villageTick(dt){
      }
    }
    if(G.time-(G.life.familyT||0)>6){G.life.familyT=G.time;formPartners(o,6);pregnancyTick(o,6)}
+   familyTick(o,step);
    /* stagger the four stage systems across alternate intervals
       (dt doubled to match) so one sim step never runs all of them
       for both owners at once — that spike landed mid-pan */
@@ -4636,7 +5309,20 @@ function personInfo(e){
    " · "+escHtml(L.routine||"")+
    (friend&&friend.score>20?" · 🤝 "+escHtml(friend.e.life.name.split(" ")[0]):"")+
    (rival&&rival.score<-20?" · 😠 "+escHtml(rival.e.life.name.split(" ")[0]):"")+
-   (L.carryVisual?" · carrying "+escHtml(L.carryVisual):"");
+   (L.carryVisual?" · carrying "+escHtml(L.carryVisual):"")+
+   (L.courtId&&G.byId[L.courtId]?"<br>💕 Courting "+
+     escHtml(G.byId[L.courtId].life.name.split(" ")[0])+
+     " — wedding soon":"")+
+   (L.partnerId>0?"<br>💖 Love "+Math.round(L.love||0):"")+
+   (L.griefT>0?" · 🕯️ Grieving (family support helps)":"")+
+   (home?"<br>🏡 Home comfort "+homeComfort(home)+
+     " · "+B49.rooms(home.village?home.village.level:0,
+       home.village?home.village.features:[])+" rooms"+
+     (home.village&&home.village.plot?" · "+escHtml(home.village.plot.kind)+
+       " plot ("+escHtml(home.village.plot.border)+" border)":""):"")+
+   (L.businessId&&G.byId[L.businessId]?"<br>🏪 Family business: "+
+     escHtml(BUILDS[G.byId[L.businessId].type].name):"")+
+   (heirOf(e)?"<br>📜 Heir: "+escHtml(heirOf(e).life.name.split(" ")[0]):"");
 }
 let villageRenderQueued=false;
 function villageSheetOpen(){
@@ -4753,6 +5439,26 @@ function renderVillageSheet(){
    "<br>🚶 Journeys now: "+peopleOf(myOwner).filter(e=>e.life.journey).length+
    " · gatherings held "+(G.life.stats.gatherings||0)+
    " · journeys done "+(G.life.stats.journeys||0)+"</div>"+
+  '<div class="vBox"><b>👨‍👩‍👧 Families & dynasties</b><br>'+
+   (Object.values(G.life.families||{}).filter(f=>f.owner===myOwner)
+     .sort((a,b)=>b.reputation-a.reputation).slice(0,4)
+     .map(f=>escHtml(f.name)+" ⭐"+f.reputation+" · "+f.members+
+       " members · gen "+f.generations+" · 🪙"+f.wealth+
+       (f.businesses?" · 🏪"+f.businesses:"")).join("<br>")||
+     "Families forming…")+
+   "<br>💍 Weddings "+(G.life.stats.weddings||0)+
+   " · 👶 Births "+(G.life.stats.births||0)+
+   " · 🎉 Parties "+(G.life.stats.parties||0)+
+   " · 🎂 Birthdays "+(G.life.stats.birthdays||0)+
+   " · 👨‍👩‍👧 Reunions "+(G.life.stats.reunions||0)+"</div>"+
+  '<div class="vBox"><b>🏡 Organised layout & roads</b><br>'+
+   (()=>{const rc=roadConnectedCount(myOwner);
+     return "🛣️ Roads connect "+rc.connected+"/"+rc.total+
+       " buildings, mainly to the Town Center"+
+       "<br>Church/market/hospital/school connected first"+
+       "<br>Every plot: fence/hedge/stone border + front gate"+
+       "<br>Houses: garden, farmhouse yard or orchard · farms: farmhouse"})()+
+   "</div>"+
   '<div class="vBox"><b>📖 Village diary</b><br>'+logTxt+"</div>";
  /* cache control buttons: rebuild only when labels/state actually change */
  const sig=[G.life.mode,G.life.village,G.life.alerts,v.taxRate,v.dispute?1:0,
@@ -4791,6 +5497,9 @@ function renderVillageSheet(){
    mk("🏠 Zone: Homes",()=>sendCmd({a:"zone",kind:"homes",x:cam.x,y:cam.y}));
    mk("🧹 Clear zones",()=>sendCmd({a:"zone",kind:"clear"}));
    mk("🛣️ Road here",()=>sendCmd({a:"autoRoad",x:cam.x,y:cam.y}));
+   mk("🎉 Village party",()=>sendCmd({a:"villageAction",kind:"party"}));
+   mk("👨‍👩‍👧 Family reunion",()=>sendCmd({a:"villageAction",kind:"reunion"}));
+   mk("🛣️ Connect roads to Town Center",()=>sendCmd({a:"villageAction",kind:"connect"}));
  }
  $("villageSheet").dataset.renderMs=String(Math.round(performance.now()-t0));
 }
@@ -4829,6 +5538,13 @@ function ensureLife2(){
  if(!isFinite(L.marketT))L.marketT=2;
  if(!isFinite(L.journeyScanT))L.journeyScanT=3;
  if(!L.marketCounts)L.marketCounts={vendors:0,shoppers:0,children:0,musicians:0};
+ if(!L.families||typeof L.families!=="object")L.families={};
+ if(!L.eventCards||typeof L.eventCards!=="object")L.eventCards={};
+ if(!isFinite(L.reunionT))L.reunionT=260;
+ if(!isFinite(L.dynastyT))L.dynastyT=2;
+ for(const k of["parties","birthdays","reunions","anniversaries",
+   "proposals","graduations"])
+   if(!isFinite(L.stats[k]))L.stats[k]=0;
  return L;
 }
 function ensurePerson2(e){
@@ -4844,6 +5560,12 @@ function ensurePerson2(e){
  if(L.inheritedJob===undefined)L.inheritedJob="";
  if(L.quarantine===undefined)L.quarantine=false;
  if(L.followFamily===undefined)L.followFamily=false;
+ for(const k of["courtId","courtT","love","griefT","weddingAt",
+   "annivCount","businessId","supportT","careT"])
+   if(!isFinite(L[k]))L[k]=0;
+ if(!isFinite(L.gen))L.gen=1;
+ if(L.birthdaySeen===undefined)L.birthdaySeen=Math.floor(L.age||0);
+ if(!L.milestones||typeof L.milestones!=="object")L.milestones={};
  return L;
 }
 function autoVillageOn(owner){
@@ -4853,20 +5575,7 @@ function autoVillageOn(owner){
    return!!G.life.autoBuild;
  return lifeFull()||!!G.alone;
 }
-function districtFor(type){
- return{house:"Homes",shed:"Homes",garden:"Homes",well:"Homes",lamp:"Homes",
-  sign:"Homes",farm:"Farms",mill:"Farms",granary:"Farms",bakery:"Farms",
-  market:"Market",stall:"Market",dock:"Harbour",blacksmith:"Craft",
-  workshop:"Craft",lumber:"Craft",mining:"Craft",monastery:"Faith",
-  school:"Faith",healer:"Faith",barracks:"Defence",archery:"Defence",
-  stable:"Defence",outpost:"Defence",wall:"Defence",gate:"Defence",
-  keep:"Defence",footbridge:"Roads",tc:"Centre",
-  guildhall:"Market",observatory:"Faith",factory:"Craft",
-  station:"Harbour",hospital:"Faith",apartment:"Homes",
-  airfield:"Harbour",lab:"Craft",powerplant:"Craft",
-  university:"Faith",datacenter:"Craft",spaceport:"Harbour",
-  relay:"Centre"}[type]||"Village";
-}
+function districtFor(type){return B49.districtOf(type)}
 function familyMembers(owner,familyId){
  return peopleOf(owner).filter(e=>e.life.familyId===familyId);
 }
@@ -5146,8 +5855,13 @@ function autoPlacementOK(owner,type,x,y){
    if(e.kind==="node"&&e.type==="tree"&&d2(e.x,e.y,x,y)<34)return false;
    if(e.kind==="building"&&e.owner!==owner&&e.owner>=0&&e.owner<2&&
       d2(e.x,e.y,x,y)<330)return false;
-   if(e.kind==="building"&&Math.abs(e.x-x)<(e.w+d.w)/2+30&&
-      Math.abs(e.y-y)<(e.h+d.h)/2+30)return false;
+   if(e.kind==="building"){
+     const ep=B49.plotFor(e.type,e.w,e.h,e.id);
+     const np=B49.plotFor(type,d.w,d.h,0);
+     const fx=ep.exempt||np.exempt?(e.w+d.w)/2+26:(ep.pw+np.pw)/2*0.94;
+     const fy=ep.exempt||np.exempt?(e.h+d.h)/2+26:(ep.ph+np.ph)/2*0.94;
+     if(Math.abs(e.x-x)<fx&&Math.abs(e.y-y)<fy)return false;
+   }
  }
  for(const site of G.sites||[])if(d2(site.x,site.y,x,y)<190)return false;
  return true;
@@ -5157,31 +5871,45 @@ function findAutoSpot(owner,type,anchor,opts){
  const tc=nearestBuilding(owner,["tc"],anchor?anchor.x:WORLD/2,anchor?anchor.y:WORLD/2);
  const base=anchor||tc||{x:430,y:430};
  const district=districtFor(type);
+ const anchors=tc?B49.anchorPoints(tc,district,WORLD):[base];
  const same=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&!b.dead&&
    districtFor(b.type)===district);
+ /* garden/shed for a specific family home: stay by that house */
+ const nearBase=!!(anchor&&anchor.kind==="building"&&
+   ["garden","shed","well"].includes(type));
  let best=null,bs=1e18;
- const tries=quality&&quality.tier>=3?42:84;
+ const tries=quality&&quality.tier>=3?48:96;
  for(let i=0;i<tries;i++){
-   const ring=opts.ring||(type==="house"?210:type==="farm"?300:240);
+   const ring=opts.ring||(type==="house"?230:type==="farm"?320:260);
    const a=lifeRand()*Math.PI*2;
    const r=(opts.minR||95)+lifeRand()*ring;
    let cx=base.x,cy=base.y;
-   if(same.length&&lifeRand()<0.55){
-     const s=same[Math.floor(lifeRand()*same.length)%same.length];
-     cx=s.x;cy=s.y;
-   }else if(tc&&lifeRand()<0.35){cx=tc.x;cy=tc.y}
-   const x=clamp(cx+Math.cos(a)*r,80,WORLD-80);
-   const y=clamp(cy+Math.sin(a)*r,80,WORLD-80);
+   const roll=lifeRand();
+   if(nearBase){cx=base.x;cy=base.y}
+   else if(roll<0.48){const an=anchors[Math.floor(lifeRand()*anchors.length)%anchors.length];
+     cx=an.x;cy=an.y}
+   else if(same.length&&roll<0.74){
+     const sm=same[Math.floor(lifeRand()*same.length)%same.length];
+     cx=sm.x;cy=sm.y;
+   }else if(tc&&roll<0.90){cx=tc.x;cy=tc.y}
+   /* organised streets: snap to the half-tile grid */
+   const x=clamp(Math.round((cx+Math.cos(a)*r)/20)*20,80,WORLD-80);
+   const y=clamp(Math.round((cy+Math.sin(a)*r)/20)*20,80,WORLD-80);
    if(type==="dock"){
      if(!placementValid("dock",x,y,owner)||!zoneAllows("dock",x,y))continue;
    }else if(!autoPlacementOK(owner,type,x,y))continue;
-   let score=d2(x,y,base.x,base.y)*0.55;
-   score+=Math.min(roadNear(x,y,260),260)*0.85;      /* near roads */
-   if(tc)score+=d2(x,y,tc.x,tc.y)*0.16;              /* not too far out */
-   if(same.length)score+=Math.min(...same.map(b=>d2(x,y,b.x,b.y)))*0.22;
+   const anchorDist=Math.min(...anchors.map(an=>d2(x,y,an.x,an.y)));
+   let score=B49.layoutScore({
+     anchorDist,tcDist:tc?d2(x,y,tc.x,tc.y):0,
+     baseDist:d2(x,y,base.x,base.y),nearBase,
+     roadDist:roadNear(x,y,340),
+     gridDist:tc?B49.gridDist(tc,x,y,WORLD):0,
+     sameDistrict:same.some(b=>d2(x,y,b.x,b.y)<300)});
    if(opts.nearJob)score+=d2(x,y,opts.nearJob.x,opts.nearJob.y)*0.3;
    if(zoneAt(x,y)==="allow")score-=160;
-   if(score<bs){bs=score;best={x:Math.round(x),y:Math.round(y)}}
+   if(zoneAt(x,y)==="homes"&&district==="Homes")score-=120;
+   if(zoneAt(x,y)==="farm"&&district==="Farms")score-=120;
+   if(score<bs){bs=score;best={x,y}}
  }
  return best;
 }
@@ -5312,10 +6040,21 @@ function roadTilesBetween(x1,y1,x2,y2){
  }
  return tiles;
 }
+function roadTileBlocked(idx){
+ const gx=idx%GRID,gy=Math.floor(idx/GRID);
+ const cx=gx*TILE+20,cy=gy*TILE+20;
+ for(const e of G.ents){
+   if(e.kind!=="building"||e.dead)continue;
+   if(["wall","gate","stonewall","footbridge","lamp","sign"].includes(e.type))continue;
+   if(Math.abs(e.x-cx)<e.w/2+12&&Math.abs(e.y-cy)<e.h/2+12)return true;
+ }
+ return false;
+}
 function applyRoadTiles(tiles,bridgeTiles){
  let added=0;
  for(const idx of tiles||[]){
    if(idx<0||idx>=GRID*GRID)continue;
+   if(roadTileBlocked(idx))continue; /* roads respect plots */
    if(G.terrain[idx]===3&&!(bridgeTiles&&bridgeTiles.includes(idx))&&
       !G.bridges[idx])continue;
    if(!G.roads[idx]){G.roads[idx]=1;added++;
@@ -5341,7 +6080,7 @@ function applyRoadTiles(tiles,bridgeTiles){
 }
 function planRoad(owner,from,to,label,familyId){
  const tiles=roadTilesBetween(from.x,from.y,to.x,to.y);
- const fresh=tiles.filter(idx=>!G.roads[idx]);
+ const fresh=tiles.filter(idx=>!G.roads[idx]&&!roadTileBlocked(idx));
  if(fresh.length<2)return null;
  const wet=fresh.filter(idx=>G.terrain[idx]===3&&!G.bridges[idx]);
  const cost={wood:Math.max(8,Math.round(fresh.length*1.6)),
@@ -5362,6 +6101,45 @@ function nearestRoadPoint(x,y){
    if(dd<bd){bd=dd;best={x:px,y:py,d:bd}}
  }
  return best;
+}
+/* Roads connecting everywhere, mainly to the Town Center:
+   church/market/hospital/school first, then homes/farms/work.
+   Each building's front gate links to the nearest road, or
+   straight to the Town Center square if no road is near. */
+function connectRoads(owner){
+ ensureLife2();
+ const tc=nearestBuilding(owner,["tc"],WORLD/2,WORLD/2);
+ if(!tc||!canPayAuto(owner,{wood:16},false))return null;
+ const candidates=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&
+   !b.dead&&b.built>=1&&
+   !["wall","stonewall","gate","lamp","sign","footbridge"].includes(b.type))
+   .map(b=>({b,d:roadNear(b.x,b.y,340),pri:B49.roadPriority(b.type)}))
+   .filter(x=>x.d>118)
+   .sort((a,b)=>a.pri-b.pri||b.d-a.d);
+ for(const cand of candidates.slice(0,4)){
+   const b=cand.b;
+   const gate={x:b.x,y:b.y+b.h/2+30};
+   const rp=nearestRoadPoint(gate.x,gate.y);
+   let target=null;
+   if(b.type==="tc"){
+     if(rp&&rp.d<900)target=rp;
+   }else if(rp&&rp.d<520&&rp.d<d2(gate.x,gate.y,tc.x,tc.y)+80)target=rp;
+   else target={x:tc.x,y:tc.y+tc.h/2+34};
+   if(!target)continue;
+   if(d2(gate.x,gate.y,target.x,target.y)<70)continue;
+   const proj=planRoad(owner,gate,target,
+     B49.roadLabel(b.type,BUILDS[b.type].name),
+     b.village?b.village.familyId||0:0);
+   if(proj)return proj;
+ }
+ return null;
+}
+function roadConnectedCount(owner){
+ const list=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&
+   !b.dead&&b.built>=1&&
+   !["wall","stonewall","gate","lamp","sign","footbridge"].includes(b.type));
+ const connected=list.filter(b=>roadNear(b.x,b.y,200)<=150).length;
+ return{connected,total:list.length};
 }
 /* ---------- project work (called from simulate) ---------- */
 function projectById(id){
@@ -5637,9 +6415,12 @@ function autoPlanner(owner){
  if(foodStock<people.length*16||countBuildings(owner,"farm")<Math.ceil(people.length/7)){
    if(countBuildings(owner,"farm")<Math.min(8,2+Math.ceil(people.length/4))&&tryBuild("farm",tc,{crew:2,priority:9}))return;
    if(countBuildings(owner,"garden")<Math.min(4,1+houses.length)){
-     const home=houses[0]||tc;
-     if(tryBuild("garden",home,{crew:1,priority:8,
-       familyId:home.village?home.village.familyId:0}))return;
+     const home=houses.find(h=>!G.ents.some(b=>b.kind==="building"&&
+       b.owner===owner&&b.type==="garden"&&d2(b.x,b.y,h.x,h.y)<260))||
+       houses[0]||tc;
+     if(tryBuild("garden",home,{crew:1,priority:8,ring:170,minR:80,
+       familyId:home.village?home.village.familyId:0,
+       label:"Family garden"}))return;
    }
  }
  if(countBuildings(owner,"granary")<1&&countBuildings(owner,"farm")>=1&&foodStock>80&&
@@ -5707,23 +6488,19 @@ function autoPlanner(owner){
    }
    if(countBuildings(owner,"barracks")<1&&tryBuild("barracks",tc,{crew:2,priority:7}))return;
  }
- /* 8. roads: connect the farthest unconnected building */
- const unconnected=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&
-   !b.dead&&b.built>=1&&!["wall","gate","lamp","sign","footbridge"].includes(b.type))
-   .map(b=>({b,d:roadNear(b.x,b.y,300)}))
-   .filter(x=>x.d>120).sort((a,b)=>b.d-a.d)[0];
- if(unconnected&&P.res.wood>130){
-   const rp=nearestRoadPoint(unconnected.b.x,unconnected.b.y);
-   if(rp&&planRoad(owner,{x:unconnected.b.x,y:unconnected.b.y+unconnected.b.h/2+24},
-      rp,"🛣️ Road to "+BUILDS[unconnected.b.type].name))return;
- }
+ /* 8. roads everywhere, mainly to the Town Center: church,
+    market, hospital and school connected first */
+ if(P.res.wood>95&&connectRoads(owner))return;
  /* 9. home improvements: extension, shed, garden, fence, decor */
  const homeToImprove=houses.filter(b=>b.built>=1&&b.village&&
    ((b.village.level||0)<2||b.village.features.length<3))
    .sort((a,b)=>((a.village.level||0)+(a.village.features.length))-
      ((b.village.level||0)+(b.village.features.length)))[0];
  if(basicsDone&&homeToImprove&&lifeRand()<0.72){
-   const feats=["extension","fence","garden beds","flowers","woodpile","porch"];
+   const plotKind=homeToImprove.village.plot?
+     homeToImprove.village.plot.kind:"garden";
+   const feats=[plotKind,"rooms","extension","fence","garden beds",
+     "flowers","woodpile","porch"];
    const feature=feats.find(f=>!homeToImprove.village.features.includes(f));
    const proj=startAutoProject(owner,{
      kind:feature==="extension"?"upgrade":"feature",icon:"🏠",
@@ -5752,8 +6529,13 @@ function autoPlanner(owner){
      return;
    }
  }
- if(basicsDone&&houses.length&&countBuildings(owner,"shed")<houses.length&&
-    tryBuild("shed",houses[0],{crew:1,priority:4,ring:150,minR:70}))return;
+ if(basicsDone&&houses.length&&countBuildings(owner,"shed")<houses.length){
+   const shedHome=houses.find(h=>!G.ents.some(b=>b.kind==="building"&&
+     b.owner===owner&&b.type==="shed"&&d2(b.x,b.y,h.x,h.y)<240))||houses[0];
+   if(tryBuild("shed",shedHome,{crew:1,priority:4,ring:160,minR:75,
+     familyId:shedHome.village?shedHome.village.familyId:0,
+     label:"Family shed"}))return;
+ }
  if(basicsDone&&countBuildings(owner,"well")<Math.max(1,Math.floor(houses.length/3))&&
     tryBuild("well",tc,{crew:1,priority:5}))return;
  if(basicsDone&&P.res.wood>120&&countBuildings(owner,"lamp")<2+houses.length&&tryBuild("lamp",tc,
@@ -5862,13 +6644,41 @@ function houseResidents(b){
 }
 function familyTreeText(e){
  if(!e||!e.life)return"";
+ ensurePerson2(e);
  const name=id=>{const o=G.byId[id];return o&&o.life?o.life.name.split(" ")[0]:"?"};
- const parents=(e.life.parents||[]).filter(id=>G.byId[id]).map(name);
- const kids=(e.life.children||[]).filter(id=>G.byId[id]).map(name);
- const partner=e.life.partnerId>0?name(e.life.partnerId):"";
- return(parents.length?"Parents "+parents.join(" & "):"")+
-   (partner?(parents.length?" · ":"")+"Partner "+partner:"")+
-   (kids.length?((parents.length||partner)?" · ":"")+"Children "+kids.join(", "):"");
+ const parents=(e.life.parents||[]).filter(id=>G.byId[id]);
+ const grandparents=[];
+ for(const pid of parents){
+   const par=G.byId[pid];
+   if(par&&par.life)for(const gid of par.life.parents||[])
+     if(G.byId[gid]&&!grandparents.includes(gid))grandparents.push(gid);
+ }
+ const siblings=peopleOf(e.owner).filter(x=>x.id!==e.id&&
+   (x.life.parents||[]).some(id=>id>0&&(e.life.parents||[]).includes(id)));
+ const kids=(e.life.children||[]).filter(id=>G.byId[id]);
+ const dyn=dynastyOf(e);
+ const parts=[];
+ if(grandparents.length)parts.push("Grandparents "+grandparents.map(name).join(" & "));
+ if(parents.length)parts.push("Parents "+parents.map(name).join(" & "));
+ if(siblings.length)parts.push("Siblings "+siblings.map(x=>x.life.name.split(" ")[0]).join(", "));
+ if(e.life.partnerId>0)parts.push("Partner "+name(e.life.partnerId));
+ if(kids.length)parts.push("Children "+kids.map(name).join(", "));
+ parts.push("Generation "+(e.life.gen||1)+" · "+surnameOf(e)+" family"+
+   (dyn?" · dynasty ⭐"+dyn.reputation+" · "+dyn.members+" members":""));
+ return parts.join(" · ");
+}
+function heirOf(e){
+ if(!e||!e.life)return null;
+ const cands=[];
+ if(e.life.partnerId&&G.byId[e.life.partnerId]&&!G.byId[e.life.partnerId].dead)
+   cands.push({e:G.byId[e.life.partnerId],rel:"partner"});
+ for(const id of e.life.children||[]){const c=G.byId[id];
+   if(c&&!c.dead&&c.life)cands.push({e:c,rel:"child"})}
+ cands.sort((a,b)=>B49.heirScore({rel:b.rel,stage:b.e.life.stage,
+   age:b.e.life.age,wealth:b.e.life.wealth,sameHome:b.e.life.homeId===e.life.homeId})-
+   B49.heirScore({rel:a.rel,stage:a.e.life.stage,age:a.e.life.age,
+   wealth:a.e.life.wealth,sameHome:a.e.life.homeId===e.life.homeId}));
+ return cands.length?cands[0].e:null;
 }
 function autoProjectSummary(owner){
  ensureLife2();
@@ -5939,6 +6749,64 @@ function execLifeCmd(owner,cmd){
        if(owner===myOwner)toast(e.life.followFamily?
          "👨‍👩‍👧 Family will follow "+e.life.name.split(" ")[0]:
          "👨‍👩‍👧 Family follow off");
+     }else if(cmd.kind==="propose"){
+       if(e.life.partnerId){
+         startGathering("anniversary",owner,[e.id,e.life.partnerId],
+           "Anniversary of "+e.life.name.split(" ")[0]+" & "+
+           (G.byId[e.life.partnerId]?G.byId[e.life.partnerId].life.name.split(" ")[0]:""));
+         if(owner===myOwner)toast("💍 Anniversary party for "+
+           e.life.name.split(" ")[0]+" — tap 📍 Watch on the event card");
+       }else if(e.life.stage!=="adult"){
+         if(owner===myOwner)toast("💍 "+e.life.name.split(" ")[0]+
+           " is too young to marry");
+       }else if(e.life.courtId){
+         if(owner===myOwner)toast("💕 "+e.life.name.split(" ")[0]+
+           " is already courting — wedding soon");
+       }else{
+         const m=bestMatchFor(e);
+         if(m&&startCourtship(e,m.e,true)){
+           if(owner===myOwner)toast("💍 Proposal: "+e.life.name.split(" ")[0]+
+             " & "+m.e.life.name.split(" ")[0]+" — wedding at the church soon");
+         }else if(owner===myOwner)toast("💍 No single adult match for "+
+           e.life.name.split(" ")[0]+" yet — grow the village");
+       }
+     }else if(cmd.kind==="celebrate"){
+       const fam=familyMembers(owner,e.life.familyId);
+       const started=startGathering("party",owner,
+         [e.id].concat(fam.filter(x=>x.id!==e.id).slice(0,3).map(x=>x.id)),
+         e.life.name.split(" ")[0]+"'s family party");
+       if(owner===myOwner)toast(started?
+         "🎉 Party for "+e.life.name.split(" ")[0]+
+         " — guests gathering, tap 📍 Watch":
+         "🎉 Party queued — one celebration at a time");
+     }else if(cmd.kind==="reunion"){
+       const fam=familyMembers(owner,e.life.familyId);
+       const started=startGathering("reunion",owner,
+         fam.slice(0,4).map(x=>x.id),
+         surnameOf(e)+" family reunion");
+       if(owner===myOwner)toast(started?
+         "👨‍👩‍👧 "+surnameOf(e)+" reunion — "+fam.length+
+         " family members, tap 📍 Watch":
+         "👨‍👩‍👧 Reunion queued — one celebration at a time");
+     }else if(cmd.kind==="visit"){
+       const kin=peopleOf(owner).filter(x=>x.id!==e.id&&
+         (x.id===e.life.partnerId||(e.life.parents||[]).includes(x.id)||
+          (e.life.children||[]).includes(x.id)||
+          x.life.familyId===e.life.familyId))
+         .sort((a,b)=>d2(a.x,a.y,e.x,e.y)-d2(b.x,b.y,e.x,e.y))[0];
+       if(kin){
+         const home=homeOf(kin);
+         moveLife(e,home?home.x+24:kin.x+30,home?home.y+home.h/2+28:kin.y+24,
+           "visit");
+         ensurePerson2(kin);
+         e.life.rel[kin.id]=clamp((e.life.rel[kin.id]||0)+12,-100,100);
+         kin.life.rel[e.id]=clamp((kin.life.rel[e.id]||0)+12,-100,100);
+         e.life.happy=clamp(e.life.happy+8,0,100);
+         kin.life.happy=clamp(kin.life.happy+8,0,100);
+         floatSign(kin.x,kin.y-52,"💬","#ffe9a8");
+         if(owner===myOwner)toast("🤝 "+e.life.name.split(" ")[0]+
+           " visits "+kin.life.name.split(" ")[0]);
+       }else if(owner===myOwner)toast("🤝 No family nearby to visit");
      }
    }
    return true;
@@ -6017,6 +6885,32 @@ function execLifeCmd(owner,cmd){
        if(dip.relation>35)dip.alliance=true;
        if(owner===myOwner)lifeNotify("🤝 Envoy sent: relation "+Math.round(dip.relation),"🤝");
      }else if(owner===myOwner)toast("Diplomacy envoy needs 50 gold");
+   }else if(cmd.kind==="party"){
+     const started=startGathering("party",owner,[],
+       "Village party at the square");
+     if(owner===myOwner)toast(started?
+       "🎉 Village party — tap 📍 Watch on the event card":
+       "🎉 Party queued — one celebration at a time");
+   }else if(cmd.kind==="reunion"){
+     const people=peopleOf(owner),byFam={};
+     for(const e of people)(byFam[e.life.familyId]=byFam[e.life.familyId]||[]).push(e);
+     const fams=Object.values(byFam).sort((a,b)=>b.length-a.length);
+     if(fams.length&&fams[0].length>=2){
+       const mem=fams[0];
+       const started=startGathering("reunion",owner,
+         mem.slice(0,4).map(x=>x.id),surnameOf(mem[0])+" family reunion");
+       if(owner===myOwner)toast(started?
+         "👨‍👩‍👧 "+surnameOf(mem[0])+" reunion — tap 📍 Watch":
+         "👨‍👩‍👧 Reunion queued — one celebration at a time");
+     }else if(owner===myOwner)toast("👨‍👩‍👧 Families are still small — grow the village");
+   }else if(cmd.kind==="connect"){
+     const proj=connectRoads(owner);
+     const rc=roadConnectedCount(owner);
+     if(owner===myOwner)toast(proj?
+       "🛣️ Road crew out — "+rc.connected+"/"+rc.total+
+         " buildings connected, mainly to the Town Center":
+       "🛣️ "+rc.connected+"/"+rc.total+
+         " buildings connected (needs crew/materials for more)");
    }else if(["procession","marketday","tavern"].includes(cmd.kind)){
      const kind=cmd.kind==="marketday"?"market":cmd.kind;
      const started=startGathering(kind,owner,[],
@@ -6376,12 +7270,30 @@ function placementValid(type,x,y,owner){
    const wp=dockWaterPoint({x:x,y:y,waterDir:waterDirAt(x,y)},125);
    if(!isWaterAt(wp.x,wp.y))return false;
  }
+ const plot=B49.plotFor(type,d.w,d.h,0);
+ /* organised layout: a plot never sits on a road (street furniture,
+    walls/gates/docks and the age landmark are exempt so age-up can
+    never be blocked by a road the village laid) */
+ if(!plot.exempt&&type!=="landmark"&&G.roads){
+   for(let gy=Math.floor((y-plot.ph/2+8)/TILE);gy<=Math.floor((y+plot.ph/2-8)/TILE);gy++)
+    for(let gx=Math.floor((x-plot.pw/2+8)/TILE);gx<=Math.floor((x+plot.pw/2-8)/TILE);gx++){
+     if(gx<0||gy<0||gx>=GRID||gy>=GRID)continue;
+     if(G.roads[gy*GRID+gx])return false;
+    }
+ }
  for(const e of G.ents){
-   if(e.kind==="building"&&Math.abs(e.x-x)<(e.w+d.w)/2+6&&Math.abs(e.y-y)<(e.h+d.h)/2+6){
-     const own=owner===undefined?myOwner:owner;
-     if(type==="gate"&&e.owner===own&&(e.type==="wall"||e.type==="stonewall"))continue;
-     return false}
-   /* resource nodes under the footprint are cleared on placement */
+   if(e.kind!=="building"||e.dead)continue;
+   const own=owner===undefined?myOwner:owner;
+   if(type==="gate"&&e.owner===own&&(e.type==="wall"||e.type==="stonewall"))continue;
+   const ep=B49.plotFor(e.type,e.w,e.h,e.id);
+   if(plot.exempt||ep.exempt){
+     if(Math.abs(e.x-x)<(e.w+d.w)/2+6&&Math.abs(e.y-y)<(e.h+d.h)/2+6)
+       return false;
+   }else if(Math.abs(e.x-x)<(ep.pw+plot.pw)/2*0.86&&
+            Math.abs(e.y-y)<(ep.ph+plot.ph)/2*0.86){
+     return false; /* plots keep their borders: no overlap */
+   }
+   /* resource nodes under the plot are cleared on placement */
  }
  return true;
 }
@@ -7251,8 +8163,8 @@ function simulate(dt){
  }
  if(removed)G.ents=G.ents.filter(e=>!e._gone);
  // fog + AI
- G.fogT-=dt;if(G.fogT<=0){G.fogT=0.45;updateFog()}
- if(role!=="guest"&&G.players[1]&&soloAI){G.aiT-=dt;if(G.aiT<=0){G.aiT=(AI_DIFF[G.difficulty]||AI_DIFF.standard).tick;aiTick()}}
+ G.fogT-=dt;if(G.fogT<=0){G.fogT=0.45*speedTickScale(gameSpeed);updateFog()}
+ if(role!=="guest"&&G.players[1]&&soloAI){G.aiT-=dt;if(G.aiT<=0){G.aiT=(AI_DIFF[G.difficulty]||AI_DIFF.standard).tick*speedTickScale(gameSpeed);aiTick()}}
 }
 let soloAI=true;
 function sendToDrop(u){
@@ -7400,6 +8312,23 @@ function onBuildingComplete(b){
  if(b.type==="wonder"&&b.owner!==myOwner)toast("🌟 Enemy Wonder complete — destroy it within 5:00!");
  if(b.owner===myOwner)sfx("built");
  ensureBuildingVillage(b);
+ b.village.district=districtFor(b.type);
+ if(!b.village.plot)b.village.plot=B49.plotFor(b.type,b.w,b.h,b.id);
+ /* family business: the owning family runs workshop/bakery/etc */
+ if(["workshop","bakery","stall","market","mill","blacksmith","farm",
+   "garden","granary"].includes(b.type)&&!b.village.ownerPersonId){
+   const head=peopleOf(b.owner).filter(e=>e.life.stage==="adult")
+     .sort((a2,b2)=>d2(a2.x,a2.y,b.x,b.y)-d2(b2.x,b2.y,b.x,b.y))[0];
+   if(head){b.village.ownerPersonId=head.id;
+     b.village.familyId=head.life.familyId;
+     ensurePerson2(head);head.life.businessId=b.id}
+ }
+ if(b.type==="house"&&!b.village.familyId){
+   const head=peopleOf(b.owner).filter(e=>e.life.stage==="adult"&&
+     !homeOf(e))[0]||peopleOf(b.owner).find(e=>e.life.stage==="adult");
+   if(head){b.village.familyId=head.life.familyId;
+     b.village.ownerPersonId=head.id}
+ }
  if(b.village.auto&&!b.village.auto.done){
    b.village.auto.done=true;ensureLife2();G.life.stats.autoBuilt++;
    if(b.type==="house"&&b.village.familyId){
@@ -7408,13 +8337,13 @@ function onBuildingComplete(b){
    }
    if(b.owner===myOwner)lifeNotify("🏡 Finished: "+b.village.auto.label+
      " ("+(b.village.district||districtFor(b.type))+")","🏡");
-   /* connect it to the road network */
-   if(autoVillageOn(b.owner)&&roadNear(b.x,b.y,300)>130){
-     const rp=nearestRoadPoint(b.x,b.y);
-     if(rp)planRoad(b.owner,{x:b.x,y:b.y+b.h/2+24},rp,
-       "🛣️ Road to "+BUILDS[b.type].name,b.village.familyId||0);
-   }
  }
+ /* every finished building joins the road network, mainly
+    toward the Town Center (church/market/hospital/school first) */
+ if(autoVillageOn(b.owner)&&
+    !["wall","stonewall","gate","lamp","sign","footbridge"].includes(b.type)&&
+    roadNear(b.x,b.y,300)>125)
+   connectRoads(b.owner);
  assignHomes(b.owner);
  rebuildBlocks();
 }
@@ -8491,6 +9420,13 @@ function ctrlVector(){
 }
 function ctrlSprinting(){return ctrl.sprintBtn||!!keys["shift"]}
 function pumpDirect(){
+ if(gameSpeed===0){ /* paused: no direct orders queue up stale */
+  if(ctrl.wasMoving&&ctrl.sentId){
+   sendCmd({a:"direct",id:ctrl.sentId,stop:true});
+   ctrl.wasMoving=false;ctrl.lastKey="";
+  }
+  return;
+ }
  const u=G&&$("game").style.display==="block"?controlledUnit():null;
  const v=u?ctrlVector():null;
  if(!u||!v){
@@ -8509,6 +9445,7 @@ function pumpDirect(){
           face:Math.atan2(f.y,f.x)});
 }
 function ctrlAttack(){
+ if(gameSpeed===0){toast("⏸ Paused — resume to attack");return}
  const u=controlledUnit();if(!u)return;
  const now=performance.now();
  if(now-ctrl.lastAtk<170)return;
@@ -12964,6 +13901,167 @@ function curvedDoorPath(main,e,w,d){
      opacity:0.42,depthWrite:false}),0,0,0,{cast:false,recv:false});
  mesh.material.userData.cloned=true;mesh.renderOrder=1;
 }
+
+/* Organised plot border (Build 49): every building sits in its own
+   bordered plot — fence, hedge or stone curb with a front gate,
+   garden/farmhouse/orchard/churchyard/plaza dressing in the same
+   Manor palette. Merged low-poly parts only; lighting untouched. */
+function plotBorder(g,e,w,d){
+ const plot=B49.plotFor(e.type,w,d,e.id);
+ if(plot.exempt)return;
+ const pw=plot.pw,ph=plot.ph,x0=-pw/2,x1=pw/2,z0=-ph/2,z1=ph/2;
+ const feats=(e.village&&e.village.features)||[];
+ const kind=feats.includes("farmhouse")?"farmhouse":
+   feats.includes("orchard")?"orchard":
+   feats.includes("garden")&&e.type==="house"?"garden":plot.kind;
+ /* plot ground tint */
+ const groundCol=kind==="plaza"||kind==="town square"?"#a89a80":
+   kind==="churchyard"||kind==="herb garden"||kind==="schoolyard"?"#6b844e":
+   kind==="farmyard"||kind==="farmhouse"?"#8a7a52":
+   kind==="work yard"||kind==="bailey"?"#9a8a6a":"#7d8a56";
+ const ground=M(g,geo("bpath",()=>{const gg=new THREE.PlaneGeometry(1,1);
+   gg.rotateX(-Math.PI/2);return gg}),
+   new THREE.MeshLambertMaterial({color:new THREE.Color(groundCol),
+     transparent:true,opacity:0.34,depthWrite:false}),
+   0,1.6,0,{cast:false,recv:false});
+ ground.scale.set(pw,ph,1);ground.renderOrder=1;
+ ground.material.userData.cloned=true;
+ /* worn path: front gate -> door */
+ const path=M(g,geo("bpath",()=>{const gg=new THREE.PlaneGeometry(1,1);
+   gg.rotateX(-Math.PI/2);return gg}),
+   new THREE.MeshLambertMaterial({color:0xa98a5c,transparent:true,
+     opacity:0.55,depthWrite:false}),
+   0,2.4,(d/2+z1)/2,{cast:false,recv:false});
+ path.scale.set(26,Math.max(14,z1-d/2+8),1);path.renderOrder=1;
+ path.material.userData.cloned=true;
+ /* border with a front gate gap */
+ const gap=15;
+ if(plot.border==="fence"){
+   const fence=[];
+   fenceRun(fence,x0,z0,x1,z0);
+   fenceRun(fence,x0,z1,-gap,z1);fenceRun(fence,gap,z1,x1,z1);
+   fenceRun(fence,x0,z0,x0,z1);fenceRun(fence,x1,z0,x1,z1);
+   mergedParts(g,fence,"#5d4630",false);
+ }else if(plot.border==="hedge"){
+   const hedge=[];
+   const seg=(ax,az,bx,bz)=>{
+     const len=Math.hypot(bx-ax,bz-az),n=Math.max(2,Math.round(len/16));
+     for(let i=0;i<=n;i++){
+       const t=i/n;
+       hedge.push(boxPart(15,13,13,ax+(bx-ax)*t,6.5,az+(bz-az)*t,
+         hash2(e.id,i+ax)*0.5));
+     }
+   };
+   seg(x0,z0,x1,z0);seg(x0,z1,-gap-6,z1);seg(gap+6,z1,x1,z1);
+   seg(x0,z0,x0,z1);seg(x1,z0,x1,z1);
+   mergedParts(g,hedge,"#47663c",false);
+   const flowers=[];
+   for(let i=0;i<10;i++)
+     flowers.push(conePart(3.4,7,x0+10+i*(pw-20)/9,4,z1-9));
+   mergedParts(g,flowers,"#c73a6b",false);
+ }else{ /* stone curb */
+   const curb=[];
+   const run=(ax,az,bx,bz)=>{
+     const len=Math.hypot(bx-ax,bz-az);
+     const m=new THREE.Matrix4().makeRotationY(-Math.atan2(bz-az,bx-ax));
+     m.setPosition((ax+bx)/2,3.4,(az+bz)/2);
+     curb.push([new THREE.BoxGeometry(len,6.8,5),m]);
+   };
+   run(x0,z0,x1,z0);run(x0,z1,-gap,z1);run(gap,z1,x1,z1);
+   run(x0,z0,x0,z1);run(x1,z0,x1,z1);
+   mergedParts(g,curb,"#8a857a",false);
+ }
+ /* corner + gate posts */
+ const posts=[];
+ for(const [px,pz] of[[x0,z0],[x1,z0],[x0,z1],[x1,z1],[-gap,z1],[gap,z1]])
+   posts.push(boxPart(4.4,17,4.4,px,8.5,pz,0));
+ mergedParts(g,posts,"#4a3826",false);
+ BX(g,2*gap-4,2.6,2.4,"#6b5136",gap*0.42,9,z1,{ry:0.55,cast:false}); /* gate ajar */
+ /* kind dressing inside the plot */
+ const bed=(bx,bz,blen)=>{
+   const soil=[boxPart(blen,2.6,8,bx,1.6,bz,0)];
+   mergedParts(g,soil,"#54402c",false);
+   const crops=[];
+   const n=Math.max(3,Math.round(blen/10));
+   for(let i=0;i<n;i++)
+     crops.push(conePart(3.2,9+hash2(e.id,i+bx)*5,
+       bx-blen/2+5+i*(blen-10)/Math.max(n-1,1),5.4,bz));
+   mergedParts(g,crops,"#6b844e",false);
+ };
+ const tree=(tx,tz,sc)=>{
+   const tr=new THREE.Group();tr.position.set(tx,0,tz);g.add(tr);
+   CYL(tr,2.2,3.2,22*sc,"#5d4630",0,11*sc,0,{seg:7,cast:false});
+   SPH(tr,13*sc,"#557447",0,29*sc,0,{sy:0.88,seg:11,cast:false});
+   SPH(tr,9*sc,"#638452",8*sc,24*sc,3,{seg:9,cast:false});
+   for(let j=0;j<5;j++)
+     SPH(tr,1.8,j%2?"#a83a32":"#c2a055",(hash2(e.id,j)-0.5)*18*sc,
+       (22+hash2(j,e.id)*11)*sc,(hash2(j*3,e.id)-0.5)*15*sc,
+       {seg:6,cast:false});
+ };
+ const barn=(bx,bz,ry)=>{
+   const b=new THREE.Group();b.position.set(bx,0,bz);b.rotation.y=ry;g.add(b);
+   BX(b,30,17,22,"#8a6f4e",0,8.5,0,{recv:true});
+   GABLE(b,34,11,26,"#a98a52",0,17,0,{roof:true,thatch:true});
+   BX(b,32,5,24,"#7e7a6e",0,2,0,{cast:false,recv:true});
+   door(b,0,11.6,12,14);
+   CONE(b,10,16,"#b3a05c",22,8,6,{seg:10,cast:false}); /* haystack */
+ };
+ const bench=(bx,bz)=>{
+   BX(g,17,3,8,"#7a5f3c",bx,5,bz,{cast:false});
+   BX(g,3,5,7,"#5d4630",bx-6,2.5,bz,{cast:false});
+   BX(g,3,5,7,"#5d4630",bx+6,2.5,bz,{cast:false});
+ };
+ const lampPost=(lx,lz)=>{
+   CYL(g,1.6,2,30,"#4a3826",lx,15,lz,{seg:6,cast:false});
+   const gl=sprite(g,0xffc46b,24,lx,33,lz,0.85);
+   g.userData.glows.push(gl);
+ };
+ if(kind==="garden"||kind==="herb garden"){
+   bed(x0+24,z1-16,34);bed(x1-24,z1-16,34);
+   if(kind==="herb garden")bed(x0+24,z0+15,34);
+   tree(x1-17,z0+17,0.85);
+ }else if(kind==="orchard"){
+   tree(x0+18,z1-18,0.95);tree(x1-18,z1-18,0.85);tree(x1-17,z0+17,0.9);
+   bed(x0+24,z0+15,32);
+ }else if(kind==="farmhouse"||kind==="farmyard"){
+   /* houses already have the burgage shed behind; farms/mills
+      get a proper farmhouse barn in the plot corner */
+   if(e.type!=="house")barn(x0+24,z0+20,0.12);
+   bed(x1-24,z1-16,34);
+   const paddock=[];
+   fenceRun(paddock,x1-44,z0+8,x1-8,z0+8);
+   fenceRun(paddock,x1-44,z0+8,x1-44,z0+38);
+   mergedParts(g,paddock,"#5d4630",false);
+   CONE(g,11,18,"#b3a05c",x1-24,9,z0+24,{seg:10,cast:false});
+ }else if(kind==="churchyard"){
+   const stones=[];
+   for(let i=0;i<6;i++)
+     stones.push(boxPart(7,13,3,x0+16+i*(pw-32)/5,6.5,z0+14,
+       (hash2(e.id,i)-0.5)*0.16));
+   mergedParts(g,stones,"#9a958a",false);
+   bed(x0+24,z1-16,32);tree(x1-18,z0+20,1);
+   bench(x1-24,z1-18);
+ }else if(kind==="schoolyard"||kind==="courtyard"){
+   bench(x0+24,z1-17);bench(x1-24,z1-17);
+   tree(x0+18,z0+18,0.9);bed(x1-24,z0+15,32);
+   if(kind==="courtyard"){lampPost(x0+13,z1-13);lampPost(x1-13,z1-13)}
+ }else if(kind==="plaza"||kind==="town square"){
+   lampPost(x0+14,z1-14);lampPost(x1-14,z1-14);
+   lampPost(x0+14,z0+14);lampPost(x1-14,z0+14);
+   bench(x0+30,z1-16);bench(x1-30,z1-16);
+   const flowers=[];
+   for(let i=0;i<8;i++)
+     flowers.push(conePart(3.6,8,x0+16+i*(pw-32)/7,4.4,z0+11));
+   mergedParts(g,flowers,"#e8d878",false);
+ }else if(kind==="work yard"||kind==="bailey"){
+   logPile(g,x0+22,z1-17,0.15);
+   barrels(g,x1-20,z1-16,2);
+   BX(g,13,13,13,"#8a6a48",x1-22,6.5,z0+18,{ry:0.35,cast:false});
+ }else{
+   bed(x0+24,z1-16,32);
+   tree(x1-17,z0+17,0.8);
+ }
+}
 const CIV_EMBLEM_TEX={};
 function civEmblemTex(civ){
  const key=civ?civ.id:"neutral";
@@ -13841,6 +14939,7 @@ function buildBuildingMesh(e){
    path.scale.set(Math.min(w*0.42,44),34,1);path.renderOrder=1;
    path.material.userData.cloned=true;
  }
+ plotBorder(g,e,w,d);
  if(type==="house")burgagePlot(main,e,w,d,g);
  if(type==="farm")g.userData.farm=farmRows(main,e,w,d);
  if(["house","tc","market","mill","lumber","blacksmith","stable","barracks"].includes(type))
@@ -15874,6 +16973,20 @@ function drawOverlay(t){
      octx.fillText("✨",p.x,p.y-4);
    }
  }
+ {const g=G.life&&G.life.gathering;
+  if(g&&g.owner===myOwner){
+   const p=projInto(g.x,g.y,groundZ(g.x,g.y)+118,_ovP);
+   if(!p.behind&&p.x>-60&&p.x<VIEW.w+60&&p.y>-40&&p.y<VIEW.h+40){
+     const label=g.icon+" "+g.label;
+     octx.font="800 12px system-ui";octx.textAlign="center";
+     const lw=Math.min(260,octx.measureText(label).width+18);
+     octx.fillStyle="rgba(10,34,30,.88)";
+     octx.beginPath();octx.roundRect(p.x-lw/2,p.y-13,lw,24,12);octx.fill();
+     octx.strokeStyle="#e8c15a";octx.lineWidth=1.4;octx.stroke();
+     octx.fillStyle="#ffe9a8";
+     octx.fillText(label,p.x,p.y+4,lw-10);
+   }
+  }}
  for(const e of G.effects){
    if(e.kind!=="float")continue;
    const p=projInto(e.x,e.y,groundZ(e.x,e.y)+64,_ovP);
@@ -16192,6 +17305,18 @@ function drawMapTo(c,S,large){
    c.beginPath();c.arc(ap.x,ap.y,pr,0,7);c.stroke();
    c.fillStyle="#ff4637";c.beginPath();c.arc(ap.x,ap.y,3.6*k,0,7);c.fill();
  }
+ /* visible life event: gold ring + icon (wedding/party/etc) */
+ {const ev=typeof currentLifeEvent==="function"?currentLifeEvent():null;
+  if(ev){
+   const ep=mp(ev.x,ev.y),pr=(8+((G.time*1.8)%1)*15)*k;
+   c.strokeStyle="rgba(255,201,60,"+(1-((G.time*1.8)%1)*0.7)+")";
+   c.lineWidth=3*k;
+   c.beginPath();c.arc(ep.x,ep.y,pr,0,7);c.stroke();
+   c.fillStyle="#ffc93c";c.beginPath();c.arc(ep.x,ep.y,4*k,0,7);c.fill();
+   c.font="900 "+Math.round((large?20:16)*k)+"px system-ui";
+   c.textAlign="center";c.textBaseline="middle";
+   c.fillText(ev.icon,clamp(ep.x,16*k,S-16*k),clamp(ep.y-14*k,16*k,S-16*k));
+  }}
  /* camera viewport */
  const corners=[screenToWorld(0,0),screenToWorld(VIEW.w,0),
                 screenToWorld(VIEW.w,VIEW.h),screenToWorld(0,VIEW.h)];
@@ -16357,7 +17482,8 @@ function syncHudOpts(){
      :kind==="cinematic"?cinematicT>0
      :kind==="life"?!!(G&&G.life&&G.life.mode!=="off")
      :kind==="village"?!!(G&&G.life&&G.life.village!=="off")
-     :kind==="alerts"?!!(G&&G.life&&G.life.alerts):false;
+     :kind==="alerts"?!!(G&&G.life&&G.life.alerts)
+     :kind==="speed"?Number(b.dataset.val)===gameSpeed:false;
    b.classList.toggle("on",!!on);
  });
 }
@@ -16385,7 +17511,7 @@ function resetHudForGame(){
  const phone=VIEW.h<=500;
  hud.autoHide=phone;
  setHudSize(phone?"compact":"full");
- syncHudOpts();
+ syncHudOpts();syncSpeedUI();
 }
 document.querySelectorAll(".minBtn").forEach(btn=>{
  btn.onclick=e=>{e.stopPropagation();sfx("click");
@@ -16397,10 +17523,14 @@ document.querySelectorAll(".minBtn").forEach(btn=>{
 });
 $("hudBtn").onclick=e=>{e.stopPropagation();sfx("click");
  $("hudOpts").classList.toggle("open");syncHudOpts()};
+$("speedBtn").onclick=e=>{e.stopPropagation();sfx("click");
+ const order=[1,2,4,8,0];
+ setGameSpeed(order[(order.indexOf(gameSpeed)+1)%order.length])};
 $("hudOpts").addEventListener("pointerdown",e=>e.stopPropagation());
 document.querySelectorAll("#hudOpts button[data-hud]").forEach(b=>{
  b.onclick=()=>{sfx("click");const kind=b.dataset.hud;
-   if(kind==="size")setHudSize(b.dataset.val);
+   if(kind==="speed")setGameSpeed(Number(b.dataset.val));
+   else if(kind==="size")setHudSize(b.dataset.val);
    else if(kind==="panel"){const panel=b.dataset.val;
      setPanelMin(panel,!panelMinimized(panel));
      if(panel==="map"&&!panelMinimized(panel))drawMinimap()}
@@ -16515,6 +17645,7 @@ function selectedEnts(){return[...sel].map(id=>G.byId[id]).filter(Boolean)}
 const _hudCache={};
 function setText(id,val){if(_hudCache[id]!==val){_hudCache[id]=val;$(id).textContent=val}}
 function refreshHUD(){
+ if(typeof syncEventCard==="function")syncEventCard();
  if(!G)return;
  const P=G.players[myOwner];
  setText("rFood",String(Math.floor(P.res.food)));setText("rWood",String(Math.floor(P.res.wood)));
@@ -16546,6 +17677,7 @@ function refreshHUD(){
    ((quality.dyn||1)<1?" · "+Math.round(quality.dyn*100)+"% res":"")+((quality.shed||0)>0?" · opt"+quality.shed:"")+
    (quality.draws?" · "+quality.draws+" draws":"")+
    (perfMode==="120"?" 🚀":perfMode==="heat"?" 🧊":"")+
+   (gameSpeed!==1?" · "+speedLabel(gameSpeed):"")+
    " · "+SEASON_ICON[envSeason]+WEATHER_ICON[envWeather]+
    " "+String(clockH).padStart(2,"0")+":"+String(clockM).padStart(2,"0")+
    (role!=="solo"&&net.pingMs?" · "+net.pingMs+"ms":"")+
@@ -16644,7 +17776,18 @@ function refreshActions(force){
            Math.floor(r.life.age)+")").join(", ")||"No residents yet")+
          (e.village.abandoned?" · Abandoned":""):"")+
        (e.type==="farm"?" · 🌱 Soil "+Math.round(e.village.soil)+"% · "+e.village.crop:"")+
-       ((e.type==="mill"||e.type==="house")?" · 🐑 Livestock "+e.village.livestock:""):"")+
+       ((e.type==="mill"||e.type==="house")?" · 🐑 Livestock "+e.village.livestock:"")+
+       (e.village.plot&&!e.village.plot.exempt?
+         "<br>🏡 "+escHtml(e.village.plot.kind)+" plot · "+
+         escHtml(e.village.plot.border)+" border · "+
+         (roadNear(e.x,e.y,200)<=150?"🛣️ road connected":"🛣️ no road yet"):"")+
+       (e.type==="house"||e.type==="apartment"?
+         "<br>🛋️ Comfort "+homeComfort(e)+" · "+
+         B49.rooms(e.village.level,e.village.features)+" rooms":"")+
+       (e.village.ownerPersonId&&G.byId[e.village.ownerPersonId]&&
+         G.byId[e.village.ownerPersonId].life?
+         "<br>👨‍👩‍👧 "+escHtml(surnameOf(G.byId[e.village.ownerPersonId]))+
+         " family":""):"")+
      (e.kind==="node"&&e.eco?"<br>🦌 Age "+e.eco.age.toFixed(1)+" · Herd "+e.eco.herdId:"")+"</p>";
  }else{
    const byType={};ents.forEach(e=>byType[e.type]=(byType[e.type]||0)+1);
@@ -16667,6 +17810,18 @@ function refreshActions(force){
    btn("👨‍👩‍👧","Family follow","Toggle follow in TPP",()=>{
      sendCmd({a:"lifeAction",id:first.id,kind:"follow"});
      setTimeout(()=>refreshActions(true),150)});
+   btn("💍",first.life.partnerId?"Anniversary":"Propose",
+     first.life.partnerId?"Celebrate together":"Find a match, wedding at church",
+     ()=>{sendCmd({a:"lifeAction",id:first.id,kind:"propose"});
+       setTimeout(()=>refreshActions(true),200)});
+   btn("🎉","Celebrate","Family party at home",
+     ()=>{sendCmd({a:"lifeAction",id:first.id,kind:"celebrate"});
+       setTimeout(()=>refreshActions(true),200)});
+   btn("👨‍👩‍👧","Reunion","Whole family gathers",
+     ()=>{sendCmd({a:"lifeAction",id:first.id,kind:"reunion"});
+       setTimeout(()=>refreshActions(true),200)});
+   btn("🤝","Visit family","Go see kin, lift spirits",
+     ()=>sendCmd({a:"lifeAction",id:first.id,kind:"visit"}));
  }
  if(first.owner!==myOwner)return;
  const vills=ents.filter(e=>e.type==="villager");
@@ -16970,7 +18125,7 @@ cv.addEventListener("pointerdown",e=>{
      sendCmd({a:"ageup",choice:placing.choice,x:w.x,y:w.y,ids:vills});placing=null;
    }else{
      const vills=selectedEnts().filter(u=>u.type==="villager").map(u=>u.id);
-     if(!placementValid(placing.type,w.x,w.y)){toast("🚫 Cannot build there");sfx("error");return}
+     if(!placementValid(placing.type,w.x,w.y)){toast("🚫 Cannot build there — keep plots & roads clear");sfx("error");return}
      sendCmd({a:"build",type:placing.type,x:w.x,y:w.y,ids:vills});
      if(!e.shiftKey)placing=null;
    }
@@ -17146,6 +18301,11 @@ cv.addEventListener("wheel",e=>{e.preventDefault();
 },{passive:false});
 function clampCam(){cam.x=clamp(cam.x,0,WORLD);cam.y=clamp(cam.y,0,WORLD)}
 $("alertBox").addEventListener("pointerdown",()=>{if(G&&G.alert){exitCamDive();cam.x=G.alert.x;cam.y=G.alert.y;clampCam()}});
+$("eventCard").addEventListener("click",()=>{
+ const ev=G?currentLifeEvent():null;
+ if(ev){exitCamDive();panVel=null;cam.x=ev.x;cam.y=ev.y;clampCam();
+   sfx("click");toast(ev.icon+" "+ev.label+" — watch the gathering")}
+});
 /* minimap + tactical-map pointer handling lives in wireMapCanvas above */
 let groupTap={k:"",t:0};
 addEventListener("keydown",e=>{
@@ -17213,6 +18373,10 @@ addEventListener("keydown",e=>{
  if(k===".")selectIdleVillager();
  if(k==="j"&&diveT<0.28)selectAllArmy();
  if(k===","&&diveT<0.28)selectIdleMilitary();
+ if(k==="["&&!e.ctrlKey&&!e.metaKey)cycleGameSpeed(-1);
+ if(k==="]"&&!e.ctrlKey&&!e.metaKey)cycleGameSpeed(1);
+ if(k==="0"&&!e.ctrlKey&&!e.metaKey)
+  setGameSpeed(gameSpeed===0?lastNonZeroSpeed:0);
  if(/^[1-9]$/.test(k)){
    if(e.ctrlKey||e.metaKey){groups[k]=[...sel];toast("Group "+k+" set ("+sel.size+")");e.preventDefault()}
    else if(groups[k]){sel=new Set(groups[k].filter(id=>G.byId[id]));refreshActions(true);
@@ -17518,7 +18682,7 @@ function serializeGame(){
   seed:G.seed,mapType:G.mapType,difficulty:G.difficulty,ai:G.ai||null,
   starts:G.starts||null,
   lifeWorld,
-  alone:G.alone,time:r1(G.time),env:G.env,ceasefireUntil:r1(G.ceasefireUntil||0),
+  alone:G.alone,time:r1(G.time),speed:gameSpeed,env:G.env,ceasefireUntil:r1(G.ceasefireUntil||0),
   customMap:G.customMap||null,players:G.players,sites:G.sites,sacredHold:G.sacredHold,
   ents,exploredRle,life:G.life,cam:{x:cam.x,y:cam.y,z:cam.z},
   civs:G.players.map(pl=>pl.civ),startAge:0,myOwner};
@@ -17553,6 +18717,7 @@ function loadSaveData(data){
  if(Array.isArray(data.starts)&&data.starts.length===2)G.starts=data.starts;
  if(data.customMap)applyCustomMap(data.customMap);
  G.time=data.time||0;G.env=data.env||defaultEnv();
+ setGameSpeed(normSpeed(data.speed===undefined?1:data.speed),{quiet:true});
  if(data.ai&&typeof data.ai==="object")G.ai=data.ai; /* AI keeps its scouted intel */
  G.ceasefireUntil=data.ceasefireUntil||0;G.customMap=data.customMap||null;
  G.players=data.players;G.sites=data.sites||G.sites;
@@ -17639,7 +18804,8 @@ function loadSaveData(data){
  $("endScreen").style.display="none";
  goFullscreen();
  toast("💾 Resumed — "+CIVS.find(c=>c.id===data.civs[0]).name+" · "+fmtTime(G.time)+
-   " · "+SEASON_ICON[seasonAt(G.time)]+" "+seasonAt(G.time));
+   " · "+SEASON_ICON[seasonAt(G.time)]+" "+seasonAt(G.time)+
+   (gameSpeed!==1?" · speed "+speedLabel(gameSpeed):""));
  sfx("horn");startAmbience();ensureMusic();
  refreshHUD();drawMinimap();
 }
@@ -19658,6 +20824,7 @@ function wireConn(isHost){
    else if(msg.t==="ping"){try{net.conn.send({t:"pong",at:msg.at})}catch(e){}}
    else if(msg.t==="pong"){net.pingMs=Math.round(performance.now()-msg.at)}
    else if(msg.t==="start"&&!isHost){beginGame(msg.cfg,1)}
+   else if(msg.t==="speed"&&!isHost){setGameSpeed(msg.speed,{fromHost:true})}
    else if(msg.t==="snap"&&!isHost){applySnapshot(msg.snap)}
    else if(msg.t==="mic-request"&&!isHost){if(net.micStream)callHost();else setPeerStatus("🎙️ Host wants voice — tap Enable mic.")}
    else if(msg.t==="bye"){toast("Player 2 left the game");if(G&&!G.over)endGame(myOwner,"Opponent left the game.")}
@@ -19711,7 +20878,7 @@ function makeSnapshot(){
      if(G.bridges[i])lifeWorld.bridges.push(i);
    }
  }
- return{seq:++net.snapSeq,time:G.time,winner:G.winner,over:G.over,sites:G.sites,sacredHold:G.sacredHold,alert:G.alert,
+ return{seq:++net.snapSeq,time:G.time,speed:gameSpeed,winner:G.winner,over:G.over,sites:G.sites,sacredHold:G.sacredHold,alert:G.alert,
   lifeWorld,
   env:G.env,ceasefireUntil:G.ceasefireUntil||0,life:G.life,
   players:G.players.map(p=>({civ:p.civ,res:p.res,age:p.age,techs:p.techs,ageUp:p.ageUp,kills:p.kills,losses:p.losses,gathered:p.gathered,village:p.village})),
@@ -19739,6 +20906,9 @@ function makeSnapshot(){
       carryVisual:e.life.carryVisual,quarantine:e.life.quarantine,
       projectId:e.life.projectId,followFamily:e.life.followFamily,
       apprentice:e.life.apprentice,tools:e.life.tools,
+      gen:e.life.gen||1,courtId:e.life.courtId||0,
+      love:Math.round(e.life.love||0),griefT:Math.round(e.life.griefT||0),
+      businessId:e.life.businessId||0,
       rel:Object.fromEntries(Object.entries(e.life.rel||{}).slice(0,14)
         .map(([k,v])=>[k,Math.round(v)]))}:undefined,
     village:e.village?{condition:Math.round(e.village.condition),
@@ -19747,6 +20917,7 @@ function makeSnapshot(){
       livestock:e.village.livestock,level:e.village.level||0,
       features:e.village.features||[],district:e.village.district||"",
       familyId:e.village.familyId||0,ownerPersonId:e.village.ownerPersonId||0,
+      plot:e.village.plot||undefined,
       auto:e.village.auto||undefined}:undefined,
     eco:e.eco&&["sheep","deer","fish"].includes(e.type)?
       {age:Math.round(e.eco.age*10)/10,herdId:e.eco.herdId}:undefined,
@@ -19760,7 +20931,10 @@ function applySnapshot(s){
  const nowMs=performance.now();
  const interval=net.lastSnapAt?clamp(nowMs-net.lastSnapAt,70,300):120;
  net.lastSnapAt=nowMs;
- G.time=s.time;if(s.sites)G.sites=s.sites;if(s.sacredHold)G.sacredHold=s.sacredHold;if(s.alert)G.alert=s.alert;
+ G.time=s.time;
+ if(s.speed!==undefined&&normSpeed(s.speed)!==gameSpeed)
+  setGameSpeed(s.speed,{fromHost:true,quiet:true});
+ if(s.sites)G.sites=s.sites;if(s.sacredHold)G.sacredHold=s.sacredHold;if(s.alert)G.alert=s.alert;
  if(s.env)G.env=s.env;if(s.ceasefireUntil!==undefined)G.ceasefireUntil=s.ceasefireUntil;
  if(s.life)G.life=s.life;
  ensureLife2();
@@ -19868,6 +21042,7 @@ $("startBtn").onclick=async()=>{
    customMap:pendingCustomMap&&pendingCustomMap.seed===seed&&
      pendingCustomMap.mapType===$("mapType").value?pendingCustomMap.edits:null,
    lifeMode:$("lifeMode").value,villageMode:$("villageMode").value,
+   speed:parseInt($("speedMode").value,10)||1,
    civs:[chosenCiv,net.guestCiv||CIVS[(Math.random()*CIVS.length)|0].id]};
  applyGfxPreset(GFX.preset,false);
  if(playMode==="host"){
@@ -19887,6 +21062,8 @@ function beginGame(cfg,owner){
  myOwner=owner;
  role=cfg.alone?"alone":playMode==="solo"?"solo":owner===0?"host":"guest";
  soloAI=role==="solo";
+ setGameSpeed(normSpeed(cfg.speed===undefined?1:cfg.speed),
+   {quiet:true,noSend:true,fromHost:owner===1});
  genMap(cfg.seed,cfg.mapType,cfg.civs,cfg.startAge,cfg.difficulty,cfg.alone);
  if(cfg.lifeMode||cfg.villageMode){
    G.life.mode=cfg.lifeMode||G.life.mode;
@@ -20080,10 +21257,14 @@ function loop(now){
  if(panVel){if(cam.x<=0||cam.x>=WORLD)panVel.x=0;
    if(cam.y<=0||cam.y>=WORLD)panVel.y=0}
  if(role!=="guest"){
-   acc+=dt;const step=perfMode==="120"?1/60:1/30;let n=0;
-   while(acc>=step&&n<3){snapshotPrev();simulate(step);acc-=step;n++} /* cap catch-up: brief slow-mo beats a frame spiral */
-   if(acc>step){acc=0;renderAlpha=1} /* fell behind: show latest state */
-   else renderAlpha=clamp(acc/step,0,1);
+   if(gameSpeed>0){
+     acc+=dt*gameSpeed;
+     const step=speedStep(gameSpeed,perfMode==="120");
+     let n=0;const maxN=speedMaxSteps(gameSpeed,perfMode==="120");
+     while(acc>=step&&n<maxN){snapshotPrev();simulate(step);acc-=step;n++} /* cap catch-up: brief slow-mo beats a frame spiral */
+     if(acc>step){acc=0;renderAlpha=1} /* fell behind: show latest state */
+     else renderAlpha=clamp(acc/step,0,1);
+   }else{acc=0;renderAlpha=1} /* paused: sim frozen, camera/HUD live */
    if(role==="host"&&net.conn&&net.conn.open){
      snapT-=dt;
      if(snapT<=0){snapT=0.16;try{net.conn.send({t:"snap",snap:makeSnapshot()})}catch(e){}}
@@ -20101,16 +21282,17 @@ function loop(now){
      while(da<-Math.PI)da+=Math.PI*2;
      e.face=(e._ff||0)+da*u;
    }
-   G.fogT-=dt;if(G.fogT<=0){G.fogT=0.45;updateFog()}
-   for(const e of G.effects){e.t+=dt;
+   const gdt=gameSpeed===0?0:dt; /* host paused: guest FX freeze too */
+   G.fogT-=gdt;if(G.fogT<=0){G.fogT=0.45;updateFog()}
+   for(const e of G.effects){e.t+=gdt;
      if(e.kind==="ring"||e.kind==="corpse"||e.kind==="float"||
         e.kind==="smoke"||e.kind==="rubble"||e.kind==="fire"||
         e.kind==="scorch")continue;
      if(e.h===undefined){e.h=16;e.vh=-e.vy*0.9}
-     e.x+=e.vx*dt;e.y+=e.vy*dt*0.35;e.h+=e.vh*dt;e.vh-=280*dt;
+     e.x+=e.vx*gdt;e.y+=e.vy*gdt*0.35;e.h+=e.vh*gdt;e.vh-=280*gdt;
      if(e.h<0){e.h=0;e.vh*=-0.35}}
    G.effects=G.effects.filter(e=>e.t<e.life);
-   for(const u of G.ents)if(u.kind==="unit")u.anim=(u.anim||0)+dt*(u.path?9:2);
+   for(const u of G.ents)if(u.kind==="unit")u.anim=(u.anim||0)+gdt*(u.path?9:2);
  }
  if(role!=="solo"&&net.conn&&net.conn.open){
    net.pingT-=dt;
