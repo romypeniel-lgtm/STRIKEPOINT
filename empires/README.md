@@ -20,7 +20,24 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: v1.11.1 Build 54 — lanes, plot boundaries and
+Latest update: v1.12.0 Build 55 — living minds and complete
+villages: life all-12 (needs, health, education, jobs, housing,
+family, community, culture, economy, transport, environment, life
+story), simulated consciousness for every character (personality,
+emotions, goals, relationships, decisions, memories, diary and
+current thoughts — tap a person), every village/city working toward
+all age/population facilities clustered in organised districts,
+characters improving and decorating their own buildings randomly and
+for celebrations, Christmas/New Year in every civilization's full
+celebration calendar with visible decorations, improved building
+placement (organised random streets, spacing, lane-facing gates and
+boundaries, no overlap/water/roads, player ghost with valid/invalid
+reason, rotate and street/grid/free snap), and Notifications
+All / Important only / Muted in menu and HUD, persisted in saves.
+Quality stays locked with no visual/adaptive lowering; lanes and
+junctions, Peace Mode and male-female-only marriage are kept.
+
+Previous update: v1.11.1 Build 54 — lanes, plot boundaries and
 junctions: a clear lane-width gap around every building, bordered
 plots with fences/hedges/curbs/gates, and junctions/crossroads/
 roundabouts with signposts/lamps connecting Town Center, Gathering

@@ -253,6 +253,16 @@ body.hud-hidden #hudRestore{display:block}
 .notifyPill .nIcon{flex:none;font-size:13px;line-height:1}
 .notifyPill .nMore{flex:none;color:#f3d98b;font-size:10px}
 #toast{display:none}
+#placeBar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:12;display:none;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:min(96vw,760px);background:rgba(8,24,22,.92);border:1px solid rgba(201,164,76,.85);border-radius:14px;padding:7px 9px;box-shadow:0 14px 36px rgba(0,0,0,.55);color:#f4ecd4}
+#placeBar.on{display:flex}
+#placeBar button{background:#17403a;color:#fff;border:1px solid #7aa88e;border-radius:10px;padding:8px 11px;font-weight:900;min-height:42px;font-size:13px;touch-action:manipulation}
+#placeBar button:active{background:#7a5a12;border-color:#e8c15a}
+#placeInfo{font-size:12.5px;font-weight:800;line-height:1.3;max-width:min(52vw,380px)}
+#placeInfo small{display:block;font-weight:700;color:#cfe0d2}
+#placeInfo.bad small{color:#ffb8a8}
+#placeInfo.good small{color:#b8f0c0}
+@media(max-height:500px){#placeBar{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:5px 7px;gap:4px}#placeBar button{min-height:36px;padding:6px 9px;font-size:12px}#placeInfo{font-size:11.5px;max-width:44vw}}
+body.short-land #placeBar{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @keyframes bannerPop{0%{transform:translate(-50%,-50%) scale(.7);opacity:0}18%{transform:translate(-50%,-50%) scale(1.06);opacity:1}30%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0}}
 @keyframes toastIn{from{transform:translateX(18px);opacity:0}to{transform:translateX(0);opacity:1}}
 @keyframes startPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 0 rgba(232,193,90,.45)}50%{box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 12px rgba(232,193,90,0)}}
@@ -311,8 +321,8 @@ body.short-land .vGrid{grid-template-columns:repeat(3,1fr);gap:6px}
 body.short-land .vBox{font-size:11px;padding:7px;line-height:1.35}
 body.short-land .vBtns{margin-top:7px}
 body.short-land .vBtns button{min-height:32px;padding:6px 8px;font-size:12px}
-.lifeRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,0.85fr) minmax(0,0.92fr) minmax(0,0.82fr);gap:6px;margin-bottom:7px}
-@media(max-width:900px){.lifeRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,0.9fr)}.lifeRow label:nth-child(4),.lifeRow label:nth-child(5){grid-column:span 1}}
+.lifeRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,0.85fr) minmax(0,0.92fr) minmax(0,0.95fr) minmax(0,0.82fr);gap:6px;margin-bottom:7px}
+@media(max-width:900px){.lifeRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,0.9fr)}.lifeRow label{grid-column:span 1}}
 #speedBtn{min-width:62px;font-variant-numeric:tabular-nums}
 .lifeRow label{font-size:10px;font-weight:800;color:#f3d98b;min-width:0}.lifeRow select{width:100%;min-width:0}
 #ctrlPad{position:absolute;inset:0;z-index:9;display:none;pointer-events:none}
@@ -784,7 +794,7 @@ body.short-land .act b{font-size:10px}
 </svg>
 <div class="menuWrap">
  <div class="title"><div class="over">BUILD · GATHER · CONQUER</div><h1>EMPIRES OF THE AGE</h1>
- <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p><div class="verTag" id="verTag">EMPIRES v1.11.1 · BUILD 54 · TEST</div></div>
+ <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p><div class="verTag" id="verTag">EMPIRES v1.12.0 · BUILD 55</div></div>
 
  <div class="panel civPanel"><h2>1 · Choose your civilization</h2><div class="civs" id="civs"></div></div>
 
@@ -814,7 +824,8 @@ body.short-land .act b{font-size:10px}
    <label>Village systems<button type="button" class="pickBtn" id="villageMode" data-title="Village systems" data-value="core" data-options='[["off","Off","Off"],["core","Stage 1","Stage 1 — village core"],["people","Stage 1+2","Stage 1+2 — people"],["full","All 16","All 16 — core + people + world"]]'>Stage 1</button></label>
    <label>Peace Mode<button type="button" class="pickBtn" id="peaceMode" data-title="Peace Mode" data-value="off" data-options='[["off","⚔️ Off","⚔️ Off — normal battles"],["on","🕊️ Peace","🕊️ Peace — every village peaceful, no battles"]]'>⚔️ Off</button></label>
    <label>Wolves<button type="button" class="pickBtn" id="wolfMode" data-title="Wolves in Peace Mode" data-value="peaceful" data-options='[["peaceful","🐺 Calm","🐺 Peaceful wolves — they never attack people"],["wild","🐺 Wild","🐺 Wild wolves — wildlife danger stays"]]'>🐺 Calm</button></label>
-   <label>Game speed<button type="button" class="pickBtn" id="speedMode" data-title="Game speed" data-value="1" data-options='[["1","▶ 1×","▶ 1× — normal"],["2","⏩ 2×","⏩ 2× — family & village twice as fast"],["4","⏩ 4×","⏩ 4× — generations fly"],["8","⏩ 8×","⏩ 8× — fast-forward"],["16","⏩ 16×","⏩ 16× — maximum fast-forward, generations in minutes"]]'>▶ 1×</button></label>
+   <label>Notifications<button type="button" class="pickBtn" id="notifyMode" data-title="Notifications" data-value="all" data-options='[["all","🔔 All","🔔 All notifications"],["important","🔕 Important","🔕 Important only"],["muted","🔇 Muted","🔇 Muted — no pills, toasts or alert sounds"]]'>🔔 All</button></label>
+    <label>Game speed<button type="button" class="pickBtn" id="speedMode" data-title="Game speed" data-value="1" data-options='[["1","▶ 1×","▶ 1× — normal"],["2","⏩ 2×","⏩ 2× — family & village twice as fast"],["4","⏩ 4×","⏩ 4× — generations fly"],["8","⏩ 8×","⏩ 8× — fast-forward"],["16","⏩ 16×","⏩ 16× — maximum fast-forward, generations in minutes"]]'>▶ 1×</button></label>
   </div>
   <div class="modes">
    <button class="modeBtn sel" data-mode="solo">Solo vs AI</button>
@@ -835,7 +846,8 @@ body.short-land .act b{font-size:10px}
    <button class="smallBtn" id="cloudBtn" title="Cloud sync (Supabase)">☁️ Cloud</button></div>
   <div class="help" style="margin-top:9px">
    <b>👑 Mayor + commander:</b> you can build anything, order villagers/soldiers, set taxes, advance ages and lead the army anytime — your orders always win. In <b>Full Life / Play Alone</b>, <b>Auto-village</b> is ON: families build their own homes, workshops, farms, bakery, granary, school, healer, market stalls, wells, lamps, fences and gardens, make roads/paths/bridges, clear and plant, haul materials, repair and upgrade by need. Open <b>🏡 Village</b> for Auto-village ON/OFF (OFF = classic RTS, only you build), zoning (Auto / No-build / Farms / Homes at map centre), diary and personal quests. Tap a person for happiness reasons, family tree, Talk/Eat/Work/Sleep and Family-follow in TPP.<br>
-   <b>✨ New in Empires v1.11.1 · Build 54 (TEST) — crash &amp; locked-quality fix:</b> 🔒 <b>quality is locked</b> — the adaptive governor is gone: no tier, resolution or update-rate shedding ever, visuals stay exactly at your chosen preset (Build 52 governor reverted) · 🥚 giant dark oval overlay fixed (FPS chip stretched across the screen) · 🧭 panels, landmarks pill and Hide tabs fit and read fully · 🗺️ brighter minimap · 🪙 gold rocks read as rock with gold flecks, not a yellow blob · 🏰 Town Center plot widened so the fence clears the roof, people use the gate instead of clipping fences · 🧠 crash/memory pass: GPU buffers/materials disposed on rebuild, road dressing coalesced, lane routing backs off instead of re-routing every tick. <b>Lanes, boundaries &amp; junctions from Build 53 kept.</b><br>
+   <b>✨ New in Empires v1.12.0 · Build 55 — living minds &amp; complete villages:</b> 🧠 <b>simulated consciousness for every character</b> — personality, emotions, memories, goals, relationships, decisions, personal diary and current thoughts (tap a person) · ❤️ <b>life all-12</b> needs/health/education/jobs/housing/family/community/culture/economy/transport/environment/life story, with thirst, hygiene, clothing, comfort, doctor recovery, promotion, unemployment, rent/own, pollution and achievements · 🏛️ <b>every village/city works toward all facilities</b> for its age and population, clustered in organised districts · 🎨 characters <b>improve and decorate their own buildings</b> randomly and for celebrations · 🎄 <b>Christmas, New Year and the full civilization celebration calendar</b> with visible decorations · 🗺️ placement keeps organised random streets, spacing, lane-facing gates, boundaries and no overlap/water/roads; player ghost shows valid/invalid reason with <b>rotate + snap</b> controls · 🔔 <b>Notifications: All / Important only / Muted</b> in menu + ▾ HUD, saved with the game. <b>Quality locked — no visual/adaptive lowering. Lanes, junctions, Peace Mode and male–female marriage only kept.</b><br>
+   <b>Build 54 (TEST) — crash &amp; locked-quality fix:</b> 🔒 <b>quality is locked</b> — the adaptive governor is gone: no tier, resolution or update-rate shedding ever, visuals stay exactly at your chosen preset (Build 52 governor reverted) · 🥚 giant dark oval overlay fixed (FPS chip stretched across the screen) · 🧭 panels, landmarks pill and Hide tabs fit and read fully · 🗺️ brighter minimap · 🪙 gold rocks read as rock with gold flecks, not a yellow blob · 🏰 Town Center plot widened so the fence clears the roof, people use the gate instead of clipping fences · 🧠 crash/memory pass: GPU buffers/materials disposed on rebuild, road dressing coalesced, lane routing backs off instead of re-routing every tick. <b>Lanes, boundaries &amp; junctions from Build 53 kept.</b><br>
    <b>Build 53 (TEST) — lanes, boundaries &amp; junctions:</b> 🛣️ a clear lane-width gap around every building plot · 🚧 fences, hedges &amp; stone curbs with gate arches and driveway aprons, gardens contained inside their own boundary · 🔀 lanes run from each front gate around plots (never through fences) and join at proper junctions with aprons, signposts &amp; lamps — roundabouts from the Industrial Age · 🏛️ lanes connect Town Center, arena, church, market, hospital, school and homes, civic buildings first · 🕰️ road surfaces evolve with your age: dirt lanes → cobble → paved streets with curbs &amp; centre lines → asphalt → smart glow lanes · 🚶 people walk the lanes instead of cutting through gardens. <b>All Build 52 fixes + Peace Mode kept.</b><br>
    <b>Build 52 (TEST) — 30-bug fix:</b> ⚡ tighter entity culling (its governor was reverted in Build 54 — quality locked, no adaptive lowering) · 🌤️ explored land no longer near-black, softer shadows/cloud pools · 🌊 no trees/grass triangles in water, clean shorelines · 🏘️ plots keep real gaps, people/animals pushed out of buildings/fences · ❤️ health bars only when selected or truly damaged, smaller · 🔔 tiny side notifications, deduped, readable queue, calmer at 16× · 🧭 HUD chip no longer covers buttons, one small Hide tab per panel, Peace commands icon, resource/idle labels clear · 🚀 auto-village advances ages on its own, resources balance toward the next age (stone included), ageing/population steadier at 16×, spouses never share a first name · 🏟️ roads reach Town Center + arena, arena ring/flags read clearly, Town Center is a hall (not a barrel), seasons blend gradually, people sized to houses, small grounded icons, small Sacred Site/relic/venue labels, decluttered minimap with a clear camera box. <b>Peace Mode + all Build 51 systems kept.</b><br>
    <b>Build 51 (TEST):</b> 🕊️ <b>Peace Mode</b> — pick it in the menu (Solo vs AI, Play Alone, or as multiplayer host) or tap <b>🕊️ Peace</b> / ▾ HUD in game: every village is peaceful — <b>no battles, attacks, raids or siege</b> from anyone; the AI village builds, lives, trades and does diplomacy only, soldiers patrol/guard and play arena sport, and you win by <b>Wonder, economy, population or reaching Space Age</b> (Play Alone stays endless). 🐺 <b>Wolves</b> picker: peaceful (never attack people) or wild. Host sets Peace for both players; saves keep it. · 🔔 <b>notifications moved to the side edge</b> — small pills (icon + short title + 📍 Watch), tap to expand, they auto-minimise and queue instead of blocking the centre; birthday ordinals fixed (2nd, not 2th). <b>Build 50 visuals/lighting/models kept.</b><br>
@@ -897,6 +909,13 @@ body.short-land .act b{font-size:10px}
  <div id="alertBox">⚔️ Under attack! <b>◆ tap</b></div>
  <div id="toast"></div>
  <div id="notifyStack" aria-live="polite"><div id="eventStack"></div><div id="toastStack"></div></div>
+ <div id="placeBar" aria-label="Building placement controls">
+  <span id="placeInfo">Place building<small>Tap ground to build</small></span>
+  <button type="button" id="placeRotL" title="Rotate left 15 degrees (Shift+R)">↺ Rotate</button>
+  <button type="button" id="placeRotR" title="Rotate right 15 degrees (R)">Rotate ↻</button>
+  <button type="button" id="placeSnap" title="Snap: street / grid / free (F)">🧲 Street snap</button>
+  <button type="button" id="placeCancel" title="Cancel placement (Esc)">✕</button>
+ </div>
  <div id="ageBanner"><h2 id="ageBannerT"></h2><p id="ageBannerP"></p></div>
  <div id="hudOpts" aria-label="HUD options">
   <h4>▾ HUD — minimize &amp; size</h4>
@@ -932,8 +951,11 @@ body.short-land .act b{font-size:10px}
    <button data-hud="perf" data-val="heat">🧊 Heat saver</button></div>
   <div class="optRow"><span class="optLab">Life & village</span>
    <button data-hud="village">🏡 Village</button>
-   <button data-hud="life">🧑 Life</button>
-   <button data-hud="alerts">🔔 Alerts</button></div>
+   <button data-hud="life">🧑 Life</button></div>
+  <div class="optRow"><span class="optLab">Notifications — pills, toasts &amp; alert sounds</span>
+   <button data-hud="notify" data-val="all">🔔 All</button>
+   <button data-hud="notify" data-val="important">🔕 Important</button>
+   <button data-hud="notify" data-val="muted">🔇 Muted</button></div>
   <div class="optRow"><span class="optLab">World — tap to cycle</span>
    <button data-hud="season">🌸 Season</button>
    <button data-hud="weather">🌦️ Weather</button>
@@ -1419,7 +1441,7 @@ let perfMode="auto"; /* auto | 120 | heat — 120 FPS mode + heat saver */
    look, NO static-geometry merging (Build 44 merging + a resize
    cache that never sized the renderer made it blurry/pixelated;
    both removed, live resize restored verbatim). */
-const EMP_VERSION="1.11.1",EMP_BUILD=54,EMP_CHANNEL="LIVE";
+const EMP_VERSION="1.12.0",EMP_BUILD=55,EMP_CHANNEL="LIVE";
 /* ===== Game speed (Build 48): pause / 1x / 2x / 4x / 8x =====
    One multiplier for the whole simulation — life/family, economy,
    AI, combat, building, training — because simulate(dt) is the
@@ -1648,6 +1670,594 @@ const B53={
   return c}
 };
 /*B53-HELPERS-END*/
+/*B55-HELPERS-START*/
+/* Build 55 (TEST): life all-12 + simulated consciousness for every
+   character + all-facilities villages + character-led improving /
+   decorating + Christmas & the full celebration calendar +
+   placement (districts, lane-facing, rotate/snap) + notification
+   mute settings. Pure helpers, harness-tested one system at a time.
+   Visual baseline untouched: locked quality, no adaptive lowering,
+   lanes/boundaries/junctions and Peace Mode kept. Simulated
+   consciousness = memory/personality/emotions/goals/relationships/
+   decisions/diary/thoughts — characters think and act like living
+   people; it is not real consciousness. */
+const B55={
+ /* ---------- notification settings: All / Important / Muted ---------- */
+ NOTIFY_MODES:["all","important","muted"],
+ normNotifyMode(v,alerts){
+  if(B55.NOTIFY_MODES.includes(v))return v;
+  return alerts===false?"muted":"all"},
+ notifyLabel(mode){return{all:"🔔 All",important:"🔕 Important only",
+  muted:"🔇 Muted"}[B55.normNotifyMode(mode)]},
+ notifyImportant(text,icon){
+  const s=String((icon||"")+" "+(text||"")).toLowerCase();
+  return /under attack|plague|disaster|earthquake|flood|famine|drought|storm coming|fire coming|funeral|died|death|wedding|baby .*born|born to|christmas|noël|weihnacht|new year|advances toward|new age|reached the .*age|wonder|quest complete|wages\/upkeep short|deserted|left the village|theft|caught stealing|imprisoned|town center complete|founding celebration|enemy|tribute|sacred site|relic enshrined|hero .*arrived|researched|saved to slot|save failed|cannot build|cannot place|not enough|peace mode|notifications|alerts|life .*village|auto-village|resumed|ally pinged|pinged the map|photo saved|capture failed|load failed|victory|defeat|you win|you lose|tap ground|rally point|hidden —|reopen|edge pan|music on|music off|voices on|voices off|season:|weather:|day\/night|always day|tilt-shift|cinematic zoom|photo mode|auto-hide|game speed|paused|save codes|save works|still loading|start a game|children stay|direct control|hero already|only one hero|envoy|tribute refused/.test(s)},
+ notifyAllows(mode,important){
+  mode=B55.normNotifyMode(mode);
+  return mode==="all"||(mode==="important"&&!!important)},
+ /* notification sounds only — clicks, orders and combat stay audible */
+ notifySoundAllows(mode,kind){
+  mode=B55.normNotifyMode(mode);
+  const note=["horn","bell","cheer","coin","built","tech","train","board"];
+  if(!note.includes(kind))return true;
+  if(mode==="muted")return false;
+  if(mode==="important")return["horn","bell","cheer","tech"].includes(kind);
+  return true},
+ /* ---------- simulated consciousness: personality ---------- */
+ hash(seed,salt){
+  let x=(Math.floor(Math.abs(seed||1))*2654435761+
+   Math.floor(Math.abs(salt||0))*40503)>>>0;
+  x^=x<<13;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296},
+ personality(seed){
+  const t={};
+  ["kindness","ambition","curiosity","sociability","bravery",
+   "creativity","patience","order"].forEach((k,i)=>{
+    t[k]=Math.round(18+B55.hash(seed,i+3)*76)});
+  return t},
+ traitLabel(t){
+  t=t||{};let best="kindness",bv=-1;
+  for(const k in t)if(t[k]>bv){bv=t[k];best=k}
+  return{kindness:"kind-hearted",ambition:"ambitious",
+   curiosity:"curious",sociability:"sociable",bravery:"brave",
+   creativity:"creative",patience:"patient",order:"orderly"}[best]||"steady"},
+ traitSummary(t){
+  t=t||{};
+  return Object.keys(t).sort((a,b)=>t[b]-t[a]).slice(0,3)
+   .map(k=>k+" "+t[k]).join(" · ")},
+ /* ---------- emotions, goals, thoughts, decisions ---------- */
+ emotionFor(o){
+  o=o||{};const tr=o.traits||{};
+  let id="content",icon="😊";
+  if(o.grief>0){id="grieving";icon="🕯️"}
+  else if(o.illness>18||o.injury>45){id="unwell";icon="🤒"}
+  else if(o.hunger>82||o.thirst>82){id="hungry";icon="🍞"}
+  else if(o.energy<20||o.fatigue>82){id="tired";icon="😴"}
+  else if(o.hygiene!==undefined&&o.hygiene<24){id="uncomfortable";icon="🧼"}
+  else if(o.hasHome===false&&o.stage!=="baby"){id="worried";icon="🏠"}
+  else if(o.festival){id="joyful";icon="🎉"}
+  else if(o.celebrationSoon){id="excited";icon="🎊"}
+  else if(o.happy>=78){id="happy";icon="😄"}
+  else if(o.happy<36){id=(tr.sociability||50)>62?"lonely":"sad";
+   icon=id==="lonely"?"💬":"😟"}
+  else if((tr.curiosity||50)>72&&o.stage!=="baby"){id="curious";icon="🔎"}
+  else if((tr.ambition||50)>74&&o.stage==="adult"){id="determined";icon="🎯"}
+  const intensity=Math.round(clamp(34+Math.abs((o.happy||55)-55)*0.8+
+   (o.illness||0)*0.25+(o.grief>0?26:0)+(o.festival?18:0),5,100));
+  return{id,label:id,icon,intensity}},
+ goalFor(o){
+  o=o||{};const tr=o.traits||{};
+  const pick=(id,label,progress)=>({id,label,
+   progress:Math.round(clamp(progress||0,0,100))});
+  if(o.stage==="baby")return pick("grow","Grow safe with family",o.age*40);
+  if(o.stage==="child")return pick("learn","Learn, play and make friends",
+   o.education||10);
+  if(o.stage==="teen")return pick("trade",
+   o.apprentice?"Become a good "+o.apprentice:"Choose a trade",
+   Math.max(o.education||0,o.skillPct||0));
+  if(o.illness>18||o.injury>45)return pick("recover","Recover and feel strong",
+   100-Math.max(o.illness||0,o.injury||0));
+  if(o.hasHome===false)return pick("home","Find a proper home",o.wealth||0);
+  if(o.retired||o.stage==="elder")return pick("legacy",
+   "Enjoy family and pass on stories",o.happy||50);
+  if(o.unemployed)return pick("work","Find steady work",o.education||20);
+  if(!o.partner&&(tr.sociability||50)>42&&o.age>=18&&o.age<55)
+   return pick("love","Find love and start a family",o.happy||40);
+  if(o.children>0&&(tr.kindness||50)>58)
+   return pick("family","Raise a happy family",o.happy||50);
+  if((tr.creativity||50)>70)return pick("create",
+   "Make my home and workplace beautiful",o.decorCount*22);
+  if((tr.ambition||50)>68)return pick("career",
+   "Earn promotion as a "+(o.jobLabel||o.job||"worker"),
+   Math.max(o.skillPct||0,o.education||0));
+  if((tr.curiosity||50)>70)return pick("study",
+   "Study and understand the world",o.education||10);
+  if((o.wealth||0)<22)return pick("save","Save for a better home",
+   (o.wealth||0)*3);
+  if(o.business)return pick("business","Grow the family business",
+   o.businessScore||35);
+  return pick("community","Help the village thrive",o.community||40)},
+ thoughtFor(o){
+  o=o||{};const goal=o.goal||{},emo=o.emotion||{};
+  const lines=[];
+  if(o.celebration)lines.push("I should decorate for "+o.celebration+
+   " — the whole street will feel it.");
+  if(o.hunger>78)lines.push("I am hungry. A proper meal would fix my mood.");
+  if(o.thirst>72)lines.push("I need water soon; the well is on my mind.");
+  if(o.hygiene!==undefined&&o.hygiene<30)
+   lines.push("I feel grubby. A wash would make me feel human again.");
+  if(o.energy<24)lines.push("My eyes are heavy. Rest matters more than pride.");
+  if(o.illness>18)lines.push("I hope the healer can help me recover.");
+  if(o.hasHome===false&&o.stage!=="baby")
+   lines.push("Everyone deserves a door they can close at night.");
+  if(o.partnerName)lines.push("I wonder how "+o.partnerName+
+   " is doing today.");
+  if(o.friendName)lines.push("I should visit "+o.friendName+
+   " when work allows.");
+  if(o.memory)lines.push("I still remember: "+o.memory);
+  if(goal.label)lines.push("My goal: "+goal.label.toLowerCase()+".");
+  if(o.routine==="work")lines.push("Steady work, done well, builds a life.");
+  if(o.routine==="learn")lines.push("Every lesson makes the future wider.");
+  if(o.routine==="social"||o.routine==="festival")
+   lines.push("People make a place feel alive.");
+  if(emo.id==="joyful"||emo.id==="happy")
+   lines.push("Today feels like a good day to be alive.");
+  if(emo.id==="lonely")lines.push("I miss having people around me.");
+  if(emo.id==="curious")lines.push("There is always something new to learn.");
+  if(!lines.length)lines.push("One step at a time; the village is growing.");
+  const idx=Math.floor(B55.hash(o.seed||1,(o.tick||0)+17)*lines.length);
+  return lines[idx%lines.length]},
+ decisionFor(o){
+  o=o||{};const tr=o.traits||{},goal=o.goal||{};
+  if(o.hunger>84||o.thirst>84)return"eat";
+  if(o.energy<20)return"sleep";
+  if(o.illness>24||o.injury>55)return"sickhome";
+  if(o.hygiene!==undefined&&o.hygiene<22)return"wash";
+  if(o.clothing!==undefined&&o.clothing<22)return"clothing";
+  if(o.celebration&&(tr.creativity>48||tr.sociability>55))return"decorate";
+  if(goal.id==="create"&&o.hasHome)return"decorate";
+  if(goal.id==="learn"||goal.id==="study"||goal.id==="trade")return"learn";
+  if(goal.id==="love"||goal.id==="family"||goal.id==="legacy"||
+     (tr.sociability>74&&o.happy<58))return"social";
+  if(goal.id==="community"&&(tr.kindness>62))return"help";
+  if(goal.id==="home"||goal.id==="save"||goal.id==="career"||
+     goal.id==="work"||goal.id==="business")return"work";
+  if((tr.curiosity>76)&&o.stage!=="baby")return"learn";
+  return"work"},
+ memoryPush(list,entry,cap){
+  const out=Array.isArray(list)?list.slice():[];
+  if(!entry||!entry.text)return out.slice(0,cap||12);
+  const key=String(entry.icon||"")+"|"+entry.text;
+  const filtered=out.filter(m=>(String(m.icon||"")+"|"+m.text)!==key);
+  filtered.unshift({t:entry.t||0,icon:entry.icon||"💭",
+   text:String(entry.text).slice(0,120),
+   importance:entry.importance||1});
+  return filtered.slice(0,cap||12)},
+ relationshipNote(o){
+  o=o||{};
+  if(o.partnerName)return"💍 Partner "+o.partnerName+
+   (o.love?" · love "+Math.round(o.love):"");
+  if(o.friendName)return"🤝 Closest friend "+o.friendName;
+  if(o.rivalName)return"😠 Rival "+o.rivalName;
+  return"🤝 Building friendships"},
+ achievementsFor(o){
+  o=o||{};const out=[];
+  const add=(id,label)=>out.push({id,label});
+  if(o.age>=18)add("adult","🎉 Came of age");
+  if(o.partner)add("married","💍 Married");
+  if(o.children>0)add("parent","👶 Became a parent");
+  if(o.master)add("master","⚒️ Master of a trade");
+  if(o.education>=70)add("scholar","📚 Scholar");
+  if(o.wealth>=120)add("prosperous","🪙 Prosperous household");
+  if(o.business)add("business","🏪 Family business owner");
+  if(o.homeLevel>=2)add("home","🏡 Improved family home");
+  if(o.decorCount>=3)add("decorator","🎨 Decorated home");
+  if(o.volunteer)add("volunteer","🍲 Community volunteer");
+  if(o.age>=60)add("elder","👴 Respected elder");
+  if(o.generation>=3)add("dynasty","🌳 Third-generation dynasty");
+  return out},
+ /* ---------- life all-12: needs / health / jobs / housing ---------- */
+ needsScore(o){
+  o=o||{};
+  return Math.round(clamp(100-(o.hunger||0)*0.34-(o.thirst||0)*0.26-
+   (100-(o.energy===undefined?70:o.energy))*0.18-
+   (100-(o.hygiene===undefined?70:o.hygiene))*0.12-
+   (100-(o.clothing===undefined?70:o.clothing))*0.10,0,100))},
+ rankFor(o){
+  o=o||{};
+  const score=(o.skill||0)*0.62+(o.education||0)*0.30+
+   Math.min(28,Math.max(0,(o.age||20)-18))*0.35+(o.master?18:0);
+  if(o.retired)return"Retired";
+  if(score>=112)return"Master";
+  if(score>=82)return"Senior";
+  if(score>=54)return"Skilled";
+  if(score>=28)return"Trained";
+  return"Apprentice"},
+ wageFor(o){
+  o=o||{};
+  const rankMul={Apprentice:0.55,Trained:0.8,Skilled:1.05,
+   Senior:1.35,Master:1.7,Retired:0.45}[o.rank||"Trained"]||1;
+  const jobMul=["doctor","healer","teacher","priest","councillor",
+   "clerk","performer","musician"].includes(o.job)?1.18:
+   ["soldier","guard","firefighter"].includes(o.job)?1.10:
+   ["farmer","woodcutter","miner","fisher"].includes(o.job)?0.92:1;
+  return Math.round((2.2+(o.education||0)*0.018)*rankMul*jobMul*10)/10},
+ tenureFor(o){
+  o=o||{};
+  if(o.hasHome===false)return{tenure:"homeless",rent:0,label:"No home yet"};
+  if(o.familyHome||(o.wealth||0)>=55||(o.homeLevel||0)>=2)
+   return{tenure:"own",rent:0,label:"Owns home"};
+  const rent=Math.max(1,Math.round(2+(o.homeLevel||0)*1.4+
+   (o.comfort||50)*0.025));
+  return{tenure:"rent",rent,label:"Rents home · "+rent+"🪙"}},
+ pollutionFor(o){
+  o=o||{};const c=o.counts||{};
+  let p=(c.factory||0)*13+(c.powerplant||0)*16+(c.datacenter||0)*6+
+   (c.lab||0)*5+(c.airfield||0)*9+(c.spaceport||0)*8+(c.station||0)*5+
+   (c.blacksmith||0)*3+(c.workshop||0)*2+(o.age||0)*2.2+
+   Math.max(0,(o.pop||0)-45)*0.18;
+  p-=(c.park||0)*8+(c.garden||0)*1.6+(c.well||0)*1.2+(c.relay||0)*3;
+  if((o.age||0)>=8)p*=0.72; /* clean tech era */
+  return Math.round(clamp(p,0,100))},
+ life12(o){
+  o=o||{};
+  const rows=[
+   ["needs","Needs","🍞",o.needs],["health","Health","💚",o.health],
+   ["education","Education","📚",o.education],["jobs","Jobs","⚒️",o.jobs],
+   ["housing","Housing","🏠",o.housing],["family","Family","👨‍👩‍👧",o.family],
+   ["community","Community","🤝",o.community],["culture","Culture","🎭",o.culture],
+   ["economy","Economy","🪙",o.economy],["transport","Transport","🛣️",o.transport],
+   ["environment","Environment","🌳",o.environment],
+   ["story","Life story","📖",o.story]];
+  return rows.map(([id,label,icon,score])=>({id,label,icon,
+   score:Math.round(clamp(score===undefined?45:score,0,100))}))},
+ /* ---------- every village/city: all facilities ---------- */
+ facilityPlan(o){
+  o=o||{};const counts=o.counts||{},age=o.age||0,pop=o.pop||0;
+  const need=o.need||{};
+  const defs=[
+   ["tc","Town Center","Centre",0,1,1,100],["house","Family homes","Homes",0,4,
+    Math.max(1,Math.ceil(pop/6)),96],
+   ["farm","Farms","Farms",0,5,Math.min(8,Math.max(1,Math.ceil(pop/7))),92],
+   ["garden","Family gardens","Farms",0,6,Math.min(5,Math.max(1,Math.ceil(pop/12))),70],
+   ["mill","Mill","Farms",0,6,1,88],["granary","Granary","Farms",0,9,1,76],
+   ["bakery","Bakery","Farms",0,9,1,74],["well","Village wells","Homes",0,6,
+    Math.max(1,Math.ceil(pop/18)),84],
+   ["healer","Healer / doctor","Faith",0,8,1,90],
+   ["school","School","Faith",0,8,1,86],
+   ["arena","Gathering Arena","Community",0,7,1,94],
+   ["community","Community Hall","Community",0,8,1,82],
+   ["playground","Playground","Community",0,8,1,72],
+   ["elderhome","Elders' Home","Community",0,10,1,70],
+   ["foodbank","Charity Hall / food bank","Community",0,10,1,68],
+   ["park","Village Park","Community",0,11,1,66],
+   ["tavern","Tavern","Market",0,12,1,62],
+   ["theatre","Theatre","Culture",0,14,1,64],
+   ["watchhouse","Watch House","Defence",0,12,1,72],
+   ["townhall","Town Council Hall","Community",0,16,1,78],
+   ["lumber","Lumber Camp","Craft",0,6,1,84],
+   ["mining","Mining Camp","Craft",0,8,1,76],
+   ["workshop","Workshop","Craft",0,9,1,74],
+   ["blacksmith","Blacksmith","Craft",1,10,1,72],
+   ["stall","Market stalls","Market",0,8,pop>=22?2:1,70],
+   ["market","Market","Market",1,10,1,82],
+   ["monastery","Monastery / church","Faith",2,14,1,70],
+   ["dock","Harbour / dock","Harbour",0,10,1,68],
+   ["lamp","Street lamps","Homes",0,8,Math.max(2,Math.ceil(pop/8)),52],
+   ["sign","Village signs","Homes",0,8,Math.max(2,Math.ceil(pop/14)),46],
+   ["shed","Family sheds","Homes",0,8,Math.min(8,Math.max(1,Math.ceil(pop/9))),48],
+   ["guildhall","Guild Hall","Market",4,10,1,72],
+   ["observatory","Observatory","Faith",4,12,1,64],
+   ["factory","Factory","Craft",5,12,1,74],
+   ["station","Railway Station","Harbour",5,12,1,76],
+   ["hospital","Hospital","Faith",6,12,1,88],
+   ["apartment","Apartment homes","Homes",6,14,Math.max(1,Math.ceil(pop/20)),80],
+   ["airfield","Airfield","Harbour",6,16,1,66],
+   ["lab","Research Lab","Craft",7,14,1,70],
+   ["powerplant","Power Plant","Craft",7,14,1,74],
+   ["university","University","Faith",8,14,1,84],
+   ["datacenter","Data Center","Craft",8,16,1,68],
+   ["spaceport","Spaceport","Harbour",9,16,1,78],
+   ["relay","Orbital Relay","Centre",9,16,1,70]];
+  const boost={farm:need.food,granary:need.food,bakery:need.food,
+   healer:need.health,hospital:need.health,well:need.health,
+   school:need.education,university:need.education,
+   arena:need.community,community:need.community,townhall:need.community,
+   theatre:need.culture,park:need.environment,watchhouse:need.safety,
+   market:need.economy,stall:need.economy,dock:need.transport,
+   station:need.transport,airfield:need.transport,spaceport:need.transport};
+  return defs.filter(d=>age>=d[3]&&pop>=d[4]&&
+    (d[0]!=="dock"||o.water!==false)).map(d=>{
+    const have=counts[d[0]]||0,want=d[5],missing=Math.max(0,want-have);
+    return{type:d[0],label:d[1],cluster:d[2],minAge:d[3],minPop:d[4],
+     want,have,missing,
+     priority:Math.round(d[6]+(boost[d[0]]||0)*0.35+missing*4)}})
+   .sort((a,b)=>(b.missing>0)-(a.missing>0)||b.priority-a.priority)},
+ facilitySummary(plan){
+  plan=plan||[];
+  const want=plan.reduce((s,p)=>s+p.want,0);
+  const have=plan.reduce((s,p)=>s+Math.min(p.have,p.want),0);
+  const missing=plan.filter(p=>p.missing>0);
+  return{want,have,score:want?Math.round(have/want*100):100,
+   missing:missing.map(p=>p.label),
+   next:missing.length?missing[0]:null}},
+ /* ---------- Christmas + all celebrations ---------- */
+ celebrations(civ,base){
+  const list=(base||[]).map(c=>Object.assign({},c));
+  const has=re=>list.some(c=>re.test(c.name));
+  if(!has(/new year|shōgatsu/i))list.push({name:"New Year",icon:"🎆",
+   yf:0.79,kind:"festival",food:"new year feast",
+   decor:"lanterns, banners & fireworks"});
+  if(!has(/christmas|noël|weihnacht/i))list.push({name:"Christmas",
+   icon:"🎄",yf:0.90,kind:"festival",food:"Christmas feast",
+   decor:"Christmas tree, wreath, holly, candles & lights"});
+  if(!has(/founding/i))list.push({name:"Village Founding Day",
+   icon:"🏡",yf:0.24,kind:"festival",food:"shared village feast",
+   decor:"bunting, banners & flowers"});
+  if(!has(/harvest|lammas|erntedank|pongal|onam/i))
+   list.push({name:"Harvest Thanksgiving",icon:"🌾",yf:0.57,
+    kind:"harvest",food:"harvest supper",decor:"wheat sheaves & pumpkins"});
+  return list.sort((a,b)=>a.yf-b.yf)},
+ nextCelebration(list,yf){
+  const sorted=(list||[]).slice().sort((a,b)=>a.yf-b.yf);
+  for(const c of sorted)if(c.yf>=yf)return c;
+  return sorted[0]||null},
+ celebrationDue(list,prevYf,yf){
+  for(const c of list||[]){
+   if(prevYf<=yf?(c.yf>prevYf&&c.yf<=yf):(c.yf>prevYf||c.yf<=yf))
+    return c}
+  return null},
+ celebrationSoon(list,yf,windowYf){
+  const next=B55.nextCelebration(list,yf);if(!next)return null;
+  let gap=next.yf-yf;if(gap<0)gap+=1;
+  return gap<=(windowYf||0.035)?next:null},
+ /* ---------- improve & decorate own buildings ---------- */
+ decorFor(o){
+  o=o||{};const cel=o.celebration||null;
+  const text=String((cel?cel.name+" "+(cel.decor||""):"")+" "+
+   (o.season||"")).toLowerCase();
+  const make=(id,label,icon,feature,colors)=>({id,label,icon,feature,
+   colors:colors||["#c9a44c","#7a3b2e","#3f6b4a"],
+   celebration:cel?cel.name:""});
+  if(/christmas|noël|weihnacht/.test(text))
+   return make("christmas","Christmas tree, wreath & lights","🎄",
+    "christmas",["#2f7a3e","#c73a3a","#f2d86b"]);
+  if(/diwali|diya|rangoli/.test(text))
+   return make("diwali","Diyas & rangoli","🪔","lanterns",
+    ["#f2a541","#c73a6b","#7a3b8f"]);
+  if(/holi|colour/.test(text))
+   return make("holi","Holi colours & garlands","🎨","bunting",
+    ["#e85d9e","#f2d86b","#3aa6c7"]);
+  if(/eid|ramadan|iftar|kandil|mawlid|lantern/.test(text))
+   return make("lanterns","Lanterns & charity table","🏮","lanterns",
+    ["#f2c14e","#1f7a6b","#e8e0c8"]);
+  if(/hanami|cherry|blossom/.test(text))
+   return make("blossom","Cherry blossom garlands","🌸","flowers",
+    ["#f4b8cc","#fff0f4","#7a9a5a"]);
+  if(/shōgatsu|kadomatsu|pine/.test(text))
+   return make("pine","Kadomatsu pine & ribbons","🎍","wreath",
+    ["#2f6b3e","#c73a3a","#e8d8a8"]);
+  if(/naadam|eagle|horse|wrestling/.test(text))
+   return make("steppe","Steppe banners & ribbons","🏹","banners",
+    ["#c77a2e","#7a3b2e","#e8d8a8"]);
+  if(/harvest|wheat|pumpkin|sheaf|corn|pongal|onam/.test(text))
+   return make("harvest","Harvest sheaves & pumpkins","🌾","harvest",
+    ["#d8a83a","#a85a2e","#7a8a3a"]);
+  if(/easter|egg|spring flower/.test(text))
+   return make("spring","Spring flowers & painted eggs","🐣","flowers",
+    ["#f4b8cc","#f2e68a","#8ac77a"]);
+  if(/maypole|ribbon|dance/.test(text))
+   return make("ribbons","Maypole ribbons & bunting","🎀","ribbons",
+    ["#c73a6b","#3a7ac7","#f2d86b"]);
+  if(/bonfire|firework|guy fawkes|new year/.test(text))
+   return make("lights","Festival lights & banners","🎆","lanterns",
+    ["#f2d86b","#c73a3a","#3a5a9a"]);
+  if(/mask|carnival|fastnacht/.test(text))
+   return make("masks","Carnival masks & streamers","🎭","bunting",
+    ["#7a3b8f","#f2a541","#3aa6c7"]);
+  if(/moon|tsukimi|ashura|sharing/.test(text))
+   return make("moon","Moon lanterns & shared bowls","🌕","lanterns",
+    ["#e8e4d0","#8a94b8","#c9a44c"]);
+  if(cel)return make("celebration",cel.decor||"Celebration decorations",
+   cel.icon||"🎉","bunting",["#c9a44c","#7a3b2e","#3f6b4a"]);
+  const everyday=[
+   make("paint","Fresh paint & trim","🎨","paint",
+    ["#e3d5b8","#7a3b2e","#3f6b4a"]),
+   make("flowers","Window flowers","🌼","flowers",
+    ["#c73a6b","#e8d878","#c73a3a"]),
+   make("lanterns","Porch lanterns","🏮","lanterns",
+    ["#f2c14e","#7a4a2e","#e8e0c8"]),
+   make("bunting","Handmade bunting","🎏","bunting",
+    ["#c73a6b","#3a7ac7","#f2d86b"]),
+   make("sign","Carved name sign","🪧","sign",
+    ["#8a6a48","#5d4030","#e8d8a8"]),
+   make("garden","Tidy garden beds","🥕","garden beds",
+    ["#5a7a3a","#8a6a48","#c73a6b"])];
+  if(["market","stall","bakery","tavern","foodbank"].includes(o.type))
+   everyday.push(make("display","Market display & awning","🧺","display",
+    ["#c77a2e","#7a3b2e","#e8d8a8"]));
+  if(["workshop","blacksmith","lumber","mining","factory"].includes(o.type))
+   everyday.push(make("tools","Tool rack & work bench","🛠️","tools",
+    ["#6b6f76","#8a6a48","#c9a44c"]));
+  if(["school","university","library","observatory","lab"].includes(o.type))
+   everyday.push(make("books","Book shelves & notice board","📚","books",
+    ["#7a3b2e","#3a5a7a","#c9a44c"]));
+  if(["arena","playground","park"].includes(o.type))
+   everyday.push(make("sport","Team banners & benches","🏟️","banners",
+    ["#2b5fc7","#c73a3a","#e8e0c8"]));
+  const idx=Math.floor((o.roll||0)*everyday.length)%everyday.length;
+  return everyday[idx]},
+ improvementFor(o){
+  o=o||{};const feats=o.features||[],tr=o.traits||{};
+  const options=[];
+  const add=(feature,label,icon,wood,stone,score)=>options.push(
+   {feature,label,icon,materials:{wood,stone},score});
+  if(o.condition<62)add("repair","Repair roof & walls","🔨",18,8,90);
+  if(o.type==="house"||o.type==="apartment"){
+   add("rooms","Add warm rooms","🏠",26,8,62+(tr.order||50)*0.2);
+   add("extension","Build an extension","🏡",34,12,58+(o.wealth||0)*0.25);
+   add("porch","Add a porch","🪵",18,4,54+(tr.sociability||50)*0.25);
+   add("fence","Mend the fence & gate","🚧",14,2,50+(tr.order||50)*0.25);
+   add("garden beds","Plant garden beds","🥕",10,2,52+(tr.kindness||50)*0.2);
+   add("flowers","Plant flowers","🌼",6,0,48+(tr.creativity||50)*0.3);
+   add("woodpile","Stack a woodpile","🪵",8,0,44);
+  }else if(["market","stall","bakery","tavern","foodbank"].includes(o.type)){
+   add("display","Improve shop display","🧺",16,4,66+(tr.ambition||50)*0.25);
+   add("sign","Paint a shop sign","🪧",10,0,58+(tr.creativity||50)*0.3);
+   add("lanterns","Hang shop lanterns","🏮",8,2,54);
+  }else if(["workshop","blacksmith","lumber","mining","factory"].includes(o.type)){
+   add("tools","Organise tools & benches","🛠️",18,6,64+(tr.order||50)*0.25);
+   add("extension","Extend the work yard","🏭",30,14,56);
+   add("sign","Paint a trade sign","🪧",10,0,50);
+  }else if(["school","university","observatory","lab","datacenter"].includes(o.type)){
+   add("books","Add shelves & study tables","📚",16,4,66+(tr.curiosity||50)*0.25);
+   add("garden beds","Plant a learning garden","🌱",10,2,52);
+   add("sign","Paint a welcome sign","🪧",10,0,50);
+  }else if(["healer","hospital","monastery"].includes(o.type)){
+   add("garden beds","Plant a herb garden","🌿",10,2,68+(tr.kindness||50)*0.25);
+   add("lanterns","Hang calm lanterns","🏮",8,2,56);
+   add("porch","Add a waiting porch","🪵",18,6,54);
+  }else{
+   add("paint","Fresh paint & trim","🎨",12,2,56+(tr.creativity||50)*0.3);
+   add("flowers","Plant flowers","🌼",6,0,50+(tr.creativity||50)*0.25);
+   add("sign","Carve a name sign","🪧",10,0,52);
+   add("lanterns","Hang lanterns","🏮",8,2,50);
+  }
+  const fresh=options.filter(x=>x.feature==="repair"||
+   !feats.includes(x.feature));
+  const pool=fresh.length?fresh:options;
+  pool.sort((a,b)=>b.score-a.score);
+  const idx=Math.floor((o.roll||0)*Math.min(3,pool.length))%
+   Math.min(3,pool.length);
+  return pool[idx]||pool[0]},
+ /* ---------- placement: rotate / snap / lane-facing / clusters ---------- */
+ normRot(rot){
+  rot=Number(rot)||0;
+  while(rot>Math.PI)rot-=Math.PI*2;
+  while(rot<=-Math.PI)rot+=Math.PI*2;
+  return Math.round(rot*10000)/10000},
+ snapRot(rot,step){
+  step=step||Math.PI/12;
+  return B55.normRot(Math.round((Number(rot)||0)/step)*step)},
+ rotateStep(rot,dir){return B55.snapRot((Number(rot)||0)+
+  (dir<0?-1:1)*Math.PI/12)},
+ snapPoint(x,y,mode){
+  if(mode==="free")return{x:Math.round(x),y:Math.round(y),snapped:false};
+  const grid=mode==="street"?40:20;
+  return{x:Math.round(x/grid)*grid,y:Math.round(y/grid)*grid,
+   snapped:true,grid}},
+ corners(x,y,w,h,rot){
+  const c=Math.cos(rot||0),s=Math.sin(rot||0),out=[];
+  for(const[dx,dy]of[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]])
+   out.push({x:x+dx*c-dy*s,y:y+dx*s+dy*c});
+  return out},
+ rectsOverlap(a,b,gap){
+  gap=gap||0;
+  const A={x:a.x,y:a.y,w:a.w+gap,h:a.h+gap,rot:a.rot||0};
+  const B={x:b.x,y:b.y,w:b.w+gap,h:b.h+gap,rot:b.rot||0};
+  const axes=[];
+  for(const r of[A,B]){
+   axes.push({x:Math.cos(r.rot),y:Math.sin(r.rot)});
+   axes.push({x:-Math.sin(r.rot),y:Math.cos(r.rot)})}
+  const ca=B55.corners(A.x,A.y,A.w,A.h,A.rot);
+  const cb=B55.corners(B.x,B.y,B.w,B.h,B.rot);
+  for(const ax of axes){
+   const pa=ca.map(p=>p.x*ax.x+p.y*ax.y);
+   const pb=cb.map(p=>p.x*ax.x+p.y*ax.y);
+   if(Math.max(...pa)<Math.min(...pb)||
+      Math.max(...pb)<Math.min(...pa))return false}
+  return true},
+ facingRot(x,y,tx,ty){
+  /* gate sits on local +Y after rotation: gate dir = (-sin, cos) */
+  return B55.snapRot(Math.atan2(-(tx-x),ty-y))},
+ gateDir(rot){return{x:-Math.sin(rot||0),y:Math.cos(rot||0)}},
+ laneFacingScore(rot,dx,dy){
+  const len=Math.hypot(dx,dy)||1,g=B55.gateDir(rot);
+  return Math.round(((g.x*dx+g.y*dy)/len)*100)/100},
+ clusterGroup(type){
+  if(["house","apartment","shed","garden","well","playground",
+   "elderhome","park","lamp","sign"].includes(type))return"Homes";
+  if(["farm","mill","granary","bakery"].includes(type))return"Farms";
+  if(["market","stall","guildhall","tavern","tradepost"].includes(type))
+   return"Market";
+  if(["arena","community","townhall","foodbank"].includes(type))
+   return"Community";
+  if(["theatre","school","university","observatory"].includes(type))
+   return"Culture";
+  if(["monastery","healer","hospital"].includes(type))return"Care";
+  if(["lumber","mining","workshop","blacksmith","factory","lab",
+   "powerplant","datacenter"].includes(type))return"Craft";
+  if(["dock","station","airfield","spaceport"].includes(type))
+   return"Harbour";
+  if(["barracks","archery","stable","siege","outpost","keep",
+   "watchhouse"].includes(type))return"Defence";
+  return"Centre"},
+ clusterAffinity(type,nearbyTypes){
+  const group=B55.clusterGroup(type);let score=0;
+  for(const t of nearbyTypes||[]){
+   if(B55.clusterGroup(t)===group)score+=18;
+   else if(group==="Craft"&&["Homes","Culture","Care"].includes(
+     B55.clusterGroup(t)))score-=16;
+   else if(group==="Homes"&&B55.clusterGroup(t)==="Craft")score-=12;
+   else if(group==="Community"&&["Culture","Market","Homes"].includes(
+     B55.clusterGroup(t)))score+=8;
+   else if(group==="Market"&&["Farms","Harbour","Community"].includes(
+     B55.clusterGroup(t)))score+=8;
+   else if(group==="Care"&&["Homes","Community"].includes(
+     B55.clusterGroup(t)))score+=8;
+  }
+  return score},
+ placementScore(o){
+  o=o||{};
+  const road=o.roadDist===undefined?260:o.roadDist;
+  const roadPen=road>900?70:Math.abs(Math.min(road,360)-118)*0.5;
+  let score=(o.anchorDist||0)*0.52+(o.tcDist||0)*0.11+
+   (o.baseDist||0)*(o.nearBase?0.82:0.17)+roadPen+
+   (o.gridDist||0)*0.32-(o.sameDistrict?42:0)-
+   (o.cluster||0)*1.15-((o.laneFacing||0)*34);
+  if(o.spacing!==undefined)
+   score+=o.spacing<70?46:o.spacing<110?14:o.spacing>330?18:0;
+  if(o.industryNearHome)score+=85;
+  if(o.civicFar)score+=55;
+  return Math.round(score*10)/10},
+ placementReason(code){
+  return{water:"Water — land buildings need dry ground",
+   dock:"Dock needs shoreline: part land, part open water",
+   road:"Lane/road — plots keep lanes clear",
+   overlap:"Too close — plots need a clear lane between borders",
+   bounds:"Outside the world",bridge:"Bridge — keep crossings clear",
+   junction:"Junction signpost/lamp — keep the crossing clear",
+   sacred:"Sacred Site / relic — keep it clear",
+   resource:"Resource node — keep it clear",
+   enemy:"Too close to the other village",
+   zone:"Mayor zoning does not allow it here",
+   ok:"Valid — gate faces the lane"}[code]||"Cannot build there"}
+};
+/*B55-HELPERS-END*/
+let notifyModePref=null;
+function notifyMode(){
+ if(notifyModePref)return notifyModePref;
+ if(typeof G!=="undefined"&&G&&G.life&&G.life.notifyMode)
+  return B55.normNotifyMode(G.life.notifyMode,G.life.alerts);
+ const el=typeof document!=="undefined"&&document.getElementById("notifyMode");
+ return B55.normNotifyMode(el&&el.dataset?el.dataset.value:"all")}
+function notifyAllowsText(text,icon,important){
+ const imp=important!==undefined?!!important:
+  B55.notifyImportant(text,icon);
+ return B55.notifyAllows(notifyMode(),imp)}
+function setNotifyMode(mode,opts){
+ opts=opts||{};mode=B55.normNotifyMode(mode);
+ notifyModePref=mode;
+ if(typeof G!=="undefined"&&G){
+  if(!G.life&&typeof defaultLifeState==="function")G.life=defaultLifeState();
+  if(G.life){G.life.notifyMode=mode;G.life.alerts=mode!=="muted"}}
+ const el=typeof document!=="undefined"&&document.getElementById("notifyMode");
+ if(el&&el.dataset.value!==mode)el.value=mode;
+ if(typeof clearNotificationPills==="function")clearNotificationPills();
+ if(typeof syncHudOpts==="function")syncHudOpts();
+ if(!opts.quiet&&typeof toast==="function")
+  toast(B55.notifyLabel(mode)+" notifications",true);
+ return mode}
+
 function peaceOn(){return!!(G&&G.peace&&G.peace.on)}
 function wolvesPeaceful(){return peaceOn()&&G.peace.wolves!=="wild"}
 function ensurePeace(cfg,startAge){
@@ -1913,7 +2523,7 @@ function spawnUnit(owner,type,x,y){
      assignHomes(owner)}
  return e;
 }
-function spawnBuilding(owner,type,x,y,built){
+function spawnBuilding(owner,type,x,y,built,rot){
  const d=BUILDS[type];
  let bhp=d.hp;
  const bp=G.players[owner];
@@ -1921,6 +2531,10 @@ function spawnBuilding(owner,type,x,y,built){
  const e=addEnt({kind:"building",owner,type,x,y,hp:built?bhp:Math.max(40,bhp*0.08),maxhp:bhp,w:d.w,h:d.h,
   built:built?1:0,queue:[],rallyX:x,rallyY:y+d.h/2+40,cool:0,lmName:null,lmIcon:null,lmBonus:null});
  ensureBuildingVillage(e);
+ if(rot!==undefined&&rot!==null&&isFinite(rot)){
+   e.village.plot=B49.plotFor(type,e.w,e.h,e.id,x,y,rot);
+   e._pc=e.village.plot;e._pcx=x;e._pcy=y;e._pct=type;
+ }
  clearBuildingFootprint(e); /* trees/rocks/decor removed under footprint+margin */
  if(type==="dock"){ /* pier faces the open water; rally + drop-off on the wet side */
    e.waterDir=waterDirAt(x,y);
@@ -2028,7 +2642,8 @@ function markClearedChanged(){
 function clearBuildingFootprint(e){
  /* the whole organised plot is cleared: no trees/rocks/decor
     inside the border, garden, farmyard or town square */
- const plot=B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
+ const plot=(e.village&&e.village.plot&&e.village.plot.rawPw)?
+   e.village.plot:B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
  if(plot.exempt){
    const margin=e.type==="dock"?14:20;
    clearRectCells(e.x,e.y,e.w/2+margin,e.h/2+margin);
@@ -2040,7 +2655,8 @@ function clearFootprintsAll(){
  G.cleared=new Uint8Array(GRID*GRID);
  for(const e of G.ents)
    if(e.kind==="building"&&!e.dead){
-     const plot=B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
+     const plot=(e.village&&e.village.plot&&e.village.plot.rawPw)?
+       e.village.plot:B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
      if(plot.exempt)clearRectCells(e.x,e.y,e.w/2+18,e.h/2+18);
      else clearRectCells(e.x,e.y,plot.pw/2+10,plot.ph/2+10);
    }
@@ -2691,7 +3307,8 @@ function rebuildBlocks(){
      for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++)if(gx>=0&&gy>=0&&gx<GRID&&gy<GRID)blockGrid[gy*GRID+gx]=e.id;
      /* bordered plot: walkers prefer the lane + front gate over
         cutting through fences and gardens (soft cost, not a wall) */
-     const pl=B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
+     const pl=(e.village&&e.village.plot&&e.village.plot.rawPw)?
+       e.village.plot:B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
      if(!pl.exempt){
        const px0=Math.floor((e.x-pl.pw/2)/TILE),px1=Math.floor((e.x+pl.pw/2)/TILE),
              py0=Math.floor((e.y-pl.ph/2)/TILE),py1=Math.floor((e.y+pl.ph/2)/TILE);
@@ -2930,8 +3547,10 @@ const SUPPLY_KEYS=["grain","bread","planks","blocks","coin","wool","cloth","meat
 function lifeCfgFromMenu(){
  const lm=typeof document!=="undefined"&&document.getElementById("lifeMode");
  const vm=typeof document!=="undefined"&&document.getElementById("villageMode");
+ const nm=typeof document!=="undefined"&&document.getElementById("notifyMode");
  return{mode:lm&&lm.dataset.value?lm.dataset.value:"full",
-        village:vm&&vm.dataset.value?vm.dataset.value:"full"};
+        village:vm&&vm.dataset.value?vm.dataset.value:"full",
+        notifyMode:B55.normNotifyMode(nm&&nm.dataset.value?nm.dataset.value:"all")};
 }
 function villageStage(){ /* 0 off,1 core,2 people,3 world */
  if(!G||!G.life)return 0;
@@ -2948,7 +3567,7 @@ function lifeRand(){
 function lifePick(arr){return arr[Math.floor(lifeRand()*arr.length)%arr.length]}
 function defaultLifeState(){
  const cfg=lifeCfgFromMenu();
- return{mode:cfg.mode,village:cfg.village,alerts:true,
+ return{mode:cfg.mode,village:cfg.village,notifyMode:cfg.notifyMode,alerts:cfg.notifyMode!=="muted",
   rngState:((G?G.seed:12345)^0x9e3779b9)>>>0,
   nextFamily:1,nextPerson:1,tick:0,slice:0,dayT:0,eventT:55,seasonSeen:"",
   prices:{food:70,wood:64,stone:82,gold:100},priceT:0,
@@ -2975,6 +3594,12 @@ function defaultVillage(){
   tournaments:0,parades:0,cleanups:0,concerts:0,fairs:0,complaints:0,
   approval:55,mayorId:0,mayorName:"",lawIdx:0,lawName:"",councilT:120,
   volunteers:0,businesses:0,shopIncome:0,arenaCrowd:0,fireCalls:0,
+  /* Build 55 life all-12 + facilities + celebrations */
+  pollution:8,facilityScore:0,facilityHave:0,facilityWant:0,
+  facilityMissing:[],facilityNext:"",life12:[],unemployed:0,
+  promotions:0,doctorVisits:0,rentsPaid:0,pensionsPaid:0,
+  celebrationName:"",celebrationIcon:"",celebrationDecor:"",
+  celebrationUntil:0,decorT:0,improveT:0,facilityT:0,roadScore:65,
   pop:{founders:0,arrived:0,births:0,left:0,refugees:0,travellers:0,
     migrants:0,registered:0,waiting:0,nextT:110,lastArrival:"",
     foundingDone:false,originNote:""}};
@@ -2994,12 +3619,21 @@ function ensureVillage(o){
    "sports","environment","council","eventsScore","neighbourhoods","litter",
    "parkClean","mealsServed","helpGiven","tournaments","parades","cleanups",
    "concerts","fairs","complaints","approval","mayorId","lawIdx","councilT",
-   "volunteers","businesses","shopIncome","arenaCrowd","fireCalls"])
+   "volunteers","businesses","shopIncome","arenaCrowd","fireCalls",
+   "pollution","facilityScore","facilityHave","facilityWant",
+   "unemployed","promotions","doctorVisits","rentsPaid","pensionsPaid",
+   "celebrationUntil","decorT","improveT","facilityT","roadScore"])
   if(!isFinite(v[k]))v[k]=dv[k];
  if(!v.pop||typeof v.pop!=="object")v.pop=dv.pop;
  for(const k in dv.pop)if(v.pop[k]===undefined)v.pop[k]=dv.pop[k];
  if(v.mayorName===undefined)v.mayorName="";
  if(v.lawName===undefined)v.lawName="";
+ if(!Array.isArray(v.facilityMissing))v.facilityMissing=[];
+ if(!Array.isArray(v.life12))v.life12=[];
+ if(v.facilityNext===undefined)v.facilityNext="";
+ if(v.celebrationName===undefined)v.celebrationName="";
+ if(v.celebrationIcon===undefined)v.celebrationIcon="";
+ if(v.celebrationDecor===undefined)v.celebrationDecor="";
  return v;
 }
 /*B47-HELPERS-START*/
@@ -3313,11 +3947,18 @@ const B49={
   tradepost:"Market"},
  districtOf(type){return B49.DISTRICT[type]||"Village"},
  PLOT_EXEMPT:["wall","stonewall","gate","dock","footbridge","lamp","sign"],
- plotFor(type,w,h,id,x,y){
+ plotFor(type,w,h,id,x,y,rotOverride){
    w=w||64;h=h||56;id=id||0;
    const district=B49.districtOf(type);
+   const hasRot=rotOverride!==undefined&&rotOverride!==null&&
+     isFinite(rotOverride);
+   const normRot=r=>{r=Number(r)||0;
+     while(r>Math.PI)r-=Math.PI*2;
+     while(r<=-Math.PI)r+=Math.PI*2;
+     return Math.round(r*10000)/10000};
    if(B49.PLOT_EXEMPT.includes(type))
-     return{pw:w,ph:h,rawPw:w,rawPh:h,rot:0,shape:"none",
+     return{pw:w,ph:h,rawPw:w,rawPh:h,
+       rot:hasRot&&type!=="dock"?normRot(rotOverride):0,shape:"none",
        border:"none",kind:"none",district,exempt:true};
    const pad=type==="tc"?96:type==="wonder"?84:type==="arena"?56:
      type==="house"?104:type==="farm"?48:
@@ -3344,7 +3985,8 @@ const B49={
    else if(shape==="L"){pw*=1.12;ph*=1.05}
    else if(shape==="round"){pw*=1.06;ph*=1.06}
    pw=Math.round(pw);ph=Math.round(ph);
-   const rot=["tc","arena","park","playground","wonder","landmark",
+   const rot=hasRot?normRot(rotOverride):
+     ["tc","arena","park","playground","wonder","landmark",
      "keep","dock"].includes(type)?0:
      ["house","shed","stall","bakery","tavern","foodbank","garden"]
        .includes(type)?(h2-0.5)*0.30:
@@ -3845,11 +4487,17 @@ function makeLife(e,age,familyId){
   love:0,griefT:0,weddingAt:0,annivCount:0,birthdaySeen:Math.floor(a),
   businessId:0,milestones:{},supportT:0,careT:0,shift:["early","day","day","night"][pid%4],
   restDay:pid%7,talkT:0,projectId:0,carryVisual:"",quarantine:false,medicine:0,
-  apprenticeMasterId:0,tools:"",inheritedJob:"",followFamily:false,moodNote:""};
+  apprenticeMasterId:0,tools:"",inheritedJob:"",followFamily:false,moodNote:"",
+  thirst:18+lifeRand()*28,hygiene:66+lifeRand()*28,
+  clothing:70+lifeRand()*26,comfort:52+lifeRand()*24,
+  careerRank:"Trained",wage:2.2,unemployed:false,unemployedT:0,
+  pension:0,tenure:"homeless",rent:0,tenureLabel:"No home yet",
+  doctorVisits:0,recovery:0,homeMoves:0,mind:null};
 }
 function ensureLife(e,age,familyId){
  if(!lifeOn()||e.kind!=="unit"||e.owner<0||e.owner>1||!isHumanType(e.type))return null;
  if(!e.life)e.life=makeLife(e,age,familyId);
+ ensurePerson2(e);
  return e.life;
 }
 function ensureBuildingVillage(b){
@@ -3859,6 +4507,7 @@ function ensureBuildingVillage(b){
    livestock:b.type==="mill"||b.type==="house"?2:0,stored:0,fireRisk:0,maintenance:0,
    level:0,features:[],auto:null,district:B49.districtOf(b.type),familyId:0,
    ownerPersonId:0,neighbourhood:"",street:"",shopName:"",
+   decor:null,decorUntil:0,decorBy:0,improveBy:0,lastImprove:0,
    plot:B49.plotFor(b.type,b.w,b.h,b.id,b.x,b.y)};
  if(!b.village.plot||!b.village.plot.rawPw)b.village.plot=B49.plotFor(b.type,b.w,b.h,b.id,b.x,b.y);
  if(!b.village.district)b.village.district=B49.districtOf(b.type);
@@ -3866,6 +4515,11 @@ function ensureBuildingVillage(b){
  if(b.village.neighbourhood===undefined)b.village.neighbourhood="";
  if(b.village.street===undefined)b.village.street="";
  if(b.village.shopName===undefined)b.village.shopName="";
+ if(b.village.decor===undefined)b.village.decor=null;
+ if(!isFinite(b.village.decorUntil))b.village.decorUntil=0;
+ if(!isFinite(b.village.decorBy))b.village.decorBy=0;
+ if(!isFinite(b.village.improveBy))b.village.improveBy=0;
+ if(!isFinite(b.village.lastImprove))b.village.lastImprove=0;
  return b.village;
 }
 function ensureEco(n){
@@ -3885,7 +4539,7 @@ function lifeNotify(msg,icon){
  G.life.diary.unshift({t:Math.round(G.time),day:Math.floor((G.time+216)/720)+1,
    icon:icon||"🏡",msg});
  if(G.life.diary.length>90)G.life.diary.length=90;
- if(G.life.alerts&&typeof toast==="function"&&
+ if(typeof toast==="function"&&notifyAllowsText(msg,icon)&&
     performance.now()-lastLifeToastAt>(gameSpeed>=16?9000:gameSpeed>=8?6500:4200)){
    lastLifeToastAt=performance.now();toast((icon||"🏡")+" "+msg)}
 }
@@ -4275,6 +4929,7 @@ function updatePerson(e,dt,near){
  L.energy=clamp(L.energy-dt*(L.sleeping?-3.4:0.15),0,100);
  L.fatigue=clamp(L.fatigue+dt*(L.sleeping?-1.3:
    (e.state==="attack"||e.path)?0.30:-0.42),0,100);
+ life12PersonTick(e,dt); /* needs, health, career, housing, mind */
  if(L.illness>0){
    const care=(L.quarantine?0.35:0)+(L.medicine>0?0.45:0);
    L.illness=Math.max(0,L.illness-dt*((near?0.85:0.55)+care));
@@ -4307,7 +4962,7 @@ function updatePerson(e,dt,near){
     (L.commUntil||0)>G.time||(L.arrivalGroup||0)>0||L.journey){
    const ordered=(L.manualUntil||0)>Math.max(L.gatherAt||0,
      L.marketAt||0,L.commAt||0,L.journey?L.journey.at:0);
-   const criticalNeed=(L.hunger>94||L.energy<7)&&
+   const criticalNeed=(L.hunger>94||L.thirst>94||L.energy<7)&&
      !(L.journey&&L.journey.kind==="sick");
    if(ordered||criticalNeed||e.state==="attack"||e.garrisoned){
      L.gatherUntil=0;L.marketUntil=0;L.marketRole="";
@@ -4331,18 +4986,18 @@ function updatePerson(e,dt,near){
  else if(["baker","smith","gardener","roadkeeper","herbalist","craftsman","teacher"].includes(L.job)&&
    L.routine==="work")addSkill(e,L.job,dt*0.32);
  L.job=jobForWork(e);
- if((L.hunger>93||L.energy<7||L.illness>34)&&
+ if((L.hunger>93||L.thirst>94||L.energy<7||L.illness>34)&&
     (L.projectId||e.state==="toproject"||e.state==="tohaul")){
    L.projectId=0;L.carryVisual="";e.state="idle";e.path=null;
  }
  if(L.hunger>84)eatLife(e,dt); /* packed meal, cooldown inside */
- const critical=(L.hunger>94||L.energy<7||L.illness>42)&&
+ const critical=(L.hunger>94||L.thirst>94||L.energy<7||L.illness>42)&&
    e.state!=="attack"&&!e.garrisoned&&!e.direct;
  const busy=!critical&&(e.direct||e.state==="direct"||e.state==="attack"||e.garrisoned||
    e.state==="toboard"||e.state==="torelic"||e.state==="todeposit"||
    e.state==="toproject"||e.state==="tohaul"||
    e.state==="tobuild"||e.state==="torepair"||
-   ((e.state==="gather"||e.state==="trade")&&L.hunger<88&&L.energy>14&&
+   ((e.state==="gather"||e.state==="trade")&&L.hunger<88&&L.thirst<90&&L.energy>14&&
     L.illness<=18)||
    G.time<(L.manualUntil||0));
  if(busy||!near&&lifeRand()>0.35)return;
@@ -4360,9 +5015,11 @@ function updatePerson(e,dt,near){
  /* needs first: sick/tired/hungry people help themselves */
  if(L.stage==="baby")want="home";
  else if(L.illness>18||L.injury>55)want=L.quarantine?"quarantine":"sickhome";
- else if(L.hunger>86)want="eat";
+ else if(L.hunger>86||L.thirst>88)want="eat";
  else if(L.energy<18||L.fatigue>88)want="sleep";
- else if(L.hunger>72)want="eat";
+ else if(L.hygiene<20)want="wash";
+ else if(L.clothing<20&&L.stage!=="child")want="clothing";
+ else if(L.hunger>72||L.thirst>76)want="eat";
  else if(festival&&L.stage!=="baby")want=lifeRand()<0.72?"festival":"social";
  else if(night&&L.shift!=="night")want="sleep";
  else if(night&&L.shift==="night"&&isSoldierType(e.type))want="work";
@@ -4377,8 +5034,18 @@ function updatePerson(e,dt,near){
  else if(L.stage==="elder")want=lifeRand()<0.42?"advise":lifeRand()<0.62?"outside":"rest";
  else if(L.shift==="early"&&phase>0.62&&lifeRand()<0.5)want="social";
  else if(L.shift==="night"&&phase>0.30&&phase<0.55)want="rest";
+ /* simulated consciousness influences free-time decisions;
+    critical needs, festivals, night and player orders still win */
+ if(!festival&&!night&&!shelter&&L.stage!=="baby"&&
+    !["eat","sleep","sickhome","quarantine","wash","clothing"].includes(want)){
+  const decision=ensureMind(e).decision;
+  if(["wash","clothing","decorate","help"].includes(decision))
+   want=decision;
+  else if(decision==="learn"&&lifeRand()<0.55)want="learn";
+  else if(decision==="social"&&lifeRand()<0.45)want="social";
+ }
  if(e.owner===1&&typeof soloAI!=="undefined"&&soloAI&&
-    !["eat","sleep","sickhome","quarantine","home"].includes(want))return;
+    !["eat","sleep","sickhome","quarantine","home","wash"].includes(want))return;
  if(want===L.lastRoutine&&e.state!=="idle"&&lifeRand()>0.10)return;
  L.lastRoutine=want;L.routine=want;L.sleeping=want==="sleep";
  const home=homeOf(e);
@@ -4405,6 +5072,30 @@ function updatePerson(e,dt,near){
    const table=home||nearestBuilding(e.owner,["bakery","market","tc","mill"],e.x,e.y);
    if(table){const sl=lifeSlot(e,120);moveLife(e,table.x+sl[0],table.y+table.h/2+30+Math.abs(sl[1])*0.4,"eat")}
    else{const p=routinePoint(e,"eat");moveLife(e,p.x,p.y,"eat")}
+ }else if(want==="wash"){
+   const well=nearestBuilding(e.owner,["well","healer","hospital","tc"],e.x,e.y);
+   const place=home||well;
+   if(place){const sl=lifeSlot(e,90);
+     moveLife(e,place.x+sl[0],place.y+place.h/2+30,"wash")}
+   else goHome("wash",40);
+   L.hygiene=clamp(L.hygiene+16,0,100);
+   L.thirst=clamp(L.thirst-24,0,100);
+ }else if(want==="clothing"){
+   const shop=nearestBuilding(e.owner,["market","stall","workshop","tc"],e.x,e.y);
+   const place=shop||home;
+   if(place){const sl=lifeSlot(e,110);
+     moveLife(e,place.x+sl[0],place.y+place.h/2+34,"clothing")}
+   else goHome("clothing",50);
+ }else if(want==="decorate"||want==="help"){
+   const biz=L.businessId?G.byId[L.businessId]:null;
+   const place=want==="help"?
+     nearestBuilding(e.owner,["foodbank","community","elderhome","park","tc"],e.x,e.y):
+     (biz&&!biz.dead?biz:home);
+   if(place){const sl=lifeSlot(e,120);
+     moveLife(e,place.x+sl[0],place.y+place.h/2+36,want)}
+   else goHome(want,70);
+   L.happy=clamp(L.happy+3,0,100);
+   if(want==="help"){v.helpGiven=(v.helpGiven||0)+1;socialise(e,dt)}
  }else if(want==="social"||want==="play"||want==="advise"||want==="festival"||want==="market"||want==="outside"){
    const place=want==="outside"&&home?home:
      nearestBuilding(e.owner,want==="market"?["stall","market","tc"]:
@@ -4472,6 +5163,12 @@ function giveBirth(mother){
  const partner=G.byId[mother.life.partnerId];
  if(partner&&partner.life)partner.life.children.push(baby.id);
  G.life.stats.births++;
+ rememberPerson(mother,"👶","Our baby "+baby.life.name+" was born",3);
+ diaryPerson(mother,"👶",baby.life.name+" arrived today. I will remember this day always.");
+ achievePerson(mother,"parent","👶 Became a parent");
+ if(partner&&partner.life){rememberPerson(partner,"👶","Our baby "+baby.life.name+" was born",3);
+   achievePerson(partner,"parent","👶 Became a parent")}
+ rememberPerson(baby,"👶","Born into the "+surnameOf(mother)+" family",2);
  if(mother.owner===myOwner)lifeNotify("👶 "+baby.life.name+" born to "+mother.life.name,"👶");
  showLifeEvent(mother.owner,"👶","Baby "+baby.life.name+" is born",
    baby.x,baby.y,"Birth blessing — family gathering · tap Watch");
@@ -4528,6 +5225,9 @@ function killPerson(e,cause){
        heir.life.businessId=biz.id;
        if(e.owner===myOwner)lifeNotify("🏪 "+heir.life.name.split(" ")[0]+
          " inherits the family "+BUILDS[biz.type].name,"🏪")}
+     rememberPerson(heir,"🕯️","Inherited home, job & tools from "+L.name,3);
+     diaryPerson(heir,"🕯️","We buried "+L.name+". I will carry the family on.");
+     achievePerson(heir,"heir","📜 Inherited the family home");
      if(e.owner===myOwner)lifeNotify("🕯️ Funeral for "+L.name+" — "+heir.life.name+
        " inherits home, job & tools","🕯️");
    }else if(e.owner===myOwner)lifeNotify("🕯️ Funeral for "+L.name+" ("+cause+")","🕯️");
@@ -4543,6 +5243,8 @@ function killPerson(e,cause){
     showLifeEvent(e.owner,"🕯️","Funeral for "+L.name,e.x,e.y,
       "Family gathering at the church · tap Watch");
     updateDynasties(e.owner);
+    for(const m of mourners){rememberPerson(m,"🕯️","Funeral for "+L.name,2);
+      diaryPerson(m,"🕯️","We said goodbye to "+L.name+" today.")}
     for(const m of mourners.slice(3,6))
       if(!lifeBusy(m))startJourney(m,"mourner",null,
         "Mourning "+L.name.split(" ")[0]);}
@@ -4647,6 +5349,11 @@ function marry(a,b){
  a.life.happy=clamp(a.life.happy+16,0,100);
  b.life.happy=clamp(b.life.happy+16,0,100);
  G.life.stats.weddings++;
+ rememberPerson(a,"💍","Married "+b.life.name,3);
+ rememberPerson(b,"💍","Married "+a.life.name,3);
+ diaryPerson(a,"💍","Today I married "+b.life.name.split(" ")[0]+". My heart is full.");
+ diaryPerson(b,"💍","Today I married "+a.life.name.split(" ")[0]+". My heart is full.");
+ achievePerson(a,"married","💍 Married");achievePerson(b,"married","💍 Married");
  if(a.owner===myOwner)lifeNotify("💍 Wedding: "+a.life.name+" & "+b.life.name+
    " — ceremony at the church, then a party","💍");
  startGathering("marriage",a.owner,[a.id,b.id],
@@ -4832,6 +5539,9 @@ function familyTick(owner,dt){
    if(!L.milestones.graduated&&L.education>=72&&
       (L.stage==="teen"||L.stage==="adult")){
      L.milestones.graduated=1;
+     rememberPerson(e,"🎓","Graduated — education "+Math.round(L.education),3);
+     diaryPerson(e,"🎓","I graduated today. All that learning was worth it.");
+     achievePerson(e,"graduate","🎓 Graduated");
      if(owner===myOwner)lifeNotify("🎓 "+L.name+" graduated — celebration at the school","🎓");
      startGathering("graduation",owner,[e.id],
        L.name.split(" ")[0]+"'s graduation");
@@ -4931,7 +5641,7 @@ function showLifeEvent(owner,icon,label,x,y,sub){
  label=B52.shortLabel(label,40);
  G.life.eventCards[owner]={owner,icon,label,x,y,sub:sub||"",
    at:G.time,until:G.time+26};
- if(owner===myOwner){
+ if(owner===myOwner&&notifyAllowsText(label,icon)){
   const id=B52.notifyKey(icon,label);
   _eventQueue=_eventQueue.filter(q=>q.id!==id&&G.time<q.until);
   _eventQueue.push({id,icon,label,x,y,sub:sub||"",until:G.time+26});
@@ -4967,7 +5677,7 @@ function eventPillItems(){
     !items.some(i=>i.id===B52.notifyKey(card.icon,card.label)))
   items.push({id:B52.notifyKey(card.icon,card.label),icon:card.icon,
    label:B52.shortLabel(card.label,40),x:card.x,y:card.y,sub:card.sub,until:card.until});
- return items;
+ return items.filter(i=>notifyAllowsText(i.label,i.icon));
 }
 function syncEventCard(){
  const stack=typeof document!=="undefined"&&document.getElementById("eventStack");
@@ -5739,7 +6449,9 @@ function economyTick(owner){
  const buildings=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&b.built>=1&&!b.dead);
  const tax=Math.round(workers.length*1.7*v.taxRate+buildings.filter(b=>b.type==="house").length*2*v.taxRate);
  v.treasury+=tax;
- const wages=Math.round(workers.length*0.85+soldiers.length*1.7);
+ for(const e of people)ensurePerson2(e);
+ const wages=Math.round(workers.reduce((sum,e)=>sum+(e.life.wage||2.2)*0.42,0)+
+   soldiers.length*1.7+people.reduce((sum,e)=>sum+(e.life.pension||0)*0.42,0));
  const upkeep=Math.round(buildings.length*0.55+soldiers.length*0.8);
  v.wagesPaid=wages;v.upkeep=upkeep;
  let due=wages+upkeep;
@@ -5752,7 +6464,21 @@ function economyTick(owner){
    if(owner===myOwner)lifeNotify("💸 Wages/upkeep short by "+due+" — morale falling","💸");
  }else{
    v.morale=clamp(v.morale+2,0,100);
-   for(const e of people)e.life.wealth+=e.life.stage==="adult"?0.7:0.15;
+   let rents=0,pensions=0;
+   for(const e of people){
+     if(e.life.stage==="adult"&&!e.life.unemployed)
+       e.life.wealth+=(e.life.wage||2.2)*0.30;
+     else if(e.life.pension){e.life.wealth+=e.life.pension*0.30;
+       pensions+=e.life.pension*0.30}
+     else if(e.life.unemployed&&v.treasury>20){
+       e.life.wealth+=0.35;v.treasury-=0.35}
+     else e.life.wealth+=0.15;
+     if(e.life.tenure==="rent"&&e.life.stage==="adult"){
+       const rent=Math.min(e.life.wealth,(e.life.rent||0)*0.22);
+       e.life.wealth-=rent;rents+=rent}
+   }
+   v.treasury+=rents;v.rentsPaid=(v.rentsPaid||0)+Math.round(rents);
+   v.pensionsPaid=(v.pensionsPaid||0)+Math.round(pensions);
  }
  if(owner===myOwner&&v.treasury>0&&lifeRand()<0.25)
    lifeNotify("🏦 Taxes +"+tax+" · wages "+wages+" · upkeep "+upkeep+" · treasury "+Math.round(v.treasury),"🏦");
@@ -5968,6 +6694,8 @@ function stage3Tick(owner,dt){
        const w=G.life.disasterWarn;G.life.disasterWarn=null;
        G.life.disaster={kind:w.kind,t:55,x:w.x,y:w.y};
        lifeNotify("🌪️ Disaster: "+w.kind+" — respond with repairs, food & guards","🌪️");
+       for(const person of peopleOf(0).slice(0,24))
+         rememberPerson(person,"🌪️","The "+w.kind+" disaster struck our village",2);
      }
    }
    if(G.life.disaster){
@@ -6343,7 +7071,7 @@ function villageTick(dt){
       (dt doubled to match) so one sim step never runs all of them
       for both owners at once — that spike landed mid-pan */
    if(G.life.phase){stage1Tick(o,step*2);life2Tick(o,step*2);
-     communityTick(o,step*2)}
+     communityTick(o,step*2);villageLife12Tick(o,step*2)}
    else{stage2Tick(o,step*2);stage3Tick(o,step*2)}
  }
  G.life.phase=G.life.phase?0:1;
@@ -6446,6 +7174,30 @@ function personInfo(e){
    (L.team?" · 🏟️ "+escHtml(L.team)+" · sport "+Math.round(L.sportSkill||10):"")+
    (L.volunteer?" · 🍲 volunteer":"")+
    (L.homeNeighbourhood?" · 🏘️ "+escHtml(L.homeNeighbourhood):"")+
+   (()=>{const m=thinkPerson(e,false)||ensureMind(e);
+     return "<br>🧠 <b>"+escHtml(B55.traitLabel(m.traits))+"</b> · "+
+      escHtml(B55.traitSummary(m.traits))+
+      "<br>"+m.emotionIcon+" Feeling <b>"+escHtml(m.emotion)+"</b> ("+
+      Math.round(m.intensity)+") · 🎯 "+escHtml(m.goal)+
+      " ("+Math.round(m.goalProgress)+"%)"+
+      "<br>💭 “"+escHtml(m.thought)+"”"+
+      "<br>"+escHtml(m.relationship)+
+      " · decision: "+escHtml(m.decision)+
+      "<br>🍞 Hunger "+Math.round(L.hunger)+" · 💧 Thirst "+
+      Math.round(L.thirst||0)+" · 😴 Energy "+Math.round(L.energy)+
+      " · 🧼 Hygiene "+Math.round(L.hygiene||0)+
+      " · 👕 Clothing "+Math.round(L.clothing||0)+
+      " · 🛋️ Comfort "+Math.round(L.comfort||0)+
+      "<br>⚒️ "+escHtml(L.careerRank||"Trained")+" · wage "+
+      (L.wage||0)+"🪙"+(L.unemployed?" · ⚠️ unemployed — seeking work":"")+
+      (L.pension?" · pension "+L.pension+"🪙":"")+
+      " · 🏠 "+escHtml(L.tenureLabel||"")+
+      (L.doctorVisits?" · 💚 doctor visits "+L.doctorVisits:"")+
+      (m.memories.length?"<br>🧠 Memory: "+m.memories[0].icon+" "+
+       escHtml(m.memories[0].text):"")+
+      (m.diary.length?"<br>📖 Diary: "+escHtml(m.diary[0].text):"")+
+      (m.achievements.length?"<br>🏅 "+
+       m.achievements.slice(0,4).map(a=>escHtml(a.label)).join(" · "):"")})()+
    (heirOf(e)?"<br>📜 Heir: "+escHtml(heirOf(e).life.name.split(" ")[0]):"");
 }
 let villageRenderQueued=false;
@@ -6479,7 +7231,7 @@ function renderVillageSheet(){
  const t0=performance.now();
  const s=lifeSummary(myOwner),v=s.v,prices=dynamicPrices();
  $("villageSub").textContent="Life "+G.life.mode+" · Village "+G.life.village+
-   " · deterministic host simulation · alerts "+(G.life.alerts?"on":"off");
+   " · deterministic host simulation · notifications "+B55.notifyLabel(notifyMode());
  const jobTxt=Object.entries(s.jobs).map(([j,n])=>
    (B47.eraJobTitle(j,G.players[myOwner].age)||JOB_LABEL[j]||j)+" "+n).join(" · ")||"—";
  const supplyTxt=SUPPLY_KEYS.map(k=>k+" "+Math.floor(v.supply[k]||0)).join(" · ");
@@ -6616,14 +7368,46 @@ function renderVillageSheet(){
    "arena/Town Center, register, get housing & jobs, choose a "+
    "neighbourhood plot and settle. Happy towns with homes, food, "+
    "safety & an arena attract more; unhappy/homeless families may leave.</div>"+
+  '<div class="vBox"><b>❤️ Life all-12</b><br>'+
+   (()=>{const rows=(v.life12&&v.life12.length?v.life12:
+      B55.life12({}));
+     return rows.map((r,i)=>(i+1)+" "+r.icon+" "+r.label+" "+
+      r.score).join(" · ")})()+
+   "<br>💧 Thirst, 🧼 hygiene, 👕 clothing & 🛋️ comfort are per-person needs"+
+   " · 🏭 Pollution "+Math.round(v.pollution||0)+
+   " · ⚠️ Unemployed "+(v.unemployed||0)+
+   " · 🎖️ Promotions "+(v.promotions||0)+
+   " · 💚 Doctor visits "+(v.doctorVisits||0)+"</div>"+
+  '<div class="vBox"><b>🏛️ All facilities · '+
+   Math.round(v.facilityScore||0)+'%</b><br>'+
+   "Built "+(v.facilityHave||0)+"/"+(v.facilityWant||0)+
+   " for this age & population"+
+   (v.facilityNext?"<br>Next: <b>"+escHtml(v.facilityNext)+"</b>":"<br>Complete for now 🎉")+
+   ((v.facilityMissing||[]).length?"<br>Still to build: "+
+    escHtml(v.facilityMissing.join(" · ")):"")+
+   "<br>Auto-village clusters civic, market, care, culture, craft,"+
+   " farms and harbour buildings in organised districts.</div>"+
+  '<div class="vBox"><b>🧠 Living minds</b><br>'+
+   (()=>{const people=peopleOf(myOwner);
+     const moods={};let thoughts=[];
+     for(const e of people){const m=ensureMind(e);
+       moods[m.emotion]=(moods[m.emotion]||0)+1;
+       if(thoughts.length<3&&m.thought)thoughts.push(
+        e.life.name.split(" ")[0]+": “"+m.thought+"”")}
+     return Object.entries(moods).sort((a,b)=>b[1]-a[1]).slice(0,5)
+       .map(([k,n])=>escHtml(k)+" "+n).join(" · ")+
+       (thoughts.length?"<br>💭 "+thoughts.map(escHtml).join("<br>💭 "):"")})()+
+   "<br>Personality, memory, emotions, goals, relationships,"+
+   " decisions and diaries — tap any person.</div>"+
   '<div class="vBox"><b>🎊 Celebration calendar · '+
    escHtml((CIVS.find(c=>c.id===G.players[myOwner].civ)||{}).name||"")+
    '</b><br>'+
-   (()=>{const yf=((G.time/3600)%1+1)%1;
-     const next=B50.nextCelebration(G.players[myOwner].civ,yf);
-     return "Next: "+next.icon+" <b>"+escHtml(next.name)+"</b> — "+
+   (()=>{const cel=celebrationState(myOwner),next=cel.next;
+     return (cel.active?"Now: "+cel.active.icon+" <b>"+
+       escHtml(cel.active.name)+"</b> · decorations up<br>":"")+
+       "Next: "+next.icon+" <b>"+escHtml(next.name)+"</b> — "+
        escHtml(next.food)+", "+escHtml(next.decor)+
-       "<br>"+B50.celebrations(G.players[myOwner].civ)
+       "<br>"+cel.list
          .map(c=>c.icon+" "+escHtml(c.name)).join(" · ")+
        "<br>"+escHtml(B50.eraCelebrationNote(G.players[myOwner].age))+
        " · arena/church/temple/market · 📍 Watch"})()+
@@ -6648,7 +7432,7 @@ function renderVillageSheet(){
    "</div>"+
   '<div class="vBox"><b>📖 Village diary</b><br>'+logTxt+"</div>";
  /* cache control buttons: rebuild only when labels/state actually change */
- const sig=[G.life.mode,G.life.village,G.life.alerts,v.taxRate,v.dispute?1:0,
+ const sig=[G.life.mode,G.life.village,notifyMode(),v.taxRate,v.dispute?1:0,
    seasonAt(G.time),v.watchT>0?1:0,v.scholarT>0?1:0,
    autoVillageOn(myOwner)?1:0,
    G.life.autoZones.allow.length,G.life.autoZones.forbid.length,
@@ -6666,7 +7450,7 @@ function renderVillageSheet(){
    };
    mk("🧑 Life: "+G.life.mode,()=>sendCmd({a:"lifeCfg",mode:G.life.mode==="off"?"light":G.life.mode==="light"?"full":"off"}));
    mk("🏡 Village: "+G.life.village,()=>sendCmd({a:"lifeCfg",village:G.life.village==="off"?"core":G.life.village==="core"?"people":G.life.village==="people"?"full":"off"}));
-   mk("🔔 Alerts "+(G.life.alerts?"on":"off"),()=>sendCmd({a:"lifeCfg",alerts:!G.life.alerts}),G.life.alerts);
+   mk(B55.notifyLabel(notifyMode())+" notifications",()=>{const order=["all","important","muted"];setNotifyMode(order[(order.indexOf(notifyMode())+1)%3])},notifyMode()!=="muted");
    mk("🏦 Tax ×"+v.taxRate.toFixed(2),()=>sendCmd({a:"villageAction",kind:"tax"}));
    {const fp=B47.festivalPlan(seasonAt(G.time),v.influence);
     mk("🎉 "+fp.name+" "+fp.cost+"🍞",()=>sendCmd({a:"villageAction",kind:"festival"}))}
@@ -6712,6 +7496,8 @@ function ensureLife2(){
  if(!G)return null;
  if(!G.life)G.life=defaultLifeState();
  const L=G.life;
+ L.notifyMode=B55.normNotifyMode(L.notifyMode,L.alerts);
+ L.alerts=L.notifyMode!=="muted";
  if(!Array.isArray(L.diary))L.diary=[];
  if(!Array.isArray(L.personalQuests))L.personalQuests=[];
  if(!Array.isArray(L.projects))L.projects=[];
@@ -6791,7 +7577,391 @@ function ensurePerson2(e){
  if(!isFinite(L.commTargetId))L.commTargetId=0;
  if(!isFinite(L.commPhaseT))L.commPhaseT=0;
  if(!isFinite(L.bestFriendId))L.bestFriendId=0;
+ /* Build 55 needs / career / housing / mind (older saves migrate) */
+ const seed55=(L.pid||e.id)*7919;
+ if(!isFinite(L.thirst))L.thirst=18+B55.hash(seed55,21)*30;
+ if(!isFinite(L.hygiene))L.hygiene=64+B55.hash(seed55,22)*30;
+ if(!isFinite(L.clothing))L.clothing=68+B55.hash(seed55,23)*28;
+ if(!isFinite(L.comfort))L.comfort=50+B55.hash(seed55,24)*26;
+ if(!L.careerRank)L.careerRank="Trained";
+ if(!isFinite(L.wage))L.wage=2.2;
+ if(L.unemployed===undefined)L.unemployed=false;
+ for(const k of["unemployedT","pension","rent","doctorVisits",
+   "recovery","homeMoves"])if(!isFinite(L[k]))L[k]=0;
+ if(!L.tenure)L.tenure="homeless";
+ if(!L.tenureLabel)L.tenureLabel="No home yet";
+ ensureMind(e);
  return L;
+}
+/* ---------- Build 55: simulated consciousness + life all-12 ----------
+   Every character gets a mind: personality, emotion, memory, goal,
+   relationships, decisions, personal diary and a current thought.
+   Updates are sliced with updatePerson and throttled per person, so
+   a large village never thinks all at once in one frame. */
+let _buildingCountsCache={t:-99};
+function buildingCounts(owner,builtOnly){
+ const key=owner+"|"+(builtOnly?1:0);
+ if(G.time-_buildingCountsCache.t<2&&_buildingCountsCache[key])
+  return _buildingCountsCache[key];
+ if(G.time-_buildingCountsCache.t>=2)_buildingCountsCache={t:G.time};
+ const counts={};
+ for(const b of G.ents)if(b.kind==="building"&&b.owner===owner&&!b.dead&&
+   (!builtOnly||b.built>=1))counts[b.type]=(counts[b.type]||0)+1;
+ _buildingCountsCache[key]=counts;
+ return counts;
+}
+function celebrationCalendar(owner){
+ const civ=G.players[owner]?G.players[owner].civ:"english";
+ return B55.celebrations(civ,B50.CELEBRATIONS[civ]||B50.CELEBRATIONS.english);
+}
+function celebrationState(owner){
+ const v=ensureVillage(owner),yf=((G.time/3600)%1+1)%1;
+ const list=celebrationCalendar(owner);
+ const next=B55.nextCelebration(list,yf);
+ const soon=B55.celebrationSoon(list,yf,0.045);
+ const active=v.celebrationName&&G.time<(v.celebrationUntil||0)?
+   list.find(c=>c.name===v.celebrationName)||
+   {name:v.celebrationName,icon:v.celebrationIcon||"🎉",
+    decor:v.celebrationDecor||""}:null;
+ return{list,next,soon,active,yf};
+}
+function ensureMind(e){
+ if(!e||!e.life)return null;
+ const L=e.life,seed=(L.pid||e.id)*7919+(G?G.seed%100000:0);
+ if(!L.mind||typeof L.mind!=="object")L.mind={};
+ const m=L.mind;
+ if(!m.traits||typeof m.traits!=="object")
+  m.traits=B55.personality(seed);
+ for(const k of["kindness","ambition","curiosity","sociability",
+   "bravery","creativity","patience","order"])
+  if(!isFinite(m.traits[k]))m.traits[k]=B55.personality(seed)[k];
+ if(!Array.isArray(m.memories))m.memories=[];
+ if(!Array.isArray(m.diary))m.diary=[];
+ if(!Array.isArray(m.achievements))m.achievements=[];
+ m.memories=m.memories.slice(0,12);
+ m.diary=m.diary.slice(0,12);
+ m.achievements=m.achievements.slice(0,16);
+ if(!m.emotion)m.emotion="content";
+ if(!m.emotionIcon)m.emotionIcon="😊";
+ if(!isFinite(m.intensity))m.intensity=45;
+ if(!m.goal)m.goal="Help the village thrive";
+ if(!m.goalId)m.goalId="community";
+ if(!isFinite(m.goalProgress))m.goalProgress=35;
+ if(!m.thought)m.thought="One step at a time; the village is growing.";
+ if(!m.decision)m.decision="work";
+ if(!m.relationship)m.relationship="🤝 Building friendships";
+ if(!isFinite(m.nextThink))m.nextThink=0;
+ if(!isFinite(m.nextDiary))m.nextDiary=0;
+ if(!isFinite(m.thinkTick))m.thinkTick=0;
+ return m;
+}
+function rememberPerson(e,icon,text,importance){
+ if(!e||!e.life)return;
+ const m=ensureMind(e);
+ m.memories=B55.memoryPush(m.memories,
+  {t:Math.round(G.time),icon,text,importance:importance||1},12);
+}
+function diaryPerson(e,icon,text){
+ if(!e||!e.life)return;
+ const m=ensureMind(e);
+ m.diary=B55.memoryPush(m.diary,
+  {t:Math.round(G.time),icon:icon||"📖",text,importance:1},12);
+}
+function achievePerson(e,id,label){
+ if(!e||!e.life)return false;
+ const m=ensureMind(e);
+ if(m.achievements.some(a=>a.id===id))return false;
+ m.achievements.unshift({id,label,t:Math.round(G.time)});
+ m.achievements=m.achievements.slice(0,16);
+ rememberPerson(e,"🏅",label.replace(/^\S+\s/,""),2);
+ return true;
+}
+function thinkPerson(e,force){
+ if(!e||!e.life||e.dead)return null;
+ ensurePerson2(e);
+ const L=e.life,m=ensureMind(e);
+ if(!force&&G.time<m.nextThink)return m;
+ m.nextThink=G.time+14+B55.hash(L.pid||e.id,m.thinkTick)*22;
+ m.thinkTick++;
+ const home=homeOf(e),partner=L.partnerId>0?G.byId[L.partnerId]:null;
+ const friend=bestRel(e,true),rival=bestRel(e,false);
+ const cel=celebrationState(e.owner);
+ const v=ensureVillage(e.owner);
+ const skillPct=Math.round(skillLevel(e)*100);
+ const goal=B55.goalFor({stage:L.stage,age:L.age,education:L.education,
+  apprentice:L.apprentice,skillPct,illness:L.illness,injury:L.injury,
+  hasHome:!!home,wealth:L.wealth,retired:L.retired,
+  unemployed:!!L.unemployed,partner:!!partner,
+  children:(L.children||[]).filter(id=>G.byId[id]&&!G.byId[id].dead).length,
+  traits:m.traits,job:L.job,
+  jobLabel:(JOB_LABEL[L.job]||L.job||"worker").replace(/^\S+\s/,""),
+  business:!!L.businessId,businessScore:v.business,
+  decorCount:home&&home.village?(home.village.features||[]).length:0,
+  community:v.community});
+ const emotion=B55.emotionFor({stage:L.stage,grief:L.griefT,
+  illness:L.illness,injury:L.injury,hunger:L.hunger,thirst:L.thirst,
+  energy:L.energy,fatigue:L.fatigue,hygiene:L.hygiene,
+  hasHome:!!home,festival:v.festivalT>0||!!cel.active,
+  celebrationSoon:!!cel.soon,happy:L.happy,traits:m.traits});
+ const oldGoal=m.goalId,oldEmotion=m.emotion;
+ m.goal=goal.label;m.goalId=goal.id;m.goalProgress=goal.progress;
+ m.emotion=emotion.id;m.emotionIcon=emotion.icon;
+ m.intensity=emotion.intensity;
+ m.relationship=B55.relationshipNote({
+  partnerName:partner&&partner.life?partner.life.name.split(" ")[0]:"",
+  love:L.love,
+  friendName:friend&&friend.score>20?friend.e.life.name.split(" ")[0]:"",
+  rivalName:rival&&rival.score<-20?rival.e.life.name.split(" ")[0]:""});
+ m.decision=B55.decisionFor({hunger:L.hunger,thirst:L.thirst,
+  energy:L.energy,illness:L.illness,injury:L.injury,
+  hygiene:L.hygiene,clothing:L.clothing,
+  celebration:cel.active?cel.active.name:cel.soon?cel.soon.name:"",
+  goal,traits:m.traits,happy:L.happy,stage:L.stage,hasHome:!!home});
+ m.thought=B55.thoughtFor({seed:(L.pid||e.id)*131,tick:m.thinkTick,
+  celebration:cel.active?cel.active.name:cel.soon?cel.soon.name:"",
+  hunger:L.hunger,thirst:L.thirst,hygiene:L.hygiene,energy:L.energy,
+  illness:L.illness,hasHome:!!home,stage:L.stage,
+  partnerName:partner&&partner.life?partner.life.name.split(" ")[0]:"",
+  friendName:friend&&friend.score>25?friend.e.life.name.split(" ")[0]:"",
+  memory:m.memories[0]?m.memories[0].text:"",goal,emotion,
+  routine:L.routine});
+ /* achievements / life story */
+ for(const a of B55.achievementsFor({age:L.age,partner:!!partner,
+   children:(L.children||[]).length,master:L.master,
+   education:L.education,wealth:L.wealth,business:!!L.businessId,
+   homeLevel:home&&home.village?home.village.level||0:0,
+   decorCount:home&&home.village?(home.village.features||[]).length+
+     (home.village.decor?1:0):0,
+   volunteer:L.volunteer,generation:L.gen||1}))
+  achievePerson(e,a.id,a.label);
+ if(G.time>=m.nextDiary&&(oldGoal!==m.goalId||
+    oldEmotion!==m.emotion||force)){
+  m.nextDiary=G.time+360+B55.hash(L.pid||e.id,m.thinkTick+99)*360;
+  diaryPerson(e,m.emotionIcon,m.thought+" Goal: "+m.goal+".");
+ }
+ return m;
+}
+function seekJobFor(e){
+ const counts=buildingCounts(e.owner,true),m=ensureMind(e);
+ const options=[
+  ["teacher","school",m.traits.curiosity],["healer","healer",m.traits.kindness],
+  ["healer","hospital",m.traits.kindness+8],
+  ["vendor","market",m.traits.sociability],
+  ["vendor","stall",m.traits.sociability-4],
+  ["baker","bakery",m.traits.patience],
+  ["smith","blacksmith",m.traits.ambition],
+  ["craftsman","workshop",m.traits.creativity],
+  ["gardener","garden",m.traits.kindness],
+  ["caretaker","park",m.traits.kindness],
+  ["clerk","townhall",m.traits.order],
+  ["performer","theatre",m.traits.creativity+m.traits.sociability*0.4],
+  ["musician","theatre",m.traits.creativity],
+  ["coach","arena",m.traits.bravery],
+  ["firefighter","watchhouse",m.traits.bravery],
+  ["carer","elderhome",m.traits.kindness+6],
+  ["helper","foodbank",m.traits.kindness],
+  ["tavernkeeper","tavern",m.traits.sociability],
+  ["farmer","farm",m.traits.patience],
+  ["builder","workshop",m.traits.order],
+  ["hauler","market",m.traits.patience],
+  ["trader","market",m.traits.ambition]];
+ const available=options.filter(o=>counts[o[1]]>0)
+  .sort((a,b)=>b[2]-a[2]);
+ return available.length?available[0][0]:"farmer";
+}
+function life12PersonTick(e,dt){
+ if(!e||!e.life||e.dead||dt<=0)return;
+ ensurePerson2(e);
+ const L=e.life,v=ensureVillage(e.owner),home=homeOf(e);
+ const counts=buildingCounts(e.owner,true);
+ /* 1 needs: food (hunger) + water, sleep (energy), hygiene,
+    clothing, comfort */
+ L.thirst=clamp(L.thirst+dt*(L.stage==="baby"?0.22:0.16),0,100);
+ const working=["work","gather","tobuild","toproject"].includes(L.routine)||
+  ["gather","tobuild","toproject","tohaul"].includes(e.state);
+ L.hygiene=clamp(L.hygiene-dt*(working?0.075:0.042),0,100);
+ L.clothing=clamp(L.clothing-dt*(working?0.030:0.018),0,100);
+ if(["home","eat","rest","sleep","wash"].includes(L.routine)){
+  if(home||counts.well||counts.tc)L.thirst=clamp(L.thirst-dt*2.6,0,100);
+  if(L.routine==="wash")L.hygiene=clamp(L.hygiene+dt*7,0,100);
+  else if(home)L.hygiene=clamp(L.hygiene+dt*0.55,0,100);
+ }
+ if(L.routine==="clothing"){
+  const canBuy=L.wealth>=3||v.supply.cloth>=1;
+  if(canBuy&&G.time-(L._clothAt||0)>45){
+   L._clothAt=G.time;
+   if(v.supply.cloth>=1)v.supply.cloth-=1;
+   else L.wealth=Math.max(0,L.wealth-3);
+   L.clothing=clamp(L.clothing+58,0,100);
+   L.happy=clamp(L.happy+4,0,100);
+   rememberPerson(e,"👕","Got fresh clothing",1);
+  }
+ }
+ const comfortTarget=home?homeComfort(home):24;
+ L.comfort=clamp(L.comfort+(comfortTarget-L.comfort)*
+  Math.min(1,dt*0.08),0,100);
+ if(L.thirst>92)L.health=clamp(L.health-dt*0.22,0,100);
+ if(L.hygiene<14&&lifeRand()<dt*0.0016&&L.illness<=0){
+  L.illness=14+lifeRand()*22;
+  rememberPerson(e,"🤒","Felt ill and needed care",2);
+ }
+ if(seasonAt(G.time)==="winter"&&L.clothing<24)
+  L.happy=clamp(L.happy-dt*0.10,0,100);
+ L.happy=clamp(L.happy+dt*((L.comfort-52)*0.0016+
+  (L.hygiene>72?0.012:L.hygiene<28?-0.020:0)+
+  (L.clothing>72?0.008:L.clothing<28?-0.014:0)-
+  (v.pollution||0)*0.00035),0,100);
+ /* 2 health: doctor/hospital, medicine, recovery, sanitation */
+ const careBuilding=nearestBuilding(e.owner,
+  ["hospital","healer","monastery"],e.x,e.y);
+ const doctorNear=careBuilding&&
+  d2(careBuilding.x,careBuilding.y,e.x,e.y)<430;
+ if((L.illness>0||L.injury>0)&&(doctorNear||L.medicine>0)){
+  if(!L._careEpisode){
+   L._careEpisode=true;L.doctorVisits=(L.doctorVisits||0)+1;
+   v.doctorVisits=(v.doctorVisits||0)+1;
+   rememberPerson(e,"💚","Saw a healer/doctor for care",2);
+  }
+  const rate=(careBuilding&&careBuilding.type==="hospital"?1.65:
+   doctorNear?1.15:0.55)+(L.medicine>0?0.55:0)+
+   Math.max(0,(v.sanitation-55))*0.006;
+  L.recovery=clamp((L.recovery||0)+dt*rate*2.2,0,100);
+  L.illness=Math.max(0,L.illness-dt*rate*0.55);
+  L.injury=Math.max(0,L.injury-dt*rate*0.42);
+  L.health=clamp(L.health+dt*rate*0.42,0,100);
+ }else if(L.illness<=0&&L.injury<=0){
+  L._careEpisode=false;L.recovery=clamp((L.recovery||0)-dt*0.4,0,100);
+ }
+ /* 4 jobs: career rank, wage, promotion, unemployment, retirement */
+ const oldRank=L.careerRank||"";
+ L.careerRank=B55.rankFor({skill:(L.skill[L.job]||0),
+  education:L.education,age:L.age,master:L.master,retired:L.retired});
+ L.wage=B55.wageFor({job:L.job,rank:L.careerRank,education:L.education});
+ L.pension=(L.retired||L.stage==="elder")?
+  Math.round(L.wage*0.48*10)/10:0;
+ if(oldRank&&oldRank!==L.careerRank&&
+    ["Senior","Master"].includes(L.careerRank)&&L.stage==="adult"){
+  v.promotions=(v.promotions||0)+1;
+  rememberPerson(e,"🎖️","Promoted to "+L.careerRank+" "+
+   (JOB_LABEL[L.job]||L.job).replace(/^\S+\s/,""),2);
+  diaryPerson(e,"🎖️","Promotion: now a "+L.careerRank+".");
+  if(e.owner===myOwner)lifeNotify("🎖️ "+L.name+" promoted to "+
+   L.careerRank+" "+(JOB_LABEL[L.job]||L.job),"🎖️");
+ }
+ L.unemployed=L.stage==="adult"&&!L.retired&&
+  ["none","learner","play",""].includes(L.job||"");
+ if(L.unemployed){
+  L.unemployedT=(L.unemployedT||0)+dt;
+  if(L.unemployedT>18){
+   L.job=seekJobFor(e);L.unemployed=false;L.unemployedT=0;
+   rememberPerson(e,"⚒️","Found work as "+
+    (JOB_LABEL[L.job]||L.job).replace(/^\S+\s/,""),2);
+  }
+ }else L.unemployedT=0;
+ /* 5 housing: rent/own, comfort, repairs are planner projects,
+    moving home is handled in villageLife12Tick */
+ const tenure=B55.tenureFor({hasHome:!!home,wealth:L.wealth,
+  homeLevel:home&&home.village?home.village.level||0:0,
+  comfort:L.comfort,
+  familyHome:!!(home&&home.village&&
+   (home.village.familyId===L.familyId||
+    home.village.ownerPersonId===e.id))});
+ L.tenure=tenure.tenure;L.rent=tenure.rent;L.tenureLabel=tenure.label;
+ thinkPerson(e,false);
+}
+function villageLife12Tick(owner,dt){
+ if(!lifeOn())return;
+ const P=G.players[owner],v=ensureVillage(owner),people=peopleOf(owner);
+ if(!people.length)return;
+ const counts=buildingCounts(owner,true);
+ const avg=fn=>people.length?
+  people.reduce((s,e)=>s+fn(e),0)/people.length:0;
+ v.pollution=B55.pollutionFor({counts,age:P.age,pop:people.length});
+ const plan=B55.facilityPlan({age:P.age,pop:people.length,counts,
+  water:true,need:{food:people.filter(e=>e.life.hunger>62).length*8,
+   health:people.filter(e=>e.life.illness>0).length*14,
+   education:100-v.education,community:100-v.community,
+   culture:100-v.culture,environment:v.pollution,
+   safety:100-v.safety,economy:100-v.business,
+   transport:counts.dock||counts.station?25:70}});
+ const summary=B55.facilitySummary(plan);
+ v.facilityScore=summary.score;
+ v.facilityHave=summary.have;v.facilityWant=summary.want;
+ v.facilityMissing=summary.missing.slice(0,8);
+ v.facilityNext=summary.next?summary.next.label:"";
+ v.unemployed=people.filter(e=>e.life.unemployed).length;
+ const employed=people.filter(e=>e.life.stage==="adult"&&
+  !e.life.unemployed&&e.life.job!=="none").length;
+ const adults=people.filter(e=>e.life.stage==="adult").length;
+ if(G.time-(v._roadScoreT||0)>18){
+  v._roadScoreT=G.time;
+  const rc=roadConnectedCount(owner);
+  v.roadScore=rc.total?Math.round(rc.connected/rc.total*100):65;
+ }
+ const transportTypes=["dock","station","airfield","spaceport","relay"];
+ const transportWant=P.age>=9?5:P.age>=6?3:P.age>=5?2:1;
+ const transportHave=transportTypes.filter(t=>counts[t]>0).length;
+ const storyAvg=avg(e=>{
+  const m=e.life.mind||{};
+  return Math.min(100,((m.memories||[]).length*7+
+   (m.diary||[]).length*5+(m.achievements||[]).length*8))});
+ v.life12=B55.life12({
+  needs:avg(e=>B55.needsScore(e.life)),
+  health:avg(e=>e.life.health)-
+   people.filter(e=>e.life.illness>0).length/Math.max(1,people.length)*34,
+  education:(v.education+v.literacy)/2+(counts.school?8:0)+
+   (counts.university?14:0),
+  jobs:adults?employed/adults*82+Math.min(18,v.masters*3):55,
+  housing:(people.filter(e=>homeOf(e)).length/
+   Math.max(1,people.length))*68+avg(e=>e.life.comfort||50)*0.32,
+  family:38+v.friendship*0.34+
+   Math.min(24,people.filter(e=>e.life.partnerId>0).length*2),
+  community:v.community,
+  culture:v.culture+(counts.theatre?10:0)+(counts.arena?6:0),
+  economy:34+v.business*0.38+Math.min(24,Math.max(0,v.treasury)*0.05)-
+   Math.min(18,(v.arrears||0)*0.25),
+  transport:(v.roadScore||65)*0.72+
+   Math.min(28,transportHave/transportWant*28),
+  environment:v.environment-v.pollution*0.42+(counts.park?8:0),
+  story:storyAvg});
+ /* environment + sanitation respond to pollution/facilities */
+ v.environment=clamp(v.environment+dt*((counts.park?0.020:0)+
+  (counts.garden||0)*0.004-v.pollution*0.00045-
+  (v.litter||0)*0.00025),0,100);
+ v.sanitation=clamp(v.sanitation+dt*(((counts.well||0)*0.012)+
+  (counts.hospital?0.030:counts.healer?0.016:0)-
+  v.pollution*0.00035-(100-avg(e=>e.life.hygiene||70))*0.00045),
+  5,98);
+ /* moving home: one household at a time chooses a better vacant
+    home when comfort/wealth/personality make it worthwhile */
+ if(G.time-(v._moveT||0)>42){
+  v._moveT=G.time;
+  const homes=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&
+   b.built>=1&&["house","apartment"].includes(b.type)&&
+   !(b.village&&b.village.abandoned));
+  const mover=people.find(e=>e.life.stage==="adult"&&homeOf(e)&&
+   (e.life.comfort||50)<48&&e.life.wealth>42&&
+   ensureMind(e).traits.ambition>52);
+  if(mover&&homes.length>1){
+   const current=homeOf(mover);
+   const better=homes.filter(h=>h.id!==current.id&&
+     (h.village.occupants||[]).length<
+      (h.type==="apartment"?22:6+((h.village.level||0)*2))&&
+     homeComfort(h)>homeComfort(current)+14)
+    .sort((a,b)=>homeComfort(b)-homeComfort(a))[0];
+   if(better){
+    const fam=familyMembers(owner,mover.life.familyId);
+    for(const e of fam)e.life.homeId=better.id;
+    mover.life.wealth=Math.max(0,mover.life.wealth-18);
+    mover.life.homeMoves=(mover.life.homeMoves||0)+1;
+    rememberPerson(mover,"🏡","Moved the family to a better home",2);
+    diaryPerson(mover,"🏡","We moved home for more comfort.");
+    assignHomes(owner);
+    if(owner===myOwner)lifeNotify("🏡 "+mover.life.name+
+     " moved family to a better home","🏡");
+   }
+  }
+ }
 }
 function autoVillageOn(owner){
  if(!G||!lifeOn())return false;
@@ -7065,24 +8235,15 @@ function roadNear(x,y,r){
    if(G.roads[gy*GRID+gx])best=Math.min(best,d2(x,y,gx*TILE+20,gy*TILE+20));
  return best;
 }
-function autoPlacementOK(owner,type,x,y){
+function autoPlacementOK(owner,type,x,y,rot){
  if(!zoneAllows(type,x,y))return false;
- if(!placementValid(type,x,y,owner))return false;
- const d=BUILDS[type];
- const np0=B49.plotFor(type,d.w,d.h,0,x,y);
- /* never on roads, resources, sacred sites or the enemy's doorstep:
-    the whole plot (not just the footprint) stays off the lanes */
- const chkW=np0.exempt?d.w:np0.pw,chkH=np0.exempt?d.h:np0.ph;
- for(let gy=Math.floor((y-chkH/2+8)/TILE);gy<=Math.floor((y+chkH/2-8)/TILE);gy++)
-  for(let gx=Math.floor((x-chkW/2+8)/TILE);gx<=Math.floor((x+chkW/2-8)/TILE);gx++){
-   if(gx<0||gy<0||gx>=GRID||gy>=GRID)return false;
-   if(G.roads[gy*GRID+gx]&&type!=="footbridge")return false;
-  }
+ if(!placementValid(type,x,y,owner,rot))return false;
  /* lamps & signposts stand at the lane edge, never in a plot/lane */
  if(type==="lamp"||type==="sign"){
    const rd=roadNear(x,y,150);
    if(rd>105||rd<34)return false;
  }
+ const d=BUILDS[type];
  for(const e of G.ents){
    if(e.dead)continue;
    if(e.kind==="node"&&["gold","stone","berry","relic"].includes(e.type)&&
@@ -7090,19 +8251,6 @@ function autoPlacementOK(owner,type,x,y){
    if(e.kind==="node"&&e.type==="tree"&&d2(e.x,e.y,x,y)<34)return false;
    if(e.kind==="building"&&e.owner!==owner&&e.owner>=0&&e.owner<2&&
       d2(e.x,e.y,x,y)<330)return false;
-   if(e.kind==="building"){
-     const ep=B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
-     const np=np0;
-     if(ep.exempt||np.exempt){
-       if(Math.abs(e.x-x)<(e.w+d.w)/2+30&&
-          Math.abs(e.y-y)<(e.h+d.h)/2+30)return false;
-       /* street furniture keeps out of other plots entirely */
-       if(np.exempt&&!ep.exempt&&
-          Math.abs(e.x-x)<ep.pw/2+10&&Math.abs(e.y-y)<ep.ph/2+10)
-         return false;
-     }else if(!B53.plotsClear(x,y,np.pw,np.ph,e.x,e.y,ep.pw,ep.ph))
-       return false; /* a clear lane fits between the borders */
-   }
  }
  for(const site of G.sites||[])if(d2(site.x,site.y,x,y)<190)return false;
  return true;
@@ -7156,9 +8304,33 @@ function findAutoSpot(owner,type,anchor,opts){
    const jr=px!==null?26:r;
    const x=clamp(Math.round((cx+Math.cos(a)*jr)/20)*20,80,WORLD-80);
    const y=clamp(Math.round((cy+Math.sin(a)*jr)/20)*20,80,WORLD-80);
+   /* orientation: front gate faces the nearest lane, else the
+      Town Center / arena; fall back to side-on, then organised
+      random plot rotation — first valid wins, score prefers lane */
+   let rot=undefined,laneFacing=0;
    if(type==="dock"){
      if(!placementValid("dock",x,y,owner)||!zoneAllows("dock",x,y))continue;
-   }else if(!autoPlacementOK(owner,type,x,y))continue;
+   }else{
+     const rp=nearestRoadPoint(x,y);
+     const arena0=nearestBuilding(owner,["arena"],x,y);
+     const target=(rp&&rp.d<430)?rp:
+       (arena0&&district==="Community")?arena0:(tc||base);
+     const laneRot=B55.facingRot(x,y,target.x,target.y);
+     const rotOptions=[laneRot,B55.snapRot(laneRot+Math.PI/2),0,
+       B49.plotFor(type,BUILDS[type].w,BUILDS[type].h,0,x,y).rot];
+     let found=false;
+     for(let ri=0;ri<rotOptions.length;ri++){
+       const cand=B55.snapRot(rotOptions[ri]);
+       if(rotOptions.slice(0,ri).some(r=>Math.abs(B55.normRot(r-cand))<0.01))
+         continue;
+       if(autoPlacementOK(owner,type,x,y,cand)){
+         rot=cand;found=true;
+         laneFacing=B55.laneFacingScore(cand,target.x-x,target.y-y);
+         break;
+       }
+     }
+     if(!found)continue;
+   }
    const anchorDist=Math.min(...anchors.map(an=>d2(x,y,an.x,an.y)));
    let score=B49.layoutScore({
      anchorDist,tcDist:tc?d2(x,y,tc.x,tc.y):0,
@@ -7177,10 +8349,22 @@ function findAutoSpot(owner,type,anchor,opts){
        score+=d2(x,y,arena.x,arena.y)*0.12;
    }
    if(opts.nearJob)score+=d2(x,y,opts.nearJob.x,opts.nearJob.y)*0.3;
+   /* facilities clustered sensibly + spacing + lane-facing gate */
+   {const nearby=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&
+      !b.dead&&d2(b.x,b.y,x,y)<360);
+    score-=B55.clusterAffinity(type,nearby.map(b=>b.type))*1.15;
+    const nearestB=nearby.length?Math.min(...nearby.map(b=>d2(b.x,b.y,x,y))):999;
+    if(nearestB<120)score+=34;else if(nearestB>430)score+=16;
+    score+=(1-laneFacing)*30;
+    if(B55.clusterGroup(type)==="Craft"&&nearby.some(b=>
+       ["house","apartment","school","park","playground"].includes(b.type)&&
+       d2(b.x,b.y,x,y)<230))score+=70;
+    if(["community","townhall","theatre","school","university","arena",
+       "market"].includes(type)&&tc&&d2(x,y,tc.x,tc.y)>620)score+=48;}
    if(zoneAt(x,y)==="allow")score-=160;
    if(zoneAt(x,y)==="homes"&&district==="Homes")score-=120;
    if(zoneAt(x,y)==="farm"&&district==="Farms")score-=120;
-   if(score<bs){bs=score;best={x,y}}
+   if(score<bs){bs=score;best={x,y,rot}}
  }
  return best;
 }
@@ -7242,7 +8426,7 @@ function startAutoBuilding(owner,type,spot,opts){
  if(!canPayAuto(owner,cost,opts.emergency))return null;
  const crew=autoCrew(owner,spot,opts.crew||2,opts.familyId);
  if(!crew.length)return null;
- const b=spawnBuilding(owner,type,spot.x,spot.y,false);
+ const b=spawnBuilding(owner,type,spot.x,spot.y,false,spot.rot);
  b.built=0.02;b.hp=Math.max(30,b.maxhp*0.08);
  ensureBuildingVillage(b);
  b.village.district=districtFor(type);
@@ -7575,8 +8759,42 @@ function finishAutoProject(proj){
      b.hp=Math.min(b.maxhp,b.hp+b.maxhp*0.35);
      b.village.abandoned=false;
      assignHomes(owner);
+     const improver=proj.personId?G.byId[proj.personId]:null;
+     if(improver&&improver.life){
+       improver.life.happy=clamp(improver.life.happy+6,0,100);
+       rememberPerson(improver,"🏠","Improved "+BUILDS[b.type].name+
+         (proj.feature?" — "+proj.feature:""),2);
+       diaryPerson(improver,"🏠","I improved our "+
+         BUILDS[b.type].name+". It feels more like ours now.");
+     }
      if(owner===myOwner)lifeNotify("🏠 "+BUILDS[b.type].name+" improved"+
        (proj.feature?" — "+proj.feature:"")+" (level "+b.village.level+")","🏠");
+   }
+ }else if(proj.kind==="decorate"){
+   const b=G.byId[proj.targetId];
+   if(b&&!b.dead&&proj.decor){
+     ensureBuildingVillage(b);
+     b.village.decor=proj.decor;
+     b.village.decorUntil=proj.celebration?
+       Math.max(G.time+300,(v.celebrationUntil||0)+180):G.time+1200;
+     b.village.decorBy=proj.personId||0;
+     if(proj.decor.feature&&
+        !b.village.features.includes(proj.decor.feature))
+       b.village.features.push(proj.decor.feature);
+     b.village.condition=clamp(b.village.condition+8,0,100);
+     v.culture=clamp(v.culture+2,0,100);
+     v.happiness=clamp(v.happiness+1.5,0,100);
+     const person=proj.personId?G.byId[proj.personId]:null;
+     if(person&&person.life){
+       person.life.happy=clamp(person.life.happy+7,0,100);
+       rememberPerson(person,proj.decor.icon,
+         "Decorated "+BUILDS[b.type].name+": "+proj.decor.label,2);
+       diaryPerson(person,proj.decor.icon,
+         "I decorated our "+BUILDS[b.type].name+" — "+proj.decor.label+".");
+       achievePerson(person,"decorator","🎨 Decorated home");
+     }
+     if(owner===myOwner&&(proj.celebration||lifeRand()<0.35))
+       lifeNotify(proj.decor.icon+" "+proj.label,proj.decor.icon);
    }
  }else if(proj.kind==="chore"){
    G.life.stats.chores++;
@@ -7691,6 +8909,124 @@ function activeAutoCount(owner){
    !b.dead&&b.built<1&&b.village&&b.village.auto).length;
  const projects=G.life.projects.filter(p=>p.owner===owner).length;
  return buildings+projects;
+}
+/* ---------- Build 55: characters improve & decorate own buildings ----------
+   The resident / family / business owner chooses, based on
+   personality, wealth, condition, season and the celebration
+   calendar. Work is a real auto-project: crew hauls materials and
+   builds it; nothing is free and project caps still apply. */
+function buildingOwnerPerson(b){
+ if(!b)return null;
+ ensureBuildingVillage(b);
+ let person=b.village.ownerPersonId?G.byId[b.village.ownerPersonId]:null;
+ if(person&&person.life&&!person.dead)return person;
+ const people=peopleOf(b.owner).filter(e=>e.life.stage==="adult");
+ person=people.find(e=>e.life.homeId===b.id)||
+  people.find(e=>e.life.businessId===b.id)||
+  people.find(e=>b.village.familyId&&
+   e.life.familyId===b.village.familyId)||
+  people.slice().sort((a,c)=>d2(a.x,a.y,b.x,b.y)-d2(c.x,c.y,b.x,b.y))[0];
+ if(person&&["house","apartment","market","stall","bakery","tavern",
+   "workshop","blacksmith","mill","granary","foodbank","theatre",
+   "community","elderhome","watchhouse","townhall","arena"].includes(b.type)){
+  b.village.ownerPersonId=person.id;
+  if(!b.village.familyId)b.village.familyId=person.life.familyId;
+ }
+ return person||null;
+}
+function tryCharacterBuildingProject(owner,celebrationOnly){
+ if(!autoVillageOn(owner)||role==="guest")return null;
+ const v=ensureVillage(owner),cel=celebrationState(owner);
+ const celebration=cel.active||cel.soon;
+ if(celebrationOnly&&!celebration)return null;
+ const excluded=["wall","stonewall","gate","footbridge","lamp","sign",
+  "tradepost"];
+ const candidates=G.ents.filter(b=>b.kind==="building"&&
+  b.owner===owner&&!b.dead&&b.built>=1&&!excluded.includes(b.type)&&
+  !G.life.projects.some(p=>p.targetId===b.id));
+ if(!candidates.length)return null;
+ const scored=candidates.map(b=>{
+  ensureBuildingVillage(b);
+  const person=buildingOwnerPerson(b);
+  const m=person?ensureMind(person):null;
+  const traits=m?m.traits:{creativity:50,sociability:50,ambition:50};
+  const alreadyCelebrating=celebration&&b.village.decor&&
+   b.village.decor.celebration===celebration.name&&
+   G.time<(b.village.decorUntil||0);
+  let score=traits.creativity*0.55+traits.sociability*0.28+
+   (person?Math.min(30,person.life.wealth)*0.35:0)+
+   Math.max(0,72-(b.village.condition||80))*0.55+lifeRand()*34;
+  if(celebration&&!alreadyCelebrating)score+=95;
+  if(alreadyCelebrating)score-=220;
+  if(G.time-(b.village.lastImprove||0)<150&&!celebration)score-=90;
+  if(["tc","arena","market","community","townhall","theatre",
+    "monastery","school","hospital"].includes(b.type))score+=22;
+  return{b,person,traits,score,alreadyCelebrating};
+ }).sort((a,b)=>b.score-a.score);
+ for(const item of scored.slice(0,8)){
+  const b=item.b,person=item.person;
+  if(celebrationOnly&&item.alreadyCelebrating)continue;
+  const wantDecor=!!celebration||lifeRand()<0.46;
+  if(wantDecor){
+   const decor=B55.decorFor({type:b.type,celebration,
+    season:seasonAt(G.time),roll:lifeRand(),traits:item.traits});
+   if(b.village.decor&&b.village.decor.id===decor.id&&
+      G.time<(b.village.decorUntil||0))continue;
+   const cost=celebration?2:4;
+   if(person&&person.life.wealth<cost&&!celebration)continue;
+   if(person)person.life.wealth=Math.max(0,person.life.wealth-cost);
+   b.village.decorBy=person?person.id:0;
+   b.village.lastImprove=G.time;
+   const who=person?person.life.name.split(" ")[0]:"Villagers";
+   const proj=startAutoProject(owner,{kind:"decorate",
+    icon:decor.icon,
+    label:who+" decorates "+BUILDS[b.type].name+" — "+decor.label,
+    x:b.x,y:b.y+b.h/2+16,targetId:b.id,decor,
+    celebration:celebration?celebration.name:"",
+    personId:person?person.id:0,
+    materials:{wood:celebration?8:12,stone:2},crewN:1,work:30,
+    announce:!!celebration,familyId:b.village.familyId||0});
+   if(proj)return proj;
+   if(person)person.life.wealth+=cost;
+  }else{
+   const imp=B55.improvementFor({type:b.type,
+    features:b.village.features||[],condition:b.village.condition||80,
+    wealth:person?person.life.wealth:20,traits:item.traits,
+    roll:lifeRand()});
+   if(!imp)continue;
+   const cost=imp.feature==="extension"?10:5;
+   if(person&&person.life.wealth<cost)continue;
+   if(person)person.life.wealth=Math.max(0,person.life.wealth-cost);
+   b.village.improveBy=person?person.id:0;
+   b.village.lastImprove=G.time;
+   const who=person?person.life.name.split(" ")[0]:"Villagers";
+   const proj=startAutoProject(owner,{
+    kind:imp.feature==="extension"?"upgrade":
+     imp.feature==="repair"?"repair":"feature",
+    icon:imp.icon,
+    label:who+" improves "+BUILDS[b.type].name+" — "+imp.label,
+    x:b.x,y:b.y+b.h/2+16,targetId:b.id,feature:imp.feature,
+    personId:person?person.id:0,materials:imp.materials,crewN:1,
+    work:42,announce:lifeRand()<0.35,
+    familyId:b.village.familyId||0});
+   if(proj)return proj;
+   if(person)person.life.wealth+=cost;
+  }
+ }
+ return null;
+}
+function expireDecorations(owner){
+ const v=ensureVillage(owner);
+ for(const b of G.ents){
+  if(b.kind!=="building"||b.owner!==owner||b.dead||!b.village)continue;
+  if(b.village.decor&&b.village.decorUntil&&
+     G.time>b.village.decorUntil){
+   b.village.decor=null;b.village.decorUntil=0;
+  }
+ }
+ if(v.celebrationName&&G.time>(v.celebrationUntil||0)){
+  v.celebrationName="";v.celebrationIcon="";v.celebrationDecor="";
+ }
 }
 function autoPlanner(owner){
  if(!autoVillageOn(owner)||role==="guest")return;
@@ -7847,6 +9183,11 @@ function autoPlanner(owner){
    if(proj)return;
  }
  /* 2. homes for homeless / new families / crowding */
+ /* celebration decorations: characters decorate their own
+    buildings before/during Christmas and every celebration */
+ {const cel=celebrationState(owner);
+  if((cel.active||cel.soon)&&basicsDone&&
+     tryCharacterBuildingProject(owner,true))return}
  const familyCount=new Set(adults.map(e=>e.life.familyId)).size;
  const needHome=homeless.length>=2||people.length>houseCap-2||
    houses.length<Math.min(familyCount,1+Math.floor(people.length/5))||
@@ -7909,7 +9250,9 @@ function autoPlanner(owner){
     tryBuild("stall",tc,{crew:1,priority:6}))return;
  if(P.age>=1&&countBuildings(owner,"market")<1&&
     tryBuild("market",tc,{crew:2,priority:6}))return;
- if(countBuildings(owner,"dock")<1&&people.length>=10){
+ if(countBuildings(owner,"dock")<1&&people.length>=10&&
+    G.time>(v._dockTryT||0)){
+   v._dockTryT=G.time+45;
    /* search the shoreline near the village */
    let dockSpot=null;
    for(let i=0;i<70&&!dockSpot;i++){
@@ -7935,8 +9278,9 @@ function autoPlanner(owner){
      const baseA=foe2?Math.atan2(foe2.y-tc.y,foe2.x-tc.x):lifeRand()*Math.PI*2;
      const a=baseA+(countBuildings(owner,"wall")-4.5)*0.16;
      const spot={x:clamp(tc.x+Math.cos(a)*330,90,WORLD-90),
-       y:clamp(tc.y+Math.sin(a)*330,90,WORLD-90)};
-     if(autoPlacementOK(owner,"wall",spot.x,spot.y)&&
+       y:clamp(tc.y+Math.sin(a)*330,90,WORLD-90),
+       rot:B55.snapRot(a+Math.PI/2)};
+     if(autoPlacementOK(owner,"wall",spot.x,spot.y,spot.rot)&&
         startAutoBuilding(owner,"wall",spot,{crew:1,priority:7,
           cost:{wood:25}}))return;
    }
@@ -7970,10 +9314,60 @@ function autoPlanner(owner){
        return;
    }
  }
+ /* 7c. ALL FACILITIES: every village/city works toward the
+    complete age/population facility set, clustered sensibly.
+    Homes/food/health/school/jobs/trade/community above keep
+    priority; this fills whatever is still missing (elder home,
+    charity, theatre, council, era services...) without forcing
+    military buildings in Peace Mode. Auto-village OFF = the
+    Village sheet still lists missing facilities, nothing built. */
+ if(basicsDone&&people.length>=7){
+   const counts=buildingCounts(owner,false);
+   const plan=B55.facilityPlan({age:P.age,pop:people.length,
+     peace:peaceOn(),threatened,counts});
+   const skip=new Set(["house","farm","garden","shed","well","lamp",
+     "sign","wall","gate"]);
+   for(const item of plan.filter(x=>x.missing>0)){
+     if(skip.has(item.type))continue;
+     if(BUILDS[item.type].age>P.age)continue;
+     if(item.type==="dock"){
+       if(G.time<=(v._dockTryT||0))continue;
+       v._dockTryT=G.time+45;
+       let dockSpot=null;
+       for(let i=0;i<70&&!dockSpot;i++){
+         const a=lifeRand()*Math.PI*2,r=260+lifeRand()*620;
+         const x=clamp(tc.x+Math.cos(a)*r,90,WORLD-90);
+         const y=clamp(tc.y+Math.sin(a)*r,90,WORLD-90);
+         if(placementValid("dock",x,y,owner)&&zoneAllows("dock",x,y))
+           dockSpot={x,y};
+       }
+       if(dockSpot&&startAutoBuilding(owner,"dock",dockSpot,
+          {crew:2,priority:5,
+           label:"Harbour Dock — village facility"}))return;
+       continue;
+     }
+     const group=B55.clusterGroup(item.type);
+     const anchor=G.ents.filter(b=>b.kind==="building"&&
+       b.owner===owner&&!b.dead&&b.built>=1&&b.type!==item.type&&
+       B55.clusterGroup(b.type)===group)
+       .sort((a,b)=>d2(a.x,a.y,tc.x,tc.y)-d2(b.x,b.y,tc.x,tc.y))[0]||tc;
+     const big=["arena","hospital","university","factory","station",
+       "airfield","spaceport","orbital","datacenter","powerplant",
+       "apartment","lab","observatory","guildhall"].includes(item.type);
+     if(tryBuild(item.type,anchor,{crew:big?3:2,priority:6,
+        ring:big?460:340,minR:big?190:140,
+        label:item.label+" — village facility"}))return;
+     /* one unplaceable facility never deadlocks the rest */
+   }
+ }
  /* 8. roads everywhere, mainly to the Town Center and arena:
     civic buildings connected first */
  if(P.res.wood>95&&connectRoads(owner))return;
- /* 9. home improvements: extension, shed, garden, fence, decor */
+ /* 9. characters improve/decorate their own buildings randomly,
+    by personality/wealth/condition (celebrations handled above) */
+ if(basicsDone&&lifeRand()<0.62&&
+    tryCharacterBuildingProject(owner,false))return;
+ /* generic home improvement fallback */
  const homeToImprove=houses.filter(b=>b.built>=1&&b.village&&
    ((b.village.level||0)<2||b.village.features.length<3))
    .sort((a,b)=>((a.village.level||0)+(a.village.features.length))-
@@ -8262,6 +9656,8 @@ function registerArrival(e,group){
  const v=ensureVillage(e.owner);
  e.life.arrivalGroup=0;e.life.registered=true;
  e.life.settledAt=G.time;e.life.routine="settle";
+ rememberPerson(e,"🧳","Arrived from "+(group.originVillage||"a far village")+" and settled here",2);
+ diaryPerson(e,"🧳","We reached the village and were welcomed. A new life begins.");
  v.pop.registered=(v.pop.registered||0)+1;
  v.pop.waiting=Math.max(0,(v.pop.waiting||0)-1);
  if(group.kind!=="founders"){
@@ -8576,21 +9972,40 @@ function ensureCommunityJobs(owner){
 }
 function celebrationTick(owner,dt){
  const v=ensureVillage(owner);
+ expireDecorations(owner);
  const yf=((G.time/3600)%1+1)%1;
  if(v._celeYf===undefined){v._celeYf=yf;return}
- const due=B50.celebrationDue(G.players[owner].civ,v._celeYf,yf);
+ const list=celebrationCalendar(owner);
+ const due=B55.celebrationDue(list,v._celeYf,yf);
  v._celeYf=yf;
- if(!due||villageStage()<2)return;
+ if(!due)return;
  const civName=(CIVS.find(c=>c.id===G.players[owner].civ)||{}).name||"";
- const started=startGathering(due.kind,owner,[],
-   due.icon+" "+due.name+" ("+civName+")");
+ v.celebrationName=due.name;v.celebrationIcon=due.icon;
+ v.celebrationDecor=due.decor;v.celebrationUntil=G.time+360;
+ v.festivalT=Math.max(v.festivalT||0,110);
+ v.celebration=Math.max(v.celebration||0,110);
+ const started=villageStage()>=2?startGathering(due.kind,owner,[],
+   due.icon+" "+due.name+" ("+civName+")"):false;
+ for(const e of peopleOf(owner)){
+   rememberPerson(e,due.icon,"Celebrated "+due.name+
+     " — "+due.food+", "+due.decor,2);
+   const m=ensureMind(e);
+   if(m.traits.sociability>52||m.traits.creativity>58||
+      B55.hash(e.life.pid||e.id,Math.floor(G.time/3600))<0.35)
+     diaryPerson(e,due.icon,due.name+" today. "+due.decor+
+       " everywhere, and "+due.food+" to share.");
+   e.life.happy=clamp(e.life.happy+5,0,100);
+ }
  if(owner===myOwner)lifeNotify(
    due.icon+" "+due.name+" — "+B50.eraCelebrationNote(G.players[owner].age)+
    ": "+due.food+", "+due.decor+
+   " · people decorate their own buildings"+
    (started?" · gathering now, tap 📍 Watch":" · queued"),due.icon);
  v.culture=clamp(v.culture+4,0,100);
  v.happiness=clamp(v.happiness+3,0,100);
  v.eventsScore=clamp((v.eventsScore||30)+5,0,100);
+ if(G.life&&G.life.stats)G.life.stats.festivals=
+   (G.life.stats.festivals||0)+1;
 }
 function communityTick(owner,dt){
  if(!lifeOn()||villageStage()<1)return;
@@ -9019,8 +10434,11 @@ function execLifeCmd(owner,cmd){
  if(cmd.a==="lifeCfg"){
    if(cmd.mode){G.life.mode=cmd.mode;if(cmd.mode!=="off")initLifeForMap()}
    if(cmd.village)G.life.village=cmd.village;
-   if(cmd.alerts!==undefined)G.life.alerts=!!cmd.alerts;
-   if(owner===myOwner)toast("🏡 Life "+G.life.mode+" · Village "+G.life.village);
+   if(cmd.notifyMode!==undefined){G.life.notifyMode=B55.normNotifyMode(cmd.notifyMode);
+   G.life.alerts=G.life.notifyMode!=="muted"}
+  if(cmd.alerts!==undefined){G.life.alerts=!!cmd.alerts;
+   G.life.notifyMode=cmd.alerts?"all":"muted"}
+   if(owner===myOwner&&(cmd.mode||cmd.village))toast("🏡 Life "+G.life.mode+" · Village "+G.life.village,true);
    return true;
  }
  if(cmd.a==="setJob"){
@@ -9321,14 +10739,26 @@ function execCmd(owner,cmd){
  else if(cmd.a==="build"){
    const d=BUILDS[cmd.type];if(!d||P.age<d.age)return;
    const cost=buildCost(owner,cmd.type);if(!canAfford(owner,cost))return;
-   if(!placementValid(cmd.type,cmd.x,cmd.y,owner))return;
+   let buildRot=(cmd.rot===undefined||cmd.rot===null)?undefined:
+     B55.snapRot(cmd.rot);
+   if(buildRot===undefined&&cmd.type!=="dock"){
+     const tcB=nearestBuilding(owner,["tc"],cmd.x,cmd.y);
+     const rpB=nearestRoadPoint(cmd.x,cmd.y);
+     const targetB=(rpB&&rpB.d<430)?rpB:tcB;
+     if(targetB){
+       const cand=B55.facingRot(cmd.x,cmd.y,targetB.x,targetB.y);
+       if(placementValid(cmd.type,cmd.x,cmd.y,owner,cand))buildRot=cand;
+     }
+   }
+   if(!placementValid(cmd.type,cmd.x,cmd.y,owner,buildRot))return;
    pay(owner,cost);
    if(cmd.type==="gate")for(const e of G.ents)
      if(e.kind==="building"&&e.owner===owner&&(e.type==="wall"||e.type==="stonewall")&&
         Math.abs(e.x-cmd.x)<(e.w+86)/2+6&&Math.abs(e.y-cmd.y)<(e.h+44)/2+6&&!e.dead){
        e.dead=true;e.hp=0;delete G.byId[e.id];e._gone=true}
    if(cmd.type==="gate")G.ents=G.ents.filter(e=>!e._gone);
-   const b=spawnBuilding(owner,cmd.type,cmd.x,cmd.y,false);rebuildBlocks();
+   const b=spawnBuilding(owner,cmd.type,cmd.x,cmd.y,false,buildRot);
+   rebuildBlocks();
    const vills=cmd.ids.map(id=>G.byId[id]).filter(u=>u&&u.type==="villager"&&u.owner===owner&&
      !(u.life&&(u.life.stage==="baby"||u.life.stage==="child")));
    vills.forEach((u,i)=>{if(u.life){u.life.manualUntil=G.time+240;u.life.job="builder"}
@@ -9368,10 +10798,12 @@ function execCmd(owner,cmd){
  else if(cmd.a==="ageup"){
    if(P.age>=MAX_AGE||P.ageUp)return;
    const cost=AGE_COST[P.age+1];if(!canAfford(owner,cost))return;
-   if(!placementValid("landmark",cmd.x,cmd.y))return;
+   const lmRot=(cmd.rot===undefined||cmd.rot===null)?undefined:
+     B55.snapRot(cmd.rot);
+   if(!placementValid("landmark",cmd.x,cmd.y,owner,lmRot))return;
    pay(owner,cost);
    const lm=landmarkOptions(P.civ,P.age+1)[cmd.choice||0];
-   const b=spawnBuilding(owner,"landmark",cmd.x,cmd.y,false);
+   const b=spawnBuilding(owner,"landmark",cmd.x,cmd.y,false,lmRot);
    b.lmName=lm.name;b.lmIcon=lm.icon;b.lmBonus=lm.bonus;
    b.ageTarget=P.age+1;rebuildBlocks();
    P.ageUp=b.id;
@@ -9497,57 +10929,95 @@ function execCmd(owner,cmd){
    cmd.ids.forEach(id=>{const e=G.byId[id];if(e&&e.owner===owner&&e.type!=="tc")damageEnt(e,1e9,null)});
  }
 }
-function placementValid(type,x,y,owner){
+/* Build 55 placement validation: whole rotated plot, lane gap,
+   no water/roads/overlap, dock shoreline exception, clear reason
+   for the player ghost. placementValid stays the boolean wrapper
+   every existing caller uses. */
+function pointInRotRect(px,py,x,y,w,h,rot,pad){
+ pad=pad||0;
+ const dx=px-x,dy=py-y,c=Math.cos(-(rot||0)),sn=Math.sin(-(rot||0));
+ const lx=dx*c-dy*sn,ly=dx*sn+dy*c;
+ return Math.abs(lx)<=w/2+pad&&Math.abs(ly)<=h/2+pad;
+}
+function placementCheck(type,x,y,owner,rot){
  const d=BUILDS[type];
- if(x<d.w/2+10||y<d.h/2+10||x>WORLD-d.w/2-10||y>WORLD-d.h/2-10)return false;
+ const fail=code=>({ok:false,code,reason:B55.placementReason(code)});
+ if(!d)return fail("bounds");
+ const plot=B49.plotFor(type,d.w,d.h,0,x,y,rot);
+ const effW=plot.pw,effH=plot.ph;
+ if(x-effW/2<6||y-effH/2<6||x+effW/2>WORLD-6||y+effH/2>WORLD-6)
+   return fail("bounds");
+ /* footprint water/bridge check, rotation honoured */
  let waterCells=0,landCells=0;
- for(let gy=Math.floor((y-d.h/2)/TILE);gy<=Math.floor((y+d.h/2)/TILE);gy++)
-  for(let gx=Math.floor((x-d.w/2)/TILE);gx<=Math.floor((x+d.w/2)/TILE);gx++){
-   if(gx<0||gy<0||gx>=GRID||gy>=GRID)return false;
-   if(G.bridges&&G.bridges[gy*GRID+gx])return false; /* keep bridges clear */
-   if(G.terrain[gy*GRID+gx]===3){waterCells++;if(type!=="dock"&&type!=="footbridge")return false}
-   else landCells++;}
+ const gx0=clamp(Math.floor((x-effW/2)/TILE),0,GRID-1),
+       gx1=clamp(Math.floor((x+effW/2)/TILE),0,GRID-1),
+       gy0=clamp(Math.floor((y-effH/2)/TILE),0,GRID-1),
+       gy1=clamp(Math.floor((y+effH/2)/TILE),0,GRID-1);
+ for(let gy=gy0;gy<=gy1;gy++)for(let gx=gx0;gx<=gx1;gx++){
+   const cx=gx*TILE+20,cy=gy*TILE+20;
+   if(!pointInRotRect(cx,cy,x,y,d.w,d.h,plot.rot,10))continue;
+   if(G.bridges&&G.bridges[gy*GRID+gx])return fail("bridge");
+   if(G.terrain[gy*GRID+gx]===3){
+     waterCells++;
+     if(type!=="dock"&&type!=="footbridge")return fail("water");
+   }else landCells++;
+ }
  if(type==="dock"){
-   /* a Fishing Dock straddles the shoreline: real water for the pier
-      and ships, real land for the hut and the builders */
    const total=waterCells+landCells;
-   if(waterCells<total*0.22||landCells<total*0.22)return false;
+   if(!total||waterCells<total*0.22||landCells<total*0.22)
+     return fail("dock");
    const wp=dockWaterPoint({x:x,y:y,waterDir:waterDirAt(x,y)},125);
-   if(!isWaterAt(wp.x,wp.y))return false;
+   if(!isWaterAt(wp.x,wp.y))return fail("dock");
  }
- const plot=B49.plotFor(type,d.w,d.h,0,x,y);
- /* organised layout: a plot never sits on a road (street furniture,
-    walls/gates/docks and the age landmark are exempt so age-up can
-    never be blocked by a road the village laid) */
+ /* whole plot never sits on a lane/road (street furniture, walls,
+    gates, docks exempt; landmark exempt so age-up never blocks) */
  if(!plot.exempt&&type!=="landmark"&&G.roads){
-   for(let gy=Math.floor((y-plot.ph/2+8)/TILE);gy<=Math.floor((y+plot.ph/2-8)/TILE);gy++)
-    for(let gx=Math.floor((x-plot.pw/2+8)/TILE);gx<=Math.floor((x+plot.pw/2-8)/TILE);gx++){
-     if(gx<0||gy<0||gx>=GRID||gy>=GRID)continue;
-     if(G.roads[gy*GRID+gx])return false;
-    }
- }
- for(const e of G.ents){
-   if(e.kind!=="building"||e.dead)continue;
-   const own=owner===undefined?myOwner:owner;
-   if(type==="gate"&&e.owner===own&&(e.type==="wall"||e.type==="stonewall"))continue;
-   const ep=B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
-   if(plot.exempt||ep.exempt){
-     if(Math.abs(e.x-x)<(e.w+d.w)/2+6&&Math.abs(e.y-y)<(e.h+d.h)/2+6)
-       return false;
-   }else if(!B53.plotsClear(x,y,plot.pw,plot.ph,e.x,e.y,ep.pw,ep.ph)){
-     return false; /* borders keep a clear lane between them */
+   for(let gy=gy0;gy<=gy1;gy++)for(let gx=gx0;gx<=gx1;gx++){
+     if(!G.roads[gy*GRID+gx])continue;
+     const cx=gx*TILE+20,cy=gy*TILE+20;
+     if(pointInRotRect(cx,cy,x,y,plot.rawPw,plot.rawPh,plot.rot,-6))
+       return fail("road");
    }
-   /* resource nodes under the plot are cleared on placement */
  }
- /* never build over a junction signpost/lamp */
+ const own=owner===undefined?myOwner:owner;
+ for(const e of G.ents){
+   if(e.dead)continue;
+   if(e.kind==="node"&&["gold","stone","berry","relic"].includes(e.type)&&
+      pointInRotRect(e.x,e.y,x,y,plot.rawPw,plot.rawPh,plot.rot,26))
+     return fail("resource");
+   if(e.kind!=="building")continue;
+   if(type==="gate"&&e.owner===own&&
+      (e.type==="wall"||e.type==="stonewall"))continue;
+   const ep=(e.village&&e.village.plot&&e.village.plot.rawPw)?
+     e.village.plot:B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
+   if(plot.exempt||ep.exempt){
+     if(B55.rectsOverlap({x,y,w:d.w,h:d.h,rot:plot.rot},
+        {x:e.x,y:e.y,w:e.w,h:e.h,rot:ep.rot||0},6))
+       return fail("overlap");
+     /* street furniture / walls keep out of other plots entirely */
+     if(plot.exempt&&!ep.exempt&&
+        pointInRotRect(x,y,e.x,e.y,ep.rawPw,ep.rawPh,ep.rot,8))
+       return fail("overlap");
+   }else if(B55.rectsOverlap(
+        {x,y,w:plot.rawPw,h:plot.rawPh,rot:plot.rot},
+        {x:e.x,y:e.y,w:ep.rawPw,h:ep.rawPh,rot:ep.rot},
+        B53.LANE_GAP))
+     return fail("overlap"); /* borders keep a clear lane between */
+ }
+ for(const site of G.sites||[])
+   if(pointInRotRect(site.x,site.y,x,y,plot.rawPw,plot.rawPh,
+      plot.rot,120))return fail("sacred");
  if(!plot.exempt&&typeof junctionData!=="undefined"&&junctionData)
    for(const j of junctionData){
-     if(Math.abs(j.signX-x)<plot.pw/2+12&&
-        Math.abs(j.signY-y)<plot.ph/2+12)return false;
-     if(Math.abs(j.lampX-x)<plot.pw/2+12&&
-        Math.abs(j.lampY-y)<plot.ph/2+12)return false;
+     if(pointInRotRect(j.signX,j.signY,x,y,plot.rawPw,plot.rawPh,
+        plot.rot,12))return fail("junction");
+     if(pointInRotRect(j.lampX,j.lampY,x,y,plot.rawPw,plot.rawPh,
+        plot.rot,12))return fail("junction");
    }
- return true;
+ return{ok:true,code:"ok",reason:B55.placementReason("ok"),plot};
+}
+function placementValid(type,x,y,owner,rot){
+ return placementCheck(type,x,y,owner,rot).ok;
 }
 /* ================= COMBAT / DAMAGE ================= */
 function burst(x,y,n,cols,spd,life,size){
@@ -9640,7 +11110,7 @@ function damageEnt(e,amount,attacker){
        if(!heir.life.homeId)heir.life.homeId=e.life.homeId}
      const partner=G.byId[e.life.partnerId];
      if(partner&&partner.life)partner.life.partnerId=0;
-     if(e.owner===myOwner&&G.life&&G.life.alerts&&e.life.stage!=="baby")
+     if(e.owner===myOwner&&G.life&&e.life.stage!=="baby")
        toast("🕯️ "+e.life.name+" died");
    }
    e.dead=true;
@@ -10671,6 +12141,14 @@ function onBuildingComplete(b){
    }
    if(b.owner===myOwner)lifeNotify("🏡 Finished: "+b.village.auto.label+
      " ("+(b.village.district||districtFor(b.type))+")","🏡");
+   {const ownerPerson=b.village.ownerPersonId?
+      G.byId[b.village.ownerPersonId]:null;
+    if(ownerPerson&&ownerPerson.life){
+      rememberPerson(ownerPerson,"🏡","Our "+BUILDS[b.type].name+
+        " opened in "+(b.village.district||districtFor(b.type)),2);
+      achievePerson(ownerPerson,"builder","🏡 Built a place");
+    }
+    villageLife12Tick(b.owner,0)}
  }
  /* every finished building joins the road network, mainly
     toward the Town Center (church/market/hospital/school first) */
@@ -11633,11 +13111,12 @@ function findBuildSpot(owner,type,near){
    const a=rng()*Math.PI*2,r=(type==="farm"?130:185)+rng()*(type==="wonder"?420:300);
    const x=clamp(near.x+Math.cos(a)*r,90,WORLD-90);
    const y=clamp(near.y+Math.sin(a)*r,90,WORLD-90);
-   if(!placementValid(type,x,y))continue;
+   const rot=type==="dock"?undefined:B55.facingRot(x,y,near.x,near.y);
+   if(!placementValid(type,x,y,owner,rot))continue;
    /* keep a walkable gap from other buildings so units don't jam */
    const jam=G.ents.some(e=>e.kind==="building"&&
      Math.abs(e.x-x)<(e.w+d.w)/2+34&&Math.abs(e.y-y)<(e.h+d.h)/2+34);
-   if(!jam)return{x,y};
+   if(!jam)return{x,y,rot};
  }
  return null;
 }
@@ -11648,7 +13127,8 @@ function aiBuild(owner,type,spot){
  vills.sort((a,b)=>((a.state==="idle"?0:1)-(b.state==="idle"?0:1))||
    d2(a.x,a.y,spot.x,spot.y)-d2(b.x,b.y,spot.x,spot.y));
  const crew=type==="wonder"||type==="tc"||type==="keep"?vills.slice(0,3):[vills[0]];
- execCmd(owner,{a:"build",type,x:spot.x,y:spot.y,ids:crew.map(v=>v.id)});
+ execCmd(owner,{a:"build",type,x:spot.x,y:spot.y,rot:spot.rot,
+   ids:crew.map(v=>v.id)});
 }
 /* ================= TRUE 3D RENDERING (WebGL / three.js) =================
    The gameplay grid is unchanged; the world is now a real 3D scene:
@@ -17027,6 +18507,127 @@ function buildVehicleMesh(g,e,team){
  }
  return{kind:"vehicle"};
 }
+/* Build 55 visible decorations: same palette/material language as
+   the baseline, contained inside the plot, modest mesh counts. */
+function addBuildingDecor(g,main,e,w,d,team){
+ const decor=e.village&&e.village.decor;
+ const feats=(e.village&&e.village.features)||[];
+ const feature=decor?decor.feature:
+  feats.includes("christmas")?"christmas":
+  feats.includes("lanterns")?"lanterns":
+  feats.includes("bunting")?"bunting":
+  feats.includes("banners")?"banners":
+  feats.includes("ribbons")?"ribbons":
+  feats.includes("harvest")?"harvest":
+  feats.includes("display")?"display":
+  feats.includes("tools")?"tools":
+  feats.includes("books")?"books":
+  feats.includes("sign")?"sign":
+  feats.includes("paint")?"paint":null;
+ if(!feature)return;
+ const cols=(decor&&decor.colors)||["#c9a44c","#7a3b2e","#3f6b4a"];
+ const front=d/2+7;
+ if(feature==="christmas"){
+  /* tree by the gate, wreath on the front, holly + lights */
+  const tx=w*0.34,tz=front+8;
+  CYL(main,2.6,3.4,12,"#5d4030",tx,6,tz,{seg:7,cast:false});
+  CONE(main,15,30,"#2f6b3e",tx,24,tz,{seg:11});
+  CONE(main,11,24,"#357a46",tx,40,tz,{seg:11});
+  CONE(main,7,18,"#3f8a52",tx,54,tz,{seg:10});
+  SPH(main,3.4,"#f2d86b",tx,66,tz,{cast:false,e:"#8a6408",ei:0.9});
+  for(let i=0;i<9;i++){
+   const a=i/9*Math.PI*2,r=10-(i%3)*2.4;
+   SPH(main,2.1,cols[i%3],tx+Math.cos(a)*r,24+(i%4)*9,
+    tz+Math.sin(a)*r,{cast:false,e:cols[i%3],ei:0.45});
+  }
+  for(const sx of[-1,1]){
+   CYL(main,1.6,2,24,"#4a3826",sx*w*0.34,12,front,{seg:6,cast:false});
+   const glow=sprite(main,0xffc46b,24,sx*w*0.34,27,front,0.9);
+   g.userData.glows.push(glow);
+   SPH(main,3,"#c73a3a",sx*w*0.20,20,front+1,{cast:false});
+   SPH(main,2.6,"#2f7a3e",sx*w*0.20+4,17,front+1,{cast:false});
+  }
+  /* wreath: green ring + red berries over the door */
+  for(let i=0;i<10;i++){
+   const a=i/10*Math.PI*2;
+   SPH(main,2.7,i%3?"#2f6b3e":"#c73a3a",Math.cos(a)*7,
+    34+Math.sin(a)*7,front+2,{cast:false});
+  }
+  BX(main,12,9,9,"#c73a3a",-w*0.34,4.5,front+8,{ry:0.3,cast:false});
+  BX(main,9,7,8,"#3a7ac7",-w*0.34+12,3.5,front+10,{ry:-0.2,cast:false});
+ }else if(feature==="lanterns"){
+  for(let i=0;i<5;i++){
+   const x=-w*0.38+i*w*0.19;
+   CYL(main,0.7,0.7,10,"#3a2a18",x,38,front,{seg:5,cast:false});
+   BX(main,7,9,7,cols[i%3],x,31,front,{cast:false,e:cols[i%3],ei:0.55});
+   const glow=sprite(main,0xffc46b,20,x,31,front,0.75);
+   g.userData.glows.push(glow);
+  }
+ }else if(feature==="bunting"||feature==="ribbons"){
+  BX(main,w*0.86,1.4,1.4,"#5d4030",0,42,front,{cast:false});
+  for(let i=0;i<9;i++){
+   const x=-w*0.40+i*w*0.10;
+   CONE(main,4.6,11,cols[i%3],x,36,front,
+    {seg:4,rx:Math.PI,cast:false});
+  }
+  if(feature==="ribbons"){
+   CYL(main,2.2,2.8,58,"#6b4a2e",w*0.36,29,front+10,{seg:7});
+   for(let i=0;i<6;i++)
+    BX(main,3,30,1.2,cols[i%3],w*0.36+(i-2.5)*4,42,front+10,
+     {rz:(i-2.5)*0.16,cast:false});
+  }
+ }else if(feature==="banners"){
+  addBanner(g,main,-w*0.34,38,front,cols[0],0.95);
+  addBanner(g,main,w*0.34,38,front,cols[1],0.95);
+  BX(main,w*0.7,1.4,1.4,"#5d4030",0,48,front,{cast:false});
+ }else if(feature==="wreath"){
+  for(let i=0;i<10;i++){
+   const a=i/10*Math.PI*2;
+   SPH(main,2.8,i%3?cols[0]:cols[1],Math.cos(a)*8,
+    34+Math.sin(a)*8,front+2,{cast:false});
+  }
+  for(const sx of[-1,1])
+   CONE(main,8,24,cols[0],sx*w*0.36,16,front+6,{seg:9});
+ }else if(feature==="harvest"){
+  for(let i=0;i<4;i++)
+   CONE(main,7,20,"#d8a83a",-w*0.34+i*13,10,front+8,{seg:8,cast:false});
+  for(let i=0;i<3;i++)
+   SPH(main,6.5,"#c96a2e",w*0.24+i*13,6,front+9,{sy:0.82,cast:false});
+  BX(main,w*0.55,2,2,"#8a6a3a",0,40,front,{cast:false});
+ }else if(feature==="flowers"){
+  for(let i=0;i<8;i++)
+   SPH(main,3.8,cols[i%3],-w*0.40+i*w*0.115,8,front+3,{cast:false});
+  BX(main,w*0.86,5,7,"#6b4a2e",0,3,front+3,{cast:false});
+ }else if(feature==="display"){
+  BX(main,w*0.72,3,22,cols[0],0,34,front+8,{rx:0.28,cast:false});
+  BX(main,w*0.66,9,16,"#8a6a48",0,10,front+10,{cast:false});
+  for(let i=0;i<6;i++)
+   SPH(main,4.6,cols[i%3],-w*0.28+i*w*0.11,17,front+10,{cast:false});
+  barrels(main,w*0.38,front+8,2);
+ }else if(feature==="tools"){
+  BX(main,30,24,3,"#6b5136",-w*0.30,16,front,{cast:false});
+  for(let i=0;i<4;i++)
+   BX(main,2.4,17,2,"#9aa2ac",-w*0.38+i*7,17,front+3,
+    {rz:(i-1.5)*0.12,cast:false});
+  BX(main,34,7,14,"#8a6a48",w*0.28,7,front+8,{cast:false});
+  logPile(main,w*0.38,front+16,0.15);
+ }else if(feature==="books"){
+  BX(main,34,28,4,"#6b4a2e",-w*0.28,18,front,{cast:false});
+  for(let r=0;r<3;r++)for(let i=0;i<5;i++)
+   BX(main,4.6,9,3,cols[(r+i)%3],-w*0.40+i*6.4,11+r*9,front+3,
+    {cast:false});
+  BX(main,28,18,3,"#e8dcc0",w*0.30,24,front,{cast:false});
+ }else if(feature==="sign"){
+  CYL(main,2,2.6,34,"#5d4030",w*0.36,17,front+8,{seg:7});
+  BX(main,30,10,3,cols[0],w*0.36,31,front+8,{rz:0.05,cast:false});
+  BX(main,24,8,3,cols[1],w*0.36,20,front+8,{rz:-0.06,cast:false});
+ }else if(feature==="paint"){
+  BX(main,w*0.88,7,2.4,cols[1],0,31,front-1,{cast:false});
+  BX(main,w*0.88,4,2.4,cols[2],0,12,front-1,{cast:false});
+  for(const sx of[-1,1])
+   BX(main,7,24,2.4,cols[1],sx*w*0.38,22,front-1,{cast:false});
+ }
+}
 function buildBuildingMesh(e){
  const g=new THREE.Group();
  g.userData={flags:[],smokes:[],spin:[],glows:[],dimMats:[]};
@@ -17668,6 +19269,7 @@ function buildBuildingMesh(e){
        CYL(main,1.8,2.2,24,wood,sx*w*0.24,12,d/2+18,{seg:6,cast:false});
    }
  }
+ addBuildingDecor(g,main,e,w,d,team);
  /* lived-in extras: door torches, crates, worn path to the door */
  if(!["farm","wall","stonewall","dock","arena","park","playground"].includes(type)){
    const path=M(main,geo("bpath",()=>{const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);return g}),
@@ -19206,6 +20808,7 @@ function syncEntities(t,dt){
  const cullCx=dive>0.28?focusSm.x:camR.x,cullCy=dive>0.28?focusSm.y:camR.y;
  const cullR=B52.cullRadius(cam.z),cullR2=cullR*cullR;
  let modelBudget=8; /* stagger model-swap rebuilds, never all in one frame */
+ let decorBudget=4; /* stagger decoration rebuilds too */
  for(const e of G.ents){
    if(e.kind==="node"&&(e.type==="tree"||e.type==="gold"||
       e.type==="stone"||e.type==="berry"))continue;
@@ -19218,13 +20821,18 @@ function syncEntities(t,dt){
          kPreg=e.life&&e.life.pregnantT>0?1:0,kRet=e.life&&e.life.retired?1:0,
          kAge=e.life?Math.floor((e.life.age||20)/12):-1,
          kLvl=e.village?(e.village.level||0):-1,
-         kFeat=e.village?((e.village.features||[]).length):-1;
+         kFeat=e.village?((e.village.features||[]).length):-1,
+         kDecor=e.village&&e.village.decor?
+           e.village.decor.id+":"+e.village.decor.feature:"";
    let rec=entMeshes.get(e.id);
    let variantChanged=rec&&(rec.kTc!==kTc||rec.kStage!==kStage||
      rec.kJob!==kJob||rec.kPreg!==kPreg||rec.kRet!==kRet||rec.kAge!==kAge||
      rec.kLvl!==kLvl||rec.kFeat!==kFeat);
    /* era clothes/homes: rebuild a few per frame after an age-up,
       never the whole village in one frame (FPS) */
+   if(rec&&!variantChanged&&rec.kDecor!==kDecor&&decorBudget>0){
+     variantChanged=true;decorBudget--;
+   }
    if(rec&&!variantChanged&&rec.kEra!==kEra){
      if((entSyncEraBudget=(entSyncEraBudget||0)+1)<=6)variantChanged=true;
    }
@@ -19239,7 +20847,8 @@ function syncEntities(t,dt){
              e.kind==="node"?buildNodeMesh(e):buildUnitMesh(e);
      entGroup.add(g);
      rec={g:g,dim:-1,age:-1,gen:MODELS.gen,kTc:kTc,kStage:kStage,kJob:kJob,
-          kPreg:kPreg,kRet:kRet,kAge:kAge,kLvl:kLvl,kFeat:kFeat,kEra:kEra};
+          kPreg:kPreg,kRet:kRet,kAge:kAge,kLvl:kLvl,kFeat:kFeat,kEra:kEra,
+         kDecor:kDecor};
      if(old){rec.rx=old.rx;rec.ry=old.ry;rec.rface=old.rface;rec.rspd=old.rspd;
        rec.blend=old.blend;rec.phase=old.phase;rec.rh=old.rh}
      entMeshes.set(e.id,rec);
@@ -19366,18 +20975,76 @@ function syncSites(t,dt){
 }
 /* ---------- placement ghost & rally ---------- */
 let ghostGroup=null,ghostKey="",ghostFoot=null,ghostGrid=null,rallyGroup=null;
+let ghostEdge=null,ghostGate=null,placeBarKey="";
+function beginPlacing(obj){
+ placing=Object.assign({rot:0,snap:"street",x:mouse.wx,y:mouse.wy},obj);
+ placeBarKey="";refreshPlaceBar();
+}
+function placePoint(w){
+ if(!placing)return{x:w.x,y:w.y};
+ const snapped=B55.snapPoint(w.x,w.y,placing.snap||"street");
+ placing.x=clamp(snapped.x,40,WORLD-40);
+ placing.y=clamp(snapped.y,40,WORLD-40);
+ return{x:placing.x,y:placing.y};
+}
+function refreshPlaceBar(check){
+ const bar=document.getElementById("placeBar");
+ if(!bar)return;
+ if(!placing||placing.type==="__rally"){
+   bar.classList.remove("on");placeBarKey="";return;
+ }
+ bar.classList.add("on");
+ const name=placing.name||BUILDS[placing.type].name;
+ const snapLabel=placing.snap==="free"?"🧲 Free":
+   placing.snap==="grid"?"🧲 Grid snap":"🧲 Street snap";
+ const deg=Math.round((placing.rot||0)*180/Math.PI);
+ const reason=check?check.reason:"Tap ground to build";
+ const key=name+"|"+snapLabel+"|"+deg+"|"+reason+"|"+(check&&check.ok);
+ if(key===placeBarKey)return;
+ placeBarKey=key;
+ const info=document.getElementById("placeInfo");
+ info.className=check?(check.ok?"good":"bad"):"";
+ info.innerHTML=(placing.icon||"🏗️")+" "+escHtml(name)+
+   " · "+deg+"°<small>"+(check&&check.ok?"✅ ":"🚫 ")+
+   escHtml(reason)+" · gate marker = front</small>";
+ document.getElementById("placeSnap").textContent=snapLabel;
+ const dock=placing.type==="dock";
+ document.getElementById("placeRotL").disabled=dock;
+ document.getElementById("placeRotR").disabled=dock;
+}
+function rotatePlacing(dir){
+ if(!placing||placing.type==="dock")return;
+ placing.rot=B55.rotateStep(placing.rot||0,dir);
+ placeBarKey="";sfx("click");
+}
+function cyclePlaceSnap(){
+ if(!placing)return;
+ placing.snap=placing.snap==="street"?"grid":
+   placing.snap==="grid"?"free":"street";
+ placeBarKey="";sfx("click");
+}
+{const bind=(id,fn)=>{const el=document.getElementById(id);
+   if(el){el.addEventListener("pointerdown",e=>e.stopPropagation());
+     el.addEventListener("click",e=>{e.stopPropagation();fn()})}};
+ bind("placeRotL",()=>rotatePlacing(-1));
+ bind("placeRotR",()=>rotatePlacing(1));
+ bind("placeSnap",cyclePlaceSnap);
+ bind("placeCancel",()=>{placing=null;refreshPlaceBar();
+   refreshActions(true)});}
 function syncGhost(t){
  if(!placing||placing.type==="__rally"){
-   if(ghostGroup)ghostGroup.visible=false;return;
+   if(ghostGroup)ghostGroup.visible=false;
+   refreshPlaceBar();return;
  }
+ const pt=placePoint({x:mouse.wx,y:mouse.wy});
  const key=placing.type+":"+myOwner;
  if(!ghostGroup||ghostKey!==key){
    if(ghostGroup){scene.remove(ghostGroup);disposeGroup(ghostGroup)}
    ghostGroup=new THREE.Group();ghostKey=key;
    const d=BUILDS[placing.type];
    const model=buildBuildingMesh({kind:"building",owner:myOwner,type:placing.type,
-     x:mouse.wx,y:mouse.wy,w:d.w,h:d.h,built:1,hp:d.hp,maxhp:d.hp,queue:[],id:-1,
-     waterDir:waterDirAt(mouse.wx,mouse.wy),
+     x:pt.x,y:pt.y,w:d.w,h:d.h,built:1,hp:d.hp,maxhp:d.hp,queue:[],id:-1,
+     waterDir:waterDirAt(pt.x,pt.y),
      lmName:placing.name||null,lmBonus:null});
    model.userData.scaffold.visible=false;
    model.traverse(o=>{
@@ -19389,27 +21056,47 @@ function syncGhost(t){
    });
    ghostGroup.add(model);
    ghostFoot=M(ghostGroup,geo("foot",()=>new THREE.PlaneGeometry(1,1)),
-     new THREE.MeshBasicMaterial({color:0x5adc5a,transparent:true,opacity:0.28,
+     new THREE.MeshBasicMaterial({color:0x5adc5a,transparent:true,opacity:0.24,
        depthWrite:false,side:THREE.DoubleSide}),0,2.4,0,{rx:-Math.PI/2,cast:false});
    ghostFoot.material.userData.cloned=true;ghostFoot.renderOrder=4;
-   const gp=B49.plotFor(placing.type,d.w,d.h,0,mouse.wx,mouse.wy);
-   ghostFoot.scale.set(gp.pw,gp.ph,1); /* preview = organised plot */
+   /* plot boundary outline + front-gate marker */
+   const edgeGeo=new THREE.BufferGeometry().setFromPoints([
+     new THREE.Vector3(-0.5,0,-0.5),new THREE.Vector3(0.5,0,-0.5),
+     new THREE.Vector3(0.5,0,0.5),new THREE.Vector3(-0.5,0,0.5)]);
+   ghostEdge=new THREE.LineLoop(edgeGeo,
+     new THREE.LineBasicMaterial({color:0x5adc5a,transparent:true,
+       opacity:0.95,depthWrite:false}));
+   ghostEdge.position.y=3.2;ghostEdge.renderOrder=5;
+   ghostGroup.add(ghostEdge);
+   ghostGate=M(ghostGroup,geo("ghostGate",()=>
+     new THREE.ConeGeometry(11,26,4)),
+     new THREE.MeshBasicMaterial({color:0xffe9a8,transparent:true,
+       opacity:0.95,depthWrite:false}),0,5,0,
+     {rx:Math.PI/2,cast:false});
+   ghostGate.material.userData.cloned=true;ghostGate.renderOrder=5;
    ghostGrid=new THREE.GridHelper(620,16,0xffe9a8,0xffe9a8);
    ghostGrid.material.transparent=true;ghostGrid.material.opacity=0.14;
    ghostGrid.material.depthWrite=false;ghostGrid.position.y=1.6;
+   ghostGrid.visible=(placing.snap||"street")!=="free";
    ghostGroup.add(ghostGrid);
    scene.add(ghostGroup);
  }
  ghostGroup.visible=true;
- ghostGroup.position.set(mouse.wx-WORLD/2,
-   placing.type==="dock"?WATER_Y-3:groundZ(mouse.wx,mouse.wy),mouse.wy-WORLD/2);
+ ghostGroup.position.set(pt.x-WORLD/2,
+   placing.type==="dock"?WATER_Y-3:groundZ(pt.x,pt.y),pt.y-WORLD/2);
  const gplot=B49.plotFor(placing.type,BUILDS[placing.type].w,
-   BUILDS[placing.type].h,0,mouse.wx,mouse.wy);
+   BUILDS[placing.type].h,0,pt.x,pt.y,placing.rot||0);
  ghostGroup.rotation.y=placing.type==="dock"
-   ?Math.PI/2-waterDirAt(mouse.wx,mouse.wy):-(gplot.rot||0);
- if(ghostFoot)ghostFoot.scale.set(gplot.pw,gplot.ph,1);
- const ok=placementValid(placing.type,mouse.wx,mouse.wy);
- ghostFoot.material.color.set(ok?"#5adc5a":"#e63c3c");
+   ?Math.PI/2-waterDirAt(pt.x,pt.y):-(gplot.rot||0);
+ if(ghostFoot)ghostFoot.scale.set(gplot.rawPw,gplot.rawPh,1);
+ if(ghostEdge)ghostEdge.scale.set(gplot.rawPw,1,gplot.rawPh);
+ if(ghostGate)ghostGate.position.set(0,5,gplot.rawPh/2+14);
+ if(ghostGrid)ghostGrid.visible=(placing.snap||"street")!=="free";
+ const check=placementCheck(placing.type,pt.x,pt.y,myOwner,placing.rot||0);
+ ghostFoot.material.color.set(check.ok?"#5adc5a":"#e63c3c");
+ if(ghostEdge)ghostEdge.material.color.set(check.ok?"#5adc5a":"#e63c3c");
+ if(ghostGate)ghostGate.material.color.set(check.ok?"#ffe9a8":"#e63c3c");
+ refreshPlaceBar(check);
 }
 function syncRally(t){
  const b=selectedEnts().find(e=>e.kind==="building"&&e.owner===myOwner&&BUILDS[e.type].trains);
@@ -20250,7 +21937,7 @@ function syncHudOpts(){
      :kind==="cinematic"?cinematicT>0
      :kind==="life"?!!(G&&G.life&&G.life.mode!=="off")
      :kind==="village"?!!(G&&G.life&&G.life.village!=="off")
-     :kind==="alerts"?!!(G&&G.life&&G.life.alerts)
+     :kind==="notify"?b.dataset.val===notifyMode()
      :kind==="peace"?(b.dataset.val==="on")===peaceOn()
      :kind==="wolves"?(b.dataset.val==="wild")===!!(G&&G.peace&&G.peace.wolves==="wild")
      :kind==="speed"?Number(b.dataset.val)===gameSpeed:false;
@@ -20316,7 +22003,7 @@ document.querySelectorAll("#hudOpts button[data-hud]").forEach(b=>{
        :"🖱️ Edge pan off — WASD / middle-drag still pan")}
    else if(kind==="village")openVillageSheet();
    else if(kind==="life"&&G)sendCmd({a:"lifeCfg",mode:G.life.mode==="off"?"light":G.life.mode==="light"?"full":"off"});
-   else if(kind==="alerts"&&G)sendCmd({a:"lifeCfg",alerts:!G.life.alerts});
+   else if(kind==="notify")setNotifyMode(b.dataset.val);
    else if(kind==="season"&&G){
      const order=["cycle","spring","summer","autumn","winter"];
      G.env.seasonMode=order[(order.indexOf(G.env.seasonMode)+1)%order.length];
@@ -20405,7 +22092,23 @@ wireMapCanvas($("bigMap"),true);
 let lastToastMsg="",lastToastAt=0;
 const _toastQueue=[];let _toastVisible=0;
 const IS_TOUCH=()=>matchMedia("(pointer:coarse)").matches||"ontouchstart" in window;
-function toast(msg){
+function clearNotificationPills(){
+ const mode=notifyMode();
+ for(let i=_toastQueue.length-1;i>=0;i--)
+  if(!notifyAllowsText(_toastQueue[i]))_toastQueue.splice(i,1);
+ const ts=document.getElementById("toastStack");
+ if(ts)for(const pill of[...ts.children])
+  if(!notifyAllowsText(pill.textContent)){pill.remove();
+   _toastVisible=Math.max(0,_toastVisible-1)}
+ if(typeof _eventQueue!=="undefined"){
+  _eventQueue=_eventQueue.filter(q=>notifyAllowsText(q.label,q.icon));
+  _eventSig="";if(typeof syncEventCard==="function")syncEventCard()}
+ if(mode==="muted"){const ab=document.getElementById("alertBox");
+  if(ab)ab.style.display="none";
+  const banner=document.getElementById("ageBanner");
+  if(banner)banner.style.display="none"}}
+function toast(msg,important){
+ if(!notifyAllowsText(msg,"",important))return;
  const now=performance.now();
  if(msg===lastToastMsg&&now-lastToastAt<6000)return; /* no duplicate pills */
  if(_toastQueue.includes(msg))return;
@@ -20417,6 +22120,7 @@ function toast(msg){
  showToastPill(msg);
 }
 function showToastPill(msg){
+ if(!notifyAllowsText(msg))return;
  const stack=typeof document!=="undefined"&&document.getElementById("toastStack");
  if(!stack)return;
  _toastVisible++;
@@ -20439,7 +22143,8 @@ function showToastPill(msg){
   timer=setTimeout(()=>{pill.classList.remove("expanded");
    timer=setTimeout(finish,1400)},open?4200:900)};
 }
-function showAgeBanner(t,p){$("ageBannerT").textContent="⚜️ "+t;$("ageBannerP").textContent=p;
+function showAgeBanner(t,p){if(notifyMode()==="muted")return;
+ $("ageBannerT").textContent="⚜️ "+t;$("ageBannerP").textContent=p;
  const ab=$("ageBanner");ab.style.display="block";
  ab.style.animation="none";void ab.offsetWidth;ab.style.animation="bannerPop 3.6s ease-out forwards";
  setTimeout(()=>ab.style.display="none",3650)}
@@ -20487,9 +22192,9 @@ function refreshHUD(){
    " "+String(clockH).padStart(2,"0")+":"+String(clockM).padStart(2,"0")+
    (role!=="solo"&&net.pingMs?" · "+net.pingMs+"ms":"")+
    (VIEW.h<=500?"":" · ⚔️"+armyN+(idleN?" · idle "+idleN:"")));
- const ab=$("alertBox"),abShow=(G.alert&&G.time-G.alert.t<9)?"block":"none";
+ const ab=$("alertBox"),abShow=(notifyMode()!=="muted"&&G.alert&&G.time-G.alert.t<9)?"block":"none";
  if(ab.style.display!==abShow)ab.style.display=abShow;
- $("hudRestore").classList.toggle("alert",!!(G.alert&&G.time-G.alert.t<9));
+ $("hudRestore").classList.toggle("alert",notifyMode()!=="muted"&&!!(G.alert&&G.time-G.alert.t<9));
  const mine=(G.sites||[]).filter(x=>x.owner===myOwner).length;
  const theirs=(G.sites||[]).filter(x=>x.owner===1-myOwner).length;
  const hold=G.sacredHold?G.sacredHold[myOwner]:0,holdE=G.sacredHold?G.sacredHold[1-myOwner]:0;
@@ -20594,6 +22299,11 @@ function refreshActions(force){
          (e.built<1?" · materials "+Math.round(materialFraction(e.village.auto)*100)+"%":""):"")+
        (e.village.features&&e.village.features.length?
          "<br>✨ "+escHtml(e.village.features.join(", ")):"")+
+       (e.village.decor?"<br>"+e.village.decor.icon+" Decorated: "+
+         escHtml(e.village.decor.label)+
+         (e.village.decorBy&&G.byId[e.village.decorBy]&&
+          G.byId[e.village.decorBy].life?" by "+
+          escHtml(G.byId[e.village.decorBy].life.name.split(" ")[0]):""):"")+
        (e.type==="house"||e.type==="tc"?"<br>👨‍👩‍👧 "+
          escHtml(houseResidents(e).map(r=>r.life.name.split(" ")[0]+" ("+
            Math.floor(r.life.age)+")").join(", ")||"No residents yet")+
@@ -20664,9 +22374,9 @@ function refreshActions(force){
      const d=BUILDS[type],cost=buildCost(myOwner,type);
      const bb=btn(d.icon,d.name,costStr(cost)+(type==="dock"?" · shoreline: fish + ships":"")+
        (P.age<d.age?" · "+AGES[d.age]:""),
-       ()=>{placing={type,icon:d.icon};
+       ()=>{beginPlacing({type,icon:d.icon});
          toast(type==="dock"?"⚓ Tap the shoreline — half sand, half water (ghost turns green there)"
-           :"Tap ground to place "+d.name+" (right-click / Esc cancels)");
+           :"Tap ground to place "+d.name+" · ↺↻ rotate · 🧲 snap (Esc cancels)");
          refreshActions(true)},
        P.age<d.age||!canAfford(myOwner,cost));
      bb.dataset.build=type;
@@ -20806,8 +22516,8 @@ function refreshActions(force){
      if(P.age<MAX_AGE&&!P.ageUp){
        landmarkOptions(P.civ,P.age+1).forEach((lm,i)=>{
          const ab=btn(lm.icon,"Advance: "+lm.name,AGES[P.age+1]+" · "+costStr(AGE_COST[P.age+1])+" · "+lm.desc,
-           ()=>{placing={type:"landmark",choice:i,icon:lm.icon,name:lm.name};
-             toast("Place the "+lm.name+" — villagers will build it");refreshActions(true)},
+           ()=>{beginPlacing({type:"landmark",choice:i,icon:lm.icon,name:lm.name});
+             toast("Place the "+lm.name+" · ↺↻ rotate · 🧲 snap — villagers will build it");refreshActions(true)},
            !canAfford(myOwner,AGE_COST[P.age+1]));
          ab.dataset.ageChoice=i;
          if(i===0)ab.insertAdjacentHTML("beforeend",'<span class="hk">Y</span>');
@@ -20961,13 +22671,20 @@ cv.addEventListener("pointerdown",e=>{
  if(placing){
    if(placing.type==="__rally"){sendCmd({a:"rally",buildingId:placing.buildingId,x:w.x,y:w.y});placing=null;toast("🚩 Rally point set")}
    else if(placing.type==="landmark"){
+     const pt=placePoint(w);
+     const check=placementCheck("landmark",pt.x,pt.y,myOwner,placing.rot||0);
+     if(!check.ok){toast("🚫 "+check.reason);sfx("error");return}
      const vills=selectedEnts().filter(u=>u.type==="villager").map(u=>u.id);
-     sendCmd({a:"ageup",choice:placing.choice,x:w.x,y:w.y,ids:vills});placing=null;
+     sendCmd({a:"ageup",choice:placing.choice,x:pt.x,y:pt.y,
+       rot:placing.rot||0,ids:vills});placing=null;refreshPlaceBar();
    }else{
+     const pt=placePoint(w);
+     const check=placementCheck(placing.type,pt.x,pt.y,myOwner,placing.rot||0);
+     if(!check.ok){toast("🚫 "+check.reason);sfx("error");return}
      const vills=selectedEnts().filter(u=>u.type==="villager").map(u=>u.id);
-     if(!placementValid(placing.type,w.x,w.y)){toast("🚫 Cannot build there — keep plots & roads clear");sfx("error");return}
-     sendCmd({a:"build",type:placing.type,x:w.x,y:w.y,ids:vills});
-     if(!e.shiftKey)placing=null;
+     sendCmd({a:"build",type:placing.type,x:pt.x,y:pt.y,
+       rot:placing.rot||0,ids:vills});
+     if(!e.shiftKey){placing=null;refreshPlaceBar()}
    }
    refreshActions(true);return;
  }
@@ -21203,6 +22920,10 @@ addEventListener("keydown",e=>{
    const ids=selectedEnts().filter(en=>en.owner===myOwner&&en.type!=="tc").map(en=>en.id);
    if(ids.length){sendCmd({a:"delete",ids});sel.clear();refreshActions(true);
      toast("🗑️ Deleted selection")}}
+ if(placing&&placing.type!=="__rally"&&k==="r"){
+   rotatePlacing(e.shiftKey?-1:1);return}
+ if(placing&&placing.type!=="__rally"&&k==="f"){
+   cyclePlaceSnap();return}
  if(k==="h")selectTC();
  if(k==="r"){const hero=selectedEnts().find(e=>e.type==="hero")||
    G.ents.find(e=>e.owner===myOwner&&e.type==="hero"&&!e.dead);
@@ -21248,6 +22969,7 @@ function sfxAt(kind,x,y){ /* volume falls off with distance from camera */
 }
 function sfx(kind,vol){
  if(!soundOn)return;
+ if(!B55.notifySoundAllows(notifyMode(),kind))return;
  vol=vol===undefined?1:vol;
  const now=performance.now();
  if(lastSfx[kind]&&now-lastSfx[kind]<(kind==="hit"||kind==="arrow"||kind==="clang"||kind==="thud"?130:55))return;
@@ -21563,6 +23285,7 @@ function loadSaveData(data){
  G.players=data.players;G.sites=data.sites||G.sites;
  if(data.life)G.life=data.life;
  ensureLife2();
+ setNotifyMode(G.life.notifyMode,{quiet:true}); /* persisted in save */
  if(data.lifeWorld){
    if(Array.isArray(data.lifeWorld.bridges)){
      G.bridges.fill(0);
@@ -23524,6 +25247,7 @@ document.querySelectorAll(".numBtn").forEach(el=>{
  });
 });
 let chosenCiv="english",playMode="solo";
+$("notifyMode").addEventListener("change",e=>setNotifyMode(e.target.value));
 CIVS.forEach((c,i)=>{
  const b=document.createElement("button");b.className="civ"+(i===0?" sel":"");b.style.setProperty("--civ",c.color);
  b.innerHTML='<span class="shield">'+c.shield+'</span><b class="full">'+c.name+'</b><b class="short">'+(c.short||c.name)+'</b><span class="full">'+c.bonus+'</span><span class="short">'+(c.tag||c.bonus)+'</span>';b.title=c.name+" — "+c.bonus;
@@ -23787,6 +25511,25 @@ function makeSnapshot(){
       volunteer:!!e.life.volunteer,
       homeNeighbourhood:e.life.homeNeighbourhood||"",
       commRole:e.life.commRole||"",
+      thirst:Math.round(e.life.thirst||0),
+      hygiene:Math.round(e.life.hygiene||0),
+      clothing:Math.round(e.life.clothing||0),
+      comfort:Math.round(e.life.comfort||0),
+      careerRank:e.life.careerRank||"Trained",
+      wage:e.life.wage||0,unemployed:!!e.life.unemployed,
+      pension:e.life.pension||0,tenure:e.life.tenure||"",
+      rent:e.life.rent||0,tenureLabel:e.life.tenureLabel||"",
+      doctorVisits:e.life.doctorVisits||0,
+      mind:e.life.mind?{traits:e.life.mind.traits,
+       emotion:e.life.mind.emotion,emotionIcon:e.life.mind.emotionIcon,
+       intensity:Math.round(e.life.mind.intensity||0),
+       goal:e.life.mind.goal,goalId:e.life.mind.goalId,
+       goalProgress:Math.round(e.life.mind.goalProgress||0),
+       thought:e.life.mind.thought,decision:e.life.mind.decision,
+       relationship:e.life.mind.relationship,
+       memories:(e.life.mind.memories||[]).slice(0,3),
+       diary:(e.life.mind.diary||[]).slice(0,2),
+       achievements:(e.life.mind.achievements||[]).slice(0,6)}:undefined,
       rel:Object.fromEntries(Object.entries(e.life.rel||{}).slice(0,14)
         .map(([k,v])=>[k,Math.round(v)]))}:undefined,
     village:e.village?{condition:Math.round(e.village.condition),
@@ -23799,6 +25542,9 @@ function makeSnapshot(){
       neighbourhood:e.village.neighbourhood||"",
       street:e.village.street||"",
       shopName:e.village.shopName||"",
+      decor:e.village.decor||undefined,
+      decorUntil:e.village.decorUntil||0,
+      decorBy:e.village.decorBy||0,
       auto:e.village.auto||undefined}:undefined,
     eco:e.eco&&["sheep","deer","fish"].includes(e.type)?
       {age:Math.round(e.eco.age*10)/10,herdId:e.eco.herdId}:undefined,
@@ -23820,6 +25566,10 @@ function applySnapshot(s){
  if(s.peace){G.peace=B51.normPeace(s.peace,s.peace.startAge);syncPeaceUI()}
  if(s.life)G.life=s.life;
  ensureLife2();
+ /* guest keeps their own notification choice, not the host's */
+ {const mine=notifyModePref||($("notifyMode")?$("notifyMode").value:"all");
+  G.life.notifyMode=B55.normNotifyMode(mine);
+  G.life.alerts=G.life.notifyMode!=="muted"}
  if(s.lifeWorld){
    if(Array.isArray(s.lifeWorld.bridges)){G.bridges.fill(0);
      for(const i of s.lifeWorld.bridges)
@@ -23924,7 +25674,7 @@ $("startBtn").onclick=async()=>{
         dayNight:$("dayNightMode").value==="cycle"},
    customMap:pendingCustomMap&&pendingCustomMap.seed===seed&&
      pendingCustomMap.mapType===$("mapType").value?pendingCustomMap.edits:null,
-   lifeMode:$("lifeMode").value,villageMode:$("villageMode").value,
+   lifeMode:$("lifeMode").value,villageMode:$("villageMode").value,notifyMode:$("notifyMode").value,
    speed:parseInt($("speedMode").value,10)||1,peace:peaceCfgFromMenu(),
    civs:[chosenCiv,net.guestCiv||CIVS[(Math.random()*CIVS.length)|0].id]};
  applyGfxPreset(GFX.preset,false);
@@ -23957,6 +25707,10 @@ function beginGame(cfg,owner){
    G.life.village=cfg.villageMode||G.life.village;
    if(G.life.mode!=="off"&&!G.life.initialized)initLifeForMap();
  }
+ /* notifications are each player's own choice, even in multiplayer */
+ setNotifyMode(owner===1?($("notifyMode")?$("notifyMode").value:"all"):
+   (cfg.notifyMode||($("notifyMode")?$("notifyMode").value:"all")),
+   {quiet:true});
  if(cfg.env)G.env=cfg.env;
  if(cfg.customMap)applyCustomMap(cfg.customMap);
  envSeasonShown="";envWeatherShown="";tileBaseCols=null;
