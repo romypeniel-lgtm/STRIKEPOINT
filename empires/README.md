@@ -20,7 +20,19 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: v1.10.0 Build 51 — Peace Mode (menu picker for Solo
+Latest update: v1.11.1 Build 54 — lanes, plot boundaries and
+junctions: a clear lane-width gap around every building, bordered
+plots with fences/hedges/curbs/gates, and junctions/crossroads/
+roundabouts with signposts/lamps connecting Town Center, Gathering
+Arena, church, market, hospital, school and homes, with era-evolving
+road surfaces. Crash/memory fixes (GPU disposal, shared road-dressing
+materials, coalesced rebuilds, lane-routing backoff, plot cache),
+the giant dark oval overlay and HUD/panel clipping fixed, brighter
+minimap, and quality locked to the chosen preset — no adaptive
+tier/resolution lowering, visuals/lighting/models unchanged.
+Includes Build 52's 30-bug fix pass.
+
+Previous update: v1.10.0 Build 51 — Peace Mode (menu picker for Solo
 vs AI / Play Alone / multiplayer host, in-game Peace HUD toggle):
 every village peaceful, no battles, attacks, raids or siege; the AI
 builds, lives, trades and does diplomacy only, soldiers patrol, guard

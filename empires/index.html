@@ -146,7 +146,7 @@ label.f select,label.f input{width:100%;margin-top:5px;background:#102e2a;color:
 #objective .sub{text-transform:none;letter-spacing:0;color:#d8e2ee;font-size:12px;padding-left:22px}
 #alertBox{position:absolute;right:12px;bottom:172px;z-index:7;display:none;background:linear-gradient(90deg,transparent,rgba(10,34,32,.88));color:#fff;font-weight:700;font-size:13.5px;padding:7px 10px 7px 34px;cursor:pointer;text-shadow:0 1px 3px #000}
 #alertBox b{color:#ff5a4a}
-#topRight{margin-left:auto;display:flex;align-items:center;gap:5px;max-width:62%}
+#topRight{margin-left:auto;display:flex;align-items:center;gap:4px;max-width:72%;flex-wrap:wrap;justify-content:flex-end}
 #resources{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:6px 10px;font-weight:800;font-size:15px;white-space:nowrap}
 .resRow{display:flex;align-items:center;gap:7px}
 .resRow i{font-style:normal;width:20px;text-align:center}
@@ -156,14 +156,14 @@ label.f select,label.f input{width:100%;margin-top:5px;background:#102e2a;color:
 .resRow.popRow small{background:none;min-width:0;padding:0;font-size:11.5px}
 #ageLabel{position:static;transform:none;text-align:center;font-family:Georgia,'Times New Roman',serif;color:#f0d47c;font-size:17px;line-height:1.05;font-weight:800;white-space:nowrap;background:rgba(10,34,32,.78);border:1px solid rgba(201,164,76,.55);border-radius:10px;padding:4px 8px;text-shadow:0 2px 6px #000;pointer-events:none}
 #ageLabel small{display:block;font-size:9px;letter-spacing:.16em;color:#e8e0c8;text-transform:uppercase;margin-top:1px}
-.topBtn{background:rgba(16,48,44,.92);color:#fff;border:1px solid #7aa88e;padding:7px 11px;font-weight:800;min-height:36px}
+.topBtn{background:rgba(16,48,44,.92);color:#fff;border:1px solid #7aa88e;padding:6px 8px;font-weight:800;min-height:34px;white-space:nowrap}
 .topBtn.on{background:#7a5a12;border-color:#e8c15a}
 #bottombar{position:absolute;left:0;right:0;bottom:0;height:156px;display:flex;align-items:stretch;gap:7px;padding:7px;z-index:5;pointer-events:none;padding-bottom:max(7px,env(safe-area-inset-bottom),var(--bottom-padding,0px))}
 #bottombar>*{pointer-events:auto}
 .hudPanel{position:relative;display:flex;min-width:0}
 .hudPanel>*:first-child{flex:1;min-width:0}
 #wrapResources{flex:0 0 146px}
-#wrapSel{flex:0 1 208px;min-width:118px}
+#wrapSel{flex:0 1 196px;min-width:104px}
 #wrapActions{flex:0 1 auto;max-width:min(540px,46vw)}
 #wrapMap{flex:0 0 auto;margin-left:auto;align-self:flex-end}
 #resources,#selInfo,#actions{background:linear-gradient(180deg,rgba(12,38,34,.94),rgba(8,28,26,.94));border:1px solid rgba(201,164,76,.6);box-shadow:0 8px 24px rgba(0,0,0,.55)}
@@ -171,10 +171,10 @@ label.f select,label.f input{width:100%;margin-top:5px;background:#102e2a;color:
 /* minimize tabs: a labeled "▾ Hide" handle above each bottom panel;
    tapping it collapses that panel to a labeled restore tab
    (e.g. "⚔ Cmds ▸") and gives the map back. Big tap targets. */
-.minBtn{position:absolute;top:-31px;right:6px;z-index:6;width:auto;min-width:66px;height:31px;padding:0 11px;background:rgba(12,38,34,.94);color:#f3d98b;border:1px solid rgba(201,164,76,.75);border-bottom:0;border-radius:8px 8px 0 0;font-size:12.5px;font-weight:900;line-height:1;white-space:nowrap;box-shadow:0 -4px 14px rgba(0,0,0,.4)}
+.minBtn{position:absolute;top:-22px;right:6px;z-index:6;width:auto;min-width:34px;height:22px;padding:0 7px;background:rgba(12,38,34,.94);color:#f3d98b;border:1px solid rgba(201,164,76,.75);border-bottom:0;border-radius:8px 8px 0 0;font-size:11px;font-weight:900;line-height:1;white-space:nowrap;box-shadow:0 -3px 10px rgba(0,0,0,.4)}
 .minBtn:active{background:#7a5a12}
-#wrapMap .minBtn{right:48px}
-#mapExpandBtn{position:absolute;top:-31px;right:4px;z-index:6;width:40px;height:31px;padding:0;background:rgba(12,38,34,.94);color:#f3d98b;border:1px solid rgba(201,164,76,.75);border-bottom:0;border-radius:8px 8px 0 0;font-size:14px;font-weight:900;line-height:1}
+#wrapMap .minBtn{right:38px}
+#mapExpandBtn{position:absolute;top:-22px;right:4px;z-index:6;width:30px;height:22px;padding:0;background:rgba(12,38,34,.94);color:#f3d98b;border:1px solid rgba(201,164,76,.75);border-bottom:0;border-radius:8px 8px 0 0;font-size:14px;font-weight:900;line-height:1}
 #bottombar.min-resources #wrapResources,#bottombar.min-sel #wrapSel,#bottombar.min-actions #wrapActions,#bottombar.min-map #wrapMap{flex:0 0 auto;align-self:flex-end;height:50px}
 #bottombar.min-resources #resources,#bottombar.min-sel #selInfo,#bottombar.min-actions #actions,#bottombar.min-map #minimap{display:none}
 #bottombar.min-resources #wrapResources .minBtn,#bottombar.min-sel #wrapSel .minBtn,#bottombar.min-actions #wrapActions .minBtn,#bottombar.min-map #wrapMap .minBtn{position:static;display:block;width:auto;min-width:86px;height:50px;padding:0 13px;border:1px solid rgba(201,164,76,.8);border-radius:10px;font-size:14px;background:linear-gradient(180deg,rgba(24,62,56,.96),rgba(10,32,30,.96));box-shadow:0 8px 22px rgba(0,0,0,.55)}
@@ -186,7 +186,7 @@ body.hud-compact #wrapSel{flex-basis:168px}
 body.hud-compact #resources{font-size:13px;padding:3px 7px;gap:1px}
 body.hud-compact #selInfo{padding:2px 9px}
 body.hud-compact #selInfo h3{font-size:14px;margin:1px 0 2px}
-body.hud-compact #selInfo p{font-size:11px;line-height:1.3;max-height:3.9em;overflow:hidden}
+body.hud-compact #selInfo p{font-size:10.5px;line-height:1.28;max-height:5.2em;overflow:hidden auto}
 body.hud-compact #actions{grid-template-columns:repeat(auto-fill,70px);gap:4px;padding:5px}
 body.hud-compact .act{min-height:48px;padding:4px 3px}
 body.hud-compact .act .ic{font-size:16px}
@@ -227,30 +227,30 @@ body.hud-hidden #hudRestore{display:block}
 #bigMapHead button.on{background:#7a5a12;border-color:#e8c15a}
 #bigMap{flex:1;min-height:0;aspect-ratio:1/1;width:auto;max-width:100%;align-self:center;margin:6px auto 2px;touch-action:none;cursor:pointer}
 #bigMapHint{margin:2px 0 0;text-align:center;font-size:11.5px;color:#9fb0c4}
-#selInfo{overflow:hidden;padding:6px 12px}
-#selInfo h3{margin:2px 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:16px;color:#ffe9a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#selInfo p{margin:2px 0;font-size:12.5px;color:#c8d0dc;line-height:1.45}
+#selInfo{overflow:hidden auto;padding:5px 9px;scrollbar-width:none}
+#selInfo h3{margin:2px 0 3px;font-family:Georgia,'Times New Roman',serif;font-size:14.5px;color:#ffe9a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#selInfo p{margin:2px 0;font-size:11.5px;color:#c8d0dc;line-height:1.35;overflow-wrap:break-word}
 .hpbar{height:8px;background:#3a1212;border:1px solid #000;border-radius:4px;overflow:hidden;margin:5px 0}.hpbar div{height:100%;background:linear-gradient(90deg,#57b84a,#9fe07a)}
 #actions{display:grid;grid-template-columns:repeat(auto-fill,92px);grid-auto-rows:min-content;gap:5px;align-content:start;justify-content:start;overflow-y:auto;padding:7px}
 .act{background:linear-gradient(180deg,#2a5a4e,#12362f);border:1px solid #8a7440;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(0,0,0,.5);color:#eef2f7;padding:7px 6px;text-align:center;min-height:62px}
 .act:hover{border-color:#e8c15a;background:linear-gradient(180deg,#35705e,#1a443c)}
 .act:active{transform:scale(.97)}.act:disabled{opacity:.42}
 .act .ic{font-size:21px;line-height:1}.act b{display:block;font-size:11.5px;margin:3px 0 1px;line-height:1.15}.act span{font-size:10.5px;color:#f3d98b;display:block;line-height:1.2}
-#perfChip{position:absolute;top:52px;right:10px;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:6;background:rgba(10,34,32,.78);border:1px solid rgba(201,164,76,.55);color:#d8e2ee;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;pointer-events:none;font-variant-numeric:tabular-nums}
+#perfChip{position:absolute;left:8px;bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:min(430px,52vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:6;background:rgba(10,34,32,.78);border:1px solid rgba(201,164,76,.55);color:#d8e2ee;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;pointer-events:none;font-variant-numeric:tabular-nums}
 #ageLabel .ageProg{display:block;height:3px;background:rgba(255,255,255,.18);margin:3px auto 0;width:92px;border-radius:2px;overflow:hidden}
 #ageLabel .ageProg i{display:block;height:100%;background:linear-gradient(90deg,#e8c15a,#ffe9a8)}
 .act:focus-visible,.topBtn:focus-visible,.smallBtn:focus-visible{outline:2px solid #ffe9a8;outline-offset:1px}
-#notifyStack{position:absolute;top:88px;right:10px;z-index:8;display:flex;flex-direction:column;align-items:flex-end;gap:6px;width:min(292px,36vw);pointer-events:none}
+#notifyStack{position:absolute;top:86px;right:8px;z-index:8;display:flex;flex-direction:column;align-items:flex-end;gap:4px;width:min(218px,30vw);pointer-events:none}
 #eventStack,#toastStack{display:flex;flex-direction:column;align-items:flex-end;gap:6px;width:100%}
-.notifyPill{pointer-events:auto;display:flex;align-items:center;gap:7px;max-width:100%;background:rgba(10,34,30,.93);border:1px solid rgba(201,164,76,.85);color:#ffe9a8;padding:6px 9px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.25;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.42)}
+.notifyPill{pointer-events:auto;display:flex;align-items:center;gap:5px;max-width:100%;background:rgba(10,34,30,.92);border:1px solid rgba(201,164,76,.8);color:#ffe9a8;padding:4px 7px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.2;text-align:left;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .notifyPill .nTxt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .notifyPill.expanded{border-radius:14px;align-items:flex-start}
 .notifyPill.expanded .nTxt{white-space:normal;overflow:visible}
 .notifyPill .nSub{display:none;font-size:11px;font-weight:650;color:#d8e6cc;margin-top:2px}
 .notifyPill.expanded .nSub{display:block}
-.notifyPill .nWatch{flex:none;background:#e8c15a;color:#241a02;font-weight:900;border:0;border-radius:999px;padding:5px 8px;font-size:11.5px;cursor:pointer}
+.notifyPill .nWatch{flex:none;background:#e8c15a;color:#241a02;font-weight:900;border:0;border-radius:999px;padding:3px 6px;font-size:11px;cursor:pointer}
 .notifyPill .nMain{flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
-.notifyPill .nIcon{flex:none;font-size:17px;line-height:1}
+.notifyPill .nIcon{flex:none;font-size:13px;line-height:1}
 .notifyPill .nMore{flex:none;color:#f3d98b;font-size:10px}
 #toast{display:none}
 @keyframes bannerPop{0%{transform:translate(-50%,-50%) scale(.7);opacity:0}18%{transform:translate(-50%,-50%) scale(1.06);opacity:1}30%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0}}
@@ -260,7 +260,7 @@ body.hud-hidden #hudRestore{display:block}
 #startBtn{animation:startPulse 2.2s ease-in-out infinite}
 .title h1{animation:titleGlow 3.6s ease-in-out infinite}
 .notifyPill{animation:toastIn .24s ease-out}
-@media(max-height:500px){#notifyStack{top:82px;width:min(252px,34vw)}.notifyPill{font-size:11.5px;padding:5px 8px}}
+@media(max-height:500px){#notifyStack{top:76px;width:min(204px,28vw)}.notifyPill{font-size:10.5px;padding:3px 6px}}
 @media(prefers-reduced-motion:reduce){#startBtn,.title h1,.notifyPill{animation:none}}
 #ageBanner{position:absolute;top:22%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:8;display:none;pointer-events:none;text-shadow:0 3px 18px #000}
 #ageBanner h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,6vw,58px);margin:0;color:#ffe9a8}#ageBanner p{color:#fff;font-weight:700;margin:4px 0}
@@ -273,19 +273,19 @@ body.hud-compact #bottombar{height:98px}body.hud-compact #minimap{width:92px;hei
 /* ---------- direct character control (TPP joystick + buttons) ---------- */
 @media(max-height:500px){
  #topbar{gap:5px;padding:5px 7px}
- #objective{max-width:27%;font-size:10px;line-height:1.25;padding:4px 6px}
- #objective .sub{display:none}
+ #objective{max-width:24%;font-size:9.5px;line-height:1.22;padding:3px 5px}
+ #objective .sub{font-size:9px;padding-left:0}
  #topRight{gap:4px;max-width:71%}
  #ageLabel{font-size:12.5px;padding:3px 6px}
  #ageLabel small{font-size:8px;letter-spacing:.1em}
- .topBtn{min-height:30px;padding:4px 6px;font-size:12px}
+ .topBtn{min-height:28px;padding:3px 5px;font-size:11px}
  #rotL,#rotR,#micGameBtn,#saveBtn,#soundBtn{display:none}
- #perfChip{top:42px;right:7px;font-size:10px;padding:3px 7px;max-width:52vw}
+ #perfChip{left:6px;bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:9.5px;padding:2px 6px;max-width:46vw}
  #wrapActions{max-width:39vw}
  #wrapSel{flex-basis:150px}
- .minBtn{top:-27px;height:27px;min-width:58px;font-size:11.5px;padding:0 8px}
- #wrapMap .minBtn{right:42px}
- #mapExpandBtn{top:-27px;height:27px;width:36px}
+ .minBtn{top:-20px;height:20px;min-width:30px;font-size:10.5px;padding:0 6px}
+ #wrapMap .minBtn{right:34px}
+ #mapExpandBtn{top:-20px;height:20px;width:28px}
  #bottombar{padding-right:max(5px,env(safe-area-inset-right,0px));padding-left:max(5px,env(safe-area-inset-left,0px))}
 }
 body.tpp-on #wrapActions{max-width:34vw}
@@ -464,7 +464,7 @@ body.short-land .civs{gap:4px}
 
 /* ===== custom in-game pickers (no native dropdowns: iOS opens those
    unrotated/portrait over the rotated landscape menu) ===== */
-.pickBtn{width:100%;margin-top:5px;background:#102e2a;color:#fff;border:1px solid #556;border-radius:8px;padding:10px;min-height:42px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pickBtn{width:100%;margin-top:5px;background:#102e2a;color:#fff;border:1px solid #556;border-radius:8px;padding:9px 8px;min-height:42px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:700;text-align:left;white-space:normal;overflow-wrap:break-word;line-height:1.25}
 .pickBtn::after{content:" ▾";color:#e8c15a;font-weight:800}
 .pickBtn:disabled{opacity:.45}
 #joinCode{width:150px;background:#fff;color:#111;border-radius:8px;border:0;padding:11px;font-size:20px;letter-spacing:.3em;text-align:center;font-weight:800}
@@ -495,7 +495,7 @@ body.forced-land.short-land .menuWrap{padding-right:calc(10px + max(env(safe-are
 body.short-land .title{grid-column:1/-1;grid-row:1}
 body.short-land .title h1{font-size:19px;line-height:1.05;white-space:nowrap}
 body.short-land .panel{margin-top:0;padding:7px 9px;border-radius:13px;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-body.short-land .panel h2{font-size:12.5px;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.short-land .panel h2{font-size:12px;margin:0 0 4px;white-space:normal;line-height:1.2}
 body.short-land .civPanel{grid-column:1;grid-row:2}
 body.short-land .mapPanel{grid-column:2;grid-row:2}
 body.short-land .playPanel{grid-column:3;grid-row:2}
@@ -574,7 +574,7 @@ body.short-land .modeBtn{font-size:10.5px}
 body.short-land .saveRow .smallBtn{font-size:10.5px}
 
 body.short-land label.f{overflow:visible}
-body.short-land .pickBtn{font-size:11.5px;padding:4px 6px}
+body.short-land .pickBtn{font-size:11px;padding:4px 5px}
 body.short-land #mapPreview{width:100px;height:54px}
 body.short-land .mapRow .smallBtn{font-size:10px}
 body.short-land .modeBtn{font-size:11px}
@@ -680,7 +680,7 @@ body.pc #cv{cursor:default}
 .verTag{display:inline-block;margin-top:7px;padding:2px 12px;border:1px solid rgba(232,193,90,.55);border-radius:999px;color:#ffe9a8;font-size:12.5px;font-weight:800;letter-spacing:.14em;background:rgba(10,26,20,.55)}
 
 /* ===== Build 43 bug-fix fit pass ===== */
-body.short-land #notifyStack{top:80px;width:min(246px,33vw)}
+body.short-land #notifyStack{top:78px;width:min(204px,28vw)}
 .pickOpt{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;text-align:center}
 .pickOpt.long{grid-column:1/-1}
 #pickCard{width:min(96%,560px)}
@@ -713,6 +713,23 @@ body.short-land .modeBtn{min-height:34px;font-size:10.5px}
 body.short-land .saveRow{gap:4px;margin-top:5px}
 body.short-land .saveRow .smallBtn{min-height:28px;font-size:10px}
 body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
+
+/* ===== Build 54: oval overlay + HUD fit =====
+   #perfChip had left+bottom (base) AND top+right (short-land),
+   so it stretched into a giant dark oval over half the screen. */
+#perfChip{width:max-content;max-width:min(300px,44%)}
+body.short-land #perfChip{left:auto;bottom:auto;top:42px;right:7px}
+body.forced-land #perfChip{left:auto;bottom:auto;top:42px}
+#objective{overflow-wrap:anywhere}
+body.short-land #objective{max-width:32%}
+body.short-land #bottombar{padding-left:6px}
+body.short-land #wrapResources{flex-basis:118px}
+body.short-land #wrapSel{flex:0 1 138px;min-width:96px}
+body.short-land #wrapActions{flex:1 1 auto;min-width:0;max-width:39%}
+body.short-land #actions{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+body.short-land .act{min-height:46px;padding:4px 3px}
+body.short-land .act b{font-size:10px}
+.minBtn{min-width:58px}
 </style></head><body>
 
 <div id="menu">
@@ -767,7 +784,7 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
 </svg>
 <div class="menuWrap">
  <div class="title"><div class="over">BUILD · GATHER · CONQUER</div><h1>EMPIRES OF THE AGE</h1>
- <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p><div class="verTag" id="verTag">EMPIRES v1.10.0 · BUILD 51</div></div>
+ <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p><div class="verTag" id="verTag">EMPIRES v1.11.1 · BUILD 54 · TEST</div></div>
 
  <div class="panel civPanel"><h2>1 · Choose your civilization</h2><div class="civs" id="civs"></div></div>
 
@@ -796,7 +813,7 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
    <label>Life Mode<button type="button" class="pickBtn" id="lifeMode" data-title="Life Mode" data-value="light" data-options='[["off","Off","Off — classic RTS"],["light","Light","Light — names, jobs, routines"],["full","Full life","Full life — families & generations"]]'>Light</button></label>
    <label>Village systems<button type="button" class="pickBtn" id="villageMode" data-title="Village systems" data-value="core" data-options='[["off","Off","Off"],["core","Stage 1","Stage 1 — village core"],["people","Stage 1+2","Stage 1+2 — people"],["full","All 16","All 16 — core + people + world"]]'>Stage 1</button></label>
    <label>Peace Mode<button type="button" class="pickBtn" id="peaceMode" data-title="Peace Mode" data-value="off" data-options='[["off","⚔️ Off","⚔️ Off — normal battles"],["on","🕊️ Peace","🕊️ Peace — every village peaceful, no battles"]]'>⚔️ Off</button></label>
-   <label>Wolves<button type="button" class="pickBtn" id="wolfMode" data-title="Wolves in Peace Mode" data-value="peaceful" data-options='[["peaceful","🐺 Peaceful","🐺 Peaceful wolves — they never attack people"],["wild","🐺 Wild","🐺 Wild wolves — wildlife danger stays"]]'>🐺 Peaceful</button></label>
+   <label>Wolves<button type="button" class="pickBtn" id="wolfMode" data-title="Wolves in Peace Mode" data-value="peaceful" data-options='[["peaceful","🐺 Calm","🐺 Peaceful wolves — they never attack people"],["wild","🐺 Wild","🐺 Wild wolves — wildlife danger stays"]]'>🐺 Calm</button></label>
    <label>Game speed<button type="button" class="pickBtn" id="speedMode" data-title="Game speed" data-value="1" data-options='[["1","▶ 1×","▶ 1× — normal"],["2","⏩ 2×","⏩ 2× — family & village twice as fast"],["4","⏩ 4×","⏩ 4× — generations fly"],["8","⏩ 8×","⏩ 8× — fast-forward"],["16","⏩ 16×","⏩ 16× — maximum fast-forward, generations in minutes"]]'>▶ 1×</button></label>
   </div>
   <div class="modes">
@@ -818,7 +835,10 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
    <button class="smallBtn" id="cloudBtn" title="Cloud sync (Supabase)">☁️ Cloud</button></div>
   <div class="help" style="margin-top:9px">
    <b>👑 Mayor + commander:</b> you can build anything, order villagers/soldiers, set taxes, advance ages and lead the army anytime — your orders always win. In <b>Full Life / Play Alone</b>, <b>Auto-village</b> is ON: families build their own homes, workshops, farms, bakery, granary, school, healer, market stalls, wells, lamps, fences and gardens, make roads/paths/bridges, clear and plant, haul materials, repair and upgrade by need. Open <b>🏡 Village</b> for Auto-village ON/OFF (OFF = classic RTS, only you build), zoning (Auto / No-build / Farms / Homes at map centre), diary and personal quests. Tap a person for happiness reasons, family tree, Talk/Eat/Work/Sleep and Family-follow in TPP.<br>
-   <b>✨ New in Empires v1.10.0 · Build 51:</b> 🕊️ <b>Peace Mode</b> — pick it in the menu (Solo vs AI, Play Alone, or as multiplayer host) or tap <b>🕊️ Peace</b> / ▾ HUD in game: every village is peaceful — <b>no battles, attacks, raids or siege</b> from anyone; the AI village builds, lives, trades and does diplomacy only, soldiers patrol/guard and play arena sport, and you win by <b>Wonder, economy, population or reaching Space Age</b> (Play Alone stays endless). 🐺 <b>Wolves</b> picker: peaceful (never attack people) or wild. Host sets Peace for both players; saves keep it. · 🔔 <b>notifications moved to the side edge</b> — small pills (icon + short title + 📍 Watch), tap to expand, they auto-minimise and queue instead of blocking the centre; birthday ordinals fixed (2nd, not 2th). <b>Build 50 visuals/lighting/models kept.</b><br>
+   <b>✨ New in Empires v1.11.1 · Build 54 (TEST) — crash &amp; locked-quality fix:</b> 🔒 <b>quality is locked</b> — the adaptive governor is gone: no tier, resolution or update-rate shedding ever, visuals stay exactly at your chosen preset (Build 52 governor reverted) · 🥚 giant dark oval overlay fixed (FPS chip stretched across the screen) · 🧭 panels, landmarks pill and Hide tabs fit and read fully · 🗺️ brighter minimap · 🪙 gold rocks read as rock with gold flecks, not a yellow blob · 🏰 Town Center plot widened so the fence clears the roof, people use the gate instead of clipping fences · 🧠 crash/memory pass: GPU buffers/materials disposed on rebuild, road dressing coalesced, lane routing backs off instead of re-routing every tick. <b>Lanes, boundaries &amp; junctions from Build 53 kept.</b><br>
+   <b>Build 53 (TEST) — lanes, boundaries &amp; junctions:</b> 🛣️ a clear lane-width gap around every building plot · 🚧 fences, hedges &amp; stone curbs with gate arches and driveway aprons, gardens contained inside their own boundary · 🔀 lanes run from each front gate around plots (never through fences) and join at proper junctions with aprons, signposts &amp; lamps — roundabouts from the Industrial Age · 🏛️ lanes connect Town Center, arena, church, market, hospital, school and homes, civic buildings first · 🕰️ road surfaces evolve with your age: dirt lanes → cobble → paved streets with curbs &amp; centre lines → asphalt → smart glow lanes · 🚶 people walk the lanes instead of cutting through gardens. <b>All Build 52 fixes + Peace Mode kept.</b><br>
+   <b>Build 52 (TEST) — 30-bug fix:</b> ⚡ tighter entity culling (its governor was reverted in Build 54 — quality locked, no adaptive lowering) · 🌤️ explored land no longer near-black, softer shadows/cloud pools · 🌊 no trees/grass triangles in water, clean shorelines · 🏘️ plots keep real gaps, people/animals pushed out of buildings/fences · ❤️ health bars only when selected or truly damaged, smaller · 🔔 tiny side notifications, deduped, readable queue, calmer at 16× · 🧭 HUD chip no longer covers buttons, one small Hide tab per panel, Peace commands icon, resource/idle labels clear · 🚀 auto-village advances ages on its own, resources balance toward the next age (stone included), ageing/population steadier at 16×, spouses never share a first name · 🏟️ roads reach Town Center + arena, arena ring/flags read clearly, Town Center is a hall (not a barrel), seasons blend gradually, people sized to houses, small grounded icons, small Sacred Site/relic/venue labels, decluttered minimap with a clear camera box. <b>Peace Mode + all Build 51 systems kept.</b><br>
+   <b>Build 51 (TEST):</b> 🕊️ <b>Peace Mode</b> — pick it in the menu (Solo vs AI, Play Alone, or as multiplayer host) or tap <b>🕊️ Peace</b> / ▾ HUD in game: every village is peaceful — <b>no battles, attacks, raids or siege</b> from anyone; the AI village builds, lives, trades and does diplomacy only, soldiers patrol/guard and play arena sport, and you win by <b>Wonder, economy, population or reaching Space Age</b> (Play Alone stays endless). 🐺 <b>Wolves</b> picker: peaceful (never attack people) or wild. Host sets Peace for both players; saves keep it. · 🔔 <b>notifications moved to the side edge</b> — small pills (icon + short title + 📍 Watch), tap to expand, they auto-minimise and queue instead of blocking the centre; birthday ordinals fixed (2nd, not 2th). <b>Build 50 visuals/lighting/models kept.</b><br>
    <b>Build 50 (TEST):</b> 🏘️ <b>community life 1–12</b> — named neighbourhoods &amp; streets with a Community Hall, friendships/clubs &amp; home visits, children at the Playground/school/sports, Elders' Home with stories &amp; care, Charity Hall/food bank &amp; volunteers, family local businesses (bakery/tavern/shops with names, hours &amp; income), Theatre culture (music/dance/art), arena sports/tournaments/races, Watch House guards/fire brigade/neighbourhood watch, Village Park/environment/clean streets, Town Council (mayor, laws, taxes, complaints) and community events (fairs, parades, charity &amp; clean-up days) · 🏟️ <b>open Gathering Arena</b> — visible oval arena with tiered benches, banners &amp; torches; festivals, weddings, parties, tournaments, parades and the founding festival gather there (side event pill + 📍 Watch + minimap ring), roads connect it to the Town Center · 🗺️ <b>organised random layouts</b> — every town rolls a street pattern (ring / grid / radial / lane &amp; cul-de-sac / terrace / courtyard) from the seed; plots vary in shape (long/wide/corner/L/round), size and orientation with borders/gardens, districts and neighbourhoods grow along the streets, no plot overlaps another or a road, and roads link buildings mainly to the Town Center and Arena · 🧳 <b>origin story &amp; population arrivals</b> — settler families from different far villages arrive first — <b>no prebuilt Town Center in Life/Play Alone Dark-Age start</b> — gather at the chosen site, build the Town Center together visibly, hold the founding celebration, then roads/plots/homes/community grow from there (RTS/AI starts keep a balanced equivalent); later migrants, refugees and travellers keep arriving by road/river/sea — era transport as you advance (cart → carriage/train → bus → helicopter/rocket) — are welcomed and registered, given housing and jobs, and settle and build; population grows by births + migration and unhappy/homeless families may leave. Open <b>🏡 Village</b> for the Community &amp; Settlement panels and event buttons · 🎊 <b>year-round celebration calendar by civilization</b> — Japan (Shōgatsu, Hanami, Tanabata, Obon…), India (Pongal, Holi, Eid al-Fitr, Onam, Diwali…), English/French/Holy Roman, Mongol (Tsagaan Sar, Naadam…) and Ottoman (Ramadan, Eid al-Fitr, Eid al-Adha, Hıdırellez…) seasonal/religious/cultural festivals gather visibly at the arena/church/temple/market with decorations, food, music, dance and fireworks, diary + event-card 📍 Watch, evolving with your age. <b>⏩ <b>16× game speed</b> (pause/1/2/4/8/16 cycle, menu/HUD/keys, host-synced, saved, capped sim steps) · Build 49 family system, Build 48 speed control and Build 47 visuals/lighting/models kept</b> (new community buildings/arena in the same palette).<br>
    <b>Build 49 (TEST):</b> 👨‍👩‍👧 <b>full family system 1–10</b> — family tree with grandparents/siblings/dynasty, courtship &amp; marriage choice (tap a person → 💍 Propose), visible pregnancy/birth naming &amp; baby care, children growing through school/friends/apprenticeship/first job/graduation, inheritance of home/wealth/tools/family business with a will gathering, family homes with rooms/garden/farmhouse/orchard/comfort, birthdays/reunions/anniversaries/funerals, love/arguments/grief/support, family name/reputation/dynasty, direct control Talk/Eat/Work/Sleep/Follow/<b>Celebrate/Reunion/Visit family</b> · 🎉 <b>weddings, parties &amp; events are visible</b> — a small side event pill (tap <b>📍 Watch</b> to jump the camera there), gold ring + icon on the minimap, label over the venue, guests walk there, dance, confetti/fireworks/music, then walk home · 🏡 <b>organised layout</b> — every building sits in its own bordered plot (fence, hedge or stone curb with a front gate), houses get a garden, farmhouse yard or orchard, farms get a farmhouse, church/school/hospital get gardens/yards, market &amp; Town Center get a paved square; districts grow in streets around the Town Center (Homes, Farms, Market, Faith, Craft, Defence, Harbour) and <b>roads/paths connect buildings mainly to the Town Center</b>, with church/market/hospital/school connected first; auto-village and your own placement respect plots and roads (ghost stays red on a road or inside another plot), and trees/decor are cleared from the whole plot. <b>Build 48 speed control kept; Build 47 visuals/lighting/models untouched</b> (only plot borders/gardens in the same palette).<br>
    <b>Build 48 (TEST):</b> ⏩ <b>game speed — pause / 1× / 2× / 4× / 8×</b> tap the <b>▶ 1×</b> button at the top (cycles 1→2→4→8→⏸), pick exact speed in <b>▾ HUD → Game speed</b>, set starting speed in the menu, or PC keys <b>[ ]</b> slower/faster and <b>0</b> pause/resume — families, ageing, routines, economy, AI, combat and building all run at that speed (camera stays normal); in multiplayer the <b>host</b> sets it and both screens sync; your speed is kept in saves. <b>Build 47 visuals/lighting untouched.</b><br>
@@ -901,7 +921,7 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
   <div class="optRow"><span class="optLab">Panels — tap to show / hide</span>
    <button data-hud="panel" data-val="resources">🍖 Res.</button>
    <button data-hud="panel" data-val="sel">ℹ Info</button>
-   <button data-hud="panel" data-val="actions">⚔ Cmds</button>
+   <button data-hud="panel" data-val="actions">🛠️ Cmds</button>
    <button data-hud="panel" data-val="map">🗺 Map</button></div>
   <div class="optRow"><span class="optLab">Extras</span>
    <button data-hud="objective">🎯 Objectives</button>
@@ -945,10 +965,10 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
  </div></div>
  <div id="bottombar">
   <div class="hudPanel" id="wrapResources"><div id="resources">
-   <div class="resRow"><i>🍖</i><span class="rv" id="rFood">0</span><small id="vFood"></small></div>
-   <div class="resRow"><i>🪵</i><span class="rv" id="rWood">0</span><small id="vWood"></small></div>
-   <div class="resRow"><i>🪙</i><span class="rv" id="rGold">0</span><small id="vGold"></small></div>
-   <div class="resRow"><i>🪨</i><span class="rv" id="rStone">0</span><small id="vStone"></small></div>
+   <div class="resRow" title="Food — small number = villagers gathering it"><i>🍖</i><span class="rv" id="rFood">0</span><small id="vFood"></small></div>
+   <div class="resRow" title="Wood — small number = villagers gathering it"><i>🪵</i><span class="rv" id="rWood">0</span><small id="vWood"></small></div>
+   <div class="resRow" title="Gold — small number = villagers gathering it"><i>🪙</i><span class="rv" id="rGold">0</span><small id="vGold"></small></div>
+   <div class="resRow" title="Stone — small number = villagers gathering it"><i>🪨</i><span class="rv" id="rStone">0</span><small id="vStone"></small></div>
    <div class="resRow popRow"><i>👥</i><span class="rv" id="rPop">0/0</span><small>⏱️ <span id="rTime">0:00</span></small></div>
   </div><button class="minBtn" data-panel="resources" title="Minimize resources" aria-label="Minimize resources" aria-expanded="true">▾ Hide</button></div>
   <div class="hudPanel" id="wrapSel"><div id="selInfo"><h3>Select a unit or building</h3><p>One-finger drag moves the map · hold + drag box-selects. Tap to give orders.</p></div><button class="minBtn" data-panel="sel" title="Minimize selection info" aria-label="Minimize selection info" aria-expanded="true">▾ Hide</button></div>
@@ -987,7 +1007,7 @@ body.short-land #startBtn{min-height:34px;font-size:14.5px;padding:4px}
 
 <div id="gfxSheet" aria-label="Graphics settings"><div id="gfxCard">
  <h3>🎨 Graphics</h3>
- <p class="gfxSub">Preset sets everything, then tweak any row. Applies instantly and saves on this device. The governor holds 60 FPS by shedding only reflection/shadow update rates and invisible-effect draws — never resolution, density or lighting in Auto/High/Ultra. START waits for the full preload (models/textures cached in your browser, shaders, audio, map). <span id="gfxNow"></span></p>
+ <p class="gfxSub">Preset sets everything, then tweak any row. Applies instantly and saves on this device. Quality is locked to your chosen preset — nothing adapts, sheds or lowers resolution while you play; only you change it here. START waits for the full preload (models/textures cached in your browser, shaders, audio, map). <span id="gfxNow"></span></p>
  <div class="gfxRow"><span class="gfxLab">Preset</span><div class="gfxSeg" data-gfx="preset">
   <button data-val="auto">⚖️ Auto</button><button data-val="performance">Performance</button><button data-val="balanced">Balanced</button><button data-val="high">High</button><button data-val="ultra">Ultra</button><button data-val="120">🚀 120 FPS</button><button data-val="heat">🧊 Heat saver</button></div></div>
  <div class="gfxRow"><span class="gfxLab">Shadows</span><div class="gfxSeg" data-gfx="shadows">
@@ -1341,7 +1361,7 @@ function savePcCfg(){try{localStorage.setItem("empires_pc_v1",
    voice:typeof voiceOn!=="undefined"?voiceOn:true}))}catch(e){}}
 let perfMode="auto"; /* auto | 120 | heat — 120 FPS mode + heat saver */
 /* ===== Graphics settings: preset + per-effect rows, saved on device,
-   applied instantly. The adaptive governor may still step quality down
+   applied instantly. Quality is locked: no adaptive governor steps it down
    for FPS/heat; a preset only sets the best tier it may climb back to. */
 /* ================= VERSION =================
    Bump rule: EMP_BUILD +1 on EVERY build shipped to Romy (TEST or
@@ -1349,6 +1369,21 @@ let perfMode="auto"; /* auto | 120 | heat — 120 FPS mode + heat saver */
    minor +1 for new features/modes, major for a relaunch. The menu
    tag, loading button, HUD perf chip and Graphics sheet all read
    these two constants — never hard-code a version anywhere else.
+   Build 53 = lanes & boundaries & junctions: a full lane-width
+   gap between every plot, burgage gardens contained inside the
+   house plot, stronger fence/hedge/curb boundaries with gate
+   arches + driveway aprons, lanes routed AROUND plots (never
+   through fences) from each front gate joining the network at
+   real junctions, junction aprons/signposts/lamps (roundabouts
+   from Industrial Age), road dressing rebuilt when lanes are
+   laid, era road surfaces (dirt -> cobble -> paved -> asphalt
+   -> smart glow), people prefer lanes over crossing plots.
+   Build 52 = 30-bug fix pass on Build 51 screenshots (governor
+   tier/resolution shed + tighter cull, fog/shadow lightening,
+   shoreline cleanup, plot spacing, HP bars, tiny deduped side
+   notifications, HUD declutter, auto age-up + resource/population
+   balance, distinct spouse names, small icons/labels, clear
+   minimap, roads/arena/TC hall, gradual seasons, people scale).
    Build 51 = Peace Mode (menu + HUD toggle, Solo vs AI /
    Play Alone / multiplayer host; no battles/attacks/raids/
    siege, AI builds/life/trade/diplomacy only, military
@@ -1384,7 +1419,7 @@ let perfMode="auto"; /* auto | 120 | heat — 120 FPS mode + heat saver */
    look, NO static-geometry merging (Build 44 merging + a resize
    cache that never sized the renderer made it blurry/pixelated;
    both removed, live resize restored verbatim). */
-const EMP_VERSION="1.10.0",EMP_BUILD=51,EMP_CHANNEL="LIVE";
+const EMP_VERSION="1.11.1",EMP_BUILD=54,EMP_CHANNEL="LIVE";
 /* ===== Game speed (Build 48): pause / 1x / 2x / 4x / 8x =====
    One multiplier for the whole simulation — life/family, economy,
    AI, combat, building, training — because simulate(dt) is the
@@ -1487,6 +1522,132 @@ const B51={
   return 0}
 };
 /*B51-HELPERS-END*/
+/* ===== Build 52 fix helpers (pure, harness-tested) ===== */
+const B52={
+ /* entity cull radius: cover the visible diamond + margin, no more.
+    Old 1420/z+320 drew the whole map at phone zoom (10k+ draws). */
+ cullRadius(z){return 900/Math.max(z||1,0.45)+200},
+ /* Build 54: quality LOCKED (Romy: no adaptive quality changes,
+    no visual lowering). The Build 52 governor ladder is reverted;
+    these always hold — tier/resolution/update rates never shed. */
+ governorNext(q){return"hold"},
+ governorRecover(q,ceil){return"hold"},
+ /* HP bar only when selected or genuinely damaged (<85%) */
+ hpShow(frac,selected){return!!selected||frac<0.85},
+ /* notification identity: same event never stacks twice */
+ notifyKey(icon,label){
+  return String(icon||"")+"|"+String(label||"").toLowerCase()
+   .replace(/\s+/g," ").trim()},
+ /* short readable pill label: keep the name + event, drop tails */
+ shortLabel(label,max){
+  const s=String(label||"").replace(/\s+/g," ").trim();
+  const m=max||34;
+  if(s.length<=m)return s;
+  const cut=s.slice(0,m);
+  const sp=cut.lastIndexOf(" ");
+  return (sp>14?cut.slice(0,sp):cut)+"…"},
+ /* events shown at once: calmer as speed rises (16x chaos fix) */
+ eventSlots(speed){return speed>=16?2:speed>=8?2:3},
+ eventQueueCap(speed){return speed>=16?4:speed>=8?5:6},
+ /* auto age-up readiness: resources + people + buildings, or rich */
+ ageReady(o){
+  if(o.age>=o.maxAge||o.ageUp)return false;
+  if(!o.canAfford)return false;
+  const needPop=10+o.age*4,needB=4+o.age*2;
+  return (o.pop>=needPop&&o.buildings>=needB)||o.food>o.costFood*2.2},
+ /* which resource to gather: biggest deficit vs next-age cost +
+    working stock, stone included, food capped when banked huge */
+ resNeed(res,cost,pop){
+  const want={food:Math.max(260,(cost&&cost.food)||0)+pop*6,
+   wood:340+((cost&&cost.wood)||0),gold:Math.max(200,(cost&&cost.gold)||0),
+   stone:Math.max(140,(cost&&cost.stone)||0)};
+  let best="wood",bs=-1e9;
+  for(const r of["food","wood","gold","stone"]){
+   const deficit=(want[r]-(res[r]||0))/want[r];
+   const score=deficit+(r==="stone"&&res.stone<60?0.35:0);
+   if(score>bs){bs=score;best=r}}
+  return best},
+ /* spouse first names always distinct */
+ distinctFirst(first,partnerFirst,pool,seed){
+  if(first!==partnerFirst)return first;
+  const p=(pool||[]).filter(n=>n!==partnerFirst);
+  return p.length?p[Math.abs(seed||0)%p.length]:first+"a"},
+ /* gradual seasons: blend into the next over the last 20% */
+ seasonBlend(t){
+  const period=900,pos=((t||0)%(period*4)+period*4)%(period*4);
+  const idx=Math.floor(pos/period),within=(pos%period)/period;
+  const f=within<0.8?0:(within-0.8)/0.2;
+  return{idx,next:(idx+1)%4,f:Math.round(f*20)/20}},
+ /* compact resource numbers: 61705 -> 61.7k */
+ fmtRes(n){n=Math.floor(n||0);
+  if(n<10000)return String(n);
+  if(n<100000)return (Math.round(n/100)/10)+"k";
+  return Math.round(n/1000)+"k"},
+ /* ageing: full-life year length, steadier at high speed so a
+    16x session does not age a generation away in minutes */
+ yearSeconds(speed){return speed>=16?170:speed>=8?145:120}
+};
+/*B52-HELPERS-END*/
+/*B53-HELPERS-START*/
+/* Build 53: lanes, boundaries & junctions (pure, harness-tested).
+   A lane is one tile (40) wide; plots keep LANE_GAP clear between
+   borders so a lane always fits between neighbours. */
+const B53={
+ LANE_GAP:44,
+ /* do two plot rectangles keep a clear lane between borders? */
+ plotsClear(ax,ay,apw,aph,bx,by,bpw,bph,gap){
+  const g=gap===undefined?B53.LANE_GAP:gap;
+  return!(Math.abs(ax-bx)<(apw+bpw)/2+g&&
+          Math.abs(ay-by)<(aph+bph)/2+g)},
+ /* front-gate point just OUTSIDE the boundary, where the lane
+    spur starts (plot rotation honoured) */
+ gatePoint(b,plot){
+  const dist=(plot?plot.ph:b.h)/2+22,rot=plot?(plot.rot||0):0;
+  return{x:b.x-Math.sin(rot)*dist,y:b.y+Math.cos(rot)*dist}},
+ /* junction shape from 4-neighbour road directions */
+ junctionKind(d){
+  const n=(d.n?1:0)+(d.s?1:0)+(d.e?1:0)+(d.w?1:0);
+  if(n>=4)return"cross";
+  if(n===3)return"tee";
+  if(n===2)return(d.n&&d.s)||(d.e&&d.w)?"straight":"bend";
+  if(n===1)return"deadend";
+  return"isolated"},
+ /* road surface by age: dirt -> cobble -> paved -> asphalt ->
+    smart glow; curbs/centre lines/roundabouts arrive with era */
+ eraRoad(age){
+  age=clamp(age||0,0,9);
+  if(age>=8)return{id:"smart",label:"smart glow lanes",
+   surface:"#39424c",rut:"#2e363f",edge:"#8fd0ff",line:"#bfe8ff",
+   apron:"#46525e",island:"#3f6b4a",curb:true,roundabout:true};
+  if(age>=6)return{id:"asphalt",label:"asphalt streets",
+   surface:"#4a4d52",rut:"#3c3f44",edge:"#d8d2c2",line:"#f2d86b",
+   apron:"#55585e",island:"#557447",curb:true,roundabout:true};
+  if(age>=5)return{id:"paved",label:"paved streets",
+   surface:"#7d7668",rut:"#655e50",edge:"#cfc6ae",line:"#e8e0cc",
+   apron:"#8a8274",island:"#5c7444",curb:true,roundabout:true};
+  if(age>=4)return{id:"gravel",label:"gravel streets",
+   surface:"#9a8a6e",rut:"#77684e",edge:"#c9b183",line:"#ddd0b2",
+   apron:"#a89a80",island:"#5c7444",curb:true,roundabout:false};
+  if(age>=2)return{id:"cobble",label:"cobblestone lanes",
+   surface:"#8f887a",rut:"#6e685c",edge:"#b8b09a",line:"#a89f88",
+   apron:"#9a958a",island:"#5c7444",curb:true,roundabout:false};
+  return{id:"dirt",label:"dirt lanes",
+   surface:"#b39868",rut:"#5d4630",edge:"#8a7350",line:"#c9b184",
+   apron:"#a98a5f",island:"#5c7444",curb:false,roundabout:false}},
+ /* lane routing cost: join existing roads (makes junctions),
+    keep clear of plot fences, cross water only at bridges/fords */
+ routeCost(o){
+  if(o.blocked)return Infinity;
+  let c=1;
+  if(o.road)c*=0.22;
+  if(o.water)c+=o.bridge?0.6:25; /* bridges/fords, not swimming */
+  if(o.nearPlot&&!o.road)c+=0.45;
+  if(o.forest)c+=0.3;
+  if(o.rock)c+=0.5;
+  if(o.turn)c+=0.35;
+  return c}
+};
+/*B53-HELPERS-END*/
 function peaceOn(){return!!(G&&G.peace&&G.peace.on)}
 function wolvesPeaceful(){return peaceOn()&&G.peace.wolves!=="wild"}
 function ensurePeace(cfg,startAge){
@@ -1871,9 +2032,6 @@ function clearBuildingFootprint(e){
  if(plot.exempt){
    const margin=e.type==="dock"?14:20;
    clearRectCells(e.x,e.y,e.w/2+margin,e.h/2+margin);
- }else if(e.type==="house"){
-   /* front plot + long burgage garden behind the house */
-   clearRectCells(e.x,e.y-34,plot.pw/2+10,(plot.ph+96)/2);
  }else clearRectCells(e.x,e.y,plot.pw/2+10,plot.ph/2+10);
  killClearedNodes();markClearedChanged();
 }
@@ -1884,8 +2042,6 @@ function clearFootprintsAll(){
    if(e.kind==="building"&&!e.dead){
      const plot=B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
      if(plot.exempt)clearRectCells(e.x,e.y,e.w/2+18,e.h/2+18);
-     else if(e.type==="house")
-       clearRectCells(e.x,e.y-34,plot.pw/2+10,(plot.ph+96)/2);
      else clearRectCells(e.x,e.y,plot.pw/2+10,plot.ph/2+10);
    }
  if(G.roads)for(let i=0;i<GRID*GRID;i++)
@@ -2514,6 +2670,7 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
      }
    }
  }
+ pruneRoadsInPlots(); /* lanes end at gates, never cross a plot */
  buildTerrainCanvas(); updateFog(true);
  initLifeForMap();
  return G;
@@ -2524,13 +2681,24 @@ function cellBlocked(gx,gy,ignoreId,naval){
  const i=gy*GRID+gx,water=G.terrain[i]===3,bridge=!!(G.bridges&&G.bridges[i]);
  return naval?(!water||bridge):(water&&!bridge);
 }
-let blockGrid=null;
+let blockGrid=null,plotGrid=null;
 function rebuildBlocks(){
  blockGrid=new Int32Array(GRID*GRID);
+ plotGrid=new Int32Array(GRID*GRID);
  for(const e of G.ents){
    if(e.kind==="building"&&!["farm","garden","footbridge","lamp","sign","arena","park","playground"].includes(e.type)){
      const x0=Math.floor((e.x-e.w/2)/TILE),x1=Math.floor((e.x+e.w/2)/TILE),y0=Math.floor((e.y-e.h/2)/TILE),y1=Math.floor((e.y+e.h/2)/TILE);
      for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++)if(gx>=0&&gy>=0&&gx<GRID&&gy<GRID)blockGrid[gy*GRID+gx]=e.id;
+     /* bordered plot: walkers prefer the lane + front gate over
+        cutting through fences and gardens (soft cost, not a wall) */
+     const pl=B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
+     if(!pl.exempt){
+       const px0=Math.floor((e.x-pl.pw/2)/TILE),px1=Math.floor((e.x+pl.pw/2)/TILE),
+             py0=Math.floor((e.y-pl.ph/2)/TILE),py1=Math.floor((e.y+pl.ph/2)/TILE);
+       for(let gy=py0;gy<=py1;gy++)for(let gx=px0;gx<=px1;gx++)
+         if(gx>=0&&gy>=0&&gx<GRID&&gy<GRID&&!plotGrid[gy*GRID+gx])
+           plotGrid[gy*GRID+gx]=e.id;
+     }
    }else if(e.kind==="node"&&(e.type==="tree"||e.type==="gold"||e.type==="stone")){
      const gx=Math.floor(e.x/TILE),gy=Math.floor(e.y/TILE);
      if(gx>=0&&gy>=0&&gx<GRID&&gy<GRID&&!blockGrid[gy*GRID+gx])blockGrid[gy*GRID+gx]=e.id;
@@ -2551,7 +2719,15 @@ function findPath(sx,sy,tx,ty,targetId,naval,owner){
  const los=(ax,ay,bx,by)=>{ /* straight-line walk, sampled every half tile */
    const d=d2(ax,ay,bx,by),steps=Math.max(1,Math.ceil(d/20));
    for(let i=1;i<steps;i++){const u=i/steps;
-     if(blocked(Math.floor((ax+(bx-ax)*u)/TILE),Math.floor((ay+(by-ay)*u)/TILE)))return false}
+     const cx=Math.floor((ax+(bx-ax)*u)/TILE),
+           cy=Math.floor((ay+(by-ay)*u)/TILE);
+     if(blocked(cx,cy))return false;
+     /* no straight-line fence-hopping through other plots */
+     if(!naval&&plotGrid&&cx>=0&&cy>=0&&cx<GRID&&cy<GRID){
+       const pg=plotGrid[cy*GRID+cx];
+       if(pg&&pg!==targetId&&!(G.roads&&G.roads[cy*GRID+cx]))
+         return false;
+     }}
    return true;
  };
  if(blocked(t.x,t.y)){ /* nearest free cell to a blocked target
@@ -2603,7 +2779,9 @@ function findPath(sx,sy,tx,ty,targetId,naval,owner){
        const shore=(x>0&&G.terrain[id-1]!==3)||(x<GRID-1&&G.terrain[id+1]!==3)||
          (y>0&&G.terrain[id-GRID]!==3)||(y<GRID-1&&G.terrain[id+GRID]!==3);
        if(shore)cost*=1.32;
-     }else if(G.roads&&G.roads[id])cost*=0.68;    /* roads are fast */
+     }else if(G.roads&&G.roads[id])cost*=0.68;    /* lanes are fast */
+     else if(plotGrid&&plotGrid[id]&&plotGrid[id]!==targetId)
+       cost*=3.2;                                  /* gardens are not shortcuts */
      else if(terr===2)cost*=1.38;                  /* forest is slow */
      else if(terr===5)cost*=1.22;                  /* rocky ground */
      if(!naval&&G.height)cost+=Math.abs(G.height[id]-G.height[cur])*0.012; /* climb */
@@ -2661,7 +2839,7 @@ function unitCost(owner,type){const c=Object.assign({},UNITS[type].cost),civ=G.p
 function buildCost(owner,type){const c=Object.assign({},BUILDS[type].cost);
  if(G.players[owner].civ==="english"&&type==="farm")c.wood=Math.round(c.wood/2);return c}
 function gatherRate(owner,u,node){
- let r=node.type==="farm"?0.55:node.type==="fish"?0.98:0.78;
+ let r=node.type==="farm"?0.5:node.type==="fish"?0.98:node.resType==="stone"||node.resType==="gold"?0.86:0.78;
  const season=seasonAt(G?G.time:0);
  if(node.type==="farm")r*=season==="summer"?1.18:season==="winter"?0.78:season==="spring"?1.08:1;
  else if(season==="spring")r*=1.05;
@@ -3141,10 +3319,11 @@ const B49={
    if(B49.PLOT_EXEMPT.includes(type))
      return{pw:w,ph:h,rawPw:w,rawPh:h,rot:0,shape:"none",
        border:"none",kind:"none",district,exempt:true};
-   const pad=type==="tc"||type==="wonder"?66:type==="arena"?56:
-     type==="farm"?38:type==="garden"||type==="shed"?30:
-     ["community","townhall","theatre"].includes(type)?50:
-     ["park","playground"].includes(type)?42:44;
+   const pad=type==="tc"?96:type==="wonder"?84:type==="arena"?56:
+     type==="house"?104:type==="farm"?48:
+     type==="garden"||type==="shed"?36:
+     ["community","townhall","theatre"].includes(type)?56:
+     ["park","playground"].includes(type)?48:56;
    let pw=w+pad,ph=h+pad-6;
    /* organised random layout: plot shape/size/orientation roll
       deterministically from the plot's position, so placement,
@@ -3243,7 +3422,7 @@ const B49={
  },
  layoutScore(o){o=o||{};
    const road=o.roadDist===undefined?260:o.roadDist;
-   const roadPen=road>900?60:Math.abs(Math.min(road,320)-85)*0.55;
+   const roadPen=road>900?60:Math.abs(Math.min(road,340)-112)*0.55;
    return (o.anchorDist||0)*0.55+(o.tcDist||0)*0.12+
      (o.baseDist||0)*(o.nearBase?0.85:0.18)+roadPen+
      (o.gridDist||0)*0.35-(o.sameDistrict?45:0);
@@ -3364,47 +3543,47 @@ const B50={
    const step=n=>Math.floor(r1*n)-Math.floor(n/2);
    if(pattern==="ring"){
      const baseR=Math.max(240,Math.hypot(ax,ay));
-     const ring=Math.round(baseR/200)*200+(r3<0.3?200:0);
+     const ring=Math.round(baseR/225)*225+(r3<0.3?225:0);
      const ang=Math.atan2(ay,ax)+(step(7))*0.16+(r2-0.5)*0.05;
      return[Math.cos(ang)*ring,Math.sin(ang)*ring];
    }
    if(pattern==="grid"){
-     const gx=Math.round((ax+step(5)*175)/175)*175+62;
-     const gy=Math.round((ay+(Math.floor(r2*5)-2)*175)/175)*175+62;
+     const gx=Math.round((ax+step(5)*210)/210)*210+70;
+     const gy=Math.round((ay+(Math.floor(r2*5)-2)*210)/210)*210+70;
      return[gx,gy];
    }
    if(pattern==="radial"){
      const spoke=Math.round(Math.atan2(ay,ax)/(Math.PI/6))*(Math.PI/6)+
        (r3<0.25?Math.PI/6:0);
-     const rad=Math.max(230,Math.round(Math.hypot(ax,ay)/185)*185)+
-       step(3)*185;
+     const rad=Math.max(250,Math.round(Math.hypot(ax,ay)/210)*210)+
+       step(3)*210;
      return[Math.cos(spoke)*rad+(r2-0.5)*36,
        Math.sin(spoke)*rad+(r1-0.5)*36];
    }
    if(pattern==="lane"){
-     const branch=(Math.floor(r2*3)-1)*190;
-     return[ax+step(6)*165,ay+branch+(r3-0.5)*30];
+     const branch=(Math.floor(r2*3)-1)*220;
+     return[ax+step(6)*190,ay+branch+(r3-0.5)*30];
    }
    if(pattern==="terrace"){
-     const row=Math.round(ay/185)*185+(Math.floor(r2*3)-1)*185;
-     return[ax+step(7)*155,row+58];
+     const row=Math.round(ay/215)*215+(Math.floor(r2*3)-1)*215;
+     return[ax+step(7)*180,row+66];
    }
    /* courtyard: plots ring a small green at the district anchor */
-   const ang=r1*Math.PI*2,rad=125+r2*85;
+   const ang=r1*Math.PI*2,rad=155+r2*95;
    return[ax+Math.cos(ang)*rad,ay+Math.sin(ang)*rad*0.82];
  },
  patternDist(pattern,u,v){
    const m=(z,sp)=>{const r=((z%sp)+sp)%sp;return Math.min(r,sp-r)};
-   if(pattern==="ring")return m(Math.hypot(u,v),200);
-   if(pattern==="grid")return Math.min(m(u-62,175),m(v-62,175));
+   if(pattern==="ring")return m(Math.hypot(u,v),225);
+   if(pattern==="grid")return Math.min(m(u-70,210),m(v-70,210));
    if(pattern==="radial"){
      const ang=Math.atan2(v,u),sp=Math.PI/6;
      const da=Math.abs(((ang%sp)+sp)%sp); 
      return Math.min(da,sp-da)*Math.max(120,Math.hypot(u,v));
    }
-   if(pattern==="lane")return m(v,190);
-   if(pattern==="terrace")return m(v-58,185);
-   return Math.abs(Math.hypot(u,v)%210-105); /* courtyard greens */
+   if(pattern==="lane")return m(v,220);
+   if(pattern==="terrace")return m(v-66,215);
+   return Math.abs(Math.hypot(u,v)%240-120); /* courtyard greens */
  },
  neighbourhoodName(district,sector,band,seed){
    const names={
@@ -3641,7 +3820,15 @@ function makeLife(e,age,familyId){
  const names=LIFE_NAMES[civ]||LIFE_NAMES.english;
  const pid=G.life.nextPerson++;
  const sex=lifeRand()<0.5?"f":"m";
- const first=names[(pid*7+Math.floor(lifeRand()*names.length))%names.length];
+ let first=names[(pid*7+Math.floor(lifeRand()*names.length))%names.length];
+ { /* avoid two living villagers sharing a first name */
+   const used=new Set(G.ents.filter(x=>x.owner===e.owner&&x.life&&!x.dead)
+     .map(x=>x.life.name.split(" ")[0]));
+   if(used.has(first)){
+     const free=names.filter(n=>!used.has(n));
+     if(free.length)first=free[pid%free.length];
+   }
+ }
  const fam=LIFE_FAMILY[(familyId||pid)%LIFE_FAMILY.length];
  const a=age!==undefined?age:(e.type==="hero"?34:e.type==="monk"?30+lifeRand()*25:
    isSoldierType(e.type)?19+lifeRand()*22:20+lifeRand()*28);
@@ -3698,7 +3885,8 @@ function lifeNotify(msg,icon){
  G.life.diary.unshift({t:Math.round(G.time),day:Math.floor((G.time+216)/720)+1,
    icon:icon||"🏡",msg});
  if(G.life.diary.length>90)G.life.diary.length=90;
- if(G.life.alerts&&typeof toast==="function"&&performance.now()-lastLifeToastAt>3800){
+ if(G.life.alerts&&typeof toast==="function"&&
+    performance.now()-lastLifeToastAt>(gameSpeed>=16?9000:gameSpeed>=8?6500:4200)){
    lastLifeToastAt=performance.now();toast((icon||"🏡")+" "+msg)}
 }
 function peopleOf(owner){
@@ -4060,7 +4248,7 @@ function updatePerson(e,dt,near){
  if(e.dead)return;
  const L=e.life;if(!L)return;
  ensurePerson2(e);
- const ageRate=(lifeFull()?1/120:1/300)*dt;
+ const ageRate=(lifeFull()?1/B52.yearSeconds(gameSpeed):1/300)*dt;
  const oldStage=L.stage;
  L.age=Math.round((L.age+ageRate)*1000)/1000;
  L.stage=stageForAge(L.age);
@@ -4099,8 +4287,8 @@ function updatePerson(e,dt,near){
  if(e.hp<e.maxhp*0.55)L.injury=Math.max(L.injury,35);
  if(L.hunger>96)L.health=clamp(L.health-dt*0.35,0,100); /* starvation is slow, with warnings first */
  if(L.health<=0||e.hp<=0){killPerson(e,"health");return}
- if(lifeFull()&&L.age>58){
-   const p=dt*Math.pow(Math.max(0,L.age-58)/38,2)*0.0016;
+ if(lifeFull()&&L.age>62){
+   const p=dt*Math.pow(Math.max(0,L.age-62)/40,2)*0.0011;
    if(lifeRand()<p){killPerson(e,"age");return}
  }
  if(L.pregnantT>0){
@@ -4439,8 +4627,13 @@ function marry(a,b){
  const famB=familyMembers(b.owner,b.life.familyId).length;
  const keep=famB>famA?b:a,join=keep===a?b:a;
  join.life.familyId=keep.life.familyId;
- const first=join.life.name.split(" ")[0];
- join.life.name=first+" "+surnameOf(keep);
+ { /* spouses never share a first name (Leofric & Leofric fix) */
+   const civ=G.players[a.owner]?G.players[a.owner].civ:"english";
+   const pool=LIFE_NAMES[civ]||LIFE_NAMES.english;
+   const first=B52.distinctFirst(join.life.name.split(" ")[0],
+     keep.life.name.split(" ")[0],pool,join.id*7+keep.id);
+   join.life.name=first+" "+surnameOf(keep);
+ }
  /* spouse moves in: best home wins (house over TC, higher level) */
  const homeScore=h=>!h?-1:(h.type==="house"||h.type==="apartment"?50:10)+
    ((h.village&&h.village.level)||0)*12;
@@ -4686,11 +4879,11 @@ function pregnancyTick(owner,dt){
  const v=ensureVillage(owner);
  for(const e of peopleOf(owner)){
    const L=e.life;
-   if(L.sex!=="f"||L.stage!=="adult"||L.age>42||!L.partnerId||L.pregnantT>0)continue;
+   if(L.sex!=="f"||L.stage!=="adult"||L.age>44||!L.partnerId||L.pregnantT>0)continue;
    const partner=G.byId[L.partnerId];
    if(!partner||partner.dead)continue;
    const housed=!!homeOf(e),fed=G.players[owner].res.food>90||v.supply.bread>8;
-   if(housed&&fed&&L.happy>42&&L.health>55&&lifeRand()<0.00065*(dt||0.55)){
+   if(housed&&fed&&L.happy>40&&L.health>52&&lifeRand()<0.00095*(dt||0.55)){
      L.pregnantT=150; /* ≈ 1.25 game-years at full-life ageing */
      if(owner===myOwner)lifeNotify(L.name+" is expecting a baby","🤰");
    }
@@ -4712,9 +4905,14 @@ function lifeBusy(e){
   (e.life.commUntil||0)>G.time||(e.life.arrivalGroup||0)>0||
   !!e.life.journey;
 }
+let _floatSeen={};
 function floatSign(x,y,txt,c){
- if(!G||G.effects.length>560)return;
- G.effects.push({kind:"float",x,y,t:0,life:2.2,c:c||"#ffe9a8",
+ if(!G||G.effects.length>320)return;
+ const key=txt+"|"+Math.round(x/90)+"|"+Math.round(y/90);
+ if(G.time-(_floatSeen[key]||-9)<7)return; /* no icon spam in one spot */
+ _floatSeen[key]=G.time;
+ if(Object.keys(_floatSeen).length>240)_floatSeen={};
+ G.effects.push({kind:"float",x,y,t:0,life:1.7,c:c||"#ffe9a8",
   vx:0,vy:0,s:0,txt});
 }
 function venueFront(b){
@@ -4730,13 +4928,15 @@ let _eventQueue=[],_eventExpandedId="",_eventExpandUntil=0,_eventSig="";
 function showLifeEvent(owner,icon,label,x,y,sub){
  if(!G||!lifeOn())return;
  ensureLife2();
+ label=B52.shortLabel(label,40);
  G.life.eventCards[owner]={owner,icon,label,x,y,sub:sub||"",
    at:G.time,until:G.time+26};
  if(owner===myOwner){
-  const id=icon+"|"+label;
+  const id=B52.notifyKey(icon,label);
   _eventQueue=_eventQueue.filter(q=>q.id!==id&&G.time<q.until);
   _eventQueue.push({id,icon,label,x,y,sub:sub||"",until:G.time+26});
-  if(_eventQueue.length>6)_eventQueue.splice(0,_eventQueue.length-6);
+  const cap=B52.eventQueueCap(gameSpeed);
+  if(_eventQueue.length>cap)_eventQueue.splice(0,_eventQueue.length-cap);
   if(typeof syncEventCard==="function")syncEventCard();
  }
 }
@@ -4755,18 +4955,18 @@ function eventPillItems(){
  if(!G||!lifeOn())return[];
  ensureLife2();
  const items=[],g=G.life.gathering;
- if(g&&g.owner===myOwner)items.push({id:"gather|"+g.label,icon:g.icon,
-   label:g.label,x:g.x,y:g.y,
+ if(g&&g.owner===myOwner)items.push({id:B52.notifyKey(g.icon,g.label),icon:g.icon,
+   label:B52.shortLabel(g.label,40),x:g.x,y:g.y,
    sub:g.guests.length+" people gathering · "+Math.ceil(g.t)+"s left",
    until:G.time+5});
  _eventQueue=_eventQueue.filter(q=>G.time<q.until);
  for(const q of _eventQueue)
-  if(!items.some(i=>i.label===q.label))items.push(q);
+  if(!items.some(i=>i.id===q.id))items.push(q);
  const card=G.life.eventCards[myOwner];
  if(card&&G.time<card.until&&
-    !items.some(i=>i.label===card.label))
-  items.push({id:card.icon+"|"+card.label,icon:card.icon,
-   label:card.label,x:card.x,y:card.y,sub:card.sub,until:card.until});
+    !items.some(i=>i.id===B52.notifyKey(card.icon,card.label)))
+  items.push({id:B52.notifyKey(card.icon,card.label),icon:card.icon,
+   label:B52.shortLabel(card.label,40),x:card.x,y:card.y,sub:card.sub,until:card.until});
  return items;
 }
 function syncEventCard(){
@@ -4775,7 +4975,7 @@ function syncEventCard(){
  const items=eventPillItems();
  if(_eventExpandedId&&performance.now()>_eventExpandUntil)
   _eventExpandedId=""; /* auto-minimise */
- const shown=items.slice(0,3),queued=items.length-shown.length;
+ const shown=items.slice(0,B52.eventSlots(gameSpeed)),queued=items.length-shown.length;
  const sig=shown.map(i=>i.id+"|"+i.label+"|"+
    (_eventExpandedId===i.id?i.sub:"")).join("~")+"|+"+queued+
    "|x"+_eventExpandedId;
@@ -4802,7 +5002,7 @@ function syncEventCard(){
     _eventExpandUntil=performance.now()+6000}
    _eventSig="";syncEventCard()};
   const watch=document.createElement("button");
-  watch.type="button";watch.className="nWatch";watch.textContent="📍 Watch";
+  watch.type="button";watch.className="nWatch";watch.textContent="📍";watch.title="Watch — jump camera there";
   watch.onclick=e=>{e.stopPropagation();sfx("click");
    _eventExpandedId="";exitCamDive();panVel=null;
    cam.x=ev.x;cam.y=ev.y;clampCam();
@@ -4814,8 +5014,7 @@ function syncEventCard(){
  if(queued>0){
   const more=document.createElement("div");
   more.className="notifyPill";
-  more.innerHTML='<span class="nTxt">+'+queued+' more event'+
-   (queued>1?"s":"")+' queued</span>';
+  more.innerHTML='<span class="nTxt">+'+queued+' more</span>';
   stack.appendChild(more);
  }
 }
@@ -6429,15 +6628,23 @@ function renderVillageSheet(){
        "<br>"+escHtml(B50.eraCelebrationNote(G.players[myOwner].age))+
        " · arena/church/temple/market · 📍 Watch"})()+
    "</div>"+
-  '<div class="vBox"><b>🏡 Organised random layout & roads</b><br>'+
+  '<div class="vBox"><b>🗺️ Lanes, boundaries & junctions</b><br>'+
    (()=>{const rc=roadConnectedCount(myOwner);
+     const era=B53.eraRoad(G.players[myOwner].age);
+     const jn=typeof junctionData!=="undefined"&&junctionData?
+       junctionData.filter(j=>j.owner===myOwner).length:0;
      return "🗺️ Street pattern: <b>"+
        escHtml(B50.patternLabel(townPattern(myOwner)))+"</b>"+
        " · "+(v.neighbourhoods||1)+" neighbourhoods"+
-       "<br>🛣️ Roads connect "+rc.connected+"/"+rc.total+
-       " buildings, mainly to the Town Center & arena"+
-       "<br>Varied plot shapes/orientations, borders, gardens — no overlaps"+
-       "<br>Civic buildings & arena connected first"})()+
+       "<br>🛣️ Lanes connect "+rc.connected+"/"+rc.total+
+       " buildings gate-to-gate: Town Center, arena, church, "+
+       "market, hospital, school & homes (civic first)"+
+       "<br>🔀 "+jn+" junctions with signposts & lamps"+
+       (era.roundabout?" · roundabouts at major crossings":"")+
+       "<br>🚧 Every plot fenced/hedged/curbed with a front gate; "+
+       "a clear lane runs between borders — no overlaps"+
+       "<br>🕰️ Road surface: <b>"+escHtml(era.label)+"</b> ("+
+       escHtml(AGES[G.players[myOwner].age])+")"})()+
    "</div>"+
   '<div class="vBox"><b>📖 Village diary</b><br>'+logTxt+"</div>";
  /* cache control buttons: rebuild only when labels/state actually change */
@@ -6862,12 +7069,20 @@ function autoPlacementOK(owner,type,x,y){
  if(!zoneAllows(type,x,y))return false;
  if(!placementValid(type,x,y,owner))return false;
  const d=BUILDS[type];
- /* never on roads, resources, sacred sites or the enemy's doorstep */
- for(let gy=Math.floor((y-d.h/2)/TILE);gy<=Math.floor((y+d.h/2)/TILE);gy++)
-  for(let gx=Math.floor((x-d.w/2)/TILE);gx<=Math.floor((x+d.w/2)/TILE);gx++){
+ const np0=B49.plotFor(type,d.w,d.h,0,x,y);
+ /* never on roads, resources, sacred sites or the enemy's doorstep:
+    the whole plot (not just the footprint) stays off the lanes */
+ const chkW=np0.exempt?d.w:np0.pw,chkH=np0.exempt?d.h:np0.ph;
+ for(let gy=Math.floor((y-chkH/2+8)/TILE);gy<=Math.floor((y+chkH/2-8)/TILE);gy++)
+  for(let gx=Math.floor((x-chkW/2+8)/TILE);gx<=Math.floor((x+chkW/2-8)/TILE);gx++){
    if(gx<0||gy<0||gx>=GRID||gy>=GRID)return false;
    if(G.roads[gy*GRID+gx]&&type!=="footbridge")return false;
   }
+ /* lamps & signposts stand at the lane edge, never in a plot/lane */
+ if(type==="lamp"||type==="sign"){
+   const rd=roadNear(x,y,150);
+   if(rd>105||rd<34)return false;
+ }
  for(const e of G.ents){
    if(e.dead)continue;
    if(e.kind==="node"&&["gold","stone","berry","relic"].includes(e.type)&&
@@ -6877,10 +7092,16 @@ function autoPlacementOK(owner,type,x,y){
       d2(e.x,e.y,x,y)<330)return false;
    if(e.kind==="building"){
      const ep=B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
-     const np=B49.plotFor(type,d.w,d.h,0,x,y);
-     const fx=ep.exempt||np.exempt?(e.w+d.w)/2+26:(ep.pw+np.pw)/2*0.94;
-     const fy=ep.exempt||np.exempt?(e.h+d.h)/2+26:(ep.ph+np.ph)/2*0.94;
-     if(Math.abs(e.x-x)<fx&&Math.abs(e.y-y)<fy)return false;
+     const np=np0;
+     if(ep.exempt||np.exempt){
+       if(Math.abs(e.x-x)<(e.w+d.w)/2+30&&
+          Math.abs(e.y-y)<(e.h+d.h)/2+30)return false;
+       /* street furniture keeps out of other plots entirely */
+       if(np.exempt&&!ep.exempt&&
+          Math.abs(e.x-x)<ep.pw/2+10&&Math.abs(e.y-y)<ep.ph/2+10)
+         return false;
+     }else if(!B53.plotsClear(x,y,np.pw,np.ph,e.x,e.y,ep.pw,ep.ph))
+       return false; /* a clear lane fits between the borders */
    }
  }
  for(const site of G.sites||[])if(d2(site.x,site.y,x,y)<190)return false;
@@ -7055,40 +7276,21 @@ function startAutoProject(owner,proj){
  return proj;
 }
 /* ---------- roads / bridges ---------- */
-function roadTilesBetween(x1,y1,x2,y2){
- /* route via a ford if the straight line crosses wide water */
- const crossesWater=()=>{
-   const steps=28;let wet=0;
-   for(let i=0;i<=steps;i++){
-     const x=x1+(x2-x1)*i/steps,y=y1+(y2-y1)*i/steps;
-     if(landWaterAt(x,y))wet++;
-   }
-   return wet;
- };
- let pts=[{x:x1,y:y1},{x:x2,y:y2}];
- if(crossesWater()>4&&(G.fords||[]).length){
-   const ford=(G.fords||[]).slice().sort((a,b)=>
-     d2(a.x,a.y,x1,y1)+d2(a.x,a.y,x2,y2)-d2(b.x,b.y,x1,y1)-d2(b.x,b.y,x2,y2))[0];
-   if(ford)pts=[{x:x1,y:y1},{x:ford.x,y:ford.y},{x:x2,y:y2}];
- }
- const tiles=[],seen=new Set();
- for(let s=0;s<pts.length-1;s++){
-   const a=pts[s],b=pts[s+1],len=d2(a.x,a.y,b.x,b.y);
-   const bend=(hash01((a.x|0)^(b.y|0))-0.5)*70;
-   const steps=Math.max(4,Math.round(len/18));
-   for(let i=0;i<=steps;i++){
-     const u=i/steps;
-     const mx=(a.x+b.x)/2-(b.y-a.y)/(len||1)*bend;
-     const my=(a.y+b.y)/2+(b.x-a.x)/(len||1)*bend;
-     const x=(1-u)*(1-u)*a.x+2*(1-u)*u*mx+u*u*b.x;
-     const y=(1-u)*(1-u)*a.y+2*(1-u)*u*my+u*u*b.y;
-     const gx=clamp(Math.floor(x/TILE),0,GRID-1),
-           gy=clamp(Math.floor(y/TILE),0,GRID-1),idx=gy*GRID+gx;
-     if(seen.has(idx))continue;seen.add(idx);
-     tiles.push(idx);
-   }
- }
- return tiles;
+/*B53-ROUTE-START*/
+/* Lanes route AROUND bordered plots (never through fences or
+   gardens), prefer joining existing lanes so real junctions form,
+   keep clear of boundaries where possible, and cross water at
+   bridges/fords. Orthogonal runs = organised streets with clean
+   tee/cross junctions. */
+function plotOfBuilding(e){
+ if(e.village&&e.village.plot&&e.village.plot.rawPw)
+   return e.village.plot;
+ /* cached: separate() asks every tick for every unit x building;
+    recomputing the plot roll there was pure GC churn */
+ if(e._pc&&e._pcx===e.x&&e._pcy===e.y&&e._pct===e.type)return e._pc;
+ e._pc=B49.plotFor(e.type,e.w,e.h,e.id,e.x,e.y);
+ e._pcx=e.x;e._pcy=e.y;e._pct=e.type;
+ return e._pc;
 }
 function roadTileBlocked(idx){
  const gx=idx%GRID,gy=Math.floor(idx/GRID);
@@ -7096,10 +7298,121 @@ function roadTileBlocked(idx){
  for(const e of G.ents){
    if(e.kind!=="building"||e.dead)continue;
    if(["wall","gate","stonewall","footbridge","lamp","sign"].includes(e.type))continue;
-   if(Math.abs(e.x-cx)<e.w/2+12&&Math.abs(e.y-cy)<e.h/2+12)return true;
+   const pl=plotOfBuilding(e);
+   const hw=(pl.exempt?e.w:pl.pw)/2-4,hh=(pl.exempt?e.h:pl.ph)/2-4;
+   if(Math.abs(e.x-cx)<hw&&Math.abs(e.y-cy)<hh)return true;
  }
  return false;
 }
+function pruneRoadsInPlots(){
+ if(!G||!G.roads)return 0;
+ let n=0;
+ for(let i=0;i<GRID*GRID;i++)
+   if(G.roads[i]&&!(G.bridges&&G.bridges[i])&&roadTileBlocked(i)){
+     G.roads[i]=0;n++;
+   }
+ return n;
+}
+function nearestFreeRoadTile(x,y){
+ const gx0=clamp(Math.floor(x/TILE),0,GRID-1),
+       gy0=clamp(Math.floor(y/TILE),0,GRID-1);
+ for(let r=0;r<8;r++){
+   let best=null,bd=1e18;
+   for(let gy=gy0-r;gy<=gy0+r;gy++)for(let gx=gx0-r;gx<=gx0+r;gx++){
+     if(gx<0||gy<0||gx>=GRID||gy>=GRID)continue;
+     if(Math.max(Math.abs(gx-gx0),Math.abs(gy-gy0))!==r)continue;
+     const idx=gy*GRID+gx;
+     if(roadTileBlocked(idx))continue;
+     const dd=d2(gx*TILE+20,gy*TILE+20,x,y);
+     if(dd<bd){bd=dd;best=idx}
+   }
+   if(best!==null)return best;
+ }
+ return gy0*GRID+gx0;
+}
+function roadTilesBetween(x1,y1,x2,y2){
+ const start=nearestFreeRoadTile(x1,y1),
+       target=nearestFreeRoadTile(x2,y2);
+ if(start===target)return[start];
+ const blocked=new Uint8Array(GRID*GRID),
+       nearPlot=new Uint8Array(GRID*GRID);
+ for(const e of G.ents){
+   if(e.kind!=="building"||e.dead)continue;
+   if(["wall","gate","stonewall","footbridge","lamp","sign"].includes(e.type))continue;
+   const pl=plotOfBuilding(e);
+   const hw=(pl.exempt?e.w:pl.pw)/2-4,hh=(pl.exempt?e.h:pl.ph)/2-4;
+   const gx0=clamp(Math.floor((e.x-hw)/TILE),0,GRID-1),
+         gx1=clamp(Math.floor((e.x+hw)/TILE),0,GRID-1),
+         gy0=clamp(Math.floor((e.y-hh)/TILE),0,GRID-1),
+         gy1=clamp(Math.floor((e.y+hh)/TILE),0,GRID-1);
+   for(let gy=gy0;gy<=gy1;gy++)for(let gx=gx0;gx<=gx1;gx++){
+     const cx=gx*TILE+20,cy=gy*TILE+20;
+     if(Math.abs(e.x-cx)<hw&&Math.abs(e.y-cy)<hh)
+       blocked[gy*GRID+gx]=1;
+   }
+ }
+ for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
+   if(!blocked[gy*GRID+gx])continue;
+   for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){
+     const x=gx+dx,y=gy+dy;
+     if(x>=0&&y>=0&&x<GRID&&y<GRID)nearPlot[y*GRID+x]=1;
+   }
+ }
+ blocked[start]=0;blocked[target]=0;
+ const N=GRID*GRID,NS=N*5;
+ const gs=new Float32Array(NS).fill(Infinity),
+       came=new Int32Array(NS).fill(-1),
+       closed=new Uint8Array(NS);
+ const heap=[],hf=[];
+ const push=(id,f)=>{heap.push(id);hf.push(f);let i=heap.length-1;
+   while(i>0){const par=(i-1)>>1;if(hf[par]<=hf[i])break;
+     [heap[par],heap[i]]=[heap[i],heap[par]];
+     [hf[par],hf[i]]=[hf[i],hf[par]];i=par}};
+ const pop=()=>{const top=heap[0],last=heap.pop(),lf=hf.pop();
+   if(heap.length){heap[0]=last;hf[0]=lf;let i=0;
+     for(;;){let m=i;const l=i*2+1,r=l+1;
+       if(l<heap.length&&hf[l]<hf[m])m=l;
+       if(r<heap.length&&hf[r]<hf[m])m=r;
+       if(m===i)break;
+       [heap[m],heap[i]]=[heap[i],heap[m]];
+       [hf[m],hf[i]]=[hf[i],hf[m]];i=m}}
+   return top};
+ const tx=target%GRID,ty=Math.floor(target/GRID);
+ const H=idx=>0.22*(Math.abs(idx%GRID-tx)+
+   Math.abs(Math.floor(idx/GRID)-ty));
+ const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
+ const sState=start*5+4;
+ gs[sState]=0;push(sState,H(start));
+ let found=-1,guard=0;
+ while(heap.length){
+   const cur=pop();if(closed[cur])continue;
+   if(++guard>NS)break;
+   closed[cur]=1;
+   const cell=Math.floor(cur/5),dir=cur%5;
+   if(cell===target){found=cur;break}
+   const cx=cell%GRID,cy=Math.floor(cell/GRID);
+   for(let d=0;d<4;d++){
+     const x=cx+DIRS[d][0],y=cy+DIRS[d][1];
+     if(x<0||y<0||x>=GRID||y>=GRID)continue;
+     const id=y*GRID+x;
+     if(blocked[id])continue;
+     const terr=G.terrain[id];
+     const step=B53.routeCost({
+       road:!!(G.roads&&G.roads[id]),
+       water:terr===3,bridge:!!(G.bridges&&G.bridges[id]),
+       nearPlot:!!nearPlot[id],forest:terr===2,rock:terr===5,
+       turn:dir!==4&&dir!==d});
+     const ns=id*5+d,g=gs[cur]+step;
+     if(g<gs[ns]){gs[ns]=g;came[ns]=cur;push(ns,g+H(id))}
+   }
+ }
+ if(found<0)return[start,target];
+ const tiles=[];let c=found;
+ while(c>=0){tiles.push(Math.floor(c/5));c=came[c]}
+ tiles.reverse();
+ return tiles;
+}
+/*B53-ROUTE-END*/
 function applyRoadTiles(tiles,bridgeTiles){
  let added=0;
  for(const idx of tiles||[]){
@@ -7122,13 +7435,19 @@ function applyRoadTiles(tiles,bridgeTiles){
    if(typeof tileBaseCols!=="undefined")tileBaseCols=null;
    if(typeof terrainMesh!=="undefined"&&terrainMesh&&
       typeof refreshTerrainColors==="function")refreshTerrainColors();
-   if(typeof updateGrassAndDecor==="function"&&quality&&quality.tier<3)
+   if(typeof rebuildRoadDressing==="function")rebuildRoadDressing();
+   else if(typeof updateGrassAndDecor==="function")
      updateGrassAndDecor();
  }
  killClearedNodes();markClearedChanged();
  return added;
 }
 function planRoad(owner,from,to,label,familyId){
+ /* cheap affordability bound first: routing allocates Dijkstra
+    buffers, so never route a lane that clearly cannot be paid for */
+ const estTiles=Math.hypot(to.x-from.x,to.y-from.y)/TILE;
+ if(!canPayAuto(owner,{wood:Math.max(8,estTiles*1.15),
+    stone:estTiles*0.34},false))return null;
  const tiles=roadTilesBetween(from.x,from.y,to.x,to.y);
  const fresh=tiles.filter(idx=>!G.roads[idx]&&!roadTileBlocked(idx));
  if(fresh.length<2)return null;
@@ -7140,7 +7459,7 @@ function planRoad(owner,from,to,label,familyId){
    label:label||"Villagers are making a road",
    x:(from.x+to.x)/2,y:(from.y+to.y)/2,x2:to.x,y2:to.y,
    tiles:fresh,bridgeTiles:wet.length<=5?wet:[],
-   materials:cost,crewN:2,familyId:familyId||0,announce:true,
+   materials:cost,crewN:2,familyId:familyId||0,announce:false,
    work:Math.max(18,fresh.length*2.2)});
 }
 function nearestRoadPoint(x,y){
@@ -7156,44 +7475,54 @@ function nearestRoadPoint(x,y){
    church/market/hospital/school first, then homes/farms/work.
    Each building's front gate links to the nearest road, or
    straight to the Town Center square if no road is near. */
+function gateOf(b){return B53.gatePoint(b,plotOfBuilding(b))}
 function connectRoads(owner){
  ensureLife2();
+ /* backoff: if no lane could start (materials/crew), do not
+    re-route five candidates every auto tick — retry in 25s */
+ const bk="roadRetry"+owner;
+ if(G.life[bk]&&G.time<G.life[bk])return null;
  const tc=nearestBuilding(owner,["tc"],WORLD/2,WORLD/2);
- if(!tc||!canPayAuto(owner,{wood:16},false))return null;
+ if(!tc||!canPayAuto(owner,{wood:16},false)){
+   G.life[bk]=G.time+25;return null}
  const candidates=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&
    !b.dead&&b.built>=1&&
    !["wall","stonewall","gate","lamp","sign","footbridge"].includes(b.type))
-   .map(b=>({b,d:roadNear(b.x,b.y,340),pri:B49.roadPriority(b.type)}))
-   .filter(x=>x.d>118)
+   .map(b=>{const gate=gateOf(b);
+     return{b,gate,d:roadNear(gate.x,gate.y,380),
+       pri:B49.roadPriority(b.type)}})
+   .filter(x=>x.d>64)
    .sort((a,b)=>a.pri-b.pri||b.d-a.d);
- for(const cand of candidates.slice(0,4)){
-   const b=cand.b;
-   const gate={x:b.x,y:b.y+b.h/2+30};
+ for(const cand of candidates.slice(0,5)){
+   const b=cand.b,gate=cand.gate;
    const rp=nearestRoadPoint(gate.x,gate.y);
    let target=null;
    const arena=nearestBuilding(owner,["arena"],gate.x,gate.y);
    if(b.type==="tc"){
      if(rp&&rp.d<900)target=rp;
-   }else if(rp&&rp.d<520&&rp.d<d2(gate.x,gate.y,tc.x,tc.y)+80)target=rp;
+   }else if(rp&&rp.d<560&&rp.d<d2(gate.x,gate.y,tc.x,tc.y)+80)
+     target=rp;
    else if(arena&&b.type!=="arena"&&
       d2(gate.x,gate.y,arena.x,arena.y)<
       d2(gate.x,gate.y,tc.x,tc.y)*0.92)
-     target={x:arena.x,y:arena.y+arena.h/2+34};
-   else target={x:tc.x,y:tc.y+tc.h/2+34};
+     target=gateOf(arena);
+   else target=gateOf(tc);
    if(!target)continue;
    if(d2(gate.x,gate.y,target.x,target.y)<70)continue;
    const proj=planRoad(owner,gate,target,
      B49.roadLabel(b.type,BUILDS[b.type].name),
      b.village?b.village.familyId||0:0);
-   if(proj)return proj;
+   if(proj){G.life[bk]=0;return proj}
  }
+ G.life[bk]=G.time+25;
  return null;
 }
 function roadConnectedCount(owner){
  const list=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&
    !b.dead&&b.built>=1&&
    !["wall","stonewall","gate","lamp","sign","footbridge"].includes(b.type));
- const connected=list.filter(b=>roadNear(b.x,b.y,200)<=150).length;
+ const connected=list.filter(b=>{
+   const g=gateOf(b);return roadNear(g.x,g.y,220)<=68}).length;
  return{connected,total:list.length};
 }
 /* ---------- project work (called from simulate) ---------- */
@@ -7400,12 +7729,33 @@ function autoPlanner(owner){
    if(tc0)for(const e of people){
      if(e.type!=="villager"||e.state!=="idle"||e.life.stage!=="adult"||
         (sel&&sel.has(e.id))||G.time<(e.life.manualUntil||0))continue;
-     const res=P.res.wood<160?"wood":P.res.food<220?"food":
-       P.res.gold<140?"gold":P.res.wood<320?"wood":"food";
+     const res=B52.resNeed(P.res,
+      P.age<MAX_AGE?AGE_COST[P.age+1]:null,people.length);
      const node=nearestNode(e.x,e.y,res,950,"villager");
      if(node&&d2(node.x,node.y,tc0.x,tc0.y)<1250){
        e.state="togather";e.gatherNode=node.id;e.targetId=0;
        setDest(e,node.x,node.y,node.id);
+     }
+   }
+ }
+ /* rebalance: banked-huge food gatherers move to stone/gold/wood */
+ {
+   const need=B52.resNeed(P.res,P.age<MAX_AGE?AGE_COST[P.age+1]:null,
+     people.length);
+   if(need!=="food"&&P.res.food>900){
+     let moved=0;
+     for(const e of people){
+       if(moved>=3)break;
+       if(e.type!=="villager"||e.life.stage!=="adult")continue;
+       if(e.state!=="gather"&&e.state!=="togather")continue;
+       const n=G.byId[e.gatherNode];
+       const cur=n?(n.kind==="building"?"food":n.resType):null;
+       if(cur!=="food"||(e.carry||0)>4)continue;
+       if(sel&&sel.has(e.id))continue;
+       if(G.time<(e.life.manualUntil||0))continue;
+       const node=nearestNode(e.x,e.y,need,1100,"villager");
+       if(node){e.state="togather";e.gatherNode=node.id;e.targetId=0;
+         setDest(e,node.x,node.y,node.id);moved++}
      }
    }
  }
@@ -7444,6 +7794,34 @@ function autoPlanner(owner){
  const threatened=G.ents.some(e=>e.kind==="unit"&&e.owner===1-owner&&
    e.owner>=0&&!e.dead&&d2(e.x,e.y,tc.x,tc.y)<760)||v.safety<34;
  const basicsDone=countBuildings(owner,"lumber")>=1&&countBuildings(owner,"mill")>=1;
+ /* ages advance on their own in auto-village: when resources,
+    population and buildings are ready the village builds the
+    next landmark itself (player can still advance manually) */
+ if(P.age<MAX_AGE&&!P.ageUp&&basicsDone){
+   const cost=AGE_COST[P.age+1];
+   const bCount=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&
+     b.built>=1&&!b.dead).length;
+   if(B52.ageReady({age:P.age,maxAge:MAX_AGE,ageUp:P.ageUp,
+       canAfford:canAfford(owner,cost),pop:people.length,
+       buildings:bCount,food:P.res.food,costFood:cost.food||0})){
+     const spot=findBuildSpot(owner,"landmark",tc)||
+       findAutoSpot(owner,"landmark",tc,{ring:420,minR:190});
+     if(spot){
+       const crew=people.filter(e=>e.type==="villager"&&
+         e.life.stage==="adult"&&e.state!=="attack").slice(0,3);
+       execCmd(owner,{a:"ageup",choice:P.age%2,x:spot.x,y:spot.y,
+         ids:crew.map(u=>u.id)});
+       if(owner===myOwner)lifeNotify("🏛️ The village advances toward the "+
+         AGES[P.age+1]+" — landmark rising","🏛️");
+       return;
+     }
+   }
+ }
+ /* roads keep reaching buildings, mainly Town Center + arena */
+ if(!G.life.projects.some(p=>p.owner===owner&&p.kind==="road")){
+   const rc=roadConnectedCount(owner);
+   if(rc.total>3&&rc.connected<rc.total*0.88&&connectRoads(owner))return;
+ }
  const tryBuild=(type,anchor,opts)=>{
    opts=opts||{};
    if(BUILDS[type].age>P.age&&!opts.ignoreAge)return null;
@@ -7451,6 +7829,11 @@ function autoPlanner(owner){
    if(!spot)return null;
    return startAutoBuilding(owner,type,spot,opts);
  };
+ /* gathering arena early: celebrations need their open ground */
+ if(people.length>=8&&countBuildings(owner,"arena")<1&&
+    countBuildings(owner,"house")>=1&&
+    tryBuild("arena",tc,{crew:3,priority:8,ring:430,minR:240,
+      label:"Gathering Arena"}))return;
  /* 1. repair / upgrade what exists */
  const damaged=G.ents.filter(b=>b.kind==="building"&&b.owner===owner&&
    !b.dead&&b.built>=1&&b.type!=="farm"&&
@@ -8537,7 +8920,7 @@ function execLifeCmd(owner,cmd){
  if(cmd.a==="autoRoad"){
    const tc=nearestBuilding(owner,["tc"],cmd.x,cmd.y);
    const rp=nearestRoadPoint(cmd.x,cmd.y);
-   const from=rp&&rp.d>90?rp:tc;
+   const from=rp&&rp.d>90?rp:(tc?gateOf(tc):null);
    const proj=from?planRoad(owner,from,{x:cmd.x,y:cmd.y},
      "🛣️ Mayor ordered a road"):null;
    if(owner===myOwner&&!proj)toast("🛣️ Road needs crew/materials or is already connected");
@@ -9151,12 +9534,19 @@ function placementValid(type,x,y,owner){
    if(plot.exempt||ep.exempt){
      if(Math.abs(e.x-x)<(e.w+d.w)/2+6&&Math.abs(e.y-y)<(e.h+d.h)/2+6)
        return false;
-   }else if(Math.abs(e.x-x)<(ep.pw+plot.pw)/2*0.86&&
-            Math.abs(e.y-y)<(ep.ph+plot.ph)/2*0.86){
-     return false; /* plots keep their borders: no overlap */
+   }else if(!B53.plotsClear(x,y,plot.pw,plot.ph,e.x,e.y,ep.pw,ep.ph)){
+     return false; /* borders keep a clear lane between them */
    }
    /* resource nodes under the plot are cleared on placement */
  }
+ /* never build over a junction signpost/lamp */
+ if(!plot.exempt&&typeof junctionData!=="undefined"&&junctionData)
+   for(const j of junctionData){
+     if(Math.abs(j.signX-x)<plot.pw/2+12&&
+        Math.abs(j.signY-y)<plot.ph/2+12)return false;
+     if(Math.abs(j.lampX-x)<plot.pw/2+12&&
+        Math.abs(j.lampY-y)<plot.ph/2+12)return false;
+   }
  return true;
 }
 /* ================= COMBAT / DAMAGE ================= */
@@ -10138,6 +10528,49 @@ function separate(dt){
      for(const a of arr)for(const b of other)pushPair(a,b);
    }
  }
+ /* buildings are solid: nobody stands inside a house/fence plot.
+    Arena/park/playground/farm/garden stay open to walk in. */
+ for(const u of G.ents){
+   if(u.dead||u.garrisoned)continue;
+   const isUnit=u.kind==="unit"&&!isNaval(u.type)&&!isFly(u.type);
+   const isAnimal=u.kind==="node"&&(u.type==="sheep"||u.type==="deer");
+   if(!isUnit&&!isAnimal)continue;
+   for(const b of G.ents){
+     if(b.kind!=="building"||b.dead)continue;
+     if(["arena","park","playground","farm","garden","dock","gate",
+        "footbridge","lamp","sign","wall","stonewall"].includes(b.type))continue;
+     if(u.targetId===b.id&&(u.state==="tobuild"||u.state==="torepair"||
+        u.state==="gather"))continue; /* crew works at the wall */
+     const hw=b.w/2+13,hh=b.h/2+13,dx=u.x-b.x,dy=u.y-b.y;
+     if(Math.abs(dx)<hw&&Math.abs(dy)<hh){
+       const px=hw-Math.abs(dx),py=hh-Math.abs(dy);
+       if(px<py)u.x=b.x+(dx>=0?hw:-hw);else u.y=b.y+(dy>=0?hh:-hh);
+       u.x=clamp(u.x,18,WORLD-18);u.y=clamp(u.y,18,WORLD-18);
+       if(isWaterAt(u.x,u.y)){const lp=nearestLandPoint(u.x,u.y,220);
+         u.x=lp.x;u.y=lp.y}
+       continue;
+     }
+     /* plot fence is solid too: nobody clips through a boundary.
+        Residents/workers and anyone targeting this building may be
+        inside; everyone else is eased out to the fence line, and
+        the front-gate corridor stays open. */
+     if(u.targetId===b.id)continue;
+     if(u.life&&(u.life.homeId===b.id||u.life.workId===b.id))continue;
+     const pl=plotOfBuilding(b);
+     if(pl.exempt)continue;
+     const pw2=pl.pw/2+6,ph2=pl.ph/2+6;
+     if(Math.abs(dx)<pw2&&Math.abs(dy)<ph2){
+       const gate=B53.gatePoint(b,pl);
+       if(d2(u.x,u.y,gate.x,gate.y)<34*34)continue;
+       const px=pw2-Math.abs(dx),py=ph2-Math.abs(dy);
+       if(px<py)u.x=b.x+(dx>=0?pw2:-pw2);
+       else u.y=b.y+(dy>=0?ph2:-ph2);
+       u.x=clamp(u.x,18,WORLD-18);u.y=clamp(u.y,18,WORLD-18);
+       if(isWaterAt(u.x,u.y)){const lp=nearestLandPoint(u.x,u.y,220);
+         u.x=lp.x;u.y=lp.y}
+     }
+   }
+ }
  const nodeBuckets=_sepNodeBuckets;
  for(const arr of nodeBuckets.values())arr.length=0;
  for(const n of G.ents){
@@ -10183,6 +10616,10 @@ function onBuildingComplete(b){
  const P=G.players[b.owner];
  if(b.type==="landmark"&&b.ageTarget!==undefined&&P.age<b.ageTarget){
    P.age=b.ageTarget;P.ageUp=null;P.landmarks.push(b.lmName);
+   if(typeof tileBaseCols!=="undefined")tileBaseCols=null;
+   if(typeof terrainMesh!=="undefined"&&terrainMesh&&
+      typeof refreshTerrainColors==="function")refreshTerrainColors();
+   if(typeof updateGrassAndDecor==="function")updateGrassAndDecor();
    if(b.owner===myOwner){showAgeBanner(AGES[P.age],b.lmName+" complete — new units & buildings unlocked!");sfx("horn")}
    else if(role!=="guest")toast("⚠️ Enemy reached the "+AGES[P.age]+"!");
  }
@@ -10238,9 +10675,10 @@ function onBuildingComplete(b){
  /* every finished building joins the road network, mainly
     toward the Town Center (church/market/hospital/school first) */
  if(autoVillageOn(b.owner)&&
-    !["wall","stonewall","gate","lamp","sign","footbridge"].includes(b.type)&&
-    roadNear(b.x,b.y,300)>125)
-   connectRoads(b.owner);
+    !["wall","stonewall","gate","lamp","sign","footbridge"].includes(b.type)){
+   const g=gateOf(b);
+   if(roadNear(g.x,g.y,300)>68)connectRoads(b.owner);
+ }
  if(["stall","bakery","tavern","market","workshop","blacksmith",
     "mill","granary"].includes(b.type))shopNameFor(b);
  assignHomes(b.owner);
@@ -10507,8 +10945,10 @@ function aiTick(){
  if(pers.id==="rusher"&&P.age>=1){want.food+=0.04;want.gold+=0.04;want.stone-=0.04}
  for(const r in want)want[r]=Math.max(0.02,want[r]);
  for(const r in want){ /* stop piling up what is already banked */
-   if(P.res[r]>750)want[r]*=0.35;else if(P.res[r]>450)want[r]*=0.65;
-   if(P.res[r]<90)want[r]*=1.5;
+   if(P.res[r]>750)want[r]*=0.3;else if(P.res[r]>450)want[r]*=0.6;
+   if(P.res[r]<90)want[r]*=1.7;
+   if(ageCost&&ageCost[r]&&P.res[r]<ageCost[r])want[r]*=1.45;
+   if(r==="stone"&&P.res.stone<70)want[r]*=1.6;
  }
  const counts={food:0,wood:0,gold:0,stone:0};
  for(const v of vills){const n=G.byId[v.gatherNode];
@@ -11189,15 +11629,15 @@ function aiTick(){
 }
 function findBuildSpot(owner,type,near){
  const d=BUILDS[type];
- for(let i=0;i<64;i++){
+ for(let i=0;i<110;i++){
    const a=rng()*Math.PI*2,r=(type==="farm"?130:185)+rng()*(type==="wonder"?420:300);
    const x=clamp(near.x+Math.cos(a)*r,90,WORLD-90);
    const y=clamp(near.y+Math.sin(a)*r,90,WORLD-90);
    if(!placementValid(type,x,y))continue;
    /* keep a walkable gap from other buildings so units don't jam */
-   const jam=G.ents.some(e=>e.kind==="building"&&e.owner===owner&&
+   const jam=G.ents.some(e=>e.kind==="building"&&
      Math.abs(e.x-x)<(e.w+d.w)/2+34&&Math.abs(e.y-y)<(e.h+d.h)/2+34);
-   if(!jam||i>44)return{x,y};
+   if(!jam)return{x,y};
  }
  return null;
 }
@@ -11615,7 +12055,7 @@ function updateCam3D(force,frameDtMs){
    camera.fov=fov;camera.near=near;camera.updateProjectionMatrix();
  }
  if(sunLight){
-   const ext=clamp(700/Math.min(cam.z,ZOOM_RTS_MAX),330,1520),sc=sunLight.shadow.camera;
+   const ext=clamp(560/Math.min(cam.z,ZOOM_RTS_MAX),300,1100),sc=sunLight.shadow.camera;
    if(Math.abs(sc.right-ext)>ext*0.06){
      sc.left=-ext;sc.right=ext;sc.top=ext;sc.bottom=-ext;
      sc.updateProjectionMatrix();
@@ -12300,6 +12740,9 @@ const fxMeshes=new Map();        /* effect object -> group */
 const projMeshes=new Map();      /* projectile object -> group */
 let nodeInst=null,grassInst=null,decorInst=null,grassData=[],decorData=[];
 let undergrowthInst=null,undergrowthData=[],roadWearInst=null,roadWearData=[];
+let roadDressMats=null,roadDressAt=0,roadDressTimer=0;
+let junctionData=[],junctionSignInst=null,junctionLampInst=null,
+    junctionLampHeadInst=null,roadDressingHash=-1;
 let manorPatchInst=null,manorPropInst=null,manorReedInst=null;
 let manorPatchData=[],manorPropData=[],manorReedData=[];
 let bridgeGroups=[]; /* visual bridge damage (sagging/broken planks) */
@@ -12318,8 +12761,6 @@ function applyQuality(keepClock){
  else if(GFX.image==="balanced")qDprCap=Math.min(qDprCap,1.7);
  /* Full resolution in Auto/High/Ultra (live look, no blur shed).
     Dynamic resolution remains only for deliberately lean presets. */
- if(!["auto","high","ultra"].includes(GFX.preset))qDprCap*=quality.dyn||1;
- else quality.dyn=1;
  if(sunLight){
    sunLight.castShadow=GFX.shadows!=="off"&&quality.tier<3&&perfMode!=="heat";
    let sm=[2048,2048,1536,1024][quality.tier];
@@ -12336,6 +12777,8 @@ function applyQuality(keepClock){
  if(foamInst)foamInst.visible=true;
  if(undergrowthInst)undergrowthInst.visible=GFX.grass!=="off";
  if(roadWearInst)roadWearInst.visible=true;
+ for(const ji of[junctionSignInst,junctionLampInst,junctionLampHeadInst])
+   if(ji)ji.visible=true; /* junction furniture never quality-shed */
  if(manorPatchInst)manorPatchInst.visible=true;
  if(manorPropInst)manorPropInst.visible=quality.tier<3&&perfMode!=="heat"&&GFX.detail!=="low";
  if(manorReedInst)manorReedInst.visible=GFX.grass==="high"&&quality.tier<2&&perfMode==="auto";
@@ -12351,68 +12794,14 @@ function applyQuality(keepClock){
  resize();
 }
 function governQuality(dt){
- /* Hold-60 governor (Build 45, on exact live visuals). NEVER touches
-    resolution, density, lighting or quality tier in Auto/High/Ultra
-    — no blur, no washed terrain. Base rates are the live rates
-    (reflections every 2f, shadows every frame at Ultra tier); only
-    when frames are actually missed does it shed update rates the eye
-    cannot see in rippled water / soft shadows:
-      opt1  reflections every 6f,  shadow map every 2f
-      opt2  reflections every 12f, shadow map every 3f
-      opt3  reflections every 24f, shadow map every 4f
-    Invisible/zero-opacity effects skip their draws entirely.
-    No geometry merging: live models/materials render untouched.
-    Predictive: two missed vsyncs shed within ~100ms, before the FPS
-    chip falls. Recovery reverses after a long good stretch. */
- const capMs=gfxCapMs();
+ /* Build 54: LOCKED quality. This only measures FPS for the chip;
+    it never sheds tier, resolution or update rates and never
+    touches visuals. Quality changes only when Romy picks a
+    preset in Graphics. */
  const frameMs=dt*1000;
- if(performance.now()-quality.lastChange>700)
-   quality.emaMs=quality.emaMs*0.82+Math.min(frameMs,50)*0.18;
+ quality.emaMs=quality.emaMs*0.82+Math.min(frameMs,50)*0.18;
  quality.fps=Math.round(1000/Math.max(quality.emaMs,1));
- const shedStep=()=>{
-   quality.lastChange=performance.now();quality.goodT=0;
-   if((quality.shed||0)<3){quality.shed++;applyQuality(true)}
-   else if(!["auto","high","ultra"].includes(GFX.preset)&&(quality.dyn||1)>0.66){
-     quality.dyn=Math.max(0.66,(quality.dyn||1)-0.1);applyQuality(true);
-   }
- };
- {const targetMs=capMs||(typeof vsyncMs!=="undefined"?vsyncMs:16.7);
-  if(frameMs>targetMs*1.4&&frameMs<250)quality.miss=(quality.miss||0)+1;
-  else quality.miss=Math.max(0,(quality.miss||0)-0.34);
-  if(quality.miss>=2&&perfMode!=="heat"&&
-     performance.now()-quality.lastChange>350){
-    quality.miss=0;shedStep();
-  }}
- if(frameMs>Math.max(25,capMs*1.24)&&frameMs<250)quality.slowFrames++;
- quality.evalFrames++;
- quality.evalT+=Math.min(dt,1.5);
- if(quality.evalT<0.4)return;
- quality.evalT=0;
- const slowShare=quality.evalFrames?quality.slowFrames/quality.evalFrames:0;
- quality.slowFrames=0;quality.evalFrames=0;
- const now=performance.now();
- if(now-quality.lastChange<700)return;
- const hold60=["ultra","high","auto"].includes(GFX.preset);
- let slowMs=perfMode==="120"?11.5:hold60?17.4:20.5,
-     fastMs=perfMode==="120"?9.4:hold60?16.8:17.4;
- if(capMs){slowMs=Math.max(slowMs,capMs*1.24);fastMs=Math.max(fastMs,capMs*1.05)}
- const slow=quality.emaMs>slowMs||slowShare>0.08;
- if(slow)quality.slowStreak=(quality.slowStreak||0)+1;
- else quality.slowStreak=0;
- if(slow&&quality.slowStreak>=1){
-   quality.slowStreak=0;shedStep();
- }else if(quality.emaMs<fastMs&&slowShare<0.03&&perfMode!=="heat"){
-   quality.goodT+=0.4;
-   if(quality.goodT>=quality.upgradeWait&&now-quality.lastChange>5000){
-     quality.goodT=0;
-     if((quality.dyn||1)<1){
-       quality.dyn=Math.min(1,(quality.dyn||1)+0.1);
-       quality.lastChange=now;applyQuality(true);
-     }else if((quality.shed||0)>0){
-       quality.shed--;quality.lastChange=now;applyQuality(true);
-     }
-   }
- }else quality.goodT=0;
+ quality.shed=0;quality.dyn=1;
 }
 function ensure3D(){
  if(renderer||glFailed)return;
@@ -12425,9 +12814,7 @@ function ensure3D(){
     const dbg=renderer.getContext().getExtension("WEBGL_debug_renderer_info");
     const gpu=dbg?String(renderer.getContext().getParameter(dbg.UNMASKED_RENDERER_WEBGL)):"";
     if(/swiftshader|llvmpipe|software/i.test(gpu))quality.tier=3; /* software GL: start at Performance, governor can step up */
-    else if((navigator.deviceMemory&&navigator.deviceMemory<=3)||
-            renderer.capabilities.maxTextureSize<8192)quality.tier=Math.max(1,GFX_TIER_CEIL[GFX.preset]);
-    else quality.tier=GFX_TIER_CEIL[GFX.preset];
+    else quality.tier=GFX_TIER_CEIL[GFX.preset]; /* locked to preset */
     if(quality.tier>0){quality.name=["Ultra","High","Balanced","Performance"][quality.tier];
       qDprCap=[2,1.7,1.35,1][quality.tier]}
   }catch(e){}
@@ -12490,7 +12877,7 @@ function ensure3D(){
   sunLight.shadow.mapSize.set(sm0,sm0);
   const sc=sunLight.shadow.camera;
   sc.left=-820;sc.right=820;sc.top=820;sc.bottom=-820;sc.near=100;sc.far=2800;
-  sunLight.shadow.bias=-0.00035;sunLight.shadow.normalBias=1.4;sunLight.shadow.radius=5.2; /* soft Manor shadows */
+  sunLight.shadow.bias=-0.00035;sunLight.shadow.normalBias=2.2;sunLight.shadow.radius=7; /* soft Manor shadows */
   scene.add(sunLight);scene.add(sunLight.target);
   worldGroup=new THREE.Group();scene.add(worldGroup);
   entGroup=new THREE.Group();scene.add(entGroup);
@@ -12501,9 +12888,14 @@ function ensure3D(){
 }
 function disposeGroup(g){
  g.traverse(o=>{
+   if(o.isInstancedMesh&&o.dispose)o.dispose(); /* instance buffers */
    if(o.geometry&&!o.geometry.userData.shared)o.geometry.dispose();
-   if(o.material&&o.material.userData&&o.material.userData.cloned)o.material.dispose();
-   if(o.isSprite&&o.material)o.material.dispose();
+   const mats=Array.isArray(o.material)?o.material:
+     o.material?[o.material]:[];
+   for(const m of mats){
+     if(o.isSprite&&m.map)m.map.dispose(); /* label textures */
+     if((m.userData&&m.userData.cloned)||o.isSprite)m.dispose();
+   }
  });
 }
 function clearGroup(g){while(g.children.length){const c=g.children[0];g.remove(c);disposeGroup(c)}}
@@ -12525,7 +12917,7 @@ function fogFactorAt(gx,gy){
  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
    const x=clamp(gx+dx,0,GRID-1),y=clamp(gy+dy,0,GRID-1),i=y*GRID+x;
    const wt=(3-Math.abs(dx))*(3-Math.abs(dy));
-   s+=wt*(G.visible[i]?1:G.explored[i]?0.55:0.17);w+=wt;
+   s+=wt*(G.visible[i]?1:G.explored[i]?0.80:0.40);w+=wt;
  }
  return s/w;
 }
@@ -12557,6 +12949,16 @@ function outerGroundY(x,y){
    if(isle>0)h=Math.max(h,-26+isle*(64+vnoise(x,y,190)*46));
  }
  return h;
+}
+function roadOwnerAt(x,y){
+ if(!G||G.alone||!G.starts||G.starts.length<2)return 0;
+ return d2(x,y,G.starts[0].x,G.starts[0].y)<=
+   d2(x,y,G.starts[1].x,G.starts[1].y)?0:1;
+}
+function roadAgeAt(gx,gy){
+ if(!G||!G.players)return 0;
+ const o=roadOwnerAt(gx*TILE+20,gy*TILE+20);
+ return G.players[o]?G.players[o].age||0:0;
 }
 function tileColorAt(gx,gy,out){
  const i=gy*GRID+gx,t=G.terrain[i];
@@ -12629,26 +13031,29 @@ function tileColorAt(gx,gy,out){
        (strip>0?0.55:0.40)*fade*Math.min(fert,1.12));
    }
  }
- if(G.roads&&G.roads[i]&&t!==3){ /* worn dirt road: ruts, mud, puddles */
+ if(G.roads&&G.roads[i]&&t!==3){ /* lane surface evolves with age */
    const wet=weatherAt(G?G.time:0)==="rain"||weatherAt(G?G.time:0)==="storm";
-   out.lerp(new THREE.Color(wet?"#6e5638":"#9a8460"),0.72);
-   out.multiplyScalar(0.92+hash2(gx*7,gy*3)*0.16);
+   const era=B53.eraRoad(roadAgeAt(gx,gy));
+   out.lerp(new THREE.Color(era.surface),0.90);
+   out.multiplyScalar((wet?0.86:1)*(0.93+hash2(gx*7,gy*3)*0.14));
    const ew=(gx>0&&G.roads[i-1])||(gx<GRID-1&&G.roads[i+1]);
    const ns=(gy>0&&G.roads[i-GRID])||(gy<GRID-1&&G.roads[i+GRID]);
-   /* twin wheel tracks follow the road direction; centre stays grassy */
    const rut=ew&&!ns?Math.abs(Math.sin(gy*2.1)):ns&&!ew?Math.abs(Math.sin(gx*2.1)):0.5;
-   out.lerp(new THREE.Color("#5d4630"),0.34*rut);
-   if(hash2(gx*13,gy*17)>0.72) /* mud patch / footprint scuffs */
-     out.lerp(new THREE.Color("#5d4a30"),wet?0.5:0.3);
-   if(wet&&hash2(gx*19,gy*23)>0.62) /* rain puddle sheen */
-     out.lerp(new THREE.Color("#7ab8cc"),0.55);
-   if(!wet&&hash2(gx*29,gy*31)>0.86) /* dry dust lightening */
-     out.lerp(new THREE.Color("#c9b184"),0.4);
- }else if(t!==3&&G.roads){ /* soft worn verge where path meets grass */
+   out.lerp(new THREE.Color(era.rut),0.30*rut);
+   if(era.id==="dirt"||era.id==="cobble"){
+     if(hash2(gx*13,gy*17)>0.72)
+       out.lerp(new THREE.Color("#5d4a30"),wet?0.5:0.3);
+     if(wet&&hash2(gx*19,gy*23)>0.62)
+       out.lerp(new THREE.Color("#7ab8cc"),0.55);
+     if(!wet&&hash2(gx*29,gy*31)>0.86)
+       out.lerp(new THREE.Color("#c9b184"),0.4);
+   }
+ }else if(t!==3&&G.roads){ /* verge / curb shadow beside the lane */
    const nearR=(gx>0&&G.roads[i-1])||(gx<GRID-1&&G.roads[i+1])||
      (gy>0&&G.roads[i-GRID])||(gy<GRID-1&&G.roads[i+GRID]);
-   if(nearR){out.lerp(new THREE.Color("#a98a5f"),0.28);
-     if(hash2(gx*11,gy*7)>0.7)out.lerp(new THREE.Color("#8a7350"),0.22)}
+   if(nearR){const era=B53.eraRoad(roadAgeAt(gx,gy));
+     out.lerp(new THREE.Color(era.curb?"#8a8274":"#a98a5f"),0.30);
+     if(hash2(gx*11,gy*7)>0.7)out.lerp(new THREE.Color("#8a7350"),0.18)}
  }
  if(t!==3){ /* wet bank at the waterline, dry sand just behind it */
    const nearW=(gx>0&&G.terrain[i-1]===3)||(gx<GRID-1&&G.terrain[i+1]===3)||
@@ -12912,7 +13317,7 @@ function updateEnvironment(t,dt){
    sunLight.intensity=inten;
  }
  if(hemiLight){
-   hemiLight.intensity=(0.44+0.54*day)*(1-grey*0.3);
+   hemiLight.intensity=(0.52+0.52*day)*(1-grey*0.3);
    hemiLight.color.set(0xe2f4ff).lerp(_envC2.set(0x33415e),1-day)
      .lerp(_envC2.set(0x8a97a3),grey*0.7);
    hemiLight.groundColor.set(season==="winter"?0x7d8f8a:season==="autumn"?0x8a6a3a:0x6f9a50)
@@ -13020,9 +13425,9 @@ function buildAmbientLife(){
    const m=new THREE.Mesh(geo("cloudshadow",()=>{
        const g=new THREE.CircleGeometry(1,26);g.rotateX(-Math.PI/2);return g}),
      new THREE.MeshBasicMaterial({map:softTex,color:0x14261a,transparent:true,
-       opacity:0.10+hash2(i,71)*0.07,depthWrite:false}));
+       opacity:0.045+hash2(i,71)*0.035,depthWrite:false}));
    m.material.userData.cloned=true;m.renderOrder=1;m.frustumCulled=false;
-   const sc=430+hash2(i,73)*420;
+   const sc=300+hash2(i,73)*260;
    m.scale.set(sc,1,sc*(0.62+hash2(i,79)*0.3));
    m.position.set((hash2(i,83)-0.5)*4200,26,(hash2(i,89)-0.5)*4200);
    m.userData.sp=13+hash2(i,97)*11;
@@ -13081,7 +13486,7 @@ function buildAmbientLife(){
  const lg=new THREE.BufferGeometry();
  lg.setAttribute("position",new THREE.BufferAttribute(lpos,3));
  leafPts=new THREE.Points(lg,new THREE.PointsMaterial({size:5.2,map:softTex,
-   color:0xe8a83e,transparent:true,opacity:0.85,depthWrite:false,
+   color:0xe8a83e,transparent:true,opacity:0.6,depthWrite:false,
    sizeAttenuation:true}));
  leafPts.material.userData.cloned=true;
  leafPts.frustumCulled=false;leafPts.renderOrder=6;
@@ -13208,7 +13613,7 @@ function updateAmbientLife(t,dt){
    leafPts.visible=season!=="winter";
    leafPts.material.color.set(season==="autumn"?0xe8a83e:
      season==="spring"?0xf4c8dc:0x7fae4a);
-   leafPts.material.opacity=season==="autumn"?0.9:0.55;
+   leafPts.material.opacity=season==="autumn"?0.62:0.34;
    const pa=leafPts.geometry.getAttribute("position"),arr=pa.array;
    const cx=cam.x-WORLD/2,cz=cam.y-WORLD/2,cy=groundZ(cam.x,cam.y);
    for(let i=0;i<leafSeed.length;i++){
@@ -13468,7 +13873,7 @@ function pbrRefreshMicro(){
      if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
      if(d._h===undefined){d._h=hash2(d.x*1.3,d.y*1.7);d._gy=groundZ(d.x,d.y)}
      if(d._h>f)continue;
-     const dim=G.visible[d.cell]?1:0.52;
+     const dim=G.visible[d.cell]?1:0.80;
      setInst(m.mesh,i,d.x-WORLD/2,d._gy+2.2*d.s,d.y-WORLD/2,
        d.seed*6.28,d.s,d.s*m.sy);
      m.mesh.setColorAt(i,_c.set(m.col(d))
@@ -13678,7 +14083,7 @@ function pbrRender(){
  /* Planar reflection re-renders the whole scene: live rate is every
     2 frames; the hold-60 governor stretches this first (opt1-3)
     before anything visible changes. Skipped when no water is near. */
- const reflEvery=[2,6,12,24][quality.shed||0]||2;
+ const reflEvery=2; /* locked baseline rate */
  const reflOn=waterMesh&&GFX.reflections!=="off"&&perfMode==="auto"&&
    quality.tier<2&&frameNo-(pbrState.lastRefl||-99)>=reflEvery&&waterNearView();
  if(reflOn)pbrState.lastRefl=frameNo;
@@ -14019,13 +14424,13 @@ function buildWorld(){
  for(let i=0;i<6200&&tli<treeCap;i++){
    const p=sampleOuter(i,101);
    if(p.dist<55||p.dist>EXT-40)continue;
-   if(outerGroundY(p.x,p.y)<WATER_Y+6)continue; /* islets only */
+   if(outerGroundY(p.x,p.y)<WATER_Y+16)continue; /* islets only, never in surf */
    const clump=vnoise(p.x,p.y,430); /* forest clumps with clearings */
    if(hash2(i,103)>(dry?0.16:0.30)+clump*(dry?0.25:0.85))continue;
    const s=0.75+hash2(i,107)*0.95;
    eul.set((hash2(i,109)-0.5)*0.05,hash2(i,111)*6.28,(hash2(i,113)-0.5)*0.05);
    q.setFromEuler(eul);
-   pv.set(p.x-WORLD/2,outerGroundY(p.x,p.y)-7*s,p.y-WORLD/2);
+   pv.set(p.x-WORLD/2,outerGroundY(p.x,p.y)-2*s,p.y-WORLD/2);
    sv.set(s,s*(0.9+hash2(i,115)*0.35),s);
    m4.compose(pv,q,sv);treeLine.setMatrixAt(tli,m4);
    cc.set(treeCols[(hash2(i,117)*treeCols.length)|0])
@@ -14045,7 +14450,7 @@ function buildWorld(){
  for(let i=0;i<1100&&ori<rockCap;i++){
    const p=sampleOuter(i,201);
    if(p.dist<40||p.dist>EXT-60||hash2(i,203)>0.55)continue;
-   if(outerGroundY(p.x,p.y)<WATER_Y+2)continue;
+   if(outerGroundY(p.x,p.y)<WATER_Y+10)continue;
    const s=0.5+hash2(i,207)*1.2;
    eul.set(0,hash2(i,211)*6.28,0);q.setFromEuler(eul);
    pv.set(p.x-WORLD/2,outerGroundY(p.x,p.y)+3*s,p.y-WORLD/2);
@@ -14078,7 +14483,7 @@ function buildWorld(){
  for(let i=0;i<4200&&ogi<grassCap;i++){
    const p=sampleOuter(i,301);
    if(p.dist<25||p.dist>1000)continue;
-   if(outerGroundY(p.x,p.y)<WATER_Y+5)continue;
+   if(outerGroundY(p.x,p.y)<WATER_Y+13)continue;
    if(hash2(i,303)>0.35+vnoise(p.x,p.y,380)*0.8)continue;
    const s=0.8+hash2(i,307)*1.1;
    eul.set(0,hash2(i,311)*6.28,0);q.setFromEuler(eul);
@@ -14444,8 +14849,8 @@ function modelBuilding(e,main,g,team){
  else if(e.type==="stonewall")key="stonewall";
  else if(BUILD_MODEL[e.type]){
    let base=BUILD_MODEL[e.type];
-   if(e.type==="tc"&&G&&G.players[e.owner]&&G.players[e.owner].age<=0)
-     base="tavern"; /* Dark Age: great hall, not a blue castle */
+   if(e.type==="tc"&&G&&G.players[e.owner]&&G.players[e.owner].age<=1)
+     base="church"; /* Dark/Feudal: great hall with tower, not a barrel */
    if(e.type==="house"&&((Math.imul(e.id,2654435761)>>>0)%2))base="home_B";
    key=base+"_"+(e.owner===1?"red":"blue");
  }
@@ -14579,9 +14984,9 @@ function buildModelUnit(e){
  const wrap=new THREE.Group();
  wrap.rotation.y=Math.PI/2; /* model faces +Z, game units face +X */
  const ls=lifeScale(e);
- const hScale=(0.93+lookRand(e,2)*0.15)*ls;          /* height + life stage */
- const wScale=(0.90+lookRand(e,3)*0.24)*(e.life&&e.life.pregnantT>0?1.10:1);
- wrap.scale.set(conf[1]*1.13*wScale,conf[1]*1.13*hScale,conf[1]*1.13*wScale); /* bigger units (pick 7) */
+ const hScale=(0.94+lookRand(e,2)*0.11)*ls;          /* height + life stage */
+ const wScale=(0.92+lookRand(e,3)*0.16)*(e.life&&e.life.pregnantT>0?1.08:1);
+ wrap.scale.set(conf[1]*0.94*wScale,conf[1]*0.94*hScale,conf[1]*0.94*wScale); /* sized to houses (B52) */
  wrap.add(m);
  const team=TEAM[e.owner]||"#888";
  const hair=e.life&&e.life.age>=58?"#c9c9c4":
@@ -15129,7 +15534,7 @@ function updateNodeInstances(){
    const cell=gy*GRID+gx;
    if(!G.explored[cell])continue;
    if(isClearedCell(cell)&&["tree","gold","stone","berry"].includes(e.type))continue;
-   const dim=G.visible[cell]?1:0.52;
+   const dim=G.visible[cell]?1:0.80;
    const x=e.x-WORLD/2,z=e.y-WORLD/2,y=groundZ(e.x,e.y);
    const seed=e.seed||0;
    if(e.type==="tree"){
@@ -15193,8 +15598,8 @@ function updateNodeInstances(){
      const gold=e.type==="gold";
      const s=0.8+clamp((e.amount||600)/850,0.3,1)*0.55;
      if(nodeInst.rockModel){
-       setInst(nodeInst.rockModel,rmi,x,y-2,z,seed*3,72*s,118*s);
-       nodeInst.rockModel.setColorAt(rmi,_c.set(gold?"#ffd76a":"#d6dbe2")
+       setInst(nodeInst.rockModel,rmi,x,y-2,z,seed*3,64*s,104*s);
+       nodeInst.rockModel.setColorAt(rmi,_c.set(gold?"#c9a85e":"#d6dbe2")
          .multiplyScalar(dim*(0.85+hash2(seed,9)*0.3)));rmi++;
      }else{
      setInst(nodeInst.rock,ri,x,y+6*s,z,seed*3,s,s*0.72);
@@ -15232,34 +15637,10 @@ function updateNodeInstances(){
 }
 /* ---------- grass, flowers, scattered decor ---------- */
 function buildGrassAndDecor(){
- grassData=[];decorData=[];undergrowthData=[];roadWearData=[];
+ grassData=[];decorData=[];undergrowthData=[];
  for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
    const i=gy*GRID+gx,t=G.terrain[i];
-   if(G.roads&&G.roads[i]&&t!==3){
-     /* freeform village road: worn centre, twin wheel ruts following
-        the road direction, grassy edges, wider wear at junctions */
-     const ew=(gx>0&&G.roads[i-1])||(gx<GRID-1&&G.roads[i+1]);
-     const ns=(gy>0&&G.roads[i-GRID])||(gy<GRID-1&&G.roads[i+GRID]);
-     const nRoad=((gx>0&&G.roads[i-1])?1:0)+((gx<GRID-1&&G.roads[i+1])?1:0)+
-       ((gy>0&&G.roads[i-GRID])?1:0)+((gy<GRID-1&&G.roads[i+GRID])?1:0);
-     const ang=ew&&!ns?0:ns&&!ew?Math.PI/2:
-       Math.atan2((gy<GRID-1&&G.roads[i+GRID]?1:0)-(gy>0&&G.roads[i-GRID]?1:0),
-                  (gx<GRID-1&&G.roads[i+1]?1:0)-(gx>0&&G.roads[i-1]?1:0));
-     const cx=gx*TILE+20,cy=gy*TILE+20,px=-Math.sin(ang),py=Math.cos(ang);
-     roadWearData.push({x:cx,y:cy,cell:i,s:nRoad>=3?2.2:1.85,sz:0.85,ry:-ang,
-       kind:nRoad>=3?"junction":"centre"});
-     for(const side of[-1,1]){
-       if(hash2(gx*17+side,gy*19)>0.22)roadWearData.push({
-         x:cx+px*side*10,y:cy+py*side*10,cell:i,s:1.45,sz:0.30,ry:-ang,kind:"rut"});
-       if(hash2(gx*23+side,gy*29)>0.52)roadWearData.push({
-         x:cx+px*side*19,y:cy+py*side*19,cell:i,s:1.25,sz:0.42,ry:-ang,kind:"grassedge"});
-     }
-     if(hash2(gx*31,gy*37)>0.55)roadWearData.push({
-       x:gx*TILE+8+hash2(gx,gy*3)*24,y:gy*TILE+8+hash2(gx*3,gy)*24,
-       cell:i,s:0.6+hash2(gx*7,gy)*1.0,sz:0.62,
-       kind:hash2(gx*31,gy*37)>0.80?"puddle":hash2(gx,gy)>0.5?"mud":"print"});
-     continue;
-   }
+   if(G.roads&&G.roads[i]&&t!==3)continue; /* lane dressing below */
    if(t===3)continue;
    if(t===2||(t===0&&hash2(gx*41,gy*43)>0.86)){
      /* forest undergrowth: ferns + saplings under the canopy */
@@ -15281,7 +15662,7 @@ function buildGrassAndDecor(){
    grassData.push({x,y,cell:i,s:0.45+hash2(gx*3,gy+j)*0.5,
        dry:t===1||t===4||t===5,flower:hash2(gx*13,gy*17+j)>0.76});
    }
-   if(hash2(gx*19,gy*23)>0.92&&t!==3){
+   if(hash2(gx*19,gy*23)>0.92&&t!==3&&t!==4){
      const x=gx*TILE+20,y=gy*TILE+20;
      if(G.starts&&Math.min(d2(x,y,G.starts[0].x,G.starts[0].y),d2(x,y,G.starts[1].x,G.starts[1].y))<320)continue;
      decorData.push({x,y,cell:i,s:0.42+hash2(gx,gy*3)*0.65,rock:hash2(gx*3,gy)>0.45});
@@ -15315,13 +15696,182 @@ function buildGrassAndDecor(){
      [frond(0.55,1.3),new THREE.Matrix4()],[frond(-0.5,2.6),new THREE.Matrix4()],
      [frond(0.62,3.9),new THREE.Matrix4()],[frond(-0.58,5.2),new THREE.Matrix4()]]);
  }),windMat(0.045),Math.max(undergrowthData.length,1),false);
+ undergrowthInst.visible=quality.tier<3&&perfMode!=="heat";
+ buildRoadDressing(true);
+}
+
+/* ---------- lanes, junctions & era road dressing (Build 53) ----
+   One instanced draw for lane surfaces/edges/lines/aprons, one
+   for junction signposts, one for junction lamps (+heads).
+   Rebuilt whenever lanes are laid, so new junctions appear. */
+function pointInAnyPlot(x,y,pad){
+ pad=pad||0;
+ for(const e of G.ents){
+   if(e.kind!=="building"||e.dead)continue;
+   const pl=plotOfBuilding(e);
+   if(pl.exempt)continue;
+   if(Math.abs(e.x-x)<pl.pw/2+pad&&Math.abs(e.y-y)<pl.ph/2+pad)
+     return true;
+ }
+ return false;
+}
+function computeRoadDressing(){
+ roadWearData=[];junctionData=[];
+ if(!G||!G.roads)return;
+ const roundabouts=[],furniture=[];
+ const tcs=[null,null];
+ for(const e of G.ents)
+   if(e.kind==="building"&&e.type==="tc"&&!e.dead&&
+      (e.owner===0||e.owner===1)&&!tcs[e.owner])tcs[e.owner]=e;
+ for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
+   const i=gy*GRID+gx;
+   if(!G.roads[i]||G.terrain[i]===3)continue;
+   const dirs={n:gy>0&&!!G.roads[i-GRID],s:gy<GRID-1&&!!G.roads[i+GRID],
+     e:gx<GRID-1&&!!G.roads[i+1],w:gx>0&&!!G.roads[i-1]};
+   const kind=B53.junctionKind(dirs);
+   const cx=gx*TILE+20,cy=gy*TILE+20;
+   const owner=roadOwnerAt(cx,cy);
+   const ew=dirs.e||dirs.w,ns=dirs.n||dirs.s;
+   const ang=ew&&!ns?0:ns&&!ew?Math.PI/2:
+     Math.atan2((dirs.s?1:0)-(dirs.n?1:0),(dirs.e?1:0)-(dirs.w?1:0));
+   const px=-Math.sin(ang),py=Math.cos(ang);
+   const isJunction=kind==="tee"||kind==="cross";
+   roadWearData.push({x:cx,y:cy,cell:i,owner,s:isJunction?2.05:1.9,
+     sz:0.92,ry:-ang,kind:"centre",yOff:0.7});
+   if(isJunction)
+     roadWearData.push({x:cx,y:cy,cell:i,owner,s:2.7,sz:1,ry:0,
+       kind:"junction",yOff:0.85});
+   for(const side of[-1,1]){
+     if(hash2(gx*17+side,gy*19)>0.22)roadWearData.push({
+       x:cx+px*side*10,y:cy+py*side*10,cell:i,owner,s:1.45,sz:0.30,
+       ry:-ang,kind:"rut",yOff:0.72});
+   }
+   /* clear lane edges: curb strip on every side with no lane */
+   const sides=[["n",0,-1],["s",0,1],["w",-1,0],["e",1,0]];
+   for(const[name,dx,dy]of sides){
+     if(dirs[name])continue;
+     const stripAng=dx===0?0:Math.PI/2;
+     roadWearData.push({x:cx+dx*17,y:cy+dy*17,cell:i,owner,s:1.82,
+       sz:0.17,ry:-stripAng,kind:"edge",yOff:0.78});
+     if(hash2(gx*23+dx*3,gy*29+dy*5)>0.55)roadWearData.push({
+       x:cx+dx*25,y:cy+dy*25,cell:i,owner,s:1.2,sz:0.4,
+       ry:-stripAng,kind:"grassedge",yOff:0.66});
+   }
+   /* centre line on straight runs (dashed by tile hash) */
+   if(kind==="straight"&&hash2(gx*7,gy*11)>0.42)
+     roadWearData.push({x:cx,y:cy,cell:i,owner,s:1.45,sz:0.11,
+       ry:-ang,kind:"line",yOff:0.82});
+   if(hash2(gx*31,gy*37)>0.58)roadWearData.push({
+     x:gx*TILE+8+hash2(gx,gy*3)*24,y:gy*TILE+8+hash2(gx*3,gy)*24,
+     cell:i,owner,s:0.6+hash2(gx*7,gy)*1.0,sz:0.62,yOff:0.74,
+     kind:hash2(gx*31,gy*37)>0.82?"puddle":
+       hash2(gx,gy)>0.5?"mud":"print"});
+   if(!isJunction)continue;
+   /* junction furniture near villages: signpost + lamp on clear
+      corners (never in a plot, lane or water), spaced apart */
+   const tc=tcs[owner];
+   const nearVillage=tc&&d2(cx,cy,tc.x,tc.y)<860;
+   if(!nearVillage)continue;
+   if(roundabouts.every(r=>d2(cx,cy,r.x,r.y)>=300)&&
+      hash2(gx*13,gy*17)>0.30){
+     roundabouts.push({x:cx,y:cy});
+     roadWearData.push({x:cx,y:cy,cell:i,owner,s:3.15,sz:1,ry:0,
+       kind:"ring",yOff:0.95});
+     roadWearData.push({x:cx,y:cy,cell:i,owner,s:1.55,sz:1,ry:0,
+       kind:"island",yOff:1.1});
+   }
+   if(furniture.length>=42||
+      !furniture.every(f=>d2(cx,cy,f.x,f.y)>=195))continue;
+   const corners=[[30,30],[-30,30],[30,-30],[-30,-30],
+     [34,0],[-34,0],[0,34],[0,-34]];
+   const clearCorner=([ox,oy])=>{
+     const x=cx+ox,y=cy+oy;
+     if(x<30||y<30||x>WORLD-30||y>WORLD-30)return false;
+     const gx2=clamp(Math.floor(x/TILE),0,GRID-1),
+           gy2=clamp(Math.floor(y/TILE),0,GRID-1);
+     if(G.roads[gy2*GRID+gx2]||G.terrain[gy2*GRID+gx2]===3)return false;
+     return !pointInAnyPlot(x,y,8);
+   };
+   const signC=corners.find(clearCorner);
+   if(!signC)continue;
+   const lampC=corners.slice().reverse()
+     .find(c=>clearCorner(c)&&
+       d2(cx+c[0],cy+c[1],cx+signC[0],cy+signC[1])>=44);
+   if(!lampC)continue;
+   const j={x:cx,y:cy,cell:i,owner,kind,
+     signX:cx+signC[0],signY:cy+signC[1],
+     lampX:cx+lampC[0],lampY:cy+lampC[1],
+     signRy:hash2(gx*3,gy*7)*Math.PI*2,
+     lampRy:-Math.atan2(cy-(cy+lampC[1]),cx-(cx+lampC[0]))};
+   junctionData.push(j);furniture.push(j);
+ }
+}
+function buildRoadDressing(force){
+ if(!G||!worldGroup||typeof THREE==="undefined")return;
+ let h=0,c=0;
+ if(G.roads)for(let i=0;i<GRID*GRID;i++)
+   if(G.roads[i]){h=(h+Math.imul(i+1,2654435761))>>>0;c++}
+ h=(h^Math.imul(c+1,40503))>>>0;
+ if(!force&&h===roadDressingHash&&roadWearInst)return;
+ roadDressingHash=h;
+ computeRoadDressing();
+ for(const inst of[roadWearInst,junctionSignInst,junctionLampInst,
+     junctionLampHeadInst]){
+   if(inst&&inst.parent)inst.parent.remove(inst);
+   if(inst&&inst.dispose)inst.dispose(); /* materials are shared below */
+ }
+ if(!roadDressMats)roadDressMats={
+   wear:new THREE.MeshBasicMaterial({map:softTex,color:0xffffff,
+     transparent:true,opacity:0.52,depthWrite:false}),
+   sign:new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.92}),
+   lamp:new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.85}),
+   head:new THREE.MeshBasicMaterial({color:0xffffff})};
  roadWearInst=makeInst(geo("roadwear",()=>{
    const g=new THREE.CircleGeometry(11,16);g.rotateX(-Math.PI/2);return g}),
-   new THREE.MeshBasicMaterial({map:softTex,color:0xffffff,transparent:true,opacity:0.42,
-     depthWrite:false}),Math.max(roadWearData.length,1),false);
+   roadDressMats.wear,
+   Math.max(roadWearData.length,1),false);
  roadWearInst.renderOrder=1;
- undergrowthInst.visible=quality.tier<3&&perfMode!=="heat";
- roadWearInst.visible=quality.tier<3&&perfMode!=="heat";
+ junctionSignInst=makeInst(geo("junctionsign",()=>mergedGeo([
+   boxPart(3.2,36,3.2,0,18,0,0),
+   boxPart(32,8.5,2.6,7,30,0,0.35),
+   boxPart(26,7.5,2.6,-5,21,0,-0.55),
+   boxPart(7,3,7,0,37.5,0,0.4)])),
+   roadDressMats.sign,
+   Math.max(junctionData.length,1),false);
+ junctionLampInst=makeInst(geo("junctionlamp",()=>{
+   const post=new THREE.CylinderGeometry(2.2,3,42,8);
+   post.translate(0,21,0);
+   return mergedGeo([[post,new THREE.Matrix4()],
+     boxPart(18,2.6,2.6,8,40,0,0),
+     boxPart(4,6,4,0,2,0,0)])}),
+   roadDressMats.lamp,
+   Math.max(junctionData.length,1),false);
+ junctionLampHeadInst=makeInst(geo("junctionlamphead",()=>mergedGeo([
+   boxPart(9,10,9,16,34,0,0),
+   boxPart(12,2.6,12,16,40.5,0,0.4)])),
+   roadDressMats.head,
+   Math.max(junctionData.length,1),false);
+ const showFurniture=true; /* locked quality: always shown */
+ junctionSignInst.visible=showFurniture;
+ junctionLampInst.visible=showFurniture;
+ junctionLampHeadInst.visible=showFurniture;
+}
+function rebuildRoadDressing(){
+ if(!G||!worldGroup||typeof THREE==="undefined")return;
+ /* coalesce: laying many lanes (16x) rebuilt instanced dressing +
+    rewrote all grass/decor instances per road — a crash/jank
+    source. At most one rebuild per 1.2s; the last change wins. */
+ const now=performance.now();
+ if(now-roadDressAt<1200){
+   if(!roadDressTimer)roadDressTimer=setTimeout(()=>{
+     roadDressTimer=0;rebuildRoadDressing()},1250);
+   return;
+ }
+ roadDressAt=now;
+ const before=roadDressingHash;
+ buildRoadDressing(false);
+ if(roadDressingHash!==before&&
+    typeof updateGrassAndDecor==="function")updateGrassAndDecor();
 }
 function updateGrassAndDecor(){
  if(grassInst){
@@ -15333,7 +15883,7 @@ function updateGrassAndDecor(){
        g._gy=groundZ(g.x,g.y)-1;g._sh=0.8+hash2(g.y,g.x)*0.45;
        g._fl=hash2(g.x*3,g.y*5)}
      if(g._h>gFrac)continue;
-     const dim=G.visible[g.cell]?1:0.5;
+     const dim=G.visible[g.cell]?1:0.80;
      setInst(grassInst,i,g.x-WORLD/2,g._gy,g.y-WORLD/2,g._ry,g.s);
      const gSeason=seasonAt(G.time);
      grassInst.setColorAt(i,_c.set(gSeason==="winter"?(hash2(g.x,g.y)>0.72?"#b9c4b2":"#7d8f74"):
@@ -15348,9 +15898,9 @@ function updateGrassAndDecor(){
    let i=0;
    for(const d of decorData){
      if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
-     if(d._gy===undefined){d._gy=groundZ(d.x,d.y)+3*d.s;d._ry=hash2(d.x,d.y)*3;
+     if(d._gy===undefined){d._gy=groundZ(d.x,d.y)+6.5*d.s;d._ry=hash2(d.x,d.y)*3;
        d._sh=0.8+hash2(d.x,d.y)*0.4}
-     const dim=G.visible[d.cell]?1:0.5;
+     const dim=G.visible[d.cell]?1:0.80;
      setInst(decorInst,i,d.x-WORLD/2,d._gy,d.y-WORLD/2,d._ry,d.s,d.s*0.7);
      decorInst.setColorAt(i,_c.set(d.rock?"#6e6a5e":"#3f5c36").multiplyScalar(dim*d._sh));i++;
    }
@@ -15364,7 +15914,7 @@ function updateGrassAndDecor(){
      if(d._h===undefined){d._h=hash2(d.x*1.9,d.y*2.1);d._gy=groundZ(d.x,d.y)-1;
        d._ry=hash2(d.x,d.y)*3}
      if(d._h>gfxGrassFrac())continue;
-     const dim=G.visible[d.cell]?1:0.5;
+     const dim=G.visible[d.cell]?1:0.80;
      setInst(undergrowthInst,i,d.x-WORLD/2,d._gy,d.y-WORLD/2,
        d._ry,d.s,d.s*(d.fern?0.8:1.35));
      undergrowthInst.setColorAt(i,_c.set(
@@ -15378,23 +15928,63 @@ function updateGrassAndDecor(){
  if(roadWearInst){
    let i=0;
    const wet=weatherAt(G.time)==="rain"||weatherAt(G.time)==="storm";
+   const rSeason=seasonAt(G.time);
    for(const d of roadWearData){
-     if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
-     const dim=G.visible[d.cell]?1:0.5;
-     setInst(roadWearInst,i,d.x-WORLD/2,groundZ(d.x,d.y)+0.7,d.y-WORLD/2,
+     if(!G.explored[d.cell]||isClearedCell(d.cell)&&d.kind==="grassedge")
+       continue;
+     const dim=G.visible[d.cell]?1:0.80;
+     setInst(roadWearInst,i,d.x-WORLD/2,
+       groundZ(d.x,d.y)+(d.yOff||0.7),d.y-WORLD/2,
        d.ry!==undefined?d.ry:hash2(d.x,d.y)*3,d.s,1,0,d.s*(d.sz||0.62));
-     const rSeason=seasonAt(G.time);
+     const age=G.players[d.owner||0]?G.players[d.owner||0].age||0:0;
+     const era=B53.eraRoad(age);
      roadWearInst.setColorAt(i,_c.set(
-       d.kind==="grassedge"?(rSeason==="winter"?"#6f7f66":rSeason==="autumn"?"#8a743c":"#5c7444"):
-       d.kind==="rut"?(wet?"#453322":"#5d4630"):
-       d.kind==="centre"||d.kind==="junction"?(wet?"#5d4630":"#77603e"):
-       d.kind==="puddle"?(wet?"#7fa8b4":"#6e7a72"):
-       d.kind==="mud"?(wet?"#453322":"#65523e"):"#77603e")
-       .multiplyScalar(dim));i++;
+       d.kind==="grassedge"?(rSeason==="winter"?"#6f7f66":
+         rSeason==="autumn"?"#8a743c":"#5c7444"):
+       d.kind==="edge"?era.edge:
+       d.kind==="line"?era.line:
+       d.kind==="junction"?era.apron:
+       d.kind==="ring"?(era.roundabout?era.edge:era.apron):
+       d.kind==="island"?(era.roundabout?era.island:era.apron):
+       d.kind==="rut"?era.rut:
+       d.kind==="centre"?era.surface:
+       d.kind==="puddle"?(wet&&age<6?"#7fa8b4":era.surface):
+       d.kind==="mud"?(age<6?(wet?"#453322":"#65523e"):era.surface):
+       age<6?"#77603e":era.surface)
+       .multiplyScalar(dim*(wet?0.88:1)));i++;
    }
    roadWearInst.count=i;roadWearInst.instanceMatrix.needsUpdate=true;
    if(roadWearInst.instanceColor)roadWearInst.instanceColor.needsUpdate=true;
-   roadWearInst.material.opacity=wet?0.62:0.38;
+   roadWearInst.material.opacity=wet?0.62:0.52;
+ }
+ if(junctionSignInst&&junctionLampInst&&junctionLampHeadInst){
+   let i=0;
+   for(const j of junctionData){
+     if(!G.explored[j.cell])continue;
+     const dim=G.visible[j.cell]?1:0.80;
+     const age=G.players[j.owner]?G.players[j.owner].age||0:0;
+     setInst(junctionSignInst,i,j.signX-WORLD/2,
+       groundZ(j.signX,j.signY),j.signY-WORLD/2,j.signRy,1);
+     junctionSignInst.setColorAt(i,_c.set(
+       age>=8?"#5d7a8a":age>=5?"#4a5560":age>=2?"#8a7a5c":"#7a5a34")
+       .multiplyScalar(dim));
+     setInst(junctionLampInst,i,j.lampX-WORLD/2,
+       groundZ(j.lampX,j.lampY),j.lampY-WORLD/2,j.lampRy,1);
+     junctionLampInst.setColorAt(i,_c.set(
+       age>=8?"#5d7a8a":age>=5?"#2e3236":"#3a2c1c")
+       .multiplyScalar(dim));
+     setInst(junctionLampHeadInst,i,j.lampX-WORLD/2,
+       groundZ(j.lampX,j.lampY),j.lampY-WORLD/2,j.lampRy,1);
+     junctionLampHeadInst.setColorAt(i,_c.set(
+       age>=8?"#bfe8ff":age>=5?"#ffe9a8":"#ffc46b")
+       .multiplyScalar(dim));
+     i++;
+   }
+   for(const inst of[junctionSignInst,junctionLampInst,
+       junctionLampHeadInst]){
+     inst.count=i;inst.instanceMatrix.needsUpdate=true;
+     if(inst.instanceColor)inst.instanceColor.needsUpdate=true;
+   }
  }
 }
 
@@ -15409,9 +15999,8 @@ function buildManorGround(){
    const x=gx*TILE+6+hash2(gx*3,gy*7)*28,y=gy*TILE+6+hash2(gx*7,gy*3)*28;
    const h=hash2(gx*13,gy*17),h2v=hash2(gx*19,gy*23);
    if(t===3){
-     if(nearW&&h>0.62)manorPatchData.push({x,y,cell:i,s:0.8+h2v*0.9,kind:"lily",seed:h});
-     if(nearW&&h2v>0.42)manorReedData.push({x,y,cell:i,s:0.8+h*0.9,seed:h2v});
-     continue;
+     if(nearW&&h>0.72)manorPatchData.push({x,y,cell:i,s:0.55+h2v*0.6,kind:"lily",seed:h});
+     continue; /* reeds grow on the bank tile, never in open water */
    }
    if(G.roads&&G.roads[i])continue;
    if(nearW){
@@ -15469,7 +16058,7 @@ function updateManorGround(){
  let i=0;
  for(const d of manorPatchData){
    if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
-   const dim=G.visible[d.cell]?1:0.5;
+   const dim=G.visible[d.cell]?1:0.80;
    const y=d.kind==="lily"?WATER_Y+1.2:groundZ(d.x,d.y)+0.55;
    setInst(manorPatchInst,i,d.x-WORLD/2,y,d.y-WORLD/2,d.seed*3,d.s,1,0,d.s*0.72);
    manorPatchInst.setColorAt(i,_c.set(
@@ -15488,10 +16077,10 @@ function updateManorGround(){
  i=0;
  for(const d of manorPropData){
    if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
-   const dim=G.visible[d.cell]?1:0.5;
+   const dim=G.visible[d.cell]?1:0.80;
    const sy=d.kind==="stump"?d.s*0.45:d.kind==="deadwood"?d.s*0.34:d.s*0.72;
    const sz=d.kind==="deadwood"?d.s*2.3:d.s;
-   setInst(manorPropInst,i,d.x-WORLD/2,groundZ(d.x,d.y)+3*d.s,d.y-WORLD/2,
+   setInst(manorPropInst,i,d.x-WORLD/2,groundZ(d.x,d.y)+6*d.s,d.y-WORLD/2,
      d.seed*3.4,d.s,sy,0,sz);
    manorPropInst.setColorAt(i,_c.set(
      d.kind==="stone"?"#7e7a6e":
@@ -15508,7 +16097,7 @@ function updateManorGround(){
  i=0;
  for(const d of manorReedData){
    if(!G.explored[d.cell]||isClearedCell(d.cell))continue;
-   const dim=G.visible[d.cell]?1:0.5;
+   const dim=G.visible[d.cell]?1:0.80;
    const baseY=Math.max(groundZ(d.x,d.y),WATER_Y-2);
    setInst(manorReedInst,i,d.x-WORLD/2,baseY-1,d.y-WORLD/2,d.seed*3,
      d.s,d.s*(season==="winter"?0.62:1));
@@ -15524,7 +16113,8 @@ let fogJob=null,fogSeenHash=-1,fogSeenSeason="",fogSeenWeather="",
 function refreshFog3D(full){
  if(full){fogJob=null;
    fogSeenHash=G?G.fogHash:-1;fogSeenClear=G?(G._clearVer||0):-1;fogLastCycle=performance.now();
-   if(G){fogSeenSeason=seasonAt(G.time);fogSeenWeather=weatherAt(G.time);
+   if(G){fogSeenSeason=seasonAt(G.time)+":"+Math.round(B52.seasonBlend(G.time).f*4);
+     fogSeenWeather=weatherAt(G.time);
      fogSeenGrass=gfxGrassFrac()}
    try{pbrRefreshMicro()}catch(e){}
    refreshTerrainColors();updateNodeInstances();updateGrassAndDecor();updateManorGround();
@@ -15537,11 +16127,13 @@ function refreshFog3D(full){
     grass/tree/decor instance buffer ~1x/sec even while just panning
     the camera over explored ground. A 4s max interval still picks
     up tree depletion, new roads and similar slow changes. */
- const now=performance.now(),season=seasonAt(G.time),
+ const now=performance.now(),
+       season=seasonAt(G.time)+":"+Math.round(B52.seasonBlend(G.time).f*4),
        weather=weatherAt(G.time),gf=gfxGrassFrac();
  if(G.fogHash===fogSeenHash&&season===fogSeenSeason&&
     weather===fogSeenWeather&&Math.abs(gf-fogSeenGrass)<0.001&&
     (G._clearVer||0)===fogSeenClear&&now-fogLastCycle<4000)return;
+ if(season!==fogSeenSeason)tileBaseCols=null; /* season blend re-bake */
  fogSeenHash=G.fogHash;fogSeenSeason=season;fogSeenWeather=weather;
  fogSeenGrass=gf;fogSeenClear=G._clearVer||0;fogLastCycle=now;
  fogJob=0; /* chunked: one slice per frame, no periodic spike */
@@ -15698,11 +16290,16 @@ function fenceRun(parts,x0,z0,x1,z1){
  }
 }
 function burgagePlot(main,e,w,d,root){
- /* Irregular long burgage plot behind the house: offset boundary,
-    garden beds of uneven length, lean-to extension, shed, fruit tree,
-    woodpile, compost, beehive, laundry — deterministic from id. */
+ /* Burgage garden behind the house, CONTAINED inside the plot
+    boundary (Build 53): beds, lean-to, shed, fruit tree, woodpile,
+    compost, beehive, laundry — deterministic from id, never
+    spilling into the lane or a neighbour's plot. */
  const h1=hash2(e.id,7),h2=hash2(e.id,11);
- const depth=82+h1*46,hw=w*(0.47+h2*0.11),off=(h2-0.5)*w*0.22;
+ const plot=plotOfBuilding(e);
+ const maxDepth=Math.max(30,(plot.rawPh||plot.ph)/2-40);
+ const depth=Math.min(82+h1*46,maxDepth);
+ const hw=Math.min(w*(0.62+h2*0.18),(plot.rawPw||plot.pw)/2-24);
+ const off=(h2-0.5)*w*0.22;
  const z0=-d/2-4,z1=z0-depth,x0=off-hw,x1=off+hw;
  const fence=[];
  fenceRun(fence,x0,z0,x0+(h1-0.5)*10,z1);
@@ -15722,9 +16319,9 @@ function burgagePlot(main,e,w,d,root){
      opacity:0.40,depthWrite:false}),0,0,0,{cast:false,recv:false});
  gpath.material.userData.cloned=true;gpath.renderOrder=1;
  /* uneven garden beds with crop rows */
- const soil=[],crops=[],beds=4+((h1*3)|0);
+ const soil=[],crops=[],beds=2+((h1*2)|0);
  for(let r=0;r<beds;r++){
-   const bz=z0-16-r*((depth-34)/beds),blen=hw*(1.05+hash2(e.id,r*3)*0.5);
+   const bz=z0-13-r*((depth-24)/beds),blen=hw*(1.05+hash2(e.id,r*3)*0.5);
    const bx=off+(hash2(r,e.id)-0.5)*hw*0.3;
    soil.push(boxPart(blen,2.4,7.5,bx,1.2,bz,(hash2(e.id,r)-0.5)*0.06));
    const nC=Math.max(4,Math.round(blen/11));
@@ -15775,8 +16372,9 @@ function burgagePlot(main,e,w,d,root){
    if(root)root.userData.flags.push({m:cloth,ph:hash2(e.id,j)*9,banner:true});
  }
  for(let j=0;j<3;j++)CYL(main,6.5-j*1.1,7.2-j*1.1,5,"#b3944e",
-   off-hw*0.80,2.5+j*5,z0-42,{seg:10,cast:false}); /* beehive */
- CONE(main,11,17,"#b3a05c",off+hw*0.72,8.5,z0-52,{seg:11}); /* haystack */
+   off-hw*0.80,2.5+j*5,Math.max(z0-42,z1+12),{seg:10,cast:false});
+ CONE(main,11,17,"#b3a05c",off+hw*0.72,8.5,
+   Math.max(z0-52,z1+14),{seg:11}); /* haystack, inside the fence */
 }
 function farmRows(main,e,w,d){
  /* Long field strips with headland + ditch; crop mesh is scaled and
@@ -15854,7 +16452,8 @@ function plotBorder(g,e,w,d){
    0,1.6,0,{cast:false,recv:false});
  ground.scale.set(pw,ph,1);ground.renderOrder=1;
  ground.material.userData.cloned=true;
- /* worn path: front gate -> door */
+ /* worn path: front gate -> door, plus a driveway apron from
+    the gate out to the lane so the connection reads clearly */
  const path=M(g,geo("bpath",()=>{const gg=new THREE.PlaneGeometry(1,1);
    gg.rotateX(-Math.PI/2);return gg}),
    new THREE.MeshLambertMaterial({color:0xa98a5c,transparent:true,
@@ -15862,8 +16461,15 @@ function plotBorder(g,e,w,d){
    0,2.4,(d/2+z1)/2,{cast:false,recv:false});
  path.scale.set(26,Math.max(14,z1-d/2+8),1);path.renderOrder=1;
  path.material.userData.cloned=true;
+ const apron=M(g,geo("bpath",()=>{const gg=new THREE.PlaneGeometry(1,1);
+   gg.rotateX(-Math.PI/2);return gg}),
+   new THREE.MeshLambertMaterial({color:0xb39868,transparent:true,
+     opacity:0.50,depthWrite:false}),
+   0,1.3,z1+15,{cast:false,recv:false});
+ apron.scale.set(32,32,1);apron.renderOrder=1;
+ apron.material.userData.cloned=true;
  /* border with a front gate gap */
- const gap=15;
+ const gap=18;
  if(plot.border==="fence"){
    const fence=[];
    fenceRun(fence,x0,z0,x1,z0);
@@ -15899,10 +16505,21 @@ function plotBorder(g,e,w,d){
    run(x0,z0,x0,z1);run(x1,z0,x1,z1);
    mergedParts(g,curb,"#8a857a",false);
  }
- /* corner + gate posts */
+ /* corner + gate posts, gate arch, and a low curb strip running
+    the whole boundary so the plot edge reads from the lane */
  const posts=[];
  for(const [px,pz] of[[x0,z0],[x1,z0],[x0,z1],[x1,z1],[-gap,z1],[gap,z1]])
    posts.push(boxPart(4.4,17,4.4,px,8.5,pz,0));
+ posts.push(boxPart(2*gap+8,3.2,3.6,0,18.5,z1,0)); /* gate arch */
+ const curbRun=(ax,az,bx,bz)=>{
+   const len=Math.hypot(bx-ax,bz-az);
+   const m=new THREE.Matrix4()
+     .makeRotationY(-Math.atan2(bz-az,bx-ax));
+   m.setPosition((ax+bx)/2,1.6,(az+bz)/2);
+   posts.push([new THREE.BoxGeometry(len,3.2,4.6),m]);
+ };
+ curbRun(x0,z0,x1,z0);curbRun(x0,z1,-gap,z1);curbRun(gap,z1,x1,z1);
+ curbRun(x0,z0,x0,z1);curbRun(x1,z0,x1,z1);
  mergedParts(g,posts,"#4a3826",false);
  BX(g,2*gap-4,2.6,2.4,"#6b5136",gap*0.42,9,z1,{ry:0.55,cast:false}); /* gate ajar */
  /* kind dressing inside the plot */
@@ -16415,6 +17032,7 @@ function buildBuildingMesh(e){
  g.userData={flags:[],smokes:[],spin:[],glows:[],dimMats:[]};
  const main=new THREE.Group();g.add(main);g.userData.main=main;
  const w=e.w,d=e.h,team=TEAM[e.owner]||"#888",type=e.type;
+ g.userData.layoutRot=plotOfBuilding(e).rot||0;
  if(!["farm","wall","dock","arena","park","playground"].includes(type)){
    BX(g,w+11,7,d+11,"#8a8274",0,0.5,0,{recv:true,cast:false});
    const ao=M(g,geo("blob",()=>{const gg=new THREE.CircleGeometry(1,28);
@@ -16507,8 +17125,8 @@ function buildBuildingMesh(e){
         stage at the north end, banners + torches */
      const floor=M(main,geo("blob",()=>{const gg=new THREE.CircleGeometry(1,36);
        gg.rotateX(-Math.PI/2);return gg}),
-       new THREE.MeshLambertMaterial({color:0xc2a878,transparent:true,
-         opacity:0.92,depthWrite:false}),0,2.2,0,{cast:false,recv:true});
+       new THREE.MeshLambertMaterial({color:0xd8bc84,transparent:true,
+         opacity:0.97,depthWrite:false}),0,2.2,0,{cast:false,recv:true});
      floor.material.userData.cloned=true;floor.renderOrder=1;
      floor.scale.set(w*0.52,1,d*0.52);
      const ring=M(main,geo("arenaring",()=>{
@@ -16518,6 +17136,13 @@ function buildBuildingMesh(e){
          opacity:0.8,depthWrite:false}),0,3,0,{cast:false});
      ring.material.userData.cloned=true;ring.renderOrder=2;
      ring.scale.set(34,1,34);
+     const curb=M(main,geo("arenacurb",()=>{
+       const gg=new THREE.RingGeometry(0.94,1,44);gg.rotateX(-Math.PI/2);
+       return gg}),
+       new THREE.MeshBasicMaterial({color:0x6b5136,transparent:true,
+         opacity:0.9,depthWrite:false}),0,3.4,0,{cast:false});
+     curb.material.userData.cloned=true;curb.renderOrder=2;
+     curb.scale.set(w*0.60,1,d*0.60);
      BX(main,w*0.72,1.6,4,"#efe4c8",0,3,0,{cast:false});
      for(let tier=0;tier<3;tier++){
        const rx=w*0.5+tier*13,rz=d*0.5+tier*13,y=7+tier*8;
@@ -16539,7 +17164,7 @@ function buildBuildingMesh(e){
      }
      BX(main,78,16,3,"#7a2e3e",0,30,-d*0.40-14,{cast:false});
      for(const sx of[-1,1])for(const sz of[-1,1]){
-       addFlag(g,main,sx*(w*0.56),0,sz*(d*0.56),58,team,1.2);
+       addFlag(g,main,sx*(w*0.56),0,sz*(d*0.56),76,team,1.35);
        lampPost(sx*(w*0.46),sz*(d*0.46));
      }
      bench(-w*0.3,d*0.62,0);bench(w*0.3,d*0.62,0);
@@ -18139,7 +18764,7 @@ function buildNodeMesh(e){ /* sheep / deer / relic / fish get individual models 
    SPH(g,9.4,"#e8c15a",0,38,0,{sy:0.9,seg:12,m:0.55,r:0.32,e:"#8a6408",ei:0.55});
    BX(g,2.6,15,2.6,"#ffe9a8",0,52,0,{cast:false,e:"#c99612",ei:0.9});
    BX(g,9.6,2.6,2.6,"#ffe9a8",0,54,0,{cast:false,e:"#c99612",ei:0.9});
-   const glow=sprite(g,0xffdc78,86,0,34,0,0.5);
+   const glow=sprite(g,0xffdc78,52,0,30,0,0.38);
    g.userData.glows.push(glow);
    parts={kind:"relic"};
  }else if(MODELS.tpl[e.type]){
@@ -18237,7 +18862,7 @@ function syncBuilding(e,rec,t,dt){
    d2(e.x,e.y,cam.x,cam.y)<1150*gfxDetailScale()/Math.max(cam.z,0.5);
  const gx=clamp(Math.floor(e.x/TILE),0,GRID-1),gy=clamp(Math.floor(e.y/TILE),0,GRID-1);
  const cell=gy*GRID+gx;
- const dim=G.visible[cell]?1:G.explored[cell]?0.52:0.2;
+ const dim=G.visible[cell]?1:G.explored[cell]?0.80:0.42;
  const age=G.players[e.owner]?G.players[e.owner].age:0;
  const dmg=built>=1?clamp(1-e.hp/Math.max(e.maxhp,1),0,1):0;
  const dmgStage=Math.floor(dmg*8);
@@ -18579,7 +19204,7 @@ function syncEntities(t,dt){
     draw + shadow passes entirely (model parts are frustumCulled=
     false, so without this every villager on the map drew twice) */
  const cullCx=dive>0.28?focusSm.x:camR.x,cullCy=dive>0.28?focusSm.y:camR.y;
- const cullR=1420/Math.max(cam.z,0.45)+320,cullR2=cullR*cullR;
+ const cullR=B52.cullRadius(cam.z),cullR2=cullR*cullR;
  let modelBudget=8; /* stagger model-swap rebuilds, never all in one frame */
  for(const e of G.ents){
    if(e.kind==="node"&&(e.type==="tree"||e.type==="gold"||
@@ -19019,22 +19644,22 @@ function drawOverlay(t){
  const ppw=pxPerWorld();
  const onScr=p=>!p.behind&&p.x>-70&&p.x<VIEW.w+70&&p.y>-70&&p.y<VIEW.h+70;
  const bar=(x,y,w,frac,c)=>{
-   octx.fillStyle="rgba(0,0,0,.72)";octx.fillRect(x-w/2,y,w,5.4);
-   octx.fillStyle=c;octx.fillRect(x-w/2+0.7,y+0.7,(w-1.4)*clamp(frac,0,1),4);
+   octx.fillStyle="rgba(0,0,0,.66)";octx.fillRect(x-w/2,y,w,4);
+   octx.fillStyle=c;octx.fillRect(x-w/2+0.6,y+0.6,(w-1.2)*clamp(frac,0,1),2.8);
  };
  for(const site of G.sites||[]){
    const sgx=clamp(Math.floor(site.x/TILE),0,GRID-1),sgy=clamp(Math.floor(site.y/TILE),0,GRID-1);
    if(site.owner<0&&!G.explored[sgy*GRID+sgx])continue; /* no label through fog */
-   const p=projInto(site.x,site.y,groundZ(site.x,site.y)+104,_ovP);
+   const p=projInto(site.x,site.y,groundZ(site.x,site.y)+88,_ovP);
    if(p.behind||p.x<-40||p.x>VIEW.w+40||p.y<-30||p.y>VIEW.h+30)continue;
    const lx=clamp(p.x,44,VIEW.w-44),ly=clamp(p.y,58,VIEW.h-64);
-   octx.font="700 10.5px Georgia,serif";octx.textAlign="center";
-   octx.fillStyle="rgba(8,13,22,.72)";
-   octx.beginPath();octx.roundRect(lx-39,ly-11,78,16,8);octx.fill();
+   octx.font="700 9px Georgia,serif";octx.textAlign="center";
+   octx.fillStyle="rgba(8,13,22,.68)";
+   octx.beginPath();octx.roundRect(lx-32,ly-9,64,13,6);octx.fill();
    octx.fillStyle=site.owner>=0?TEAM[site.owner]:"#f3e5bb";
-   octx.fillText("⛪ Sacred Site",lx,ly+1);
+   octx.fillText("⛪ Sacred Site",lx,ly+0.5);
  }
- const cullD=1450/Math.max(cam.z,0.45);
+ const cullD=B52.cullRadius(cam.z);
  for(const e of G.ents){
    if(e.garrisoned||!isVisible(e))continue;
    if(Math.abs(e.x-cam.x)>cullD||Math.abs(e.y-cam.y)>cullD)continue;
@@ -19053,22 +19678,25 @@ function drawOverlay(t){
    const baseY=isNaval(e.type)||e.type==="fish"?WATER_Y:e.type==="dock"?WATER_Y-3:groundZ(ex,ey);
    const p=projInto(ex,ey,baseY+h,_ovP);
    if(!onScr(p))continue;
-   const showHp=(e.hp<e.maxhp||sel.has(e.id))&&!(dive>0.45&&e.id===camFocusId);
+   const showHp=B52.hpShow(e.maxhp?e.hp/e.maxhp:1,sel.has(e.id))&&
+     !(dive>0.45&&e.id===camFocusId);
    if(showHp&&e.kind!=="node"){
-     const w=e.kind==="building"?clamp(e.w*ppw*0.72,36,86):clamp(38*ppw,24,46);
+     const w=e.kind==="building"?clamp(e.w*ppw*0.5,28,58):clamp(30*ppw,20,34);
      bar(p.x,p.y,w,e.hp/e.maxhp,e.owner===myOwner?"#7fe07a":"#ff6b5e");
    }
    if(e.kind==="building"&&e.built<1)
-     bar(p.x,p.y+8,52,e.built,"#e8c15a");
-   else if(e.kind==="building"&&e.queue&&e.queue.length)
-     bar(p.x,p.y+8,52,1-e.queue[0].t/e.queue[0].total,"#7ab8e8");
+     bar(p.x,p.y+6,40,e.built,"#e8c15a");
+   else if(e.kind==="building"&&e.queue&&e.queue.length&&sel.has(e.id))
+     bar(p.x,p.y+6,40,1-e.queue[0].t/e.queue[0].total,"#7ab8e8");
    if(e.kind==="building"&&(e.garrCount||0)>0){
      octx.font="800 13px system-ui";octx.textAlign="center";
      octx.fillStyle="#ffe9a8";octx.fillText("🏰×"+e.garrCount,p.x,p.y-6);
    }
-   if(e.type==="relic"){
-     octx.font="800 11px Georgia,serif";octx.textAlign="center";
-     octx.fillStyle="#ffe9a8";octx.fillText("RELIC",p.x,p.y+16);
+   if(e.type==="relic"&&cam.z>0.55){
+     octx.font="800 8.5px Georgia,serif";octx.textAlign="center";
+     octx.fillStyle="rgba(8,13,22,.62)";
+     octx.beginPath();octx.roundRect(p.x-17,p.y+8,34,12,6);octx.fill();
+     octx.fillStyle="#ffe9a8";octx.fillText("RELIC",p.x,p.y+17);
    }
    if(e.type==="fish"&&sel.has(e.id)){ /* amount only when selected */
      octx.font="800 10.5px system-ui";octx.textAlign="center";
@@ -19093,26 +19721,26 @@ function drawOverlay(t){
  }
  {const g=G.life&&G.life.gathering;
   if(g&&g.owner===myOwner){
-   const p=projInto(g.x,g.y,groundZ(g.x,g.y)+118,_ovP);
+   const p=projInto(g.x,g.y,groundZ(g.x,g.y)+96,_ovP);
    if(!p.behind&&p.x>-60&&p.x<VIEW.w+60&&p.y>-40&&p.y<VIEW.h+40){
-     const label=g.icon+" "+g.label;
-     octx.font="800 12px system-ui";octx.textAlign="center";
-     const lw=Math.min(260,octx.measureText(label).width+18);
-     octx.fillStyle="rgba(10,34,30,.88)";
-     octx.beginPath();octx.roundRect(p.x-lw/2,p.y-13,lw,24,12);octx.fill();
-     octx.strokeStyle="#e8c15a";octx.lineWidth=1.4;octx.stroke();
+     const label=g.icon+" "+B52.shortLabel(g.label,34);
+     octx.font="800 10px system-ui";octx.textAlign="center";
+     const lw=Math.min(196,octx.measureText(label).width+14);
+     octx.fillStyle="rgba(10,34,30,.86)";
+     octx.beginPath();octx.roundRect(p.x-lw/2,p.y-10,lw,19,9);octx.fill();
+     octx.strokeStyle="rgba(232,193,90,.85)";octx.lineWidth=1;octx.stroke();
      octx.fillStyle="#ffe9a8";
-     octx.fillText(label,p.x,p.y+4,lw-10);
+     octx.fillText(label,p.x,p.y+3,lw-8);
    }
   }}
  for(const e of G.effects){
    if(e.kind!=="float")continue;
-   const p=projInto(e.x,e.y,groundZ(e.x,e.y)+64,_ovP);
+   const p=projInto(e.x,e.y,groundZ(e.x,e.y)+46,_ovP);
    if(!onScr(p))continue;
-   octx.globalAlpha=1-e.t/e.life;
-   octx.font="800 15px system-ui";octx.textAlign="center";
-   octx.strokeStyle="rgba(0,0,0,.78)";octx.lineWidth=3.4;
-   const fy=p.y-e.t*36;
+   octx.globalAlpha=Math.min(0.92,1-e.t/e.life);
+   octx.font="800 11px system-ui";octx.textAlign="center";
+   octx.strokeStyle="rgba(0,0,0,.7)";octx.lineWidth=2.6;
+   const fy=p.y-e.t*20;
    octx.strokeText(e.txt,p.x,fy);octx.fillStyle=e.c;octx.fillText(e.txt,p.x,fy);
  }
  octx.globalAlpha=1;
@@ -19223,8 +19851,7 @@ function draw(){
    if(cl.position.x>2900)cl.position.x=-2900;
  }
  frameNo++;
- {const shEvery=(quality.shed||0)>=3?4:(quality.shed||0)===2?3:
-    (quality.shed||0)===1?2:quality.tier===0?1:2;
+ {const shEvery=quality.tier===0?1:2; /* locked baseline rate */
   renderer.shadowMap.needsUpdate=GFX.shadows!=="off"&&frameNo%shEvery===0;}
  quality.draws=renderer.info.render.calls;renderer.info.reset();
  pbrRender();
@@ -19237,7 +19864,7 @@ function draw(){
    minimap and the full-screen tactical map (M / ⤢). */
 let mapPings=[];
 const MAP_COL_VIS=["#6d844e","#c2a468","#4a633e","#3e7d8e","#d8bf92","#8d8a80"];
-const MAP_COL_DIM=["#33512a","#6b5732","#24452a","#1a5468","#7a6a4c","#4c4a44"];
+const MAP_COL_DIM=["#4d6338","#8f7648","#35543a","#2c6274","#a68c62","#66635c"];
 const MAP_RGB=arr=>arr.map(h=>[parseInt(h.slice(1,3),16),
   parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
 const MAP_RGB_VIS=MAP_RGB(MAP_COL_VIS),MAP_RGB_DIM=MAP_RGB(MAP_COL_DIM);
@@ -19290,8 +19917,8 @@ function terrainLayer(S){
    const i=gy*GRID+gx;
    const p=mp(gx*TILE+TILE/2,gy*TILE+TILE/2),t=G.terrain[i];
    if(!G.explored[i]){ /* unexplored: faint land shape, no intel */
-     c.fillStyle=t===3?"rgba(38,84,110,.95)":t===2?"rgba(44,74,48,.95)":
-       t===1||t===4?"rgba(104,90,60,.95)":"rgba(62,88,58,.95)";
+     c.fillStyle=t===3?"rgba(52,104,132,.95)":t===2?"rgba(58,92,60,.95)":
+       t===1||t===4?"rgba(130,112,76,.95)":"rgba(80,108,72,.95)";
      c.beginPath();c.moveTo(p.x,p.y-tw*0.27);c.lineTo(p.x+tw*0.53,p.y);
      c.lineTo(p.x,p.y+tw*0.27);c.lineTo(p.x-tw*0.53,p.y);c.closePath();c.fill();
      continue;
@@ -19338,7 +19965,7 @@ function terrainLayer(S){
  }
  /* parchment vignette + pigment speckle over the painted map */
  const vg=c.createRadialGradient(S/2,S/2,S*0.32,S/2,S/2,S*0.72);
- vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(20,16,8,.34)");
+ vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(20,16,8,.16)");
  c.fillStyle=vg;c.fillRect(0,0,S,S);
  c.fillStyle="rgba(255,246,220,.10)";
  for(let j=0;j<260;j++){
@@ -19370,6 +19997,8 @@ function drawMapTo(c,S,large){
    const gx=clamp(Math.floor(e.x/TILE),0,GRID-1),gy=clamp(Math.floor(e.y/TILE),0,GRID-1),i=gy*GRID+gx;
    if(!G.explored[i])continue;
    const p=mp(e.x,e.y),watched=G.visible[i];
+   if(!large&&(e.type==="tree"||e.type==="sheep"||e.type==="deer"||
+      e.type==="fish"||e.type==="berry"))continue;
    if(e.type==="tree"){c.fillStyle=watched?"rgba(24,52,26,.85)":"rgba(16,36,18,.7)";
      c.beginPath();c.arc(p.x,p.y,2.1*k,0,7);c.fill()}
    else if(e.type==="gold"){c.fillStyle=watched?"#ffd75e":"#9a7d33";const s=4.4*k;c.fillRect(p.x-s/2,p.y-s/2,s,s)}
@@ -19404,7 +20033,7 @@ function drawMapTo(c,S,large){
        c.beginPath();c.arc(p.x,p.y,s*0.72,0,7);c.stroke();
        if(large){c.font="900 "+Math.round(13*k)+"px system-ui";
          c.textAlign="center";c.fillText("🏟️",p.x,p.y-8*k)}}}
-   else{const s=(e.type==="villager"?3.4:isNaval(e.type)?5.6:4.2)*k;
+   else{const s=(e.type==="villager"?2.6:isNaval(e.type)?4.6:3.4)*k;
      c.fillRect(p.x-s/2,p.y-s/2,s,s);
      if(isNaval(e.type)){c.strokeStyle="rgba(255,255,255,.85)";c.lineWidth=1.1*k;
        c.strokeRect(p.x-s/2,p.y-s/2,s,s)}
@@ -19456,16 +20085,19 @@ function drawMapTo(c,S,large){
  /* camera viewport */
  const corners=[screenToWorld(0,0),screenToWorld(VIEW.w,0),
                 screenToWorld(VIEW.w,VIEW.h),screenToWorld(0,VIEW.h)];
- c.strokeStyle="rgba(255,255,255,.92)";c.lineWidth=1.8*k;c.beginPath();
+ c.beginPath();
  corners.forEach((w,i)=>{const p=mp(clamp(w.x,0,WORLD),clamp(w.y,0,WORLD));
    i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)});
- c.closePath();c.stroke();
+ c.closePath();
+ c.fillStyle="rgba(255,255,255,.10)";c.fill();
+ c.strokeStyle="rgba(0,0,0,.75)";c.lineWidth=3.4*k;c.stroke();
+ c.strokeStyle="#ffffff";c.lineWidth=1.9*k;c.stroke();
  c.restore();
  /* frame + north */
  c.beginPath();c.moveTo(dN.x,dN.y);c.lineTo(dE.x,dE.y);c.lineTo(dS.x,dS.y);c.lineTo(dW.x,dW.y);c.closePath();
  c.strokeStyle="#c9a44c";c.lineWidth=3*k;c.stroke();
  c.strokeStyle="rgba(0,0,0,.55)";c.lineWidth=1.2*k;c.stroke();
- c.fillStyle="#f0d47c";c.font="800 "+Math.round((large?19:16)*k)+"px Georgia,serif";
+ c.fillStyle="#f0d47c";c.font="800 "+Math.round((large?17:13)*k)+"px Georgia,serif";
  c.textAlign="center";c.textBaseline="alphabetic";c.fillText("N",dN.x,dN.y+30*k);
 }
 function drawMinimap(){const m=$("minimap");drawMapTo(m.getContext("2d"),m.width,false)}
@@ -19544,7 +20176,7 @@ $("nextCharBtn").onclick=()=>switchCharacter(1);
    nothing is selected. Session-only (no storage), phone defaults to
    Compact + auto-hide in beginGame. */
 const hud={size:"full",autoHide:false,autoMin:false,userMin:{},pinOpen:{},pingArm:false};
-const PANEL_LABEL={resources:"🍖 Res",sel:"ℹ Info",actions:"⚔ Cmds",map:"🗺 Map"};
+const PANEL_LABEL={resources:"🍖 Res",sel:"ℹ Info",actions:"🛠️ Cmds",map:"🗺 Map"};
 const PANEL_NAME={resources:"resources",sel:"selection info",actions:"commands",map:"minimap"};
 const PANEL_EL={resources:"resources",sel:"selInfo",actions:"actions",map:"minimap"};
 function panelMinimized(panel){return $("bottombar").classList.contains("min-"+panel)}
@@ -19775,10 +20407,11 @@ const _toastQueue=[];let _toastVisible=0;
 const IS_TOUCH=()=>matchMedia("(pointer:coarse)").matches||"ontouchstart" in window;
 function toast(msg){
  const now=performance.now();
- if(msg===lastToastMsg&&now-lastToastAt<2600)return; /* no duplicate pills */
+ if(msg===lastToastMsg&&now-lastToastAt<6000)return; /* no duplicate pills */
+ if(_toastQueue.includes(msg))return;
  lastToastMsg=msg;lastToastAt=now;
- if(_toastVisible>=3){
-  if(_toastQueue.length<6)_toastQueue.push(msg);
+ if(_toastVisible>=2){
+  if(_toastQueue.length<B52.eventQueueCap(gameSpeed))_toastQueue.push(msg);
   return;
  }
  showToastPill(msg);
@@ -19817,8 +20450,8 @@ function refreshHUD(){
  if(typeof syncEventCard==="function")syncEventCard();
  if(!G)return;
  const P=G.players[myOwner];
- setText("rFood",String(Math.floor(P.res.food)));setText("rWood",String(Math.floor(P.res.wood)));
- setText("rGold",String(Math.floor(P.res.gold)));setText("rStone",String(Math.floor(P.res.stone)));
+ setText("rFood",B52.fmtRes(P.res.food));setText("rWood",B52.fmtRes(P.res.wood));
+ setText("rGold",B52.fmtRes(P.res.gold));setText("rStone",B52.fmtRes(P.res.stone));
  let vills=[],idleN=0,armyN=0;const counts={food:0,wood:0,gold:0,stone:0};
  for(const e of G.ents){
    if(e.owner!==myOwner||e.kind!=="unit")continue;
@@ -19829,7 +20462,7 @@ function refreshHUD(){
      }
    }else if(e.type!=="monk"&&e.type!=="fishboat"&&e.type!=="transport")armyN++;
  }
- const setCnt=(id,n)=>setText(id,n?"🧑"+n:"");
+ const setCnt=(id,n)=>setText(id,n?"⛏"+n:"");
  setCnt("vFood",counts.food);setCnt("vWood",counts.wood);
  setCnt("vGold",counts.gold);setCnt("vStone",counts.stone);
  const pu=popUsed(myOwner),pc=popCap(myOwner);
@@ -19842,8 +20475,11 @@ function refreshHUD(){
  if(_hudCache.age!==ageHtml){_hudCache.age=ageHtml;$("ageLabel").innerHTML=ageHtml}
  const envSeason=seasonAt(G.time),envWeather=weatherAt(G.time);
  const clockH=Math.floor(dayPhaseAt(G.time)*24),clockM=Math.floor((dayPhaseAt(G.time)*24%1)*60);
- setText("perfChip",EMP_VER_SHORT+" · "+quality.fps+" FPS · "+quality.emaMs.toFixed(1)+"ms · "+quality.name+
-   ((quality.dyn||1)<1?" · "+Math.round(quality.dyn*100)+"% res":"")+((quality.shed||0)>0?" · opt"+quality.shed:"")+
+ setText("perfChip",VIEW.h<=500?
+   EMP_VER_SHORT+" · "+quality.fps+" FPS"+(quality.draws?" · "+quality.draws+" draws":"")+
+   (gameSpeed!==1?" · "+speedLabel(gameSpeed):"")+(peaceOn()?" · 🕊️":"")+
+   (idleN?" · idle "+idleN:""):
+   EMP_VER_SHORT+" · "+quality.fps+" FPS · "+quality.emaMs.toFixed(1)+"ms · "+quality.name+
    (quality.draws?" · "+quality.draws+" draws":"")+
    (perfMode==="120"?" 🚀":perfMode==="heat"?" 🧊":"")+
    (gameSpeed!==1?" · "+speedLabel(gameSpeed):"")+(peaceOn()?" · 🕊️ Peace":"")+
@@ -20939,6 +21575,7 @@ function loadSaveData(data){
        if(i>=0&&i<GRID*GRID&&(G.terrain[i]!==3||G.bridges[i]))G.roads[i]=1;
    }
    G.life.worldVer=data.lifeWorld.worldVer||G.life.worldVer||0;
+   /* ents restored below; pruneRoadsInPlots runs after restore */
  }
  for(let o=0;o<2;o++)ensureVillage(o);
  G.sacredHold=data.sacredHold||[0,0];
@@ -20982,6 +21619,7 @@ function loadSaveData(data){
    if(e.kind==="unit"&&lifeOn()&&isHumanType(e.type)&&!e.life)ensureLife(e);
    if(e.life)ensurePerson2(e);
  }
+ pruneRoadsInPlots(); /* older saves: lanes end at gates again */
  /* marriage/courtship is male-female only: quietly clear any
     invalid pairing an older save may carry */
  for(const e of G.ents){
@@ -21816,6 +22454,7 @@ function applyCustomMap(edits){
    G.height[idx]=customHeightFor(t,G.height[idx],was===3);
  }
  for(const idx of roads)if(isFinite(idx)&&idx>=0&&idx<GRID*GRID&&G.terrain[idx]!==3)G.roads[idx]=1;
+ pruneRoadsInPlots();
  /* bases always dry and clear */
  for(const st of(G.starts||[{x:430,y:430},{x:WORLD-430,y:WORLD-430}])){
    for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
@@ -23191,6 +23830,7 @@ function applySnapshot(s){
    G.life.worldVer=s.lifeWorld.worldVer||0;
    tileBaseCols=null;
    if(terrainMesh)refreshTerrainColors();
+   if(typeof rebuildRoadDressing==="function")rebuildRoadDressing();
  }
  G.players=s.players.map(p=>Object.assign(newPlayer(p.civ,p.age),p));
  const seen=new Set();
