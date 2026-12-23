@@ -20,21 +20,33 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: v1.8.0 Build 49 — full family system 1-10 (family
-tree/dynasty, courtship and marriage choice, visible pregnancy/birth/
-naming/baby care, children through school/friends/apprenticeship/first
-job, inheritance of home/wealth/tools/family business, homes with
-rooms/garden/farmhouse/orchard/comfort, birthdays/reunions/
-anniversaries/funerals, love/arguments/grief/support, dynasty
-reputation, direct Celebrate/Reunion/Visit-family controls), visible
-weddings/parties/events with a gold event card, Watch camera jump,
-minimap ring and guests gathering/dancing, and organised city layout:
-bordered plots with fence/hedge/stone curb and front gate, gardens/
-farmhouse yards/orchards, districts in streets around the Town Center,
-and roads/paths connecting buildings mainly to the Town Center
-(church/market/hospital/school first). Build 48 game speed
-(pause/1x/2x/4x/8x) included. Live visuals/lighting baseline
-unchanged apart from plot decor in the same palette.
+Latest update: v1.10.0 Build 51 — Peace Mode (menu picker for Solo
+vs AI / Play Alone / multiplayer host, in-game Peace HUD toggle):
+every village peaceful, no battles, attacks, raids or siege; the AI
+builds, lives, trades and does diplomacy only, soldiers patrol, guard
+and play arena sport, wolves have a peaceful/wild picker, and victory
+is by Wonder, economy, population or reaching Space Age (Play Alone
+stays endless), kept in saves and host-synced to guests. Event and
+toast notifications are now small side-edge pills (icon + short title
++ Watch) that expand on tap, auto-minimise and stack/queue instead of
+blocking the centre, and birthday ordinals are fixed (2nd, not 2th).
+Includes Build 50 community life 1-12 (neighbourhoods/streets,
+friendships/clubs, children, elders, charity, family businesses,
+culture, sports, safety/fire brigade, environment, town council,
+events), the open Gathering Arena and community buildings, organised
+random layouts (seeded street patterns, varied bordered plots/gardens,
+roads to Town Center and arena, no overlaps), the settler origin
+story (families from far villages arrive visibly first, build the Town
+Center together, founding celebration, then the community grows;
+later migrants arrive by road/river/sea and settle), year-round
+civilization celebration calendars, 16x game speed, and
+male-female-only marriage/courtship. Live visuals/lighting/models
+unchanged.
+
+Previous update: v1.8.0 Build 49 — full family system 1-10, visible
+weddings/parties/events with Watch camera jump, organised bordered
+plots/gardens/farmhouses and roads mainly to the Town Center, and
+Build 48 game speed (pause/1x/2x/4x/8x).
 
 Previous update: v1.6.0 Build 47 — systems queue (smarter fair AI,
 auto-village, life, economy, combat, map/world, performance, controls,
