@@ -20,7 +20,23 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: v1.15.0 Build 58 — master town plan and no building
+Latest update: v1.16.0 Build 59 — map all 12: desert/snow/jungle/
+coast/mountain biome zones on every map plus dedicated Desert/Snow/
+Jungle/Coast map types; tributary rivers with cliff waterfalls,
+footbridges, lakes and neutral ports (pier/crane/lighthouse);
+ridges, cliffs, valleys and road passes; biome resources (desert
+gold, ridge stone, jungle berries, waterfall fish, fertile farm
+soil); roads linking bases/bridges/passes/ports/landmarks with the
+organised town plan kept; sacred stones, ruins, wonder obelisk and
+neutral village landmarks; biome weather/seasons; seasonal wildlife
+habitat migration; clearer minimap/fog with biome colours and
+landmark/port/waterfall/pass marks; Small/Standard/Large island
+size, seeds, editor snow/jungle/desert brushes, exact rotational
+fairness; instanced distance-streamed map features with quality
+locked and no visual/adaptive lowering; distant snow peaks, islands
+and sea horizon. No building in water kept.
+
+Previous update: v1.15.0 Build 58 — master town plan and no building
 in water: 14 named streets, junctions, blocks and plot frontages
 planned from the Town Center first, then buildings fill district
 plots in expansion rings (arena/parks/civic/market centre, homes in

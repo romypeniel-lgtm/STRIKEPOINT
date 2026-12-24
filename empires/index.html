@@ -808,13 +808,13 @@ body.short-land .saveRow .smallBtn{min-height:26px;font-size:9.5px;padding:3px 2
 </svg>
 <div class="menuWrap">
  <div class="title"><div class="over">BUILD · GATHER · CONQUER</div><h1>EMPIRES OF THE AGE</h1>
- <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p><div class="verTag" id="verTag">EMPIRES v1.15.0 · BUILD 58</div></div>
+ <p>True 3D Age of Empires IV-style RTS in a hand-painted storybook world — 7 civilizations, sacred sites, relics, siege &amp; naval warfare.</p><div class="verTag" id="verTag">EMPIRES v1.16.0 · BUILD 59</div></div>
 
  <div class="panel civPanel"><h2>1 · Choose your civilization</h2><div class="civs" id="civs"></div></div>
 
  <div class="panel mapPanel"><h2>2 · Procedural random map</h2>
   <div class="grid">
-   <label class="f">Map type<button type="button" class="pickBtn" id="mapType" data-title="Map type" data-value="grass" data-options='[["grass","Grassland"],["arabia","Dry Arabia","Dry Arabia (open)"],["forest","Black Forest","Black Forest (dense)"],["river","Riverlands"],["mountain","Mountain","Mountain Clearing"]]'>Grassland</button></label>
+   <label class="f">Map type<button type="button" class="pickBtn" id="mapType" data-title="Map type" data-value="grass" data-options='[["grass","🌿 Grassland"],["desert","🏜️ Desert"],["snow","❄️ Snow"],["jungle","🌴 Jungle"],["coast","🏖️ Coast"],["mountain","⛰️ Mountain","⛰️ Mountain Clearing"],["arabia","Dry Arabia","Dry Arabia (open)"],["forest","Black Forest","Black Forest (dense)"],["river","Riverlands"]]'>Grassland</button></label>
    <label class="f">Map seed<button type="button" class="pickBtn numBtn" id="seed" data-title="Map seed" data-value="" data-maxlen="6">Random</button></label>
    <label class="f">Enemy AI<button type="button" class="pickBtn" id="difficulty" data-title="Enemy AI" data-value="standard" data-options='[["easy","Easy"],["standard","Standard"],["hard","Hard"],["legendary","Legendary"]]'>Standard</button></label>
    <label class="f">Starting age<button type="button" class="pickBtn" id="startAge" data-title="Starting age" data-value="0" data-options='[["0","I · Dark","I · Dark Age"],["1","II · Feudal Age"],["2","III · Castle Age"],["3","IV · Imperial Age"],["4","V · Renaissance Age"],["5","VI · Industrial Age"],["6","VII · Modern Age"],["7","VIII · Atomic Age"],["8","IX · Information Age"],["9","X · Space Age"]]'>I · Dark</button></label>
@@ -825,11 +825,12 @@ body.short-land .saveRow .smallBtn{min-height:26px;font-size:9.5px;padding:3px 2
   </div>
   <div class="mapRow" style="margin-top:9px"><canvas id="mapPreview" width="456" height="272"></canvas>
   <div><button class="smallBtn" id="diceBtn" title="New random seed">Seed</button>
+  <button class="smallBtn" id="mapSizeBtn" data-value="standard" title="Island size — Small (more sea) / Standard / Large (more land)">Size: Standard</button>
   <button class="smallBtn" id="editorBtn" title="Map Editor">Editor</button>
   <button class="smallBtn" id="shareMapBtn" title="Share map code">Share</button>
   <button class="smallBtn" id="importMapBtn" title="Import map code">Import</button>
   <div id="customMapStatus"></div>
-  <p id="netStatus" style="max-width:420px">Preview shows the actual map of this seed, loot included: 🟨 gold ⬜ stone 🫐 berries 🐑 sheep/deer 🐟 fish ✨ relics ⛪ Sacred Sites. Every map is an island in the ocean with a 🌊 river running coast to coast — wooden bridges cross it, fish swim in it, and ships can sail up it from the sea. Build a ⚓ Fishing Dock on the shore or riverbank to fish and launch warships. Every world is rotationally fair — home gold/stone/berries rotate around your Town Center each seed, expansions and one rich far gold are mirrored, wolves guard the relics, and dirt roads (+18% speed) link bases, fords, sites, expansions and the rich gold. Blue = you, red = enemy — 🎲 your starting position is rolled randomly from the seed every new game (fair clear ground, guaranteed home resources, enemy mirrored), and the preview marks show where you will spawn. Same seed = same map and same starts. Every seed also rolls a different enemy personality — rusher, boomer, turtler or balanced — and it scouts before it counter-builds you.</p></div></div>
+  <p id="netStatus" style="max-width:420px">Preview shows the actual map of this seed, loot included: 🟨 gold ⬜ stone 🫐 berries 🐑 sheep/deer 🐟 fish ✨ relics ⛪ Sacred Sites 🗿 landmarks ⚓ ports 💧 waterfall. Every map is an island with 🏜️ desert, ❄️ snow, 🌴 jungle, 🏖️ coast &amp; ⛰️ mountain zones, a 🌊 river coast to coast with bridges, a tributary waterfall, lakes and neutral ports. Size button = island size. Build a ⚓ Fishing Dock on the shore or riverbank to fish and launch warships. Every world is rotationally fair — home gold/stone/berries rotate around your Town Center each seed, expansions and one rich far gold are mirrored, wolves guard the relics, and dirt roads (+18% speed) link bases, fords, sites, expansions and the rich gold. Blue = you, red = enemy — 🎲 your starting position is rolled randomly from the seed every new game (fair clear ground, guaranteed home resources, enemy mirrored), and the preview marks show where you will spawn. Same seed = same map and same starts. Every seed also rolls a different enemy personality — rusher, boomer, turtler or balanced — and it scouts before it counter-builds you.</p></div></div>
  </div>
 
  <div class="panel playPanel"><h2>3 · Play</h2>
@@ -861,7 +862,8 @@ body.short-land .saveRow .smallBtn{min-height:26px;font-size:9.5px;padding:3px 2
    <button class="smallBtn" id="cloudBtn" title="Cloud sync (Supabase)">☁️ Cloud</button></div>
   <div class="help" style="margin-top:9px">
    <b>👑 Mayor + commander:</b> you can build anything, order villagers/soldiers, set taxes, advance ages and lead the army anytime — your orders always win. In <b>Full Life / Play Alone</b>, <b>Auto-village</b> is ON: families build their own homes, workshops, farms, bakery, granary, school, healer, market stalls, wells, lamps, fences and gardens, make roads/paths/bridges, clear and plant, haul materials, repair and upgrade by need. Open <b>🏡 Village</b> for Auto-village ON/OFF (OFF = classic RTS, only you build), zoning (Auto / No-build / Farms / Homes at map centre), diary and personal quests. Tap a person for happiness reasons, family tree, Talk/Eat/Work/Sleep and Family-follow in TPP.<br>
-   <b>✨ New in Empires v1.15.0 · Build 58 (TEST) — master town plan, no building in water:</b> 🗺️ <b>streets, blocks, junctions &amp; plot frontages are planned first</b> from your Town Center — main street, ring &amp; cross streets, then buildings <b>fill district plots</b> in expansion rings, fronts and gates aligned to the street, no random scatter · 🏛️ arena, parks, market &amp; civic buildings at the centre, homes in neighbourhood blocks, farms in field rows, industry on the town edge, defence facing out · 🌊 <b>no building in water</b> — the whole plot, boundary fence/hedge, garden, decorations and gate apron plus a shore buffer must be dry and above water for you, auto-village, AI and facilities; only the ⚓ dock sits on the shoreline (part sand, part water) and footbridges span bank to bank · 🚫 ghost turns red with the reason on water/shore, steep slope, rock, trees, lanes, resources or another plot — street snap locks onto planned plots, rotate still yours · 🏠 bad existing buildings from older saves are <b>relocated onto planned dry plots</b> on load. <b>Quality locked, no visual lowering.</b><br>
+   <b>✨ New in Empires v1.16.0 · Build 59 — map all 12:</b> 1️⃣ <b>biomes</b> — 🏜️ desert, ❄️ snow, 🌴 jungle, 🏖️ coast &amp; ⛰️ mountains as zones on <b>every</b> map, plus dedicated Desert / Snow / Jungle / Coast map types · 2️⃣ <b>rivers, lakes, waterfalls, bridges &amp; ports</b> — tributary streams fall from the highlands over a cliff waterfall (footbridge crossing), neutral ⚓ ports with pier, crane &amp; lighthouse on the coast · 3️⃣ <b>terrain height</b> — hill ridges, cliff faces, green valleys and a road <b>pass</b> through every ridge · 4️⃣ <b>resources by biome</b> — gold in desert/mountains, stone by the ridges, berries in jungle, fish in lakes/waterfall pools/coast, 🌾 <b>fertile soil</b> by rivers &amp; valleys (farms there gather faster) · 5️⃣ <b>roads &amp; junctions</b> link bases, bridges, passes, ports, landmarks and expansions; organised town-plan expansion kept · 6️⃣ <b>landmarks</b> — 🗿 sacred stones, 🏛️ ruins, a wonder obelisk and a neutral 🏘️ village with fields, named on the map · 7️⃣ <b>weather &amp; seasons by biome</b> — desert drought, jungle rain, snowstorms, coastal storms; mud/snow/sand slow movement off-road · 8️⃣ <b>wildlife habitats</b> — deer to jungle/meadow, sheep to the village fields, wolves to mountains/ruins, herds migrate with the seasons · 9️⃣ <b>minimap &amp; fog clearer</b> — biome colours, landmark/port/waterfall/pass marks, unexplored fog no longer leaks the biome · 🔟 <b>island sizes</b> Small/Standard/Large (Size button), seeds, editor snow/jungle/desert brushes, rotationally fair starts kept · 1️⃣1️⃣ <b>performance</b> — map features instanced &amp; distance-streamed, <b>quality locked, no visual lowering</b> · 1️⃣2️⃣ <b>distant scenery</b> — snow peaks, islands and open sea to the horizon. 🌊 <b>No building in water</b> and the master town plan kept.<br>
+   <b>Build 58 (TEST) — master town plan, no building in water:</b> 🗺️ <b>streets, blocks, junctions &amp; plot frontages are planned first</b> from your Town Center — main street, ring &amp; cross streets, then buildings <b>fill district plots</b> in expansion rings, fronts and gates aligned to the street, no random scatter · 🏛️ arena, parks, market &amp; civic buildings at the centre, homes in neighbourhood blocks, farms in field rows, industry on the town edge, defence facing out · 🌊 <b>no building in water</b> — the whole plot, boundary fence/hedge, garden, decorations and gate apron plus a shore buffer must be dry and above water for you, auto-village, AI and facilities; only the ⚓ dock sits on the shoreline (part sand, part water) and footbridges span bank to bank · 🚫 ghost turns red with the reason on water/shore, steep slope, rock, trees, lanes, resources or another plot — street snap locks onto planned plots, rotate still yours · 🏠 bad existing buildings from older saves are <b>relocated onto planned dry plots</b> on load. <b>Quality locked, no visual lowering.</b><br>
    <b>Build 57 (TEST) — buildings 1–10:</b> 🏠 <b>real detail</b> — roofs, doors with canopies, shuttered windows, dormers, gutters &amp; chimneys with smoke on every building · 🕰️ <b>era variants Dark → Space</b> — thatch → shingle → slate → tile → brick/iron → glass → solar → white dome shells, windows and lamps change with your age · 🌍 <b>civilization styles</b> — English timber, French mansard dormers, Holy Roman steep gablets, Mongol felt bands, Indian domes &amp; arches, Japanese curved eaves, Ottoman domes · 🚪 <b>interiors &amp; function</b> — tap a building → <b>Enter / Rooms</b>: see its rooms, residents and workers; staff walk in and work inside, people come out at the door · 🗺️ <b>placement</b> — districts, lane-facing gates and junction-corner plots scored together, industry kept from homes · 🎨 <b>decorations &amp; upgrades</b> by owners and celebrations, with visible decor tiers up to Grand · 🏗️ <b>construction / damage / repair stages</b> — foundation → frame → walls → roof → finishing, worn/damaged/ruined with scaffold and repair crews · 🏛️ <b>facilities staffed</b> — every facility names its staff (teacher, doctor, baker…) and workers go inside · 💡 <b>lighting</b> — windows light up room by room after dark, door lamps, and 🎄 Christmas bulb strings on decorated buildings · ⚡ <b>performance</b> — detail is merged into a few shared-geometry meshes per building, <b>quality locked, no visual/adaptive lowering</b>.<br>
    <b>Build 56 (TEST) — age faster, all 7:</b> 🏛️ <b>Age Points bar</b> under your age (top) and in 🏡 Village — points fill toward the next age; fuller bar = landmark up to <b>−65% cost</b> and villagers raise it faster (base age cost unchanged) · 1️⃣ <b>Age speed setting</b> Normal / Fast (×1.8) / Very Fast (×3.2) in menu, ▾ HUD and Village (host sets it in multiplayer) · 2️⃣ <b>research &amp; education</b> earn points (techs, school/university/lab, literacy, Fund school) · 3️⃣ <b>population &amp; facilities</b> earn points (more people, complete facilities, new civic buildings) · 4️⃣ <b>celebrations &amp; trade</b> earn points (festivals, Christmas &amp; calendar celebrations, every trade trip, market deals) · 5️⃣ <b>👑 Mayor decree</b> at the Town Center / Village — spend treasury gold for a chunk of the bar · 6️⃣ <b>⏩ 32× game speed</b> (menu, ▾ HUD, speed button cycle, [ ] keys; host-synced, saved) · 7️⃣ <b>⏭️ Skip age</b> in Play Alone / Peace Mode — free instant landmark from the Town Center or Village. Auto-village and the AI earn Age Points too. <b>Quality locked — no visual/adaptive lowering.</b><br>
    <b>Build 55 (TEST) — living minds &amp; complete villages:</b> 🧠 <b>simulated consciousness for every character</b> — personality, emotions, memories, goals, relationships, decisions, personal diary and current thoughts (tap a person) · ❤️ <b>life all-12</b> needs/health/education/jobs/housing/family/community/culture/economy/transport/environment/life story, with thirst, hygiene, clothing, comfort, doctor recovery, promotion, unemployment, rent/own, pollution and achievements · 🏛️ <b>every village/city works toward all facilities</b> for its age and population, clustered in organised districts · 🎨 characters <b>improve and decorate their own buildings</b> randomly and for celebrations · 🎄 <b>Christmas, New Year and the full civilization celebration calendar</b> with visible decorations · 🗺️ placement keeps organised random streets, spacing, lane-facing gates, boundaries and no overlap/water/roads; player ghost shows valid/invalid reason with <b>rotate + snap</b> controls · 🔔 <b>Notifications: All / Important only / Muted</b> in menu + ▾ HUD, saved with the game. <b>Quality locked — no visual/adaptive lowering. Lanes, junctions, Peace Mode and male–female marriage only kept.</b><br>
@@ -1002,7 +1004,7 @@ body.short-land .saveRow .smallBtn{min-height:26px;font-size:9.5px;padding:3px 2
  <button id="hudRestore" title="Show HUD (U)">▴ HUD</button>
  <div id="bigMapWrap"><div id="bigMapCard">
   <div id="bigMapHead"><b>🗺 Tactical Map</b>
-   <span class="legend">🟦 you · 🟥 enemy · 🟨 gold · ⬜ stone · 🫐 berries · 🐑 sheep/deer · 🐟 fish · ⛪ sacred site · ✨ relic · dim = explored, not watched</span>
+   <span class="legend">🟦 you · 🟥 enemy · 🟨 gold · ⬜ stone · 🫐 berries · 🐑 sheep/deer · 🐟 fish · ⛪ sacred · ✨ relic · 🗿 landmark · ⚓ port · 💧 waterfall · ⛰️ pass · dim = explored, pale = unexplored</span>
    <button id="bigMapPing" title="Ping a spot for your ally">📍 Ping</button>
    <button id="bigMapClose" title="Close (M / Esc)">✕</button></div>
   <canvas id="bigMap" width="760" height="760"></canvas>
@@ -1414,6 +1416,19 @@ let perfMode="auto"; /* auto | 120 | heat — 120 FPS mode + heat saver */
    minor +1 for new features/modes, major for a relaunch. The menu
    tag, loading button, HUD perf chip and Graphics sheet all read
    these two constants — never hard-code a version anywhere else.
+   Build 59 = map all-12: biomes (desert/snow/jungle/coast/
+   mountains on every map + dedicated map types), rivers/lakes/
+   tributary waterfalls/bridges/ports, hills/cliffs/valleys/
+   passes, biome-placed resources + fertile farm soil, roads/
+   junctions to ports/landmarks/passes + organised town
+   expansion kept, sacred/ruins/wonder/neutral-village
+   landmarks, biome weather/seasons, wildlife habitats +
+   seasonal migration, clearer minimap/fog (no biome leak
+   through unexplored fog), island sizes + seeds + editor
+   biome brushes + fair mirrored starts, instanced/streamed
+   map features (quality locked, no visual lowering), distant
+   snow peaks/islands/sea horizon. No building in water and
+   the Build 58 master town plan kept.
    Build 58 = master town plan + no building in water: streets/
    blocks/junctions/plot frontages planned from the Town Center
    first, buildings fill district plots in expansion rings (player
@@ -1482,7 +1497,7 @@ let perfMode="auto"; /* auto | 120 | heat — 120 FPS mode + heat saver */
    look, NO static-geometry merging (Build 44 merging + a resize
    cache that never sized the renderer made it blurry/pixelated;
    both removed, live resize restored verbatim). */
-const EMP_VERSION="1.15.0",EMP_BUILD=58,EMP_CHANNEL="LIVE";
+const EMP_VERSION="1.16.0",EMP_BUILD=59,EMP_CHANNEL="LIVE";
 /* ===== Game speed (Build 48): pause / 1x / 2x / 4x / 8x =====
    One multiplier for the whole simulation — life/family, economy,
    AI, combat, building, training — because simulate(dt) is the
@@ -2751,6 +2766,128 @@ const B58={
   return Math.round(s*10)/10}
 };
 /*B58-HELPERS-END*/
+/* Build 59 (TEST): map all-12. Pure helpers, harness-tested.
+   Terrain codes: 0 grass 1 dry 2 forest-floor 3 water 4 sand
+   5 rock 6 snow 7 jungle 8 desert. Every feature is placed as a
+   180-degree mirrored pair (or on the centre), so both starts
+   stay rotationally fair on every seed, size and map type. */
+const B59={
+ MAP_TYPES:["grass","desert","snow","jungle","coast","mountain",
+  "arabia","forest","river"],
+ SIZES:["small","standard","large"],
+ normType(t){return B59.MAP_TYPES.includes(t)?t:"grass"},
+ normSize(v){return B59.SIZES.includes(v)?v:"standard"},
+ /* island size = landmass inside the world: coast width, beach,
+    feature/loot density. Starts stay fair at every size. */
+ sizeParams(size){
+  return{small:{coast:74,beach:52,density:0.82,label:"Small"},
+   standard:{coast:0,beach:44,density:1,label:"Standard"},
+   large:{coast:-56,beach:38,density:1.18,label:"Large"}}
+   [B59.normSize(size)]},
+ terrainName(t){return["Grass","Dry ground","Forest floor",
+  "Water","Sand","Rock","Snow","Jungle","Desert"][t]||"Land"},
+ biomeOf(t){return t===6?"snow":t===7?"jungle":t===8?"desert":
+  t===5?"mountain":t===4?"coast":t===3?"water":
+  t===2?"forest":"meadow"},
+ isBiome(t){return t===6||t===7||t===8},
+ /* off-road movement by ground + weather (roads stay fast) */
+ moveMult(t,weather,season){
+  let m={0:1,1:0.96,2:0.84,3:1,4:0.90,5:0.90,6:0.82,7:0.80,
+   8:0.86}[t];
+  if(m===undefined)m=1;
+  if(weather==="rain"||weather==="storm"){
+   if(t===7||t===2)m*=0.90;        /* jungle/forest mud */
+   else if(t===8)m*=1.05;          /* wet sand firms up */
+   else if(t===0||t===1)m*=0.94}
+  if(weather==="snow"&&t===6)m*=0.90;
+  if(season==="winter"&&t===6)m*=0.94;
+  if(season==="summer"&&t===8)m*=0.94; /* desert heat */
+  return Math.round(m*1000)/1000},
+ /* A* step cost mirrors moveMult (higher = slower ground) */
+ pathCost(t){return{0:1,1:1.05,2:1.38,3:1,4:1.14,5:1.22,
+  6:1.30,7:1.42,8:1.18}[t]||1},
+ /* biome weather: same seed roll, different climate */
+ weatherFor(mapType,season,h){
+  const t=B59.normType(mapType);
+  if(t==="desert"||t==="arabia")
+   return h<0.05?"rain":h<0.08?"storm":"clear";
+  if(t==="snow")
+   return h<0.42?"snow":h<0.52?"storm":h<0.62?"rain":"clear";
+  if(t==="jungle")
+   return h<0.30?"rain":h<0.42?"storm":"clear";
+  if(t==="coast")
+   return h<0.16?"rain":h<0.30?"storm":"clear";
+  if(t==="mountain")
+   return season==="winter"
+    ?(h<0.40?"snow":h<0.50?"storm":h<0.60?"rain":"clear")
+    :(h<0.15?"rain":h<0.24?"storm":"clear");
+  if(season==="winter")
+   return h<0.34?"snow":h<0.44?"storm":h<0.58?"rain":"clear";
+  return h<0.13?"rain":h<0.21?"storm":"clear"},
+ /* resource affinity: where each resource belongs */
+ gatherMult(kind,t,fertile){
+  let m=1;
+  if(kind==="berry"&&t===7)m=1.25;
+  else if(kind==="gold"&&(t===8||t===5))m=1.15;
+  else if(kind==="stone"&&(t===5||t===6))m=1.15;
+  else if(kind==="tree"&&t===7)m=1.20;
+  else if(kind==="farm"){
+   if(fertile)m=1.22;
+   else if(t===8||t===6)m=0.72;
+   else if(t===4)m=0.85}
+  return m},
+ /* wildlife habitat by species + season (migration targets) */
+ habitatFor(type,season){
+  if(type==="deer")
+   return season==="winter"?"valley":
+    season==="spring"?"jungle":"meadow";
+  if(type==="sheep")return season==="winter"?"village":"meadow";
+  if(type==="wolf")return season==="winter"?"forest":"mountain";
+  if(type==="fish")return"water";
+  return"meadow"},
+ /* landmark plan: mirrored pairs + centre wonder, by seed roll */
+ landmarkPlan(roll){
+  const kinds=[["sacred","🗿","Sacred Stones"],
+   ["ruins","🏛️","Old Ruins"],["village","🏘️","Neutral Village"]];
+  const rot=Math.floor(Math.abs(roll||0)*3)%3;
+  return kinds.map((k,i)=>{const d=kinds[(i+rot)%3];
+   return{kind:d[0],icon:d[1],name:d[2],pair:true}})
+   .concat([{kind:"wonder",icon:"🗽",name:"Wonder Obelisk",
+    pair:true}])},
+ /* neutral port: sea-trade bonus for a dock built near it */
+ portBonus(dist){return dist<420?1.35:dist<760?1.15:1},
+ /* distance streaming chunks: full detail near, hidden far —
+    visibility only, never a quality/resolution change */
+ streamVisible(dist,camZ){
+  const r=2100/Math.max(camZ||1,0.45)+700;
+  return dist<r},
+ /* rotational fairness: terrain[i] == terrain[mirror(i)] */
+ mirrorMismatches(terrain,grid){
+  let bad=0;
+  for(let gy=0;gy<grid;gy++)for(let gx=0;gx<grid;gx++){
+   const i=gy*grid+gx,j=(grid-1-gy)*grid+(grid-1-gx);
+   if(i<j&&terrain[i]!==terrain[j])bad++}
+  return bad},
+ /* map summary for preview/HUD/harness */
+ summarise(counts){
+  const total=Object.values(counts||{})
+   .reduce((a,b)=>a+(b||0),0)||1;
+  const pct=k=>Math.round((counts[k]||0)/total*100);
+  return{water:pct(3),snow:pct(6),jungle:pct(7),desert:pct(8),
+   rock:pct(5),forest:pct(2),sand:pct(4)}}
+};
+/*B59-HELPERS-END*/
+function mapSizeFromMenu(){
+ const el=typeof document!=="undefined"&&
+   document.getElementById("mapSizeBtn");
+ return B59.normSize(el&&el.dataset?el.dataset.value:"standard")}
+function setMapSizeBtn(v){
+ const el=typeof document!=="undefined"&&
+   document.getElementById("mapSizeBtn");
+ if(!el)return;
+ el.dataset.value=B59.normSize(v);
+ el.textContent="Size: "+B59.sizeParams(v).label}
+
 
 let notifyModePref=null;
 function notifyMode(){
@@ -3018,8 +3155,7 @@ function weatherAt(t){const m=G&&G.env?G.env.weatherMode:"auto";
  if(m!=="auto")return m;
  const period=Math.floor((t||0)/240),season=seasonAt(t);
  const h=hash01(((G?G.seed:1)>>>0)^Math.imul(period+7,2654435761));
- if(season==="winter")return h<0.34?"snow":h<0.44?"storm":h<0.58?"rain":"clear";
- return h<0.13?"rain":h<0.21?"storm":"clear"}
+ return B59.weatherFor(G?G.mapType:"grass",season,h)}
 function hash01(n){let h=n>>>0;h=Math.imul(h^h>>>16,2246822519);h=Math.imul(h^h>>>13,3266489917);
  return((h^h>>>16)>>>0)/4294967296}
 function dayPhaseAt(t){ /* 0..1, 0.30 = morning; fixed morning if cycle off */
@@ -3210,7 +3346,7 @@ function dockLandPoint(b,off){
  return isWaterAt(p.x,p.y)?nearestLandPoint(p.x,p.y,340):p;
 }
 function carryCapFor(u){return (UNITS[u.type]&&UNITS[u.type].carry)||carryCap(u.owner)}
-/* terrain: 0 grass 1 dry 2 forest-floor 3 water 4 sand 5 rock */
+/* terrain: 0 grass 1 dry 2 forest 3 water 4 sand 5 rock 6 snow 7 jungle 8 desert */
 /* The river line: one winding river runs coast to coast on EVERY map
    (wide on Riverlands, narrower elsewhere), antisymmetric about the
    centre so both banks are rotationally fair. Wooden bridges cross it
@@ -3225,13 +3361,15 @@ function bridgeAt(x,y){
 }
 /* water for a land unit: bridge decks count as dry land */
 const landWaterAt=(x,y)=>isWaterAt(x,y)&&!bridgeAt(x,y);
-function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
+function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg,mapSize){
+ mapType=B59.normType(mapType);mapSize=B59.normSize(mapSize);
  rng=mulberry(seed); nextId=1;
  G={seed,mapType,time:0,ents:[],byId:{},projectiles:[],effects:[],winner:-1,over:false,
     players:[newPlayer(civs[0],startAge),newPlayer(civs[1],startAge)],difficulty,alone:!!alone,terrain:new Uint8Array(GRID*GRID),
     explored:new Uint8Array(GRID*GRID),visible:new Uint8Array(GRID*GRID),fogT:0,aiT:0,statsT:0,sites:[],sacredHold:[0,0],roads:new Uint8Array(GRID*GRID),
     bridges:new Uint8Array(GRID*GRID),fords:[],riverHalf:mapType==="river"?72:46,
     env:defaultEnv(),ceasefireUntil:0,lastCombatT:-99,customMap:null,
+    mapSize,landmarks:[],ports:[],waterfalls:[],passes:[],habitats:{},
     startAge:startAge||0,peace:B51.normPeace(peaceCfg,startAge||0)};
  // value noise
  const N=17,noise=[];for(let i=0;i<N*N;i++)noise.push(rng());
@@ -3244,10 +3382,15 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
    const x=gx*TILE+20,y=gy*TILE+20,n=nz(x,y),n2=nz(x*2.3%WORLD,y*2.3%WORLD);
    let t=0;
    if(mapType==="arabia")t=n>0.42?1:4;
+   else if(mapType==="desert")t=n>0.30?8:(n>0.16?4:1);
+   else if(mapType==="snow")t=n>0.78?5:(n>0.22?6:2);
+   else if(mapType==="jungle")t=n>0.30?7:(n>0.16?2:0);
+   else if(mapType==="coast")t=n>0.66?2:(n>0.52?0:4);
    else if(mapType==="forest")t=n>0.35?2:0;
    else if(mapType==="mountain")t=n>0.81?5:(n>0.4?0:2);
    else t=n>0.62?2:0;
-   if(mapType!=="river"&&mapType!=="arabia"&&n<0.16&&n2<0.3)t=3; // ponds
+   if(!["river","arabia","desert"].includes(mapType)&&
+      n<(mapType==="jungle"?0.20:0.16)&&n2<0.3)t=3; // ponds
    /* the river itself is carved after lakes/ridges, below */
    /* arabia water comes only from the mirrored oasis pair below */
    G.terrain[gy*GRID+gx]=t;
@@ -3282,7 +3425,8 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
        const gx=clamp(Math.floor((x+Math.cos(a)*r)/TILE),0,GRID-1);
        const gy=clamp(Math.floor((y+Math.sin(a)*r)/TILE),0,GRID-1);
        const t=G.terrain[gy*GRID+gx];
-       if(t===3)bad+=3;else if(t===5)bad+=2;else if(t===2)bad+=0.35;
+       if(t===3)bad+=3;else if(t===5)bad+=2;else if(t===2||t===7)bad+=0.35;
+       else if(t===6||t===8)bad+=0.55;
      }
      const score=100-bad*8-Math.abs(dc-1060)/18+
        Math.min(riverD,720)/35+Math.min(edge,560)/28+rng()*16;
@@ -3308,16 +3452,16 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
  const mirrorEllipse=(cx,cy,rx,ry,t,ringT)=>{ellipse(cx,cy,rx,ry,t,ringT);
    ellipse(WORLD-cx,WORLD-cy,rx,ry,t,ringT)};
  const farFromBases=(x,y,r)=>starts.every(s=>d2(x,y,s.x,s.y)>r)&&d2(x,y,WORLD/2,WORLD/2)>380;
- if(mapType==="arabia"){ /* oasis pair + dune fields */
+ if(mapType==="arabia"||mapType==="desert"){ /* oasis pair + dune fields */
    for(let i=0;i<14;i++){const x=520+rng()*(WORLD-1040),y=520+rng()*(WORLD-1040);
      if(!farFromBases(x,y,560))continue;
      mirrorEllipse(x,y,95+rng()*45,65+rng()*35,3,4);break}
    for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
      const x=gx*TILE+20,y=gy*TILE+20;
-     if(G.terrain[gy*GRID+gx]!==3&&nz(x*1.7+500,y*1.7+900)>0.70)G.terrain[gy*GRID+gx]=4;
+     if(G.terrain[gy*GRID+gx]!==3&&nz(Math.min(x,WORLD-x)*1.7+500,Math.min(y,WORLD-y)*1.7+900)>0.70)G.terrain[gy*GRID+gx]=4;
    }
  }else if(mapType!=="river"){ /* lakes with sandy shores (grass / forest / mountain) */
-   const lakePairs=mapType==="mountain"?1:2;let made=0;
+   const lakePairs=mapType==="mountain"||mapType==="snow"?1:mapType==="jungle"?3:2;let made=0;
    for(let i=0;i<40&&made<lakePairs;i++){
      const x=480+rng()*(WORLD-960),y=480+rng()*(WORLD-960);
      if(!farFromBases(x,y,540))continue;
@@ -3325,7 +3469,7 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
    }
    if(mapType==="grass")for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
      const x=gx*TILE+20,y=gy*TILE+20,i=gy*GRID+gx;
-     if(G.terrain[i]===0&&nz(x*1.4+1700,y*1.4+200)>0.74)G.terrain[i]=1; /* dry meadows */
+     if(G.terrain[i]===0&&nz(Math.min(x,WORLD-x)*1.4+1700,Math.min(y,WORLD-y)*1.4+200)>0.74)G.terrain[i]=1; /* dry meadows */
    }
    if(mapType==="forest"){ /* clearings inside the black forest */
      let madeC=0;
@@ -3346,8 +3490,74 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
        const ax=420+rng()*900,ay=420+rng()*1500,a=rng()*Math.PI*2,len=680+rng()*360;
        const bx=ax+Math.cos(a)*len,by=ay+Math.sin(a)*len;
        ridge(ax,ay,bx,by);ridge(WORLD-ax,WORLD-ay,WORLD-bx,WORLD-by);
+       G.passes.push({x:(ax+bx)/2,y:(ay+by)/2},
+         {x:WORLD-(ax+bx)/2,y:WORLD-(ay+by)/2});
+       (G._ridgeLines=G._ridgeLines||[]).push([ax,ay,bx,by],
+         [WORLD-ax,WORLD-ay,WORLD-bx,WORLD-by]);
      }
    }
+ }
+ /* ---- Build 59 biomes on EVERY map: mirrored desert, snow and
+    jungle zones, a green valley, and a mountain ridge with a
+    pass (mountain maps already rolled their ridges above).
+    Zones keep clear of both starts and the centre, and the
+    river below cuts through them with sandy banks. ---- */
+ const zoneC={};G._zoneC=zoneC;
+ {
+  const zoneDefs=[["desert",8,4],["snow",6,5],["jungle",7,2]];
+  for(const[name,t,ringT]of zoneDefs){
+   const primary=mapType===name;
+   const rx=(primary?300:185)+rng()*70,ry=(primary?215:140)+rng()*55;
+   for(let i=0;i<160;i++){
+    const x=520+rng()*(WORLD-1040),y=520+rng()*(WORLD-1040);
+    if(!farFromBases(x,y,i<80?600:500))continue;
+    if(Object.values(zoneC).some(z=>
+       d2(x,y,z.x,z.y)<(i<80?540:430)||
+       d2(x,y,WORLD-z.x,WORLD-z.y)<(i<80?540:430)))continue;
+    mirrorEllipse(x,y,rx,ry,t,ringT);
+    zoneC[name]={x:x,y:y,rx:rx,ry:ry};break;
+   }
+  }
+  /* valley: low green meadow pair between the highlands */
+  for(let i=0;i<70;i++){
+   const x=460+rng()*(WORLD-920),y=460+rng()*(WORLD-920);
+   if(!farFromBases(x,y,560))continue;
+   if(Object.values(zoneC).some(z=>
+      d2(x,y,z.x,z.y)<430||d2(x,y,WORLD-z.x,WORLD-z.y)<430))continue;
+   mirrorEllipse(x,y,210+rng()*60,140+rng()*45,0);
+   zoneC.valley={x:x,y:y};break;
+  }
+  if(mapType!=="mountain"){ /* one ridge pair + pass, every map */
+   const ridge=(ax,ay,bx,by)=>{
+    const dx=bx-ax,dy=by-ay,len2=dx*dx+dy*dy;
+    for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
+     const x=gx*TILE+20,y=gy*TILE+20;
+     const u=clamp(((x-ax)*dx+(y-ay)*dy)/len2,0,1);
+     if(u>0.44&&u<0.56)continue; /* the pass stays open */
+     if(d2(x,y,ax+dx*u,ay+dy*u)<46&&farFromBases(x,y,360)&&
+        G.terrain[gy*GRID+gx]!==3)setT(gx,gy,5);
+    }};
+   for(let i=0;i<40;i++){
+    const ax=460+rng()*760,ay=460+rng()*1400,a=rng()*Math.PI*2,
+          len=620+rng()*320;
+    const bx=ax+Math.cos(a)*len,by=ay+Math.sin(a)*len;
+    if(bx<300||bx>WORLD-300||by<300||by>WORLD-300)continue;
+    if(!farFromBases((ax+bx)/2,(ay+by)/2,520))continue;
+    ridge(ax,ay,bx,by);ridge(WORLD-ax,WORLD-ay,WORLD-bx,WORLD-by);
+    G.passes.push({x:(ax+bx)/2,y:(ay+by)/2},
+      {x:WORLD-(ax+bx)/2,y:WORLD-(ay+by)/2});
+    (G._ridgeLines=G._ridgeLines||[]).push([ax,ay,bx,by],
+      [WORLD-ax,WORLD-ay,WORLD-bx,WORLD-by]);
+    break;
+   }
+  }
+  if(mapType==="coast"){ /* bays bite into the shore, mirrored */
+   for(let i=0;i<40;i++){
+    const x=300+rng()*420,y=520+rng()*(WORLD-1040);
+    if(!farFromBases(x,y,580))continue;
+    mirrorEllipse(x,y,150+rng()*70,105+rng()*55,3,4);break;
+   }
+  }
  }
  /* ---- THE RIVER LINE: carved through every map, coast to coast,
     with sandy banks. It cuts lakes, ridges and forest alike, so the
@@ -3357,6 +3567,61 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
    const x=gx*TILE+20,y=gy*TILE+20,d=Math.abs(y-riverY(x)),i=gy*GRID+gx;
    if(d<riverHalf)G.terrain[i]=3;
    else if(d<riverHalf+48&&G.terrain[i]!==3)G.terrain[i]=4; /* sandy banks */
+ }
+ /* ---- Build 59 tributary + waterfall: a stream falls from the
+    snow highland to the main river over a cliff, mirrored, with
+    a footbridge crossing. Never through a start or the centre. */
+ {
+  const segDist=(px,py,ax,ay,bx,by)=>{
+   const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy||1;
+   const u=clamp(((px-ax)*dx+(py-ay)*dy)/l2,0,1);
+   return d2(px,py,ax+dx*u,ay+dy*u)};
+  const src0=zoneC.snow||zoneC.jungle||{x:WORLD*0.3,y:WORLD*0.3};
+  for(let i=0;i<220&&!G.waterfalls.length;i++){
+   const base=i<120?src0:{x:520+rng()*(WORLD-1040),
+     y:520+rng()*(WORLD-1040)}; /* fallback: any highland source */
+   const sx=clamp(base.x+(rng()-0.5)*260,340,WORLD-340);
+   const sy=clamp(base.y+(rng()-0.5)*200,340,WORLD-340);
+   const mx=sx+(rng()-0.5)*160,my=riverY(mx);
+   if(Math.abs(my-sy)<240||Math.abs(my-sy)>980)continue;
+   if(starts.some(st=>segDist(st.x,st.y,sx,sy,mx,my)<300||
+      segDist(st.x,st.y,WORLD-sx,WORLD-sy,WORLD-mx,WORLD-my)<300))
+    continue;
+   if(segDist(WORLD/2,WORLD/2,sx,sy,mx,my)<240)continue;
+   const carve=(ax,ay,bx,by)=>{
+    const steps=Math.ceil(d2(ax,ay,bx,by)/14);
+    const sl=d2(ax,ay,bx,by)||1,px=-(by-ay)/sl,py=(bx-ax)/sl;
+    for(let j=0;j<=steps;j++){
+     const u=j/steps,bend=Math.sin(u*Math.PI)*36;
+     const x=ax+(bx-ax)*u+px*bend,y=ay+(by-ay)*u+py*bend;
+     const gx=Math.floor(x/TILE),gy=Math.floor(y/TILE);
+     setT(gx,gy,3);
+     for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=gx+dx,ny=gy+dy;
+      if(nx>=0&&ny>=0&&nx<GRID&&ny<GRID&&
+         G.terrain[ny*GRID+nx]!==3&&
+         ![6,7,8].includes(G.terrain[ny*GRID+nx]))
+       G.terrain[ny*GRID+nx]=4; /* sandy stream banks */
+     }
+    }};
+   carve(sx,sy,mx,my);carve(WORLD-sx,WORLD-sy,WORLD-mx,WORLD-my);
+   const fall=(ax,ay,bx,by)=>{
+    const fx=ax+(bx-ax)*0.42,fy=ay+(by-ay)*0.42;
+    G.waterfalls.push({x:fx,y:fy,sx:ax,sy:ay,mx:bx,my:by,
+     ang:Math.atan2(by-ay,bx-ax)});
+    /* footbridge over the stream below the falls */
+    const bx2=ax+(bx-ax)*0.68,by2=ay+(by-ay)*0.68;
+    const tang=Math.atan2(by-ay,bx-ax);
+    G.fords.push({x:bx2,y:by2,tang:tang,len:150,stream:true});
+    for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
+     const x=gx*TILE+20,y=gy*TILE+20,idx=gy*GRID+gx;
+     const u=(x-bx2)*Math.cos(tang)+(y-by2)*Math.sin(tang);
+     const v=-(x-bx2)*Math.sin(tang)+(y-by2)*Math.cos(tang);
+     if(Math.abs(u)<34&&Math.abs(v)<62&&G.terrain[idx]===3)
+      G.bridges[idx]=1;
+    }};
+   fall(sx,sy,mx,my);fall(WORLD-sx,WORLD-sy,WORLD-mx,WORLD-my);
+  }
  }
  /* Sacred Sites: centre + a mirrored flank pair, new spot every seed */
  const dryRing=(x,y)=>{if(waterAt(x,y))return false;
@@ -3374,7 +3639,8 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
           {x:WORLD-flank.x,y:WORLD-flank.y,owner:-1,prog:0}];
  // clear spawns + crossings
  const clear=(cx,cy,r)=>{for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
-   if(d2(gx*TILE+20,gy*TILE+20,cx,cy)<r)G.terrain[gy*GRID+gx]=(mapType==="arabia"?1:0)}};
+   if(d2(gx*TILE+20,gy*TILE+20,cx,cy)<r)G.terrain[gy*GRID+gx]=
+     mapType==="arabia"||mapType==="desert"?1:mapType==="snow"?6:0}};
  starts.forEach(s=>clear(s.x,s.y,330));
  for(const site of G.sites)clear(site.x,site.y,150);
  /* two wooden bridges over the river (mirrored pair): the deck tiles
@@ -3404,9 +3670,35 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
    const x=gx*TILE+20,y=gy*TILE+20,i=gy*GRID+gx;
    const edge=Math.min(x,y,WORLD-x,WORLD-y);
    const wob=(nz(x*0.9,y*0.9)+nz((WORLD-x)*0.9,(WORLD-y)*0.9))/2;
-   const coastW=150+wob*78;                /* 150..228 of open sea */
+   const sizeP=B59.sizeParams(mapSize);
+   const coastW=150+wob*78+sizeP.coast+
+     (mapType==="coast"?42:0);       /* island size = landmass */
    if(edge<coastW)G.terrain[i]=3;
-   else if(edge<coastW+44&&G.terrain[i]!==3)G.terrain[i]=4; /* beach */
+   else if(edge<coastW+sizeP.beach+(mapType==="coast"?26:0)&&
+           G.terrain[i]!==3)G.terrain[i]=4; /* beach */
+ }
+ { /* biome zones survive the coast: repaint dry land inside each
+      zone ellipse (never water, beach, rock, starts or sites) */
+  const zonePaint=[["desert",8],["snow",6],["jungle",7]];
+  for(const[name,t]of zonePaint){
+   const z=zoneC[name];if(!z)continue;
+   for(const[cx,cy]of[[z.x,z.y],[WORLD-z.x,WORLD-z.y]])
+    for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
+     const x=gx*TILE+20,y=gy*TILE+20,i=gy*GRID+gx;
+     const q=((x-cx)/(z.rx*1.18))**2+((y-cy)/(z.ry*1.18))**2;
+     if(q>=1)continue;
+     const cur=G.terrain[i];
+     if(cur===3||cur===5||(cur===4&&q>0.5))continue;
+     if(starts.some(st=>d2(x,y,st.x,st.y)<400))continue;
+     if(G.sites.some(st=>d2(x,y,st.x,st.y)<190))continue;
+     if(d2(x,y,WORLD/2,WORLD/2)<230)continue;
+     G.terrain[i]=t;
+    }
+  }
+ }
+ for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
+   const i=gy*GRID+gx,j=(GRID-1-gy)*GRID+(GRID-1-gx);
+   if(i<j)G.terrain[j]=G.terrain[i]; /* exact fairness, tile for tile */
  }
  /* rolling elevation for the isometric 3D view (visual only — gameplay
     stays on the flat grid). Flattened around both starts and the centre
@@ -3417,6 +3709,29 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
    let h=(nz(x*0.55+900,y*0.55+300)-0.5)*46+(nz(x*0.22+200,y*0.22+1500)-0.5)*30;
    const t=G.terrain[i];
    if(t===3)h=-13;else if(t===5)h+=27;else if(t===2)h+=3;
+   else if(t===6)h+=15;                       /* snow highland */
+   else if(t===7)h+=4;                        /* jungle rise */
+   else if(t===8)h+=Math.sin(x*0.011+y*0.006)*7+4; /* dunes */
+   for(const[ax,ay,bx,by]of(G._ridgeLines||[])){
+    const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy||1;
+    const u=clamp(((x-ax)*dx+(y-ay)*dy)/l2,0,1);
+    const rd=d2(x,y,ax+dx*u,ay+dy*u);
+    if(rd<150&&!(u>0.44&&u<0.56))h+=(1-rd/150)*24; /* cliffs */
+    else if(rd<120)h-=(1-rd/120)*7;                /* pass dip */
+   }
+   if(zoneC.valley){
+    const vd=Math.min(d2(x,y,zoneC.valley.x,zoneC.valley.y),
+      d2(x,y,WORLD-zoneC.valley.x,WORLD-zoneC.valley.y));
+    if(vd<300)h-=(1-vd/300)*13;                    /* valley floor */
+   }
+   for(const wf of G.waterfalls||[]){
+    const fd=d2(x,y,wf.x,wf.y);
+    if(fd<190){ /* cliff step at the falls */
+     const up=((x-wf.x)*Math.cos(wf.ang)+
+       (y-wf.y)*Math.sin(wf.ang))<0;
+     h+=(up?1:-0.55)*(1-fd/190)*17;
+    }
+   }
    let flat=clamp((d2(x,y,WORLD/2,WORLD/2)-130)/320,0,1);
    for(const s of starts)flat=Math.min(flat,clamp((d2(x,y,s.x,s.y)-250)/430,0,1));
    for(const s of G.sites)flat=Math.min(flat,clamp((d2(x,y,s.x,s.y)-105)/300,0,1));
@@ -3437,6 +3752,22 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
      }
      G.height[i]=s/n;
    }
+ }
+ /* fertile farm soil: moist grass by water / in the valley */
+ G.fertile=new Uint8Array(GRID*GRID);
+ for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
+  const i=gy*GRID+gx,t=G.terrain[i];
+  if(t!==0&&t!==7)continue;
+  let wet=false;
+  for(let dy=-2;dy<=2&&!wet;dy++)for(let dx=-2;dx<=2;dx++){
+   const x=gx+dx,y=gy+dy;
+   if(x>=0&&y>=0&&x<GRID&&y<GRID&&G.terrain[y*GRID+x]===3)wet=true;
+  }
+  const inValley=zoneC.valley&&Math.min(
+   d2(gx*TILE+20,gy*TILE+20,zoneC.valley.x,zoneC.valley.y),
+   d2(gx*TILE+20,gy*TILE+20,WORLD-zoneC.valley.x,
+      WORLD-zoneC.valley.y))<280;
+  if(wet||inValley)G.fertile[i]=1;
  }
  const nearStart=(x,y,r)=>starts.some(s=>d2(x,y,s.x,s.y)<r);
  /* ---- loot placement registry: every cluster centre is recorded
@@ -3477,7 +3808,10 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
  const spawnPair=(type,x,y,amt)=>{spawnNode(type,x,y,amt);spawnNode(type,WORLD-x,WORLD-y,amt)};
  // forests: mirrored groves with density falloff and real spacing
  // between trunks, on forest-floor tiles (stealth ground)
- const treeTarget=mapType==="forest"?620:mapType==="arabia"?150:mapType==="mountain"?300:380;
+ const treeTarget=Math.round((mapType==="forest"||mapType==="jungle"?620:
+   mapType==="arabia"||mapType==="desert"?150:mapType==="mountain"?300:
+   mapType==="snow"?340:mapType==="coast"?420:380)*
+   B59.sizeParams(mapSize).density);
  const nearSite=(x,y,r)=>G.sites.some(st=>d2(x,y,st.x,st.y)<r);
  const treeSpotOK=(x,y)=>x>45&&x<WORLD-45&&y>45&&y<WORLD-45&&!waterAt(x,y)&&
    !nearStart(x,y,262)&&!nearSite(x,y,150)&&!treeNear(x,y);
@@ -3752,6 +4086,8 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
       from the coast (the bridges block the middle reach) */
    addFishPair(WORLD*0.16,riverY(WORLD*0.16),700);
    addFishPair(WORLD*0.21,riverY(WORLD*0.21),600);
+   for(const wf of G.waterfalls||[]) /* waterfall pool fish */
+    addFishPair(wf.mx,wf.my,650);
    /* inland lakes / river fish wherever the seed put water */
    let inland=0;
    for(let i=0;i<260&&inland<4;i++){
@@ -3786,6 +4122,102 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
      placedPost=true;
    }
  }
+ /* ---- Build 59 landmarks, ports, biome resources, habitats ----
+    Sacred stones, ruins, a neutral village and wonder obelisks
+    as mirrored pairs on dry plots (never in water), neutral
+    ports on the shoreline, extra resources where they belong,
+    and roads from the centre to all of them. */
+ {
+  const plan=B59.landmarkPlan(rng());
+  for(const lm of plan){
+   for(let i=0;i<600;i++){
+    const x=380+rng()*(WORLD-760),y=380+rng()*(WORLD-760);
+    if(!spotOK(x,y,{start:i<300?580:i<480?520:470,site:330,
+       placed:i<300?210:i<480?150:105}))continue;
+    if(!pairLandOK(x,y))continue;
+    if(!terrainCheck("tradepost",x,y).ok||
+       !terrainCheck("tradepost",WORLD-x,WORLD-y).ok)continue;
+    G.landmarks.push({kind:lm.kind,icon:lm.icon,name:lm.name,x:x,y:y},
+      {kind:lm.kind,icon:lm.icon,name:lm.name,
+       x:WORLD-x,y:WORLD-y});
+    regPair(x,y);
+    roadTo(WORLD/2,WORLD/2,x,y,110);
+    roadTo(WORLD/2,WORLD/2,WORLD-x,WORLD-y,-110);
+    if(lm.kind==="village"){ /* village fields: sheep + berries */
+     for(const[ox,oy]of ringOffs(5,86,rng()*6.28))
+      if(pairLandOK(x+ox,y+oy))
+       spawnPair("sheep",x+ox,y+oy,220);
+     const boffs=patchOffs(5,37);
+     if(boffs.every(([ox,oy])=>pairLandOK(x+120+ox,y+60+oy)))
+      spawnClusterPair("berry",x+120,y+60,boffs,300);
+    }
+    break;
+   }
+  }
+  /* neutral ports: shoreline pair with pier/lighthouse, road in */
+  {
+   const shore=[];
+   for(let gy=2;gy<GRID-2;gy++)for(let gx=2;gx<GRID-2;gx++){
+    const i=gy*GRID+gx;
+    if(G.terrain[i]===3)continue;
+    const nearW=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>
+     G.terrain[(gy+dy)*GRID+gx+dx]===3);
+    if(!nearW)continue;
+    const x=gx*TILE+20,y=gy*TILE+20;
+    if(Math.min(x,y,WORLD-x,WORLD-y)>460)continue;
+    if(starts.some(st=>d2(x,y,st.x,st.y)<580))continue;
+    if(G.sites.some(st=>d2(x,y,st.x,st.y)<360))continue;
+    shore.push({x:x,y:y});
+   }
+   for(let i=0;i<shore.length;i++){
+    const pt=shore[Math.floor(rng()*shore.length)];
+    if(!pt)break;
+    if(lootPts.some(q=>d2(pt.x,pt.y,q.x,q.y)<240))continue;
+    G.ports.push({x:pt.x,y:pt.y,name:"Neutral Port"},
+      {x:WORLD-pt.x,y:WORLD-pt.y,name:"Neutral Port"});
+    regPair(pt.x,pt.y);
+    roadTo(WORLD/2,WORLD/2,pt.x,pt.y,90);
+    roadTo(WORLD/2,WORLD/2,WORLD-pt.x,WORLD-pt.y,-90);
+    break;
+   }
+  }
+  /* roads through the passes to the expansions */
+  for(const ps of G.passes||[])
+   roadTo(WORLD/2,WORLD/2,ps.x,ps.y,70);
+  /* biome resources: jungle berries, desert/mountain gold,
+     ridge stone — mirrored, dry, clear of other loot */
+  const biomeLoot=(type,centre,n,amt,arc)=>{
+   if(!centre)return;
+   for(let i=0;i<40;i++){
+    const x=centre.x+(rng()-0.5)*300,y=centre.y+(rng()-0.5)*240;
+    if(!spotOK(x,y,{start:560,site:340,placed:300}))continue;
+    const offs=arc?arcOffs(n,48,rng()*6.28,4.0):patchOffs(n,37);
+    if(!offs.every(([ox,oy])=>pairLandOK(x+ox,y+oy)))continue;
+    spawnClusterPair(type,x,y,offs,amt);regPair(x,y);return;
+   }};
+  biomeLoot("berry",zoneC.jungle,7,340,false);
+  biomeLoot("gold",zoneC.desert,6,1050,true);
+  biomeLoot("stone",G.passes&&G.passes[0],6,850,true);
+  /* wildlife habitats for seasonal migration */
+  const village=G.landmarks.find(l=>l.kind==="village");
+  G.habitats={
+   jungle:zoneC.jungle||null,desert:zoneC.desert||null,
+   snow:zoneC.snow||null,valley:zoneC.valley||null,
+   meadow:zoneC.valley||expansionPts[0]||null,
+   mountain:(G.passes&&G.passes[0])||zoneC.snow||null,
+   forest:zoneC.jungle||expansionPts[0]||null,
+   village:village?{x:village.x,y:village.y}:null,
+   coast:G.ports[0]||null,water:G.waterfalls[0]||null};
+  /* map summary (preview / harness / fairness evidence) */
+  const counts={};
+  for(let i=0;i<GRID*GRID;i++)
+   counts[G.terrain[i]]=(counts[G.terrain[i]]||0)+1;
+  G.mapInfo={type:mapType,size:mapSize,counts,
+   summary:B59.summarise(counts),
+   mirrorMismatches:B59.mirrorMismatches(G.terrain,GRID),
+   landmarks:G.landmarks.length,ports:G.ports.length,
+   waterfalls:G.waterfalls.length,passes:G.passes.length};
+ }
  /* final clearing: no tree ever buries a resource, relic, Sacred Site,
     road or base approach — every cluster gets a gatherable clearing */
  const clearR={gold:82,stone:82,berry:76,sheep:58,deer:62,relic:74};
@@ -3797,6 +4229,9 @@ function genMap(seed,mapType,civs,startAge,difficulty,alone,peaceCfg){
      (G.fords||[]).some(f=>d2(e.x,e.y,f.x,f.y)<105)||
      (G.roads&&G.roads[gy*GRID+gx])||
      starts.some(st=>d2(e.x,e.y,st.x,st.y)<262)||
+     (G.landmarks||[]).some(l=>d2(e.x,e.y,l.x,l.y)<125)||
+     (G.ports||[]).some(l=>d2(e.x,e.y,l.x,l.y)<105)||
+     (G.waterfalls||[]).some(l=>d2(e.x,e.y,l.x,l.y)<85)||
      nodePts.some(n=>d2(e.x,e.y,n.x,n.y)<(clearR[n.type]||70));
    if(drop)delete G.byId[e.id];return !drop});
  /* final spawn sanitisation: no land unit/animal in water or inside
@@ -3933,8 +4368,7 @@ function findPath(sx,sy,tx,ty,targetId,naval,owner){
      }else if(G.roads&&G.roads[id])cost*=0.68;    /* lanes are fast */
      else if(plotGrid&&plotGrid[id]&&plotGrid[id]!==targetId)
        cost*=3.2;                                  /* gardens are not shortcuts */
-     else if(terr===2)cost*=1.38;                  /* forest is slow */
-     else if(terr===5)cost*=1.22;                  /* rocky ground */
+     else cost*=B59.pathCost(terr); /* forest/jungle/snow/desert */
      if(!naval&&G.height)cost+=Math.abs(G.height[id]-G.height[cur])*0.012; /* climb */
      const g=gs[cur]+cost;
      if(g<gs[id]){gs[id]=g;came[id]=cur;push(id,g+H(x,y))}
@@ -4018,6 +4452,11 @@ function gatherRate(owner,u,node){
    if(G.life&&G.life.disaster&&G.life.disaster.kind==="drought")r*=0.55;
  }
  if(node.type==="fish"&&node.amount<(node.maxAmount||600)*0.22)r*=0.62; /* overfished */
+ {const gt=terrainAt(node.x,node.y);
+  const gx=clamp(Math.floor(node.x/TILE),0,GRID-1),
+        gy=clamp(Math.floor(node.y/TILE),0,GRID-1);
+  r*=B59.gatherMult(node.type,gt,
+    !!(G.fertile&&G.fertile[gy*GRID+gx]));}
  {const T=G.players[owner].techs;
   if(T.steam)r*=1.14;if(T.robotics)r*=1.18;if(T.fusion)r*=1.10;
   r*=1+Math.max(0,G.players[owner].age-3)*0.022} /* tools advance */
@@ -7484,8 +7923,14 @@ function stage3Tick(owner,dt){
      ensureEco(n);n.eco.age+=dt/240;n.eco.breedT-=dt;n.eco.migrateT-=dt;
      if(n.eco.migrateT<=0){
        n.eco.migrateT=70+lifeRand()*90;
-       const a=(season==="winter"?Math.PI:0)+lifeRand()*1.4-0.7;
-       const nx=clamp(n.x+Math.cos(a)*95,45,WORLD-45),ny=clamp(n.y+Math.sin(a)*95,45,WORLD-45);
+       /* Build 59: migrate toward the species' seasonal habitat */
+       const hab=G.habitats&&G.habitats[B59.habitatFor(n.type,season)];
+       let a=(season==="winter"?Math.PI:0)+lifeRand()*1.4-0.7,dist=95;
+       if(hab&&d2(n.x,n.y,hab.x,hab.y)>420){
+        a=Math.atan2(hab.y-n.y,hab.x-n.x)+(lifeRand()-0.5)*0.5;
+        dist=170;
+       }
+       const nx=clamp(n.x+Math.cos(a)*dist,45,WORLD-45),ny=clamp(n.y+Math.sin(a)*dist,45,WORLD-45);
        const inB=G.ents.some(b=>b.kind==="building"&&!b.dead&&
          Math.abs(nx-b.x)<b.w/2+30&&Math.abs(ny-b.y)<b.h/2+30);
        if(!landWaterAt(nx,ny)&&!inB){n.eco.moveTx=nx;n.eco.moveTy=ny}
@@ -7588,6 +8033,10 @@ function stage3Tick(owner,dt){
       v.seaTradeT=48;
       const y=B47.seaTradeYield({docks,market:hasMarket,
         escorts:peaceOn()?Math.max(1,escorts):escorts,roll:lifeRand()});
+      {const pd=Math.min(...dockList.map(d=>
+         Math.min(...(G.ports&&G.ports.length?G.ports:[{x:-9999,y:-9999}])
+           .map(pt=>d2(d.x,d.y,pt.x,pt.y)))));
+       y.gold=Math.round(y.gold*B59.portBonus(pd));}
       if(y.gold>0){P.res.gold+=y.gold;v.seaGold+=y.gold;
         addSupply(owner,"coin",Math.round(y.gold/6));
         if(G.life.stats)G.life.stats.seaTrades=
@@ -9257,7 +9706,7 @@ function roadTilesBetween(x1,y1,x2,y2){
      let step=B53.routeCost({
        road:!!(G.roads&&G.roads[id]),
        water:terr===3,bridge:!!(G.bridges&&G.bridges[id]),
-       nearPlot:!!nearPlot[id],forest:terr===2,rock:terr===5,
+       nearPlot:!!nearPlot[id],forest:terr===2||terr===7,rock:terr===5,
        turn:dir!==4&&dir!==d});
      if(terr!==3&&planCells.has(id))step*=0.34; /* planned street */
      const ns=id*5+d,g=gs[cur]+step;
@@ -11874,7 +12323,7 @@ function rectCellScan(x,y,w,h,rot){
    out.cells++;
    const t=G.terrain[i];
    if(t===3)out.water++;else out.land++;
-   if(t===5)out.rock++;else if(t===2)out.forest++;
+   if(t===5)out.rock++;else if(t===2||t===7)out.forest++;
    else if(t===4)out.sand++;
    if(G.bridges&&G.bridges[i])out.bridge++;
    if(G.roads&&G.roads[i])out.road++;
@@ -11934,7 +12383,7 @@ function terrainCheck(type,x,y,rot,plot){
    else if(G.height&&G.height[i]<=B58.WATER_HEIGHT)scan.low++;
    if(G.bridges&&G.bridges[i])scan.bridge++;
    if(lx<=plot.rawPw/2+16&&ly<=plot.rawPh/2+16){
-     if(t===2)plotScan.forest++;
+     if(t===2||t===7)plotScan.forest++;
      const hh=G.height?G.height[i]:0;
      if(hh<plotScan.hMin)plotScan.hMin=hh;
      if(hh>plotScan.hMax)plotScan.hMax=hh;
@@ -12797,8 +13246,8 @@ function stepDirect(u,dt){
  const gx=clamp(Math.floor(u.x/TILE),0,GRID-1),gy=clamp(Math.floor(u.y/TILE),0,GRID-1);
  const terr=G.terrain[gy*GRID+gx];
  if(G.roads&&G.roads[gy*GRID+gx])speed*=1.18;
- else if(terr===2&&!naval)speed*=0.84;      /* forest is slow going */
- else if(terr===5&&!naval)speed*=0.9;
+ else if(!naval)speed*=B59.moveMult(terr,
+   weatherAt(G.time),seasonAt(G.time)); /* biome ground */
  if(d.cav)u.chargeT=Math.min(2.2,(u.chargeT||0)+dt);
  u.state="direct";u.targetId=0;u.patrol=null;u.resumeState=null;
  u.orderQueue=[];u.buildType=null;
@@ -13387,9 +13836,12 @@ function followPath(u,dt){
    if(!G._speedLm||G.time-(G._speedLmT||-9)>2){G._speedLmT=G.time;
      G._speedLm=[0,1].map(o=>G.ents.some(e=>e.owner===o&&e.lmBonus==="speed"&&e.built>=1))}
    if(u.owner>=0&&u.owner<2&&G._speedLm[u.owner])speed*=1.1;}
- if(G.roads){const gx=clamp(Math.floor(u.x/TILE),0,GRID-1),gy=clamp(Math.floor(u.y/TILE),0,GRID-1);
-   if(G.roads[gy*GRID+gx])speed*=u.type==="tradecart"||isTradeVehicle(u.type)||
-     (u.life&&u.life.job==="hauler")?1.32:1.18} /* roads/rail: vehicles fastest */
+ {const gx=clamp(Math.floor(u.x/TILE),0,GRID-1),gy=clamp(Math.floor(u.y/TILE),0,GRID-1);
+   if(G.roads&&G.roads[gy*GRID+gx])speed*=u.type==="tradecart"||isTradeVehicle(u.type)||
+     (u.life&&u.life.job==="hauler")?1.32:1.18; /* roads/rail: vehicles fastest */
+   else if(!isNaval(u.type)&&!isFly(u.type))
+     speed*=B59.moveMult(G.terrain[gy*GRID+gx],
+       weatherAt(G.time),seasonAt(G.time))} /* biome ground */
  if(P&&P.techs.radio)speed*=1.08;
  if(P&&P.techs.jets&&isFly(u.type))speed*=1.14;
  if(P&&(isTradeVehicle(u.type)||(u.life&&u.life.job==="hauler")))
@@ -13679,7 +14131,7 @@ function updateFog(force){
 function inStealth(e){
  if(!G||e.kind!=="unit")return false;
  const gx=clamp(Math.floor(e.x/TILE),0,GRID-1),gy=clamp(Math.floor(e.y/TILE),0,GRID-1);
- return G.terrain[gy*GRID+gx]===2;
+ const t=G.terrain[gy*GRID+gx];return t===2||t===7;
 }
 function isVisible(e){
  if(e.owner===myOwner)return true;
@@ -15675,6 +16127,7 @@ let junctionData=[],junctionSignInst=null,junctionLampInst=null,
 let manorPatchInst=null,manorPropInst=null,manorReedInst=null;
 let manorPatchData=[],manorPropData=[],manorReedData=[];
 let bridgeGroups=[]; /* visual bridge damage (sagging/broken planks) */
+let mapFeatureGroups=[],waterfallMats=[]; /* Build 59 streamed features */
 let fogRefreshT=0,lastFrameT=nowS();
 const quality={tier:0,name:"Ultra",fps:60,emaMs:16.7,evalT:0,lastChange:0,goodT:0,upgradeWait:10,dyn:1,shed:0,miss:0,draws:0,slowFrames:0,evalFrames:0};
 let frameNo=0;
@@ -15830,7 +16283,7 @@ function disposeGroup(g){
 function clearGroup(g){while(g.children.length){const c=g.children[0];g.remove(c);disposeGroup(c)}}
 /* called by genMap once the world data exists */
 function buildTerrainCanvas(){builtForG=null}
-const TILE_COL=["#5f7a48","#b49a68","#425c3c","#386a7a","#cdb287","#7e7a6e"]; /* muted natural earth */
+const TILE_COL=["#5f7a48","#b49a68","#425c3c","#386a7a","#cdb287","#7e7a6e","#dfe9e6","#2e5c34","#d9b96a"]; /* muted natural earth */
 const sstep=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
 /* smooth value noise over world coords, for the land beyond the map */
 function vnoise(x,y,scale){
@@ -15911,7 +16364,29 @@ function tileColorAt(gx,gy,out){
  }
  if(t===5){ /* scree variation on rock */
    out.lerp(new THREE.Color(hash2(gx,gy)>0.5?"#9a968c":"#6e6a62"),0.42);
+   if(G.height&&G.height[i]>34)
+     out.lerp(new THREE.Color("#eef4f2"),0.55); /* snow cap */
  }
+ if(t===6){ /* snowfield sparkle + blue shadow hollows */
+   out.lerp(new THREE.Color(hash2(gx,gy)>0.6?"#f4f8f6":"#c8d8dc"),
+     0.45);
+   if(hash2((gx/4)|0+7,(gy/4)|0+3)>0.78)
+     out.lerp(new THREE.Color("#9fb8c4"),0.30);
+ }
+ if(t===7){ /* jungle floor: deep green, bright clearings */
+   out.lerp(new THREE.Color(hash2((gx/3)|0,(gy/3)|0)>0.6?
+     "#3d7a3a":"#22492a"),0.48);
+   if(hash2(gx*7,gy*11)>0.88)
+     out.lerp(new THREE.Color("#7ab84a"),0.35);
+ }
+ if(t===8){ /* desert dunes: crest light, trough shade */
+   const dune=0.5+0.5*Math.sin((gx*0.9+gy*0.45)*1.35+
+     hash2((gx/6)|0,(gy/6)|0)*3);
+   out.lerp(new THREE.Color(dune>0.62?"#ecd29a":"#c49a58"),
+     0.42);
+ }
+ if(G.fertile&&G.fertile[i]&&t===0)
+   out.lerp(new THREE.Color("#7d9a4e"),0.30); /* fertile soil */
  if(G.height){ /* slope shading: steep faces read as exposed earth/rock */
    const hx=Math.abs((G.height[gy*GRID+clamp(gx+1,0,GRID-1)]||0)-(G.height[gy*GRID+clamp(gx-1,0,GRID-1)]||0));
    const hy=Math.abs((G.height[clamp(gy+1,0,GRID-1)*GRID+gx]||0)-(G.height[clamp(gy-1,0,GRID-1)*GRID+gx]||0));
@@ -16000,13 +16475,15 @@ function tileColorAt(gx,gy,out){
  }
  { /* season palette: snowfields, autumn warmth, spring freshness */
    const season=seasonAt(G?G.time:0);
-   if(season==="winter"&&t!==3){
+   if(season==="winter"&&t!==3&&t!==8){
      const frost=hash2((gx/4)|0+13,(gy/4)|0+5);
-     const snowAmt=(t===5?0.34:t===4?0.18:t===2?0.30:0.42)*(frost>0.78?0.28:frost<0.18?0.45:1);
+     const snowAmt=(t===6?0.10:t===5?0.34:t===4?0.18:t===2||t===7?0.30:0.42)*(frost>0.78?0.28:frost<0.18?0.45:1);
      out.lerp(new THREE.Color("#cfdbd8"),snowAmt*(0.62+hash2(gx,gy)*0.30));
      if(frost<0.24)out.lerp(new THREE.Color("#5d6248"),0.38); /* bare frost-bitten earth */
    }else if(season==="winter"&&t===3){
      out.lerp(new THREE.Color("#93b2bc"),0.45); /* icy water */
+   }else if(season==="summer"&&t===8){
+     out.lerp(new THREE.Color("#e8c476"),0.22); /* heat-bleached */
    }else if(season==="autumn"&&(t===0||t===2)){
      out.lerp(new THREE.Color("#9a743c"),0.32);
      if(hash2((gx/5)|0+21,(gy/5)|0+9)>0.72)out.lerp(new THREE.Color("#8a5a30"),0.36); /* leaf litter */
@@ -17208,7 +17685,7 @@ function buildWorld(){
    const g=new THREE.Group();
    g.position.set(f.x-WORLD/2,WATER_Y,f.y-WORLD/2);
    g.rotation.y=-f.tang; /* local X = along the river, Z = across it */
-   const len=(G.riverHalf||46)*2+96;
+   const len=f.len||((G.riverHalf||46)*2+96);
    const archY=v=>4.9+3.2*(1-Math.pow(v/(len/2),2)); /* gentle camber */
    for(let v=-len/2+9;v<len/2;v+=18){ /* deck planks */
      const shade=["#7a5f3c","#6b5136","#8a6f4e"][(Math.abs(Math.round(v/18))%3)];
@@ -17262,7 +17739,7 @@ function buildWorld(){
     up into enclosing hills. Colours and fog blend in
     refreshTerrainColors, so the playable square has no visible edge,
     cliff, straight tree line or void anywhere the camera can look. */
- const dry=G.mapType==="arabia";
+ const dry=G.mapType==="arabia"||G.mapType==="desert";
  const farGround=new THREE.Mesh(geo("farground",()=>new THREE.CircleGeometry(9000,64)),
    pbrPatch(new THREE.MeshStandardMaterial({color:0x175a76,roughness:0.3,metalness:0.05,envMapIntensity:1.1}),
      {wet:0,weather:0,moss:0,dust:0}));
@@ -17299,6 +17776,9 @@ function buildWorld(){
    const n=vnoise(x,y,520),n2=vnoise(x+1400,y+700,210);
    if(dist>0&&hgt<WATER_Y+2){natA.set("#1d6f8e");natB.set("#2b8aa8");natC.set("#175a76")}
    else if(dry){natA.set("#c9aa69");natB.set("#dec48c");natC.set("#a89a5e")}
+   else if(G.mapType==="snow"){natA.set("#dfe9e6");natB.set("#f2f6f4");natC.set("#8d9a9e")}
+   else if(G.mapType==="jungle"){natA.set("#2e6b34");natB.set("#3d8a42");natC.set("#1e4a28")}
+   else if(G.mapType==="coast"){natA.set("#cdb287");natB.set("#8ab86a");natC.set("#3e7d8e")}
    else if(G.mapType==="mountain"){natA.set("#5d9a4c");natB.set("#84bc5c");natC.set("#8d8a80")}
    else{natA.set("#5d9a4c");natB.set("#84bc5c");natC.set("#33703c")}
    cTmp2.copy(natA).lerp(natB,n);
@@ -17428,8 +17908,10 @@ function buildWorld(){
  if(outerGrass.instanceColor)outerGrass.instanceColor.needsUpdate=true;
  worldGroup.add(outerGrass);
  /* smooth hazy hills on the horizon, well beyond the apron */
- const hillCols=dry?["#b89a62","#c6a86c","#a8905c","#d0b478"]
-                   :["#5d9464","#6aa26c","#4f8660","#7ab078"];
+ const hillCols=dry?["#b89a62","#c6a86c","#a8905c","#d0b478"]:
+     G.mapType==="snow"?["#c8d8dc","#dfe9e6","#aebfc4","#eef4f2"]:
+     G.mapType==="jungle"?["#2e6b34","#357544","#27603a","#3d8a42"]:
+     ["#5d9464","#6aa26c","#4f8660","#7ab078"];
  for(let i=0;i<26;i++){
    const a=i/26*Math.PI*2+hash2(i,3)*0.2,r=3350+hash2(i,7)*950;
    const h=300+hash2(i,11)*380,w=850+hash2(i,13)*900;
@@ -17450,8 +17932,234 @@ function buildWorld(){
  buildManorGround();
  buildAmbientLife();
  buildSites();
+ buildMapFeatures59();
  pbrBuildWorld();
  refreshFog3D(true);
+}
+
+/* ---- Build 59 map features: landmarks, ports, waterfalls,
+   biome decor, distant peaks/islands. Groups distance-stream
+   (visibility only — quality locked); decor/peaks/islands are
+   single instanced draws. ---- */
+function buildMapFeatures59(){
+ mapFeatureGroups=[];waterfallMats=[];
+ if(!G||!worldGroup)return;
+ const grpAt=(x,y,ry)=>{
+  const g=new THREE.Group();
+  g.position.set(x-WORLD/2,groundZ(x,y),y-WORLD/2);
+  if(ry)g.rotation.y=ry;
+  g.userData={x:x,y:y};
+  worldGroup.add(g);mapFeatureGroups.push(g);return g};
+ for(const lm of G.landmarks||[]){
+  const g=grpAt(lm.x,lm.y,hash2(lm.x,lm.y)*6.28);
+  if(lm.kind==="sacred"){
+   CYL(g,86,92,5,"#a89f88",0,2.5,0,{seg:24,recv:true,cast:false});
+   for(let i=0;i<9;i++){const a=i/9*Math.PI*2;
+    BX(g,14,44+hash2(i,lm.x)*26,11,"#8f8a7e",
+      Math.cos(a)*72,24,Math.sin(a)*72,{ry:-a,flat:true})}
+   BX(g,44,14,30,"#7d786c",0,9,0,{recv:true});
+   sprite(g,0xffe9a8,90,0,52,0,0.35);
+  }else if(lm.kind==="ruins"){
+   CYL(g,92,98,5,"#b8b09a",0,2.5,0,{seg:24,recv:true,cast:false});
+   for(let i=0;i<7;i++){const a=i/7*Math.PI*2;
+    const h=26+hash2(i,lm.y)*58;
+    CYL(g,7,8.5,h,"#c9c2ae",Math.cos(a)*64,h/2,Math.sin(a)*64,
+      {seg:10});
+    BX(g,19,7,19,"#a89f88",Math.cos(a)*64,h+3,Math.sin(a)*64)}
+   BX(g,86,10,16,"#b8b09a",0,74,-64,{rz:0.04}); /* lintel */
+   CYL(g,7,8,52,"#c9c2ae",26,8,30,{seg:10,rz:Math.PI/2.15});
+   BX(g,58,30,12,"#a89f88",-52,15,44,{ry:0.5});
+   BX(g,44,20,12,"#98917e",58,10,40,{ry:-0.4});
+  }else if(lm.kind==="village"){
+   for(let i=0;i<5;i++){
+    const a=i/5*Math.PI*2+0.4,hx=Math.cos(a)*72,hz=Math.sin(a)*72;
+    const hg=new THREE.Group();hg.position.set(hx,0,hz);
+    hg.rotation.y=-a+Math.PI/2;g.add(hg);
+    BX(hg,42,26,36,i%2?"#e3d5b8":"#d8c8a4",0,13,0,{recv:true});
+    CONE(hg,34,24,i%2?"#8a5a34":"#7a4a2c",0,38,0,{seg:4,ry:Math.PI/4});
+    BX(hg,10,16,3,"#5d4630",0,8,19);
+   }
+   CYL(g,13,15,12,"#8d8a80",0,6,0,{seg:12}); /* well */
+   CONE(g,16,14,"#7a4a2c",0,22,0,{seg:8});
+   for(let i=0;i<4;i++) /* field strips */
+    BX(g,74,2.5,20,i%2?"#b3944e":"#6d9452",
+      -96,1.5,-52+i*30,{cast:false,recv:true});
+   CONE(g,15,24,"#c9a44c",96,12,52,{seg:9}); /* haystack */
+   CONE(g,12,19,"#b3944e",112,9,24,{seg:9});
+  }else{ /* wonder obelisk on a stepped pyramid */
+   BX(g,120,16,120,"#b8b09a",0,8,0,{recv:true});
+   BX(g,92,16,92,"#c9c2ae",0,24,0,{recv:true});
+   BX(g,64,16,64,"#b8b09a",0,40,0,{recv:true});
+   CYL(g,9,17,118,"#d8d0ba",0,107,0,{seg:4,ry:Math.PI/4});
+   CONE(g,13,26,"#e8c15a",0,179,0,{seg:4,ry:Math.PI/4});
+   sprite(g,0xffe9a8,110,0,150,0,0.4);
+  }
+ }
+ for(const pt of G.ports||[]){
+  const wd=waterDirAt(pt.x,pt.y);
+  const g=grpAt(pt.x,pt.y,-wd);
+  /* pier into the water (local +X = open water) */
+  for(let i=0;i<7;i++)
+   BX(g,22,4,44,"#7a5f3c",18+i*21,7,0,{recv:true});
+  for(const pz of[-19,19])for(let i=0;i<5;i++)
+   CYL(g,3.4,4,20,"#54381e",24+i*30,-2,pz,{seg:7});
+  BX(g,52,26,42,"#d8c8a4",-38,13,-30,{recv:true}); /* harbour house */
+  CONE(g,40,24,"#8a5a34",-38,38,-30,{seg:4,ry:Math.PI/4});
+  for(let i=0;i<6;i++) /* crates + barrels */
+   if(i%2)BX(g,15,15,15,"#9a7a4c",-16+hash2(i,pt.x)*44,8,
+     30+hash2(i,pt.y)*18,{ry:hash2(i,3)*0.8});
+   else CYL(g,8,8,17,"#7a5a34",-10+i*11,9,38,{seg:10});
+  /* crane */
+  CYL(g,4,5,64,"#5d4630",6,32,26,{seg:8});
+  BX(g,58,5,5,"#6b5136",28,62,26,{rz:-0.18});
+  CYL(g,0.9,0.9,34,"#3a2c1c",52,42,26,{seg:5,cast:false});
+  BX(g,16,13,16,"#9a7a4c",52,19,26);
+  /* lighthouse on the pier head */
+  CYL(g,10,13,58,"#e8e2d2",132,29,-26,{seg:12});
+  CYL(g,11,12,13,"#c7332b",132,40,-26,{seg:12});
+  CYL(g,8,9,11,"#33424f",132,63,-26,{seg:10});
+  sprite(g,0xffe9a8,64,132,66,-26,0.55);
+  /* moored boat */
+  BX(g,54,13,20,"#6b5136",86,3,34,{ry:0.24});
+  CYL(g,2,2.6,52,"#54381e",86,30,34,{seg:6});
+  BX(g,3,34,26,"#f2ead2",90,34,34,{ry:0.24,cast:false});
+ }
+ for(const wf of G.waterfalls||[]){
+  const g=grpAt(wf.x,wf.y,-wf.ang);
+  for(let i=0;i<7;i++){ /* cliff rocks flanking the fall */
+   const side=i%2?1:-1;
+   const rock=M(g,geo("fallrock",()=>
+     smoothModelNormals(new THREE.DodecahedronGeometry(17,1),0.05)),
+     mat(i%3?"#7e7a6e":"#8d8a80",{flat:true}),
+     -18+hash2(i,wf.x)*36,10+hash2(i,wf.y)*30,
+     side*(30+hash2(i,7)*16),{ry:hash2(i,9)*3});
+   const sc=0.8+hash2(i,11)*1.15;rock.scale.set(sc,sc*1.25,sc);
+  }
+  const tex=waterTex?waterTex.clone():null;
+  if(tex){tex.repeat.set(1.6,2.4);tex.needsUpdate=true}
+  const fallMat=new THREE.MeshBasicMaterial({map:tex,
+   color:0xbfeaf4,transparent:true,opacity:0.78,
+   depthWrite:false,side:THREE.DoubleSide});
+  fallMat.userData.cloned=true;waterfallMats.push(fallMat);
+  const fall=M(g,new THREE.PlaneGeometry(48,92),fallMat,
+   4,34,0,{cast:false,ry:Math.PI/2,rz:0.10});
+  fall.renderOrder=3;
+  const foam=M(g,geo("fallfoam",()=>{const gg=
+    new THREE.RingGeometry(16,34,22);gg.rotateX(-Math.PI/2);
+    return gg}),new THREE.MeshBasicMaterial({color:0xeaf6fb,
+    transparent:true,opacity:0.65,depthWrite:false}),
+    16,3,0,{cast:false});
+  foam.material.userData.cloned=true;foam.renderOrder=2;
+  sprite(g,0xeaf6fb,86,18,22,0,0.30); /* mist */
+ }
+ /* biome decor: one instanced draw each */
+ const decorDefs=[
+  {t:8,key:"cactus",cap:200,col:"#3d7a3a",make:()=>{
+    const parts=[];
+    const cyl=(x,y,z,r,h)=>{const gg=new THREE.CylinderGeometry(r,r*1.15,h,8);
+     gg.translate(x,y,z);parts.push([gg,new THREE.Matrix4()])};
+    cyl(0,17,0,5.5,34);cyl(11,24,0,3.6,17);cyl(-11,20,0,3.2,13);
+    const arm=new THREE.CylinderGeometry(3.2,3.2,12,7);
+    arm.rotateZ(Math.PI/2);arm.translate(6,17,0);
+    parts.push([arm,new THREE.Matrix4()]);
+    return mergedGeo(parts)}},
+  {t:6,key:"snowboulder",cap:200,col:"#eef4f2",make:()=>
+    smoothModelNormals(new THREE.DodecahedronGeometry(11,1),0.05)},
+  {t:7,key:"junglefern",cap:260,col:"#2e7a3e",make:()=>{
+    const frond=(tilt,ry)=>{const gg=new THREE.ConeGeometry(5.2,21,6);
+     gg.translate(0,10.5,0);
+     const mm=new THREE.Matrix4().makeRotationY(ry)
+       .multiply(new THREE.Matrix4().makeRotationZ(tilt));
+     gg.applyMatrix4(mm);return gg};
+    return mergedGeo([[frond(0.1,0),new THREE.Matrix4()],
+     [frond(0.6,1.3),new THREE.Matrix4()],
+     [frond(-0.55,2.6),new THREE.Matrix4()],
+     [frond(0.68,3.9),new THREE.Matrix4()],
+     [frond(-0.62,5.2),new THREE.Matrix4()]])}}];
+ const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),
+  eul=new THREE.Euler(),pv=new THREE.Vector3(),
+  sv=new THREE.Vector3(),cc=new THREE.Color();
+ for(const def of decorDefs){
+  const spots=[];
+  for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
+   const i=gy*GRID+gx;
+   if(G.terrain[i]!==def.t)continue;
+   if(G.roads&&G.roads[i])continue;
+   if(isClearedCell(i))continue;
+   if(hash2(gx*13+def.t,gy*17)>0.34)continue;
+   const x=gx*TILE+8+hash2(gx,gy*3)*24,
+         y=gy*TILE+8+hash2(gx*3,gy)*24;
+   if(G.starts&&Math.min(d2(x,y,G.starts[0].x,G.starts[0].y),
+      d2(x,y,G.starts[1].x,G.starts[1].y))<300)continue;
+   spots.push({x:x,y:y});
+   if(spots.length>=def.cap)break;
+  }
+  if(!spots.length)continue;
+  const im=new THREE.InstancedMesh(geo(def.key,def.make),
+   pbrPatch(new THREE.MeshStandardMaterial({color:0xffffff,
+    flatShading:false,roughness:0.95,envMapIntensity:0.28}),
+    {wet:0.3,weather:0.2,moss:0.2}),spots.length);
+  im.frustumCulled=false;im.castShadow=false;im.receiveShadow=true;
+  spots.forEach((sp,i)=>{
+   const sc=0.75+hash2(sp.x,sp.y)*0.9;
+   eul.set(0,hash2(sp.y,sp.x)*6.28,0);q.setFromEuler(eul);
+   pv.set(sp.x-WORLD/2,groundZ(sp.x,sp.y)-1,sp.y-WORLD/2);
+   sv.set(sc,sc*(0.85+hash2(sp.x,7)*0.4),sc);
+   m4.compose(pv,q,sv);im.setMatrixAt(i,m4);
+   im.setColorAt(i,cc.set(def.col)
+     .multiplyScalar(0.82+hash2(sp.y,11)*0.36));
+  });
+  im.instanceMatrix.needsUpdate=true;
+  if(im.instanceColor)im.instanceColor.needsUpdate=true;
+  worldGroup.add(im);
+ }
+ /* distant snow peaks + islands to the horizon (instanced) */
+ {
+  const peakCap=34;
+  const peaks=new THREE.InstancedMesh(
+   geo("distpeak",()=>new THREE.ConeGeometry(1,1,7)),
+   new THREE.MeshStandardMaterial({color:0xffffff,
+    flatShading:true,roughness:0.96,envMapIntensity:0.2}),peakCap);
+  peaks.frustumCulled=false;
+  const peakCols=G.mapType==="desert"||G.mapType==="arabia"
+    ?["#c6a86c","#b89a62","#d8bc82"]:
+    G.mapType==="jungle"?["#2e6b34","#357544","#4a7a4e"]:
+    ["#8d9a9e","#aebfc4","#eef4f2"];
+  for(let i=0;i<peakCap;i++){
+   const a=i/peakCap*Math.PI*2+hash2(i,31)*0.16;
+   const r=3650+hash2(i,37)*1050,h=520+hash2(i,41)*480,
+         w=620+hash2(i,43)*620;
+   eul.set(0,hash2(i,47)*3,0);q.setFromEuler(eul);
+   pv.set(Math.cos(a)*r,h*0.30,Math.sin(a)*r);
+   sv.set(w,h,w*(0.7+hash2(i,53)*0.5));
+   m4.compose(pv,q,sv);peaks.setMatrixAt(i,m4);
+   peaks.setColorAt(i,cc.set(peakCols[i%3])
+     .lerp(new THREE.Color(0xcfd2bd),0.34));
+  }
+  peaks.instanceMatrix.needsUpdate=true;
+  if(peaks.instanceColor)peaks.instanceColor.needsUpdate=true;
+  worldGroup.add(peaks);
+  const isleCap=16;
+  const isles=new THREE.InstancedMesh(
+   geo("distisle",()=>new THREE.SphereGeometry(1,18,10)),
+   new THREE.MeshStandardMaterial({color:0xffffff,
+    flatShading:false,roughness:0.96,envMapIntensity:0.24}),isleCap);
+  isles.frustumCulled=false;
+  for(let i=0;i<isleCap;i++){
+   const a=hash2(i,61)*Math.PI*2,r=2750+hash2(i,67)*1450;
+   const w=260+hash2(i,71)*420,h=42+hash2(i,73)*66;
+   eul.set(0,hash2(i,79)*3,0);q.setFromEuler(eul);
+   pv.set(Math.cos(a)*r,WATER_Y-h*0.32,Math.sin(a)*r);
+   sv.set(w,h,w*0.72);
+   m4.compose(pv,q,sv);isles.setMatrixAt(i,m4);
+   isles.setColorAt(i,cc.set(G.mapType==="snow"?"#dfe9e6":
+     G.mapType==="desert"||G.mapType==="arabia"?"#d8bc82":"#5d9464")
+     .lerp(new THREE.Color(0xcfd2bd),0.30));
+  }
+  isles.instanceMatrix.needsUpdate=true;
+  if(isles.instanceColor)isles.instanceColor.needsUpdate=true;
+  worldGroup.add(isles);
+ }
 }
 function buildSites(){
  siteGroups=(G.sites||[]).map(site=>{
@@ -18456,7 +19164,7 @@ const AUTUMN_COLS=["#9a6530","#aa7436","#b98a42","#c2a055"];
 const DRY_COLS=["#7d8a4c","#8a9456","#969e5e","#a3a86a"];
 function updateNodeInstances(){
  if(!nodeInst)return;
- const dry=G.mapType==="arabia";
+ const dry=G.mapType==="arabia"||G.mapType==="desert";
  let ti=0,ci=0,pi=0,fi=0,ri=0,fli=0,bi=0,bdi=0,tai=0,tbi=0,pci=0,rmi=0;
  for(const e of G.ents){
    if(e.kind!=="node")continue;
@@ -18572,10 +19280,10 @@ function buildGrassAndDecor(){
    const i=gy*GRID+gx,t=G.terrain[i];
    if(G.roads&&G.roads[i]&&t!==3)continue; /* lane dressing below */
    if(t===3)continue;
-   if(t===2||(t===0&&hash2(gx*41,gy*43)>0.86)){
-     /* forest undergrowth: ferns + saplings under the canopy */
-     const clearing=t===2&&vnoise(gx*TILE,gy*TILE,300)>0.74;
-     const n=t===2?5:1;
+   if(t===2||t===7||(t===0&&hash2(gx*41,gy*43)>0.86)){
+     /* forest/jungle undergrowth: ferns under the canopy */
+     const clearing=(t===2||t===7)&&vnoise(gx*TILE,gy*TILE,300)>0.74;
+     const n=t===7?8:t===2?5:1;
      for(let j=0;j<n;j++){
        if(hash2(gx*3+j,gy*5)<(clearing?0.78:0.22))continue;
        undergrowthData.push({
@@ -18584,13 +19292,13 @@ function buildGrassAndDecor(){
          fern:hash2(gx*11+j,gy*13)>0.4});
      }
    }
-   const n=(t===0||t===2)?5:2;
+   const n=t===6||t===8?0:(t===0||t===2||t===7)?5:2;
    for(let j=0;j<n;j++){
      if(hash2(gx*7+j,gy*11)<0.30)continue;
      const x=gx*TILE+5+hash2(gx+j*3,gy)*30,y=gy*TILE+5+hash2(gx,gy+j*5)*30;
      if(G.starts&&Math.min(d2(x,y,G.starts[0].x,G.starts[0].y),d2(x,y,G.starts[1].x,G.starts[1].y))<300)continue;
    grassData.push({x,y,cell:i,s:0.45+hash2(gx*3,gy+j)*0.5,
-       dry:t===1||t===4||t===5,flower:hash2(gx*13,gy*17+j)>0.76});
+       dry:t===1||t===4||t===5||t===8,flower:hash2(gx*13,gy*17+j)>0.76});
    }
    if(hash2(gx*19,gy*23)>0.92&&t!==3&&t!==4){
      const x=gx*TILE+20,y=gy*TILE+20;
@@ -23074,6 +23782,20 @@ function drawOverlay(t){
    octx.fillStyle=site.owner>=0?TEAM[site.owner]:"#f3e5bb";
    octx.fillText("⛪ Sacred Site",lx,ly+0.5);
  }
+ for(const lm of[...(G.landmarks||[]),...(G.ports||[])]){
+   const lgx=clamp(Math.floor(lm.x/TILE),0,GRID-1),
+         lgy=clamp(Math.floor(lm.y/TILE),0,GRID-1);
+   if(!G.explored[lgy*GRID+lgx])continue;
+   const p=projInto(lm.x,lm.y,groundZ(lm.x,lm.y)+104,_ovP);
+   if(p.behind||p.x<-40||p.x>VIEW.w+40||p.y<-30||p.y>VIEW.h+30)continue;
+   const label=(lm.icon||"⚓")+" "+(lm.name||"Neutral Port");
+   const lx=clamp(p.x,52,VIEW.w-52),ly=clamp(p.y,58,VIEW.h-64);
+   octx.font="700 9px Georgia,serif";octx.textAlign="center";
+   const lw=octx.measureText(label).width+14;
+   octx.fillStyle="rgba(8,13,22,.66)";
+   octx.beginPath();octx.roundRect(lx-lw/2,ly-9,lw,13,6);octx.fill();
+   octx.fillStyle="#f3e5bb";octx.fillText(label,lx,ly+0.5);
+ }
  const cullD=B52.cullRadius(cam.z);
  for(const e of G.ents){
    if(e.garrisoned||!isVisible(e))continue;
@@ -23246,6 +23968,13 @@ function draw(){
    });
    riverFlow.mesh.instanceMatrix.needsUpdate=true;
  }else if(riverFlow)riverFlow.mesh.visible=false;
+ for(const wm of waterfallMats){
+  if(wm.map)wm.map.offset.y=(-t*0.55*AMB())%1;
+  wm.opacity=0.70+0.10*Math.sin(t*2.6)*AMB();
+ }
+ for(const fg of mapFeatureGroups)
+  fg.visible=B59.streamVisible(
+   d2(fg.userData.x,fg.userData.y,cam.x,cam.y),cam.z);
  updateEnvironment(t,dt);
  updateAmbientLife(t,dt);
  try{pbrUpdate(t,dt)}catch(e){}
@@ -23278,8 +24007,8 @@ function draw(){
    and ally pings draw live on top. Same renderer for the corner
    minimap and the full-screen tactical map (M / ⤢). */
 let mapPings=[];
-const MAP_COL_VIS=["#6d844e","#c2a468","#4a633e","#3e7d8e","#d8bf92","#8d8a80"];
-const MAP_COL_DIM=["#4d6338","#8f7648","#35543a","#2c6274","#a68c62","#66635c"];
+const MAP_COL_VIS=["#6d844e","#c2a468","#4a633e","#3e7d8e","#d8bf92","#8d8a80","#e8f0ee","#2f6b3a","#e0bc72"];
+const MAP_COL_DIM=["#4d6338","#8f7648","#35543a","#2c6274","#a68c62","#66635c","#b9c8c4","#244f2c","#b39454"];
 const MAP_RGB=arr=>arr.map(h=>[parseInt(h.slice(1,3),16),
   parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
 const MAP_RGB_VIS=MAP_RGB(MAP_COL_VIS),MAP_RGB_DIM=MAP_RGB(MAP_COL_DIM);
@@ -23306,19 +24035,22 @@ function exploredCount(){
  let n=0;for(let i=0;i<G.explored.length;i++)n+=G.explored[i];return n}
 let mapColCache=null,mapColSeed=null;
 function mapTileColors(){ /* terrain/height never change: colour strings once */
- if(mapColCache&&mapColSeed===G.seed)return mapColCache;
+ const key=G.seed+":"+G.mapType+":"+(G.mapSize||"standard")+
+   ":"+(G.customMap?"custom":"");
+ if(mapColCache&&mapColSeed===key)return mapColCache;
  const vis=new Array(GRID*GRID),dim=new Array(GRID*GRID);
  for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
    const i=gy*GRID+gx;
    vis[i]=mapTileFill(gx,gy,true);dim[i]=mapTileFill(gx,gy,false);
  }
- mapColCache={vis:vis,dim:dim};mapColSeed=G.seed;return mapColCache;
+ mapColCache={vis:vis,dim:dim};mapColSeed=key;return mapColCache;
 }
 function terrainLayer(S){
  const ec=exploredCount(),hit=mapCache[S];
  /* repainting 4096 painted tiles the moment one new tile is explored
     hitched exploration; reuse for up to 0.9s unless a big chunk opened */
- if(hit&&hit.seed===G.seed&&hit.owner===myOwner&&ec>=hit.ec&&
+ if(hit&&hit.seed===G.seed&&hit.mapType===G.mapType&&
+    hit.mapSize===(G.mapSize||"standard")&&hit.owner===myOwner&&ec>=hit.ec&&
     (ec===hit.ec||(performance.now()-(hit.at||0)<900&&ec-hit.ec<260)))
    return hit.canvas;
  const cv=document.createElement("canvas");cv.width=cv.height=S;
@@ -23331,9 +24063,9 @@ function terrainLayer(S){
  for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
    const i=gy*GRID+gx;
    const p=mp(gx*TILE+TILE/2,gy*TILE+TILE/2),t=G.terrain[i];
-   if(!G.explored[i]){ /* unexplored: faint land shape, no intel */
-     c.fillStyle=t===3?"rgba(52,104,132,.95)":t===2?"rgba(58,92,60,.95)":
-       t===1||t===4?"rgba(130,112,76,.95)":"rgba(80,108,72,.95)";
+   if(!G.explored[i]){ /* unexplored: land/sea silhouette only,
+      no biome or resource intel leaks through the fog */
+     c.fillStyle=t===3?"rgba(38,78,102,.95)":"rgba(74,84,66,.95)";
      c.beginPath();c.moveTo(p.x,p.y-tw*0.27);c.lineTo(p.x+tw*0.53,p.y);
      c.lineTo(p.x,p.y+tw*0.27);c.lineTo(p.x-tw*0.53,p.y);c.closePath();c.fill();
      continue;
@@ -23347,13 +24079,22 @@ function terrainLayer(S){
      c.strokeStyle="rgba(110,84,50,.6)";c.lineWidth=Math.max(0.7,tw*0.05);
      c.beginPath();c.moveTo(p.x-tw*0.3,p.y-tw*0.05);c.lineTo(p.x+tw*0.3,p.y+tw*0.05);
      c.stroke()}
-   if(t===2){ /* painted canopy dabs */
+   if(t===2||t===7){ /* painted canopy dabs */
      c.fillStyle="rgba(18,44,22,.55)";
      c.beginPath();c.arc(p.x+(hash2(gx,gy)-0.5)*tw*0.4,
        p.y+(hash2(gy,gx)-0.5)*tw*0.2,tw*0.17,0,7);c.fill();
      c.fillStyle="rgba(140,200,120,.35)";
      c.beginPath();c.arc(p.x-tw*0.08,p.y-tw*0.07,tw*0.09,0,7);c.fill();
    }
+   if(t===6&&hash2(gx*5,gy*9)>0.55){ /* snow sparkle */
+     c.fillStyle="rgba(255,255,255,.65)";
+     c.beginPath();c.arc(p.x,p.y,tw*0.09,0,7);c.fill()}
+   if(t===8&&hash2(gx*5,gy*9)>0.5){ /* dune crest */
+     c.strokeStyle="rgba(146,104,44,.55)";
+     c.lineWidth=Math.max(0.7,tw*0.05);
+     c.beginPath();c.moveTo(p.x-tw*0.3,p.y+tw*0.08);
+     c.quadraticCurveTo(p.x,p.y-tw*0.12,p.x+tw*0.3,p.y+tw*0.08);
+     c.stroke()}
    if(t===3){ /* foam flecks where water meets land */
      const nearLand=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{
        const x=gx+dx,y=gy+dy;
@@ -23387,7 +24128,8 @@ function terrainLayer(S){
    c.fillRect(hash2(j,17)*S,hash2(j,23)*S,1.6,1.6);
  }
  c.restore();
- mapCache[S]={canvas:cv,seed:G.seed,ec:ec,owner:myOwner,at:performance.now()};
+ mapCache[S]={canvas:cv,seed:G.seed,mapType:G.mapType,
+   mapSize:G.mapSize||"standard",ec:ec,owner:myOwner,at:performance.now()};
  return cv;
 }
 function drawMapTo(c,S,large){
@@ -23433,6 +24175,45 @@ function drawMapTo(c,S,large){
    c.strokeStyle="#fff";c.lineWidth=1.6*k;c.stroke();
    if(large){c.fillStyle="#241a02";c.font="900 "+Math.round(11*k)+"px Georgia,serif";
      c.textAlign="center";c.textBaseline="middle";c.fillText("⛪",clamp(p.x,14*k,S-14*k),clamp(p.y,14*k,S-14*k))}}
+ /* Build 59 landmarks / ports / waterfalls / passes */
+ for(const lm of G.landmarks||[]){
+   const gx=clamp(Math.floor(lm.x/TILE),0,GRID-1),
+         gy=clamp(Math.floor(lm.y/TILE),0,GRID-1);
+   if(!G.explored[gy*GRID+gx])continue;
+   const p=mp(lm.x,lm.y);
+   c.fillStyle="#f3e5bb";c.beginPath();
+   c.arc(p.x,p.y,(large?7:4.6)*k,0,7);c.fill();
+   c.strokeStyle="#8a6d1f";c.lineWidth=1.3*k;c.stroke();
+   if(large){c.font="900 "+Math.round(12*k)+"px system-ui";
+     c.textAlign="center";c.textBaseline="middle";
+     c.fillText(lm.icon,clamp(p.x,14*k,S-14*k),clamp(p.y,14*k,S-14*k))}}
+ for(const pt of G.ports||[]){
+   const gx=clamp(Math.floor(pt.x/TILE),0,GRID-1),
+         gy=clamp(Math.floor(pt.y/TILE),0,GRID-1);
+   if(!G.explored[gy*GRID+gx])continue;
+   const p=mp(pt.x,pt.y);
+   c.fillStyle="#bfe8ff";c.beginPath();
+   c.arc(p.x,p.y,(large?7:4.6)*k,0,7);c.fill();
+   c.strokeStyle="#1d4a5a";c.lineWidth=1.3*k;c.stroke();
+   if(large){c.font="900 "+Math.round(12*k)+"px system-ui";
+     c.textAlign="center";c.textBaseline="middle";
+     c.fillText("⚓",clamp(p.x,14*k,S-14*k),clamp(p.y,14*k,S-14*k))}}
+ if(large)for(const wf of G.waterfalls||[]){
+   const gx=clamp(Math.floor(wf.x/TILE),0,GRID-1),
+         gy=clamp(Math.floor(wf.y/TILE),0,GRID-1);
+   if(!G.explored[gy*GRID+gx])continue;
+   const p=mp(wf.x,wf.y);
+   c.font="900 "+Math.round(13*k)+"px system-ui";
+   c.textAlign="center";c.textBaseline="middle";
+   c.fillText("💧",clamp(p.x,14*k,S-14*k),clamp(p.y,14*k,S-14*k))}
+ if(large)for(const ps of G.passes||[]){
+   const gx=clamp(Math.floor(ps.x/TILE),0,GRID-1),
+         gy=clamp(Math.floor(ps.y/TILE),0,GRID-1);
+   if(!G.explored[gy*GRID+gx])continue;
+   const p=mp(ps.x,ps.y);
+   c.font="900 "+Math.round(12*k)+"px system-ui";
+   c.textAlign="center";c.textBaseline="middle";
+   c.fillText("⛰️",clamp(p.x,14*k,S-14*k),clamp(p.y,14*k,S-14*k))}
  /* buildings + units */
  for(const e of G.ents){
    if(e.kind==="node"||e.dead||e.garrisoned)continue;
@@ -25042,7 +25823,7 @@ function serializeGame(){
    if(G.bridges[i])lifeWorld.bridges.push(i);
  }
  return{v:1,build:EMP_BUILD,version:EMP_VERSION,savedAt:Date.now(),
-  seed:G.seed,mapType:G.mapType,difficulty:G.difficulty,ai:G.ai||null,
+  seed:G.seed,mapType:G.mapType,mapSize:G.mapSize||"standard",difficulty:G.difficulty,ai:G.ai||null,
   starts:G.starts||null,
   lifeWorld,
   alone:G.alone,time:r1(G.time),speed:gameSpeed,env:G.env,ceasefireUntil:r1(G.ceasefireUntil||0),
@@ -25077,7 +25858,7 @@ function loadSaveData(data){
  playMode=data.alone?"alone":"solo";
  role=data.alone?"alone":"solo";soloAI=role==="solo";myOwner=0;
  chosenCiv=data.civs[0];
- genMap(data.seed,data.mapType,data.civs,0,data.difficulty,data.alone,data.peace);
+ genMap(data.seed,data.mapType,data.civs,0,data.difficulty,data.alone,data.peace,data.mapSize);
  G.peace=B51.normPeace(data.peace,data.peace&&data.peace.startAge);
  if(Array.isArray(data.starts)&&data.starts.length===2)G.starts=data.starts;
  if(data.customMap)applyCustomMap(data.customMap);
@@ -25968,6 +26749,9 @@ function customHeightFor(t,baseH,wasWater){
  if(t===5)return clamp(Math.max(baseH,20)+10,24,52);
  if(t===2)return clamp(wasWater?4:baseH+3,-2,44);
  if(t===4)return clamp(wasWater?2:Math.min(baseH,6),-2,6);
+ if(t===6)return clamp(wasWater?8:Math.max(baseH,12),4,42); /* snow */
+ if(t===7)return clamp(wasWater?4:baseH+4,-2,44);          /* jungle */
+ if(t===8)return clamp(wasWater?3:Math.min(baseH,10),-2,18);/* desert */
  return clamp(wasWater?2:Math.min(baseH,15),-2,15); /* grass / dry */
 }
 function applyCustomMap(edits){
@@ -25978,7 +26762,7 @@ function applyCustomMap(edits){
  for(const cell of cells){
    if(!Array.isArray(cell))continue;
    const[idx,t]=cell;
-   if(!isFinite(idx)||!isFinite(t)||idx<0||idx>=GRID*GRID||t<0||t>5)continue;
+   if(!isFinite(idx)||!isFinite(t)||idx<0||idx>=GRID*GRID||t<0||t>8)continue;
    const was=G.terrain[idx];
    G.terrain[idx]=t;
    G.height[idx]=customHeightFor(t,G.height[idx],was===3);
@@ -26056,11 +26840,12 @@ const editor={tool:"grass",brush:3,mirror:true,cells:new Map(),roads:new Set(),
 const EDIT_TOOLS=[
  ["grass","🌿 Grass",0],["dry","🌾 Dry",1],["forest","🌲 Forest floor",2],
  ["water","🌊 Water",3],["sand","🏖️ Sand",4],["rock","⛰️ Rock",5],
+ ["snow","❄️ Snow",6],["jungle","🌴 Jungle",7],["desert","🏜️ Desert",8],
  ["road","🛤️ Road",-1],["tree","🌳 Tree","tree"],["gold","🟨 Gold","gold"],
  ["stone","⬜ Stone","stone"],["berry","🫐 Berries","berry"],["erase","🧽 Erase",-2]];
-const EDIT_COLS=["#63a844","#d9b96a","#40763a","#2b9db4","#ecd29a","#8d8a80"];
+const EDIT_COLS=["#63a844","#d9b96a","#40763a","#2b9db4","#ecd29a","#8d8a80","#eef4f2","#2e7a3e","#e6c476"];
 const EDIT_RGB=EDIT_COLS.map(h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
-const EDIT_NAMES=["Grass","Dry ground","Forest floor","Water","Sand","Rock"];
+const EDIT_NAMES=["Grass","Dry ground","Forest floor","Water","Sand","Rock","Snow","Jungle","Desert"];
 const EDIT_ELEV=0.68; /* screen lift per height unit, x zoom k */
 function editorEdits(){
  return{cells:[...editor.cells.entries()],roads:[...editor.roads],
@@ -26078,9 +26863,9 @@ function editorHeightAt(gx,gy){
 function editorToolDef(){return EDIT_TOOLS.find(t=>t[0]===editor.tool)}
 function openEditor(){
  const seed=parseInt($("seed").value,10)||123456,type=$("mapType").value;
- editor.seed=seed;editor.mapType=type;
+ editor.seed=seed;editor.mapType=type;editor.mapSize=mapSizeFromMenu();
  const keepG=G;
- genMap(seed,type,[chosenCiv,"english"],0,"standard",playMode==="alone",peaceCfgFromMenu());
+ genMap(seed,type,[chosenCiv,"english"],0,"standard",playMode==="alone",peaceCfgFromMenu(),editor.mapSize);
  editor.base=Uint8Array.from(G.terrain);
  editor.baseHeight=Float32Array.from(G.height);
  editor.baseRoads=Uint8Array.from(G.roads||[]);
@@ -26092,7 +26877,8 @@ function openEditor(){
    e.kind==="building").map(e=>({kind:e.kind,type:e.type,owner:e.owner,
      x:e.x,y:e.y,w:e.w||40,h:e.h||40,seed:e.seed||0}));
  G=keepG;rng=Math.random;
- if(pendingCustomMap&&pendingCustomMap.seed===seed&&pendingCustomMap.mapType===type){
+ if(pendingCustomMap&&pendingCustomMap.seed===seed&&pendingCustomMap.mapType===type&&
+    B59.normSize(pendingCustomMap.mapSize)===editor.mapSize){
    editor.cells=new Map(pendingCustomMap.edits.cells||[]);
    editor.roads=new Set(pendingCustomMap.edits.roads||[]);
    editor.stamps=(pendingCustomMap.edits.stamps||[]).slice();
@@ -26100,7 +26886,7 @@ function openEditor(){
  editor.view={k:0,ox:0,oy:0,fit:true};editor.hover=null;editor.painting=false;
  editor.pointers.clear();editor.gesture=null;editor.topCols=null;
  editor.previewDirty=true;
- $("editorSeedLab").textContent="seed "+seed+" · "+type;
+ $("editorSeedLab").textContent="seed "+seed+" · "+type+" · "+editor.mapSize;
  buildEditorTools();
  $("editorWrap").classList.add("open");sfx("click");
  editorStatus(null);
@@ -26268,8 +27054,8 @@ function editorDrawObject(c,o,u,alpha,ghost){
    c.beginPath();c.ellipse(p.x,p.y,s*0.85,s*0.4,0,0,7);c.stroke()}
  const seed=o.seed||hash2(o.x,o.y)*10;
  if(o.type==="tree"){
-   const pine=editor.mapType!=="arabia"&&seed>5.2;
-   const palm=editor.mapType==="arabia"&&seed>6.5;
+   const pine=editor.mapType!=="arabia"&&editor.mapType!=="desert"&&seed>5.2;
+   const palm=(editor.mapType==="arabia"||editor.mapType==="desert")&&seed>6.5;
    c.strokeStyle="#5a4030";c.lineWidth=Math.max(1.4,s*0.16);
    c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x+(palm?s*0.3:0),p.y-s*(palm?1.5:0.85));c.stroke();
    if(pine){
@@ -26715,15 +27501,17 @@ function closeEditor(){
 }
 $("editorCloseBtn").onclick=()=>{sfx("click");closeEditor()};
 $("editorUseBtn").onclick=()=>{
- pendingCustomMap={seed:editor.seed,mapType:editor.mapType,edits:editorEdits()};
+ pendingCustomMap={seed:editor.seed,mapType:editor.mapType,
+   mapSize:editor.mapSize||"standard",edits:editorEdits()};
  $("seed").value=editor.seed;$("mapType").value=editor.mapType;
+ setMapSizeBtn(editor.mapSize);
  $("customMapStatus").textContent="🗺️ Custom map ready — seed "+editor.seed+
    " · "+editor.cells.size+" terrain edits · "+editor.stamps.length+" resources. Press START.";
  cloudPersistCustomMap();
  closeEditor();drawMapPreview();sfx("horn");
 };
 $("editorShareBtn").onclick=()=>{
- const code=encodeCode("EMPMAP1",{seed:editor.seed,mapType:editor.mapType,edits:editorEdits()});
+ const code=encodeCode("EMPMAP1",{seed:editor.seed,mapType:editor.mapType,mapSize:editor.mapSize||"standard",edits:editorEdits()});
  openCode("📤 Share this map code",code,false);sfx("click");
 };
 $("editorBtn").onclick=openEditor;
@@ -26964,7 +27752,7 @@ $("shareMapBtn").onclick=()=>{
  const edits=pendingCustomMap&&pendingCustomMap.seed===seed?pendingCustomMap.edits
    :{cells:[],roads:[],stamps:[]};
  openCode("📤 Share this map code",
-   encodeCode("EMPMAP1",{seed,mapType:$("mapType").value,edits}),false);sfx("click");
+   encodeCode("EMPMAP1",{seed,mapType:$("mapType").value,mapSize:mapSizeFromMenu(),edits}),false);sfx("click");
 };
 $("importMapBtn").onclick=()=>{
  openCode("📥 Paste a map code","",true,text=>{
@@ -26975,6 +27763,7 @@ $("importMapBtn").onclick=()=>{
      cloudPersistCustomMap();
      $("seed").value=data.seed;
      if(data.mapType)$("mapType").value=data.mapType;
+     setMapSizeBtn(data.mapSize);
      $("customMapStatus").textContent="🗺️ Imported custom map — seed "+data.seed+". Press START.";
      drawMapPreview();sfx("horn");return true;
    }catch(err){$("customMapStatus").textContent="⚠️ Import failed: "+err.message;return false}
@@ -27066,6 +27855,10 @@ CIVS.forEach((c,i)=>{
 });
 function randomSeed(){return Math.floor(100000+Math.random()*900000)}
 $("diceBtn").onclick=()=>{$("seed").value=randomSeed();drawMapPreview();sfx("click")};
+$("mapSizeBtn").onclick=()=>{
+ const order=["small","standard","large"];
+ const next=order[(order.indexOf(mapSizeFromMenu())+1)%3];
+ setMapSizeBtn(next);PRELOAD.map=false;drawMapPreview();sfx("click")};
 function drawMapPreview(){
  /* truthful preview: generate the real map for this seed/type and draw
     its terrain, forests, roads, sites, starts and every loot cluster */
@@ -27073,12 +27866,13 @@ function drawMapPreview(){
  const c=cv2.getContext("2d"),W=cv2.width,H=cv2.height;
  const seed=parseInt($("seed").value,10)||123456,type=$("mapType").value;
  const keepG=G,keepOwner=myOwner;
- genMap(seed,type,[chosenCiv,"english"],0,"standard",playMode==="alone");
+ genMap(seed,type,[chosenCiv,"english"],0,"standard",playMode==="alone",
+   null,mapSizeFromMenu());
  const mp=(x,y)=>({x:W/2+(x-y)/WORLD*W*0.485,y:10+(x+y)/(2*WORLD)*(H-20)});
  c.fillStyle="#101a0c";c.fillRect(0,0,W,H);
  const dN=mp(0,0),dE=mp(WORLD,0),dS=mp(WORLD,WORLD),dW=mp(0,WORLD);
  c.save();c.beginPath();c.moveTo(dN.x,dN.y);c.lineTo(dE.x,dE.y);c.lineTo(dS.x,dS.y);c.lineTo(dW.x,dW.y);c.closePath();c.clip();
- const cols=["#63a844","#d9b96a","#40763a","#2b9db4","#ecd29a","#8d8a80"];
+ const cols=["#63a844","#d9b96a","#40763a","#2b9db4","#ecd29a","#8d8a80","#eef4f2","#2e7a3e","#e6c476"];
  const tw=W*0.485/GRID*2;
  for(let gy=0;gy<GRID;gy++)for(let gx=0;gx<GRID;gx++){
    const i=gy*GRID+gx,p=mp(gx*TILE+TILE/2,gy*TILE+TILE/2);
@@ -27099,6 +27893,13 @@ function drawMapPreview(){
    else if(e.type==="relic"){c.fillStyle="#ffe9a8";c.beginPath();c.arc(p.x,p.y,4,0,7);c.fill();
      c.strokeStyle="#fff";c.lineWidth=1.4;c.stroke()}
    else if(e.type==="fish"){c.fillStyle="#7ad8f0";c.beginPath();c.arc(p.x,p.y,2.8,0,7);c.fill()}}
+ c.font="11px system-ui";c.textAlign="center";c.textBaseline="middle";
+ for(const lm of G.landmarks||[]){const p=mp(lm.x,lm.y);
+   c.fillText(lm.icon,p.x,p.y)}
+ for(const pt of G.ports||[]){const p=mp(pt.x,pt.y);
+   c.fillText("⚓",p.x,p.y)}
+ for(const wf of G.waterfalls||[]){const p=mp(wf.x,wf.y);
+   c.fillText("💧",p.x,p.y)}
  for(const site of G.sites){const p=mp(site.x,site.y);
    c.fillStyle="#ffe9a8";c.beginPath();c.arc(p.x,p.y,5.4,0,7);c.fill();
    c.strokeStyle="#8a6d1f";c.lineWidth=1.6;c.stroke()}
@@ -27480,12 +28281,15 @@ $("startBtn").onclick=async()=>{
  goFullscreen(); /* inside the tap gesture, before map generation */
  const seed=parseInt($("seed").value,10)||randomSeed();
  $("seed").value=seed;
- const cfg={seed,mapType:$("mapType").value,difficulty:$("difficulty").value,alone:playMode==="alone",
+ const cfg={seed,mapType:$("mapType").value,mapSize:mapSizeFromMenu(),
+   difficulty:$("difficulty").value,alone:playMode==="alone",
    startAge:parseInt($("startAge").value,10),
    env:{seasonMode:$("seasonMode").value,weatherMode:$("weatherMode").value,
         dayNight:$("dayNightMode").value==="cycle"},
    customMap:pendingCustomMap&&pendingCustomMap.seed===seed&&
-     pendingCustomMap.mapType===$("mapType").value?pendingCustomMap.edits:null,
+     pendingCustomMap.mapType===$("mapType").value&&
+     B59.normSize(pendingCustomMap.mapSize)===mapSizeFromMenu()
+     ?pendingCustomMap.edits:null,
    lifeMode:$("lifeMode").value,villageMode:$("villageMode").value,notifyMode:$("notifyMode").value,ageSpeed:$("ageSpeedMode").value,
    speed:parseInt($("speedMode").value,10)||1,peace:peaceCfgFromMenu(),
    civs:[chosenCiv,net.guestCiv||CIVS[(Math.random()*CIVS.length)|0].id]};
@@ -27509,7 +28313,7 @@ function beginGame(cfg,owner){
  soloAI=role==="solo";
  setGameSpeed(normSpeed(cfg.speed===undefined?1:cfg.speed),
    {quiet:true,noSend:true,fromHost:owner===1});
- genMap(cfg.seed,cfg.mapType,cfg.civs,cfg.startAge,cfg.difficulty,cfg.alone,cfg.peace);
+ genMap(cfg.seed,cfg.mapType,cfg.civs,cfg.startAge,cfg.difficulty,cfg.alone,cfg.peace,cfg.mapSize);
  ensurePeace(cfg.peace,cfg.startAge);
  if(peaceOn()){clearHostileOrders();
   if(G.life&&G.life.diplomacy){G.life.diplomacy.relation=
