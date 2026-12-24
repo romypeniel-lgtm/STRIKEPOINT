@@ -20,7 +20,23 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: v1.17.0 Build 60 — life deeper, all 12 one by one
+Latest update: v1.18.0 Build 61 — age advancements all 10 plus
+era transformation, landmark choice every age, auto-village/AI
+auto-advance, an age quest per next age, future ages beyond Space
+and a Stone Age start: Stone Age (hut, campfire circle,
+hunters/spearmen) to Dark, Feudal, Castle, Imperial, Renaissance,
+Industrial, Modern, Atomic, Information, Space, Interstellar and
+Galactic Age, with buildings, people, transport, facilities,
+technology, city, culture, economy, military and environment
+advancing every age, era transformation dressing, landmarks
+including Warp Gate/Colony Ark Dock and Galactic Senate/Dyson
+Relay, future content beyond Space (habitat/starforge/arcology/
+terraformer, mech/warp ship/sentinel/galaxy ship, warp drive/
+terraforming) and a Village 1-10 checklist. Organised town plan,
+no building in water, quality locked with no visual/adaptive
+lowering; old saves keep their age name.
+
+Previous update: v1.17.0 Build 60 — life deeper, all 12 one by one
 with detailed testing: daily needs (food, water, sleep, hygiene,
 clothing, comfort), health (doctors, medicine, recovery,
 sanitation), education and careers (school, university, promotion),
