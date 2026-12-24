@@ -20,7 +20,24 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: v1.16.0 Build 59 — map all 12: desert/snow/jungle/
+Latest update: v1.17.0 Build 60 — life deeper, all 12 one by one
+with detailed testing: daily needs (food, water, sleep, hygiene,
+clothing, comfort), health (doctors, medicine, recovery,
+sanitation), education and careers (school, university, promotion),
+family (children, elders, inheritance, dynasty; male-female marriage
+only), community (friends, neighbours, council, arena), culture and
+celebrations (Christmas and civilization festivals), economy (shops,
+prices, taxes, family business), housing (improve, decorate,
+rent/own, move), transport (lanes, rail, sea, air, space),
+environment (seasons, disasters, wildlife, pollution),
+consciousness (memory, emotions, goals, diary) and life story
+(achievements, memories, generations). Each system has per-person
+plans, visible rotating journeys/events to planned facilities, a
+Village checklist with evidence counters, a person deep summary and
+a "Life deeper: next system" button. Organised town plan, no
+building in water, quality locked with no visual/adaptive lowering.
+
+Previous update: v1.16.0 Build 59 — map all 12: desert/snow/jungle/
 coast/mountain biome zones on every map plus dedicated Desert/Snow/
 Jungle/Coast map types; tributary rivers with cliff waterfalls,
 footbridges, lakes and neutral ports (pier/crane/lighthouse);
