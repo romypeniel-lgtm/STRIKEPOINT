@@ -20,7 +20,15 @@ units, battle effects, destruction, sky/light, village life, road wear,
 camera/photo mode and the painted minimap. Multiplayer uses 5-digit room
 codes with mic voice chat (PeerJS/WebRTC). Landscape, fullscreen borderless.
 
-Latest update: v1.18.0 Build 61 — age advancements all 10 plus
+Latest update: v1.19.0 Build 62 — Cropout look copied with
+authored/GLB assets (the Unreal Cropout pack itself cannot run in
+the browser): bright mint-green terrain and canopy, red tiled
+cottages with some blue roofs and a blue Town Center hall, sandy
+crop rows with authored pumpkins, pale lavender rocks, turquoise
+water, brighter sun and soft long shadows. All systems, ages,
+saves and locked quality kept.
+
+Previous update: v1.18.0 Build 61 — age advancements all 10 plus
 era transformation, landmark choice every age, auto-village/AI
 auto-advance, an age quest per next age, future ages beyond Space
 and a Stone Age start: Stone Age (hut, campfire circle,
