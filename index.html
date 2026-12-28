@@ -2280,7 +2280,7 @@ window.__spSave=(function(){
   <div class="lsSub">OPERATOR · GUNSMITH · HD</div>
   <div class="lsBar"><div id="loadFill2"></div></div>
   <div id="loadPct">6%</div>
-  <div id="loadVersion">BUILD 157</div>
+  <div id="loadVersion">BUILD 160</div>
   <div id="loadStatus">Downloading the game…</div>
   <button id="loadEscape" type="button">DEPLOY ANYWAY</button>
 </div></div>
@@ -2439,7 +2439,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
       <div id="pcMenuHint" class="pcOnly">PC: CLICK DEPLOY TO CAPTURE MOUSE · WASD MOVE · SHIFT SPRINT · SPACE JUMP · R RELOAD · 1/2/Q SWAP · E PICK UP · RIGHT-CLICK AIM · ESC MENU</div>
-      <div id="gyroStatus">build 157 · MAX GRAPHICS + PC SUPPORT — Phone stays the priority: gyro/touch controls and FPS targets unchanged (120 FPS), graphics pushed harder, 2K textures (no true-4K crash risk). ADAPTIVE is the dynamic-resolution/FPS governor; locked ULTRA/WARZONE never shed quality. Graphics push: tier sharpening, stronger sky/env reflections, finer sky clouds on HIGH+, denser WARZONE particles/decals/bloom. On PC it is fully controllable: pointer-lock mouse aim, WASD, Shift sprint, Space jump, Ctrl/C crouch, R reload, 1/2/Q-tap + wheel swap, E/F pick up, right-click ADS, wheel scope zoom, Tab scoreboard, Esc menu, mouse sensitivity + keybinds in Settings, PC graphics tier + 144/240 FPS targets. WAREHOUSE TDM + DUSTLINE + IMPOSTOR kept. Test it, then say make it live.</div>
+      <div id="gyroStatus">build 160 · SIX GRAPHICS PROMPTS — 1. procedural instancing (seeded rubble/pebble scatter, mirrored pairs, one draw call per type), 2. PBR textures (full photo sets + normal/roughness completion on flat materials), 3. shadow mapping (second near cascade split with the far sun map, HIGH+), 4. particle systems (GPU sun-mote field over the pooled bursts/smoke), 5. volumetric light (forward-scatter sun haze, lit motes, warehouse door shafts), 6. color grading (lift/gain filmic grade per grade mode). On top of build 159 Fab texture fix. Phone priority kept: gyro/touch, 120 FPS target, ADAPTIVE governor sheds the new passes first, locked ULTRA/WARZONE never shed. PC fully controllable as before. WAREHOUSE TDM + DUSTLINE + IMPOSTOR kept. Everyone reload to BUILD 160 before multiplayer.</div>
     </div>
   </div>
 </div>
@@ -2975,7 +2975,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=1571'; /* build 157 cache-bust (max graphics + PC support) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=1601'; /* build 160 cache-bust (six graphics prompts) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
@@ -3007,7 +3007,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      keeps its canvas fallback and the game still starts. */
   var FILES=[
     {src:'assets/three.min.js',size:865452,name:'game engine'},
-    {src:'assets/game.js',size:1001484,name:'game files'},
+    {src:'assets/game.js',size:1020291,name:'game files'},
     {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
     {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
     {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
@@ -3089,7 +3089,13 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {src:'assets/models/flash.glb.b64',size:64064,name:'3D models',kind:'model',key:'flash'},
     {src:'assets/models/ammocrate.glb.b64',size:40960,name:'3D models',kind:'model',key:'ammocrate'},
     {src:'assets/models/soldier.glb.b64',size:1369332,name:'character models',kind:'model',key:'soldier'},
-    {src:'assets/models/soldier2.glb.b64',size:1250752,name:'character models',kind:'model',key:'soldier2'}
+    {src:'assets/models/soldier2.glb.b64',size:1250752,name:'character models',kind:'model',key:'soldier2'},
+    {src:'assets/models/fab159-city.glb.b64',size:1432248,name:'Fab city pack',kind:'model',key:'fabcity'},
+    {src:'assets/models/fab159-props.glb.b64',size:1114412,name:'Fab street props',kind:'model',key:'fabprops'},
+    {src:'assets/models/fab159-car.glb.b64',size:632216,name:'Fab cyberpunk car',kind:'model',key:'fabcar'},
+    {src:'assets/models/fab159-mercM.glb.b64',size:460580,name:'Fab mercenaries',kind:'model',key:'fabmercM'},
+    {src:'assets/models/fab159-mercF.glb.b64',size:473428,name:'Fab mercenaries',kind:'model',key:'fabmercF'},
+    {src:'assets/models/fab159-bandit.glb.b64',size:190020,name:'Fab mercenaries',kind:'model',key:'fabbandit'}
   ];
   /* build 135 BOOT LANE: game.js used to wait for ALL 64 photo
      textures (~11MB incl. six 2K hi-res maps) while 18 models and
@@ -3225,7 +3231,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
         navigator.storage.persist().catch(function(){});
     }catch(e){}
     var extra=['assets/tex-basis-transcoder.js',
-      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=157',
+      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=160',
       'assets/peerjs.min.js','assets/manifest.webmanifest',
       'assets/icon.webp'];
     /* the 4K pack itself is cached by the stream as it lands;
