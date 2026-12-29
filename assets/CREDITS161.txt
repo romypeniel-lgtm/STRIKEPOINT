@@ -1,0 +1,29 @@
+BUILD 161 TEST — browser-usable repos from Romy's list (2026-12-29)
+
+1. meshoptimizer (zeux/meshoptimizer, MIT)
+   lib161-meshopt.js = meshoptimizer 1.3 JS decoder (EXT_meshopt_compression).
+   22 of 24 GLB models repacked with gltfpack 1.3 (-cc -kn -km):
+   10.36 MB -> 4.67 MB. fab159-mercM.glb / fab159-mercF.glb left as-is
+   (gltfpack rejects them as invalid GLTF; they still load uncompressed).
+
+2. FastNoiseLite (Auburn/FastNoiseLite, MIT)
+   lib161-fastnoise.js = official JavaScript dist, minified.
+   Drives build-160 scatter clustering + rubble rock displacement
+   (OpenSimplex2 FBm), replacing the sin-hash noise.
+
+3. Recast (recastnavigation/recastnavigation, Zlib) via
+   recast-navigation-js 0.44 (isaac-mason, MIT): core + generators +
+   wasm-compat bundled as lib161-recast.js, lazy-loaded after boot.
+   Builds a navmesh from the active map's colliders/floors/ramps;
+   bots path on it, hand-authored nav graph stays as fallback.
+   Settings toggle: RECAST BOT NAV.
+
+4. Effekseer (effekseer/Effekseer, MIT) WebGL runtime 1.70e:
+   lib161-effekseer.js + lib161-effekseer.wasm, lazy-loaded,
+   quality-gated. efk161-ring.efk = Simple_Ring_Shape1 sample effect
+   from the EffekseerForWebGL release, played on frag/molotov blasts.
+   Settings toggle: EFFEKSEER BLAST FX.
+
+Not added (no browser drop-in): Godot, Jolt Physics, Terrain3D,
+Voxel Tools, Material Maker, ozz-animation — saved in Romy's repo
+list for the future Godot game (step 4).
