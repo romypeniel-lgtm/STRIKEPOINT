@@ -88,7 +88,7 @@ button{font-family:inherit;cursor:pointer}
    sniper cross, wide SMG gap, amber AKM */
 #crosshair .ring{display:none;left:50%;top:50%;width:52px;height:52px;background:transparent;border:2px solid rgba(255,255,255,.9);border-radius:50%;transform:translate(-50%,-50%)}
 #crosshair.wpn-s1897 .ring{display:block}
-/* build 157: PC secondary support — desktop-only UI hidden on
+/* build 157 TEST: PC secondary support — desktop-only UI hidden on
    phones (body.touch), phone layout/gyro/touch untouched */
 .pcOnly{display:none!important}
 body:not(.touch) .pcOnly{display:block!important}
@@ -2280,7 +2280,7 @@ window.__spSave=(function(){
   <div class="lsSub">OPERATOR · GUNSMITH · HD</div>
   <div class="lsBar"><div id="loadFill2"></div></div>
   <div id="loadPct">6%</div>
-  <div id="loadVersion">BUILD 160</div>
+  <div id="loadVersion">BUILD 162</div>
   <div id="loadStatus">Downloading the game…</div>
   <button id="loadEscape" type="button">DEPLOY ANYWAY</button>
 </div></div>
@@ -2439,7 +2439,7 @@ window.__spSave=(function(){
       <div class="menuBtnRow"><button class="ghostBtn" id="settingsBtn">⚙ SETTINGS</button><button class="ghostBtn" id="fsBtnHome">⛶ FULLSCREEN</button></div>
       <div id="rotateHint">↻ Hold phone sideways</div>
       <div id="pcMenuHint" class="pcOnly">PC: CLICK DEPLOY TO CAPTURE MOUSE · WASD MOVE · SHIFT SPRINT · SPACE JUMP · R RELOAD · 1/2/Q SWAP · E PICK UP · RIGHT-CLICK AIM · ESC MENU</div>
-      <div id="gyroStatus">build 160 · SIX GRAPHICS PROMPTS — 1. procedural instancing (seeded rubble/pebble scatter, mirrored pairs, one draw call per type), 2. PBR textures (full photo sets + normal/roughness completion on flat materials), 3. shadow mapping (second near cascade split with the far sun map, HIGH+), 4. particle systems (GPU sun-mote field over the pooled bursts/smoke), 5. volumetric light (forward-scatter sun haze, lit motes, warehouse door shafts), 6. color grading (lift/gain filmic grade per grade mode). On top of build 159 Fab texture fix. Phone priority kept: gyro/touch, 120 FPS target, ADAPTIVE governor sheds the new passes first, locked ULTRA/WARZONE never shed. PC fully controllable as before. WAREHOUSE TDM + DUSTLINE + IMPOSTOR kept. Everyone reload to BUILD 160 before multiplayer.</div>
+      <div id="gyroStatus">build 162 · FLOATING OBJECT CLEANUP, one by one — retired Desert Town dressing no longer leaks onto WAREHOUSE/DUSTLINE (floating cloth strips, stray corner crates/barrels, scatter props, wet patches, shaft dust, floodlight halos, puddles, wall vines, contact-AO discs and the old airborne dust field all gated to the town fallback only); DUSTLINE Xbox fourth crate grounded on the stack; warehouse house tables get legs; care package lands on the real surface (roof/container included); rubble scatter kept out of the hall/houses/spawn huts. On top of build 161 repo pack (meshoptimizer, FastNoiseLite, Recast, Effekseer) and live build 160. Phone priority kept: gyro/touch, 120 FPS target, ADAPTIVE governor unchanged. WAREHOUSE TDM + DUSTLINE + IMPOSTOR kept. everyone reload to the same build before multiplayer.</div>
     </div>
   </div>
 </div>
@@ -2706,6 +2706,10 @@ window.__spSave=(function(){
             <button class="setChip" data-fps="0">UNLIMITED</button>
           </div>
           <button class="ghostBtn" id="aaBtn" aria-pressed="false">ANTI-ALIASING: OFF</button>
+          <div class="mpLbl sub">BUILD 162 · REPO PACK</div>
+          <button class="ghostBtn on" id="recast161Btn" aria-pressed="true">RECAST BOT NAV: ON</button>
+          <button class="ghostBtn on" id="efk161Btn" aria-pressed="true">EFFEKSEER BLAST FX: ON</button>
+          <div class="setNote" id="repo161Note">meshoptimizer models + FastNoiseLite scatter always on · Recast + Effekseer lazy-load after boot.</div>
           <div class="mpLbl sub">SCOPE VIEW</div>
           <div class="setChips" id="scopeViewChips" role="group" aria-label="Scope view mode">
             <button class="setChip on" data-scope-view="full">FULL</button>
@@ -2975,7 +2979,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
          if it finishes after that.
      Downloads start immediately; execution waits for the menu to paint
      (double rAF, or 1.5s) so engine parse/init cannot block first paint. */
-  var V='?v=1602'; /* build 160 cache-bust (six graphics prompts) */ /* cache-bust: never let a stale webview copy mask a fix */
+  var V='?v=1621'; /* build 162 cache-bust (floating object cleanup) */ /* cache-bust: never let a stale webview copy mask a fix */
   var btn=document.getElementById('deployBtn');
   var bar=document.getElementById('loadBar');
   var fill=document.getElementById('loadFill');
@@ -3007,7 +3011,9 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
      keeps its canvas fallback and the game still starts. */
   var FILES=[
     {src:'assets/three.min.js',size:865452,name:'game engine'},
-    {src:'assets/game.js',size:1020262,name:'game files'},
+    {src:'assets/game.js',size:1029698,name:'game files'},
+    {src:'assets/lib161-meshopt.js',size:29116,name:'meshoptimizer decoder',kind:'lib'},
+    {src:'assets/lib161-fastnoise.js',size:56601,name:'FastNoiseLite',kind:'lib'},
     {src:'assets/textures/concrete-c.jpg.b64',size:207359,name:'photo textures',kind:'tex',key:'concrete-c'},
     {src:'assets/textures/concrete-n.jpg.b64',size:15486,name:'photo textures',kind:'tex',key:'concrete-n'},
     {src:'assets/textures/concrete-r.jpg.b64',size:16196,name:'photo textures',kind:'tex',key:'concrete-r'},
@@ -3072,30 +3078,30 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     {src:'assets/textures/water117-n.jpg.b64',size:37580,name:'hi-res textures',kind:'tex',key:'water117-n'},
     {src:'assets/textures/cloud117-c.jpg.b64',size:33932,name:'hi-res textures',kind:'tex',key:'cloud117-c'},
     {src:'assets/textures/hair117-c.jpg.b64',size:145722,name:'hi-res textures',kind:'tex',key:'hair117-c'},
-    {src:'assets/models/m4.glb.b64',size:352948,name:'3D models',kind:'model',key:'m4'},
-    {src:'assets/models/akm.glb.b64',size:440416,name:'3D models',kind:'model',key:'akm'},
-    {src:'assets/models/ump.glb.b64',size:346956,name:'3D models',kind:'model',key:'ump'},
-    {src:'assets/models/mp5.glb.b64',size:229412,name:'3D models',kind:'model',key:'mp5'},
-    {src:'assets/models/p90.glb.b64',size:243348,name:'3D models',kind:'model',key:'p90'},
-    {src:'assets/models/s1897.glb.b64',size:378480,name:'3D models',kind:'model',key:'s1897'},
-    {src:'assets/models/galil.glb.b64',size:232488,name:'3D models',kind:'model',key:'galil'},
-    {src:'assets/models/famas.glb.b64',size:297136,name:'3D models',kind:'model',key:'famas'},
-    {src:'assets/models/kar98.glb.b64',size:460384,name:'3D models',kind:'model',key:'kar98'},
-    {src:'assets/models/awp.glb.b64',size:452288,name:'3D models',kind:'model',key:'awp'},
-    {src:'assets/models/m249.glb.b64',size:449348,name:'3D models',kind:'model',key:'m249'},
-    {src:'assets/models/usp.glb.b64',size:155312,name:'3D models',kind:'model',key:'usp'},
-    {src:'assets/models/deagle.glb.b64',size:165380,name:'3D models',kind:'model',key:'deagle'},
-    {src:'assets/models/frag.glb.b64',size:66128,name:'3D models',kind:'model',key:'frag'},
-    {src:'assets/models/flash.glb.b64',size:64064,name:'3D models',kind:'model',key:'flash'},
-    {src:'assets/models/ammocrate.glb.b64',size:40960,name:'3D models',kind:'model',key:'ammocrate'},
-    {src:'assets/models/soldier.glb.b64',size:1369332,name:'character models',kind:'model',key:'soldier'},
-    {src:'assets/models/soldier2.glb.b64',size:1250752,name:'character models',kind:'model',key:'soldier2'},
-    {src:'assets/models/fab159-city.glb.b64',size:1432248,name:'Fab city pack',kind:'model',key:'fabcity'},
-    {src:'assets/models/fab159-props.glb.b64',size:1114412,name:'Fab street props',kind:'model',key:'fabprops'},
-    {src:'assets/models/fab159-car.glb.b64',size:632216,name:'Fab cyberpunk car',kind:'model',key:'fabcar'},
+    {src:'assets/models/m4.glb.b64',size:128508,name:'3D models',kind:'model',key:'m4'},
+    {src:'assets/models/akm.glb.b64',size:160136,name:'3D models',kind:'model',key:'akm'},
+    {src:'assets/models/ump.glb.b64',size:125632,name:'3D models',kind:'model',key:'ump'},
+    {src:'assets/models/mp5.glb.b64',size:88296,name:'3D models',kind:'model',key:'mp5'},
+    {src:'assets/models/p90.glb.b64',size:92236,name:'3D models',kind:'model',key:'p90'},
+    {src:'assets/models/s1897.glb.b64',size:137124,name:'3D models',kind:'model',key:'s1897'},
+    {src:'assets/models/galil.glb.b64',size:89672,name:'3D models',kind:'model',key:'galil'},
+    {src:'assets/models/famas.glb.b64',size:110056,name:'3D models',kind:'model',key:'famas'},
+    {src:'assets/models/kar98.glb.b64',size:161716,name:'3D models',kind:'model',key:'kar98'},
+    {src:'assets/models/awp.glb.b64',size:160476,name:'3D models',kind:'model',key:'awp'},
+    {src:'assets/models/m249.glb.b64',size:160684,name:'3D models',kind:'model',key:'m249'},
+    {src:'assets/models/usp.glb.b64',size:62216,name:'3D models',kind:'model',key:'usp'},
+    {src:'assets/models/deagle.glb.b64',size:66316,name:'3D models',kind:'model',key:'deagle'},
+    {src:'assets/models/frag.glb.b64',size:26900,name:'3D models',kind:'model',key:'frag'},
+    {src:'assets/models/flash.glb.b64',size:26472,name:'3D models',kind:'model',key:'flash'},
+    {src:'assets/models/ammocrate.glb.b64',size:18284,name:'3D models',kind:'model',key:'ammocrate'},
+    {src:'assets/models/soldier.glb.b64',size:792572,name:'character models',kind:'model',key:'soldier'},
+    {src:'assets/models/soldier2.glb.b64',size:769756,name:'character models',kind:'model',key:'soldier2'},
+    {src:'assets/models/fab159-city.glb.b64',size:704708,name:'Fab city pack',kind:'model',key:'fabcity'},
+    {src:'assets/models/fab159-props.glb.b64',size:350116,name:'Fab street props',kind:'model',key:'fabprops'},
+    {src:'assets/models/fab159-car.glb.b64',size:351980,name:'Fab cyberpunk car',kind:'model',key:'fabcar'},
     {src:'assets/models/fab159-mercM.glb.b64',size:460580,name:'Fab mercenaries',kind:'model',key:'fabmercM'},
     {src:'assets/models/fab159-mercF.glb.b64',size:473428,name:'Fab mercenaries',kind:'model',key:'fabmercF'},
-    {src:'assets/models/fab159-bandit.glb.b64',size:190020,name:'Fab mercenaries',kind:'model',key:'fabbandit'}
+    {src:'assets/models/fab159-bandit.glb.b64',size:85252,name:'Fab mercenaries',kind:'model',key:'fabbandit'}
   ];
   /* build 135 BOOT LANE: game.js used to wait for ALL 64 photo
      textures (~11MB incl. six 2K hi-res maps) while 18 models and
@@ -3110,8 +3116,8 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
     'wear117-r':1,'skin117-c':1,'skin117-n':1,'weave117-c':1,
     'weave117-n':1,'water117-n':1,'cloud117-c':1,'hair117-c':1};
   FILES.forEach(function(f,i){
-    f.boot=(i<2)||(f.kind==='tex'&&!DEFER_TEX[f.key]);
-    f.prio=i<2?0:(f.kind==='tex'?(f.boot?1:3):2);
+    f.boot=(i<2)||f.kind==='lib'||(f.kind==='tex'&&!DEFER_TEX[f.key]); /* build 161: repo libs boot with the engine */
+    f.prio=(i<2||f.kind==='lib')?0:(f.kind==='tex'?(f.boot?1:3):2);
   });
   /* build 101 loading sweep: every past build left its own ~12MB
      in Cache Storage forever (keys carry the version). Purge stale
@@ -3230,8 +3236,10 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       if(navigator.storage&&navigator.storage.persist)
         navigator.storage.persist().catch(function(){});
     }catch(e){}
-    var extra=['assets/tex-basis-transcoder.js',
-      'assets/tex-basis-transcoder.wasm.b64','assets/tex-basis-worker.js?v=160',
+    var extra=['assets/lib161-recast.js','assets/lib161-effekseer.js',
+      'assets/lib161-effekseer.wasm','assets/efk161-ring.efk', /* build 161 lazy repo pack */
+      'assets/tex-basis-transcoder.js',
+      'assets/tex-basis-transcoder.wasm','assets/tex-basis-worker.js',
       'assets/peerjs.min.js','assets/manifest.webmanifest',
       'assets/icon.webp'];
     /* the 4K pack itself is cached by the stream as it lands;
@@ -3243,7 +3251,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
        background during play — part of the in-play crash stack.
        Fallback JPGs cache on demand if ever needed. */
     var urls=FILES.map(function(f){
-      return f.kind?f.src:f.src+V; /* scripts keyed by build */})
+      return (f.kind&&f.kind!=='lib')?f.src:f.src+V; /* scripts+libs keyed by build */})
       .concat(extra).concat(['./']); /* entry document */
     var seen={},queue=[];
     urls.forEach(function(u){if(!seen[u]){seen[u]=1;queue.push(u);}});
@@ -3403,7 +3411,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       }).then(function(resp){
         if(!resp||!resp.ok)throw new Error('http '+(resp?resp.status:0));
         var len=parseInt(resp.headers.get('content-length')||'0',10);
-        if(len>file.size&&!/\.b64$/.test(file.src)){expected+=len-file.size;file.size=len;}
+        if(len>file.size){expected+=len-file.size;file.size=len;}
         if(!resp.body||!resp.body.getReader){
           return resp.arrayBuffer().then(function(buf){
             received[idx]=buf.byteLength;lastByteAt=Date.now();progressStatus(true);
@@ -3421,9 +3429,6 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
           });
         }
         return pump();
-      }).then(function(blob){
-        if(blob&&/\.b64$/.test(file.src))return blob.text().then(function(t){var bin=atob(t.trim()),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:file.kind==='tex'?'image/jpeg':'application/octet-stream'});});
-        return blob;
       }).then(function(blob){
         if(stall)clearTimeout(stall);
         /* build 131: short/wrong body for a texture or model is a
@@ -3716,7 +3721,7 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       window.__spModelsPending--;
     });
   });
-  Promise.all([threeReady,download(1,0),texReady]).then(function(results){
+  Promise.all([threeReady,download(1,0),texReady,download(2,0),download(3,0)]).then(function(results){ /* build 161: meshoptimizer + FastNoiseLite */
     phase='start';setPct(90);syncLoadStatus();
     /* build 141: no precache during loading at all — it starts 20s after DEPLOY-ready, menu-only (ready() below) */
     if(!finished)status.textContent='Starting the game…';
@@ -3725,7 +3730,11 @@ window.__gameReady=false;window.__deployQueued=false;window.__gameError=false;wi
       return null;
     }
     setPct(91);
-    return runFile(1,results[1]);
+    return runFile(2,results[3]).then(function(){
+      return runFile(3,results[4]);
+    }).then(function(){
+      return runFile(1,results[1]);
+    });
   }).then(function(okGame){
     if(okGame===null||finished)return;
     if(okGame&&window.__gameReady){
