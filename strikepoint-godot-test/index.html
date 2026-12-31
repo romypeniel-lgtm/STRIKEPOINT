@@ -109,7 +109,7 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<!-- BUILD strikepoint-godot-test stage4 fab gunsmith -->
+		<!-- BUILD strikepoint-godot-test stage5 impostor modes -->
 <script>
 (function(){
   const PARTS=7;
@@ -125,7 +125,7 @@ body {
   }
   async function pckResponse(){
     let text='';
-    for(let i=0;i<5;i++){const r=await origFetch('index.pck.b64.part'+String(i).padStart(2,'0'));if(!r.ok)throw new Error('pck part '+i+' failed');text+=await r.text();}
+    for(let i=0;i<7;i++){const r=await origFetch('index.pck.b64.part'+String(i).padStart(2,'0'));if(!r.ok)throw new Error('pck part '+i+' failed');text+=await r.text();}
     return new Response(b64ToBytes(text),{headers:{'Content-Type':'application/octet-stream'}});
   }
   window.fetch=function(input,init){
@@ -138,7 +138,7 @@ body {
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7247104,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9404448,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
