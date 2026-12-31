@@ -109,24 +109,37 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<!-- BUILD strikepoint-godot-test stage5 impostor modes -->
+		<!-- BUILD strikepoint-godot-test stage6 br hide prop aim -->
 <script>
 (function(){
-  const PARTS=7;
+  const WASM_PARTS=7, PCK_PARTS=7;
   const origFetch=window.fetch.bind(window);
+  let done=0; const total=WASM_PARTS+PCK_PARTS;
+  function progress(label){
+    done++;
+    const bar=document.getElementById('status-progress');
+    const note=document.getElementById('status-notice');
+    if(bar){bar.style.display='block';bar.max=total;bar.value=done;}
+    if(note){note.style.display='block';note.textContent='STRIKEPOINT Godot TEST stage6 loading '+label+' '+done+'/'+total+' — first load ~25MB, browser caches parts after.';}
+  }
   function b64ToBytes(t){const bin=atob(t.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
-  async function wasmResponse(){
+  async function fetchParts(base,count,label){
     let text='';
-    for(let i=0;i<PARTS;i++){const r=await origFetch('index.wasm.gz.b64.part'+String(i).padStart(2,'0'));if(!r.ok)throw new Error('wasm part '+i+' failed');text+=await r.text();}
-    const gz=b64ToBytes(text);
+    for(let i=0;i<count;i++){
+      const r=await origFetch(base+String(i).padStart(2,'0'),{cache:'force-cache'});
+      if(!r.ok)throw new Error(label+' part '+i+' failed');
+      text+=await r.text(); progress(label);
+    }
+    return text;
+  }
+  async function wasmResponse(){
+    const gz=b64ToBytes(await fetchParts('index.wasm.gz.b64.part',WASM_PARTS,'engine'));
     const stream=new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'));
     const buf=await new Response(stream).arrayBuffer();
     return new Response(buf,{headers:{'Content-Type':'application/wasm'}});
   }
   async function pckResponse(){
-    let text='';
-    for(let i=0;i<7;i++){const r=await origFetch('index.pck.b64.part'+String(i).padStart(2,'0'));if(!r.ok)throw new Error('pck part '+i+' failed');text+=await r.text();}
-    return new Response(b64ToBytes(text),{headers:{'Content-Type':'application/octet-stream'}});
+    return new Response(b64ToBytes(await fetchParts('index.pck.b64.part',PCK_PARTS,'game')),{headers:{'Content-Type':'application/octet-stream'}});
   }
   window.fetch=function(input,init){
     const url=typeof input==='string'?input:(input&&input.url)||'';
@@ -138,7 +151,7 @@ body {
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9404448,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9414384,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
