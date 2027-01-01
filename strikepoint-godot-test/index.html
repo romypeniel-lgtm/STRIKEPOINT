@@ -109,7 +109,7 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<!-- BUILD strikepoint-godot-test stage9 real assets -->
+		<!-- BUILD strikepoint-godot-test stage10 sound -->
 <script>
 (function(){
   const WASM_PARTS=7, PCK_PARTS=15;
@@ -120,7 +120,7 @@ body {
     const bar=document.getElementById('status-progress');
     const note=document.getElementById('status-notice');
     if(bar){bar.style.display='block';bar.max=total;bar.value=done;}
-    if(note){note.style.display='block';note.textContent='STRIKEPOINT Godot TEST stage9 real assets loading '+label+' '+done+'/'+total+' — first load ~41MB, browser caches parts after.';}
+    if(note){note.style.display='block';note.textContent='STRIKEPOINT Godot TEST stage10 sound loading '+label+' '+done+'/'+total+' — first load ~42MB, browser caches parts after.';}
   }
   function b64ToBytes(t){const bin=atob(t.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
   async function fetchParts(base,count,label){
@@ -151,7 +151,7 @@ body {
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":21233120,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":21772416,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
