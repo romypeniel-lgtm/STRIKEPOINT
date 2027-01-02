@@ -132,7 +132,7 @@ body {
   if(ov) ov.addEventListener('click', goLandscape);
 })();
 		</script>
-		<!-- BUILD strikepoint-godot-test stage11 mp landscape -->
+		<!-- BUILD strikepoint-godot-test stage12 objects -->
 <script>
 (function(){
   const WASM_PARTS=7, PCK_PARTS=15;
@@ -143,7 +143,7 @@ body {
     const bar=document.getElementById('status-progress');
     const note=document.getElementById('status-notice');
     if(bar){bar.style.display='block';bar.max=total;bar.value=done;}
-    if(note){note.style.display='block';note.textContent='STRIKEPOINT Godot TEST stage11 mp landscape loading '+label+' '+done+'/'+total+' — first load ~42MB, browser caches parts after.';}
+    if(note){note.style.display='block';note.textContent='STRIKEPOINT Godot TEST stage12 objects loading '+label+' '+done+'/'+total+' — first load ~42MB, browser caches parts after.';}
   }
   function b64ToBytes(t){const bin=atob(t.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
   async function fetchParts(base,count,label){
