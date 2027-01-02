@@ -109,7 +109,30 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<!-- BUILD strikepoint-godot-test stage10 sound -->
+
+		<!-- stage11 LANDSCAPE ONLY: rotate overlay in portrait, fullscreen+orientation lock on tap where browser allows -->
+		<style>
+#rotate-overlay{display:none;position:fixed;inset:0;z-index:99;background:rgba(3,5,8,.97);color:#ffcc59;
+ font-family:'Noto Sans','Droid Sans',Arial,sans-serif;text-align:center;padding:18vh 8vw;box-sizing:border-box}
+#rotate-overlay h1{font-size:2rem;margin:0 0 1rem}
+#rotate-overlay p{font-size:1.15rem;line-height:1.5;color:#ffe1a0}
+@media (orientation:portrait){#rotate-overlay{display:block}}
+		</style>
+		<div id="rotate-overlay"><h1>&#10227; ROTATE DEVICE</h1>
+		<p>STRIKEPOINT is <b>landscape only</b>.<br>Turn your phone sideways, then tap for fullscreen.</p></div>
+		<script>
+(function(){
+  async function goLandscape(){
+    try{ if(!document.fullscreenElement) await document.documentElement.requestFullscreen(); }catch(e){}
+    try{ await screen.orientation.lock('landscape'); }catch(e){ /* iOS Safari: no lock API, overlay prompts instead */ }
+  }
+  window.__spLandscape = goLandscape;
+  document.addEventListener('pointerdown', function once(){ goLandscape(); }, {passive:true});
+  var ov=document.getElementById('rotate-overlay');
+  if(ov) ov.addEventListener('click', goLandscape);
+})();
+		</script>
+		<!-- BUILD strikepoint-godot-test stage11 mp landscape -->
 <script>
 (function(){
   const WASM_PARTS=7, PCK_PARTS=15;
@@ -120,7 +143,7 @@ body {
     const bar=document.getElementById('status-progress');
     const note=document.getElementById('status-notice');
     if(bar){bar.style.display='block';bar.max=total;bar.value=done;}
-    if(note){note.style.display='block';note.textContent='STRIKEPOINT Godot TEST stage10 sound loading '+label+' '+done+'/'+total+' — first load ~42MB, browser caches parts after.';}
+    if(note){note.style.display='block';note.textContent='STRIKEPOINT Godot TEST stage11 mp landscape loading '+label+' '+done+'/'+total+' — first load ~42MB, browser caches parts after.';}
   }
   function b64ToBytes(t){const bin=atob(t.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
   async function fetchParts(base,count,label){
@@ -151,7 +174,7 @@ body {
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":21772416,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":21787616,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
